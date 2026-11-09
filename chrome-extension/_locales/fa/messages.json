@@ -1,0 +1,19 @@
+{
+  "appName":      { "message": "ZVPN — VPN رایگان و امن" },
+  "appDesc":      { "message": "VPN حرفه‌ای با سیستم امتیاز، معرفی دوستان و سرورهای ویژه. برای همیشه رایگان." },
+  "connect":      { "message": "اتصال" },
+  "disconnect":   { "message": "قطع اتصال" },
+  "connecting":   { "message": "در حال اتصال…" },
+  "connected":    { "message": "متصل" },
+  "notConnected": { "message": "متصل نیست" },
+  "servers":      { "message": "سرورها" },
+  "earn":         { "message": "کسب امتیاز" },
+  "account":      { "message": "حساب" },
+  "settings":     { "message": "تنظیمات" },
+  "points":       { "message": "امتیاز" },
+  "streak":       { "message": "روزهای متوالی" },
+  "watchAd":      { "message": "مشاهده تبلیغ" },
+  "upgrade":      { "message": "ارتقاء" },
+  "activate":     { "message": "فعال‌سازی" },
+  "copy":         { "message": "کپی لینک" }
+}

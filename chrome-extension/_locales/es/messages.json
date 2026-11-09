@@ -1,0 +1,19 @@
+{
+  "appName":        { "message": "ZVPN — VPN Gratuita y Segura" },
+  "appDesc":        { "message": "VPN profesional con puntos, referidos y servidores premium. Gratis para siempre." },
+  "connect":        { "message": "Conectar" },
+  "disconnect":     { "message": "Desconectar" },
+  "connecting":     { "message": "Conectando…" },
+  "connected":      { "message": "Conectado" },
+  "notConnected":   { "message": "No Conectado" },
+  "servers":        { "message": "Servidores" },
+  "earn":           { "message": "Ganar" },
+  "account":        { "message": "Cuenta" },
+  "settings":       { "message": "Ajustes" },
+  "points":         { "message": "Puntos" },
+  "streak":         { "message": "Racha" },
+  "watchAd":        { "message": "Ver Anuncio" },
+  "upgrade":        { "message": "Mejorar" },
+  "activate":       { "message": "Activar" },
+  "copy":           { "message": "Copiar Enlace" }
+}

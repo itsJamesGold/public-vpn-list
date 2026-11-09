@@ -1,0 +1,48 @@
+name: VPN Sources Sync and R2 Deployment
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'  # Runs every 6 hours
+  workflow_dispatch:      # Allows manual trigger from GitHub UI
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 boto3 cloudscraper geoip2
+
+      - name: Run Enterprise Sync and Deploy to R2
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PUBLICVPNLIST_ACCESS_KEY: ${{ secrets.PUBLICVPNLIST_ACCESS_KEY }}
+          BACKEND_SECRET_KEY: ${{ secrets.BACKEND_SECRET_KEY }}
+          WORKER_URL: ${{ secrets.WORKER_URL }}
+        run: |
+          python sync_backend.py
+
+      - name: Commit and Push Updated Servers to Repository
+        run: |
+          git config --global user.name "ZVPN Bot"
+          git config --global user.email "bot@zvpn.net"
+          git add output/servers.json output/servers_structured.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-sync VPN servers & deploy R2 payload [skip ci]" && git pull --rebase origin rebrand/zvpn && git push origin rebrand/zvpn)

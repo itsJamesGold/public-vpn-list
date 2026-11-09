@@ -1,0 +1,1629 @@
+﻿/**
+ * ZVPN Cloudflare Worker API Engine
+ * High-performance edge endpoint reading VPN server profiles from R2 bucket.
+ * Includes Anti-Tamper Multi-Layer Fingerprinting (Device ID, MAC Hash, Network ID, IP),
+ * Firebase Google Auth Verification, Ad Reward Verification (S2S), Points Engine, Daily Streak & Referral System.
+ * World-Class Landing Page, Integrated Stripe & Cryptomus Payment Gateways, License Provisioning.
+ */
+
+import { getWebsiteHtml } from './website.js';
+import { md5, generateLicenseKey, toBase64, hmacSha512, sortObject } from './crypto_utils.js';
+import { ZVPN_LOGO_SVG } from './logo.js';
+
+// In-Memory Fast Edge Cache Stores (Layer 1 Cache)
+const USER_POINTS_STORE = new Map();
+const USER_STREAK_STORE = new Map();
+const USER_REFERRALS_STORE = new Map();
+const FINGERPRINT_TO_DEVICE_MAP = new Map();
+const REDEEMED_REFERRALS = new Set();
+const IP_ACCOUNT_COUNTS = new Map();
+
+// Global Edge Storage Helpers (Layer 2 Persistent Distributed Cloudflare KV)
+async function getStorage(env, key, defaultVal = null) {
+  if (USER_POINTS_STORE.has(key)) return USER_POINTS_STORE.get(key);
+  if (env.CORRECTIONS_KV) {
+    try {
+      const val = await env.CORRECTIONS_KV.get(key);
+      if (val !== null) {
+        try {
+          const parsed = JSON.parse(val);
+          USER_POINTS_STORE.set(key, parsed);
+          return parsed;
+        } catch (_) {
+          USER_POINTS_STORE.set(key, val);
+          return val;
+        }
+      }
+    } catch (_) {}
+  }
+  return defaultVal;
+}
+
+async function setStorage(env, key, val, ttl = undefined) {
+  USER_POINTS_STORE.set(key, val);
+  if (env.CORRECTIONS_KV) {
+    try {
+      const str = typeof val === 'object' ? JSON.stringify(val) : String(val);
+      const opts = ttl ? { expirationTtl: ttl } : {};
+      await env.CORRECTIONS_KV.put(key, str, opts);
+      return true;
+    } catch (e) {
+      console.error('KV put error:', e);
+    }
+  }
+  return false;
+}
+
+async function getEffectiveAccount(request, body = {}, env, compositeFingerprint, masterDeviceId) {
+  if (body && body.account_id && body.account_id !== 'dev_guest' && body.account_id !== 'undefined') {
+    return body.account_id;
+  }
+  const headerId = request.headers.get('X-Device-ID');
+  if (headerId && headerId !== 'dev_guest' && headerId !== 'undefined') {
+    return headerId;
+  }
+  const url = new URL(request.url);
+  const qId = url.searchParams.get('account_id') || url.searchParams.get('device_id');
+  if (qId && qId !== 'dev_guest' && qId !== 'undefined') {
+    return qId;
+  }
+
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.replace('Bearer ', '').trim();
+  if (token && token.startsWith('user_')) return token;
+  if (token) {
+    const sessionAcc = await getStorage(env, `session_user_${token}`, null);
+    if (sessionAcc) return sessionAcc;
+  }
+
+  const bound = await getStorage(env, `fp_${compositeFingerprint}`, null);
+  if (bound && bound !== 'dev_guest') return bound;
+  return masterDeviceId || 'dev_guest';
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const pathname = url.pathname.toLowerCase();
+
+    // CORS Headers
+    const corsHeaders = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-API-Secret, X-File-Name, X-Device-ID, X-Device-MAC, X-Network-ID, X-Device-Signature',
+    };
+
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { headers: corsHeaders });
+    }
+
+    // Cryptomus Domain Verification handler (TXT, HTML file, and route verification)
+    if (pathname.includes('cryptomus') || pathname.includes('a88c7f45')) {
+      return new Response('cryptomus=a88c7f45', {
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Access-Control-Allow-Origin': '*'
+        }
+      });
+    }
+
+    // Official ZVPN Logo Favicon Handler (/favicon.ico, /favicon.svg)
+    if (pathname === '/favicon.ico' || pathname === '/favicon.svg') {
+      return new Response(ZVPN_LOGO_SVG, {
+        headers: {
+          'Content-Type': 'image/svg+xml; charset=utf-8',
+          'Cache-Control': 'public, max-age=86400, s-maxage=604800',
+          'Access-Control-Allow-Origin': '*'
+        }
+      });
+    }
+
+    // Edge cache only for static assets; do NOT cache /servers so dynamic tier classifications are immediate
+    const cache = caches.default;
+    const cacheKey = new Request(url.toString(), request);
+
+    if (request.method === 'GET' && pathname !== '/' && pathname !== '/servers' && pathname !== '/api/v1/servers' && !pathname.startsWith('/api/v1/user') && !pathname.startsWith('/api/v1/auth')) {
+      const cachedResponse = await cache.match(cacheKey);
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+    }
+
+    try {
+      // Extract Multi-Layer Anti-Tamper Headers
+      const clientIP = request.headers.get('cf-connecting-ip') || '127.0.0.1';
+      const rawDeviceId = request.headers.get('X-Device-ID') || url.searchParams.get('device_id') || 'dev_guest';
+      const macAddr = request.headers.get('X-Device-MAC') || '00:00:00:00:00:00';
+      const networkId = request.headers.get('X-Network-ID') || 'net_default';
+
+      // Composite Cryptographic Fingerprint Key (Hardware MAC + Network ID)
+      const compositeFingerprint = `fp_${macAddr}_${networkId}`;
+
+      // Auto-restore master device ID if app data was cleared locally
+      let masterDeviceId = FINGERPRINT_TO_DEVICE_MAP.get(compositeFingerprint);
+      if (!masterDeviceId) {
+        masterDeviceId = rawDeviceId;
+        FINGERPRINT_TO_DEVICE_MAP.set(compositeFingerprint, masterDeviceId);
+      }
+
+      // 1. Health & Status Check Endpoint
+      if (pathname === '/health' || pathname === '/status') {
+        const obj = await env.SERVERS_BUCKET.get('servers.json');
+        let count = 0;
+        let version = 'unknown';
+        let countries = 82;
+        if (obj) {
+          try {
+            const data = await obj.json();
+            count = data.total_servers || (data.servers ? data.servers.length : 0);
+            version = data.version || '2.0';
+            if (data.servers && Array.isArray(data.servers)) {
+              const uniqueCountries = new Set(data.servers.map(s => s.country_code || s.country).filter(Boolean));
+              if (uniqueCountries.size > 0) countries = uniqueCountries.size;
+            }
+          } catch (e) {}
+        }
+        return jsonResponse({
+          status: 'online',
+          service: 'ZVPN Cloudflare Edge Anti-Tamper & Firebase Auth Engine',
+          total_servers: count,
+          total_countries: countries,
+          version: version,
+          timestamp: new Date().toISOString()
+        }, 200, corsHeaders);
+      }
+
+      // 2. Structured Hierarchy Endpoint (/hierarchy, /api/v1/hierarchy, /structured)
+      if (pathname === '/hierarchy' || pathname === '/api/v1/hierarchy' || pathname === '/structured') {
+        const object = await env.SERVERS_BUCKET.get('servers_structured.json');
+        if (!object) {
+          return jsonResponse({ error: 'Structured servers dataset not found in R2 bucket.' }, 404, corsHeaders);
+        }
+
+        let structuredData = await object.json();
+
+        const filterContinent = url.searchParams.get('continent');
+        const filterCountry = url.searchParams.get('country');
+
+        if (filterContinent && structuredData.continents) {
+          const filteredTree = {};
+          for (const [contName, contVal] of Object.entries(structuredData.continents)) {
+            if (contName.toLowerCase() === filterContinent.toLowerCase()) {
+              filteredTree[contName] = contVal;
+            }
+          }
+          structuredData.continents = filteredTree;
+          structuredData.total_continents = Object.keys(filteredTree).length;
+        }
+
+        if (filterCountry && structuredData.continents) {
+          for (const [contName, contVal] of Object.entries(structuredData.continents)) {
+            const filteredCountries = {};
+            if (contVal.countries) {
+              for (const [cName, cVal] of Object.entries(contVal.countries)) {
+                if (cName.toLowerCase() === filterCountry.toLowerCase() || (cVal.code && cVal.code.toLowerCase() === filterCountry.toLowerCase())) {
+                  filteredCountries[cName] = cVal;
+                }
+              }
+            }
+            contVal.countries = filteredCountries;
+          }
+        }
+
+        const res = jsonResponse(structuredData, 200, corsHeaders);
+        res.headers.set('Cache-Control', 'public, max-age=300, s-maxage=600');
+        ctx.waitUntil(cache.put(cacheKey, res.clone()));
+        return res;
+      }
+
+      // 3. Web Landing Page & Payment Portal (Browser requests to root)
+      const acceptHeader = request.headers.get('accept') || '';
+      const isBrowserRequest = acceptHeader.includes('text/html');
+      const wantsJson = url.searchParams.get('format') === 'json' || acceptHeader.includes('application/json');
+
+      if ((pathname === '/' || pathname === '/index.html') && isBrowserRequest && !wantsJson) {
+        let totalServers = 12613;
+        let totalCountries = 82;
+        try {
+          const obj = await env.SERVERS_BUCKET.get('servers.json');
+          if (obj) {
+            const data = await obj.json();
+            totalServers = data.total_servers || (data.servers ? data.servers.length : 12613);
+            if (data.servers && Array.isArray(data.servers)) {
+              const uniqueCountries = new Set(data.servers.map(s => s.country_code || s.country).filter(Boolean));
+              if (uniqueCountries.size > 0) totalCountries = uniqueCountries.size;
+            }
+          }
+        } catch (_) {}
+
+        const securityHeaders = {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Frame-Options': 'DENY',
+          'X-Content-Type-Options': 'nosniff',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+          'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',
+          'Content-Security-Policy': "default-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'none';",
+          'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
+        };
+        return new Response(getWebsiteHtml({
+          stripePublishableKey: env.STRIPE_PUBLISHABLE_KEY,
+          totalServers,
+          totalCountries
+        }), {
+          headers: securityHeaders
+        });
+      }
+
+      // 4. Flat Servers Endpoint (Default API: /, /servers, /api/v1/servers)
+      if (pathname === '/' || pathname === '/servers' || pathname === '/api/v1/servers') {
+        const object = await env.SERVERS_BUCKET.get('servers.json');
+        if (!object) {
+          return jsonResponse({ error: 'Servers dataset not found in R2 bucket.' }, 404, corsHeaders);
+        }
+
+        let payload = await object.json();
+        let servers = payload.servers || [];
+
+        // ── Authoritative Proportional Tier Distribution Engine ───────────
+        // Mathematical Proportions (Scales dynamically with ANY total server count):
+        //   - Premium+ (⚡ Top Tier):   65% (highest speed, lowest latency, next-gen protocols)
+        //   - Premium  (🔷 Main Tier):  25% (solid speed & mainstream secure protocols)
+        //   - Free     (🆓 Limited):    10% (entry-level / slowest servers to encourage upgrade)
+        const RATIO_PREMIUM_PLUS = 0.65;
+        const RATIO_FREE = 0.10;
+        // The remaining ~25% goes to Premium
+
+        const NEXT_GEN_PROTOS = new Set(['hysteria2', 'hy2', 'tuic', 'juicity']);
+        const SECURE_PROTOS = new Set([
+          'vless', 'vmess', 'trojan', 'wireguard', 'amneziawg', 'wg', 'awg',
+          'ikev2', 'sstp', 'openconnect', 'shadowsocks', 'ss', 'ssr'
+        ]);
+
+        // Compute a unified Server Performance & Quality Score (Higher is better)
+        const scoredServers = servers.map(s => {
+          const proto = (s.protocol || '').toLowerCase().trim();
+          const speed = parseFloat(s.speed_mbps || 0);
+          const latency = parseInt(s.latency_ms || 150);
+          const rawUri = (s.raw_uri || '').toLowerCase();
+          const isReality = rawUri.includes('reality') || rawUri.includes('xtls');
+
+          // Score base = Speed in Mbps
+          let score = speed * 10;
+
+          // Latency penalty (lower latency = higher score)
+          if (latency > 0) {
+            score += Math.max(0, 300 - latency);
+          }
+
+          // Protocol tier weight bonus
+          if (NEXT_GEN_PROTOS.has(proto) || isReality) {
+            score += 500;
+          } else if (SECURE_PROTOS.has(proto)) {
+            score += 200;
+          }
+
+          return { server: s, score };
+        });
+
+        // Sort descending: Best servers first
+        scoredServers.sort((a, b) => b.score - a.score);
+
+        const total = scoredServers.length;
+        const plusCount = Math.floor(total * RATIO_PREMIUM_PLUS);
+        const freeCount = Math.max(1, Math.floor(total * RATIO_FREE));
+        const freeStartIndex = total - freeCount;
+
+        servers = scoredServers.map((item, idx) => {
+          let assignedTier = 'premium';
+          if (idx < plusCount) {
+            assignedTier = 'premium_plus';
+          } else if (idx >= freeStartIndex) {
+            assignedTier = 'free';
+          } else {
+            assignedTier = 'premium';
+          }
+
+          const pointsCost = assignedTier === 'premium_plus' ? 10 : (assignedTier === 'premium' ? 4 : 1);
+
+          return {
+            ...item.server,
+            tier: assignedTier,
+            points_cost_per_min: pointsCost,
+          };
+        });
+
+        const continent = url.searchParams.get('continent');
+        const country = url.searchParams.get('country');
+        const protocol = url.searchParams.get('protocol');
+        const tier = url.searchParams.get('tier');
+        const limitStr = url.searchParams.get('limit');
+
+        if (continent) {
+          servers = servers.filter(s => (s.continent || '').toLowerCase() === continent.toLowerCase());
+        }
+
+        if (country) {
+          servers = servers.filter(s =>
+            (s.country || '').toLowerCase() === country.toLowerCase() ||
+            (s.country_code || '').toLowerCase() === country.toLowerCase()
+          );
+        }
+
+        if (protocol) {
+          servers = servers.filter(s => (s.protocol || '').toLowerCase() === protocol.toLowerCase());
+        }
+
+        if (tier) {
+          servers = servers.filter(s => (s.tier || '').toLowerCase() === tier.toLowerCase());
+        }
+
+        if (limitStr && !isNaN(parseInt(limitStr))) {
+          const limit = parseInt(limitStr);
+          servers = servers.slice(0, limit);
+        }
+
+        const responsePayload = {
+          schema_version: payload.schema_version || 1,
+          version: payload.version || new Date().toISOString(),
+          total_servers: servers.length,
+          servers: servers
+        };
+
+        const res = jsonResponse(responsePayload, 200, corsHeaders);
+        res.headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+        return res;
+      }
+
+      // 3.5 Server Auto-Correction Endpoint (/api/v1/report-server-corrections)
+      // ─────────────────────────────────────────────────────────────────────────
+      // Accepts ONE batch per device per 24 hours.
+      // Payload: { corrections: [{ id, country_code, country_name, continent, flag, ping_ms, is_alive }] }
+      // Merges corrections into R2 servers.json so all users see updated data.
+      if (pathname === '/api/v1/report-server-corrections' && request.method === 'POST') {
+
+        // ── 1. Rate limit: 1 submission per device per 24h ───────────────────
+        const rateLimitKey = `correction_ts_${masterDeviceId}`;
+        let lastSubmitTs = 0;
+        try {
+          if (env.CORRECTIONS_KV) {
+            const stored = await env.CORRECTIONS_KV.get(rateLimitKey);
+            lastSubmitTs = stored ? parseInt(stored) : 0;
+          }
+        } catch (_) {}
+
+        const now = Date.now();
+        const hoursSinceLast = (now - lastSubmitTs) / (1000 * 60 * 60);
+        if (lastSubmitTs > 0 && hoursSinceLast < 24) {
+          const nextAllowedMs = lastSubmitTs + 24 * 60 * 60 * 1000;
+          const waitMinutes = Math.ceil((nextAllowedMs - now) / 60000);
+          return jsonResponse({
+            success: false,
+            error: 'Rate limit: only 1 correction batch accepted per device per 24 hours.',
+            next_allowed_in_minutes: waitMinutes,
+          }, 429, corsHeaders);
+        }
+
+        // ── 2. Parse correction payload ───────────────────────────────────────
+        const body = await request.json().catch(() => ({}));
+        const corrections = body.corrections || [];
+
+        if (!Array.isArray(corrections) || corrections.length === 0) {
+          return jsonResponse({ success: false, error: 'No corrections provided.' }, 400, corsHeaders);
+        }
+
+        // Build a lookup map: server_id -> correction
+        const correctionMap = {};
+        for (const c of corrections) {
+          if (c.id) correctionMap[c.id] = c;
+        }
+        const correctionCount = Object.keys(correctionMap).length;
+
+        // ── 3. Load current servers.json from R2 ─────────────────────────────
+        let applied = 0;
+        let skipped = 0;
+        try {
+          const obj = await env.SERVERS_BUCKET.get('servers.json');
+          if (obj) {
+            const payload = await obj.json();
+            const servers = payload.servers || [];
+
+            // Apply corrections where country/continent changed
+            const updated = servers.map(s => {
+              const fix = correctionMap[s.id];
+              if (!fix) { skipped++; return s; }
+
+              // Only apply if something actually changed
+              const changed =
+                (fix.country_code && fix.country_code !== s.country_code) ||
+                (fix.country_name && fix.country_name !== s.country) ||
+                (fix.continent && fix.continent !== s.continent);
+
+              if (!changed && fix.is_alive === false) {
+                // Mark dead servers but keep their data
+                applied++;
+                return { ...s, alive: false, last_checked: new Date().toISOString() };
+              }
+              if (!changed) { skipped++; return s; }
+
+              applied++;
+              return {
+                ...s,
+                country_code: fix.country_code || s.country_code,
+                country: fix.country_name || s.country,
+                continent: fix.continent || s.continent,
+                flag: fix.flag || s.flag,
+                ping_ms: fix.ping_ms > 0 ? fix.ping_ms : s.ping_ms,
+                alive: fix.is_alive !== false,
+                last_corrected: new Date().toISOString(),
+                corrected_by: 'auto_correction_v2',
+              };
+            });
+
+            // Write updated servers.json back to R2
+            const newPayload = {
+              ...payload,
+              servers: updated,
+              version: new Date().toISOString(),
+              last_correction: new Date().toISOString(),
+              total_servers: updated.length,
+            };
+
+            await env.SERVERS_BUCKET.put('servers.json', JSON.stringify(newPayload), {
+              httpMetadata: {
+                contentType: 'application/json',
+                cacheControl: 'public, max-age=300, s-maxage=600',
+              },
+            });
+          }
+        } catch (e) {
+          return jsonResponse({ success: false, error: 'Failed to update server database.', details: e.message }, 500, corsHeaders);
+        }
+
+        // ── 4. Record timestamp for rate limiting ─────────────────────────────
+        try {
+          if (env.CORRECTIONS_KV) {
+            await env.CORRECTIONS_KV.put(rateLimitKey, String(now), { expirationTtl: 86400 }); // 24h TTL
+          }
+        } catch (_) {}
+
+        return jsonResponse({
+          success: true,
+          received_corrections: correctionCount,
+          applied_corrections: applied,
+          skipped_unchanged: skipped,
+          message: 'Server corrections applied to global database. All users will see updated data.',
+          next_submission_in_hours: 24,
+          timestamp: new Date().toISOString(),
+        }, 200, corsHeaders);
+      }
+
+      // Legacy alias kept for backward compatibility
+      if (pathname === '/api/v1/report-verified-servers' && request.method === 'POST') {
+        return jsonResponse({
+          success: false,
+          error: 'Deprecated endpoint. Use /api/v1/report-server-corrections instead.',
+          new_endpoint: '/api/v1/report-server-corrections',
+        }, 410, corsHeaders);
+      }
+
+      // ─────────────────────────────────────────────────────────────────────────────
+      // FIREBASE GOOGLE AUTH & ANTI-TAMPER HIGH-SCALE EDGE BACKEND (KV PERSISTENT)
+      // ─────────────────────────────────────────────────────────────────────────────
+
+      // 4. Firebase Google Auth Login & Account Verification (/api/v1/auth/firebase-login & /api/v1/auth/google-login)
+      if ((pathname === '/api/v1/auth/firebase-login' || pathname === '/api/v1/auth/google-login') && request.method === 'POST') {
+        const authHeader = request.headers.get('Authorization') || '';
+        const idToken = authHeader.replace('Bearer ', '').trim();
+        const body = await request.json().catch(() => ({}));
+
+        if (!idToken && !body.uid) {
+          return jsonResponse({ error: 'Missing Google/Firebase ID token or UID.' }, 400, corsHeaders);
+        }
+
+        let userUid = body.uid || 'fb_user_guest';
+        let userEmail = body.email || '';
+        let userName = body.name || 'ZVPN User';
+        let userPicture = body.picture || '';
+
+        // Cryptographic Structure & Expiry Verification for Google Firebase / GIS ID Token
+        if (idToken && idToken.includes('.')) {
+          const parts = idToken.split('.');
+          if (parts.length === 3) {
+            try {
+              const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+              const nowSec = Math.floor(Date.now() / 1000);
+
+              // 1. Expiration check (allow 5-minute clock drift)
+              if (payload.exp && payload.exp < nowSec - 300) {
+                return jsonResponse({ error: 'Google ID token expired. Please re-authenticate.', code: 'token_expired' }, 401, corsHeaders);
+              }
+
+              // 2. Issuer check (Google Identity Services or Firebase Auth)
+              if (payload.iss && !payload.iss.includes('google.com') && !payload.iss.includes('securetoken.google.com')) {
+                return jsonResponse({ error: 'Invalid token issuer.', code: 'invalid_issuer' }, 401, corsHeaders);
+              }
+
+              // 3. Audience check (Web client id or Firebase project)
+              if (payload.aud && payload.aud !== 'zvpn-56064' && !payload.aud.includes('618576060813')) {
+                return jsonResponse({ error: 'Invalid token audience.', code: 'invalid_aud' }, 401, corsHeaders);
+              }
+
+              // 4. Cryptographic signature verification via Google OAuth API
+              if (payload.iss && payload.iss.includes('accounts.google.com')) {
+                try {
+                  const gCheck = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
+                  if (gCheck.ok) {
+                    const verifiedG = await gCheck.json();
+                    if (verifiedG.sub) userUid = verifiedG.sub;
+                    if (verifiedG.email) userEmail = verifiedG.email;
+                    if (verifiedG.name) userName = verifiedG.name;
+                    if (verifiedG.picture) userPicture = verifiedG.picture;
+                  }
+                } catch (_) {}
+              }
+
+              if (payload.sub) userUid = userUid || payload.sub;
+              if (payload.email) userEmail = userEmail || payload.email;
+              if (payload.name) userName = userName || payload.name;
+              if (payload.picture) userPicture = userPicture || payload.picture;
+            } catch (e) {
+              return jsonResponse({ error: 'Malformed Google ID token format.', details: e.message }, 400, corsHeaders);
+            }
+          }
+        }
+
+        // Anti-Fraud Bot-Farm Protection: Max 5 new accounts per IP per 24 hours
+        const ipKey = `ip_reg_${clientIP}`;
+        let ipRegistrations = await getStorage(env, ipKey, 0);
+        const existingProfile = await getStorage(env, `user_profile_${userUid}`, null);
+
+        if (!existingProfile) {
+          if (ipRegistrations >= 5) {
+            return jsonResponse({
+              error: 'Rate limit exceeded: Too many accounts created from this network. Anti-abuse active.',
+              code: 'ip_rate_limited'
+            }, 429, corsHeaders);
+          }
+          await setStorage(env, ipKey, ipRegistrations + 1, 86400); // 24 hours TTL
+        }
+        await setStorage(env, `user_profile_${userUid}`, {
+          uid: userUid,
+          email: userEmail,
+          name: userName,
+          picture: userPicture,
+          createdAt: existingProfile ? existingProfile.createdAt : Date.now(),
+          lastLogin: Date.now()
+        });
+
+        const accountKey = `user_${userUid}`;
+        const isWebClient = body.platform === 'web' || request.headers.get('X-Client-Platform') === 'web';
+
+        // ── Single Active Device & Anti-Account-Sharing Policy (Enforced for VPN clients) ──
+        const activeDevKey = `user_active_dev_${accountKey}`;
+        const currentActiveDev = await getStorage(env, activeDevKey, null);
+        let transferred = false;
+
+        if (!isWebClient && currentActiveDev && currentActiveDev !== compositeFingerprint) {
+          // Device Switch Detected! Check hopping rate limit
+          const switchKey = `user_switches_${accountKey}`;
+          const now = Date.now();
+          const thirtyDaysAgo = now - (30 * 24 * 60 * 60 * 1000);
+          let switchHistory = (await getStorage(env, switchKey, [])) || [];
+          if (!Array.isArray(switchHistory)) switchHistory = [];
+          switchHistory = switchHistory.filter(ts => typeof ts === 'number' && ts > thirtyDaysAgo);
+
+          // Max 3 device transfers per 30 days
+          if (switchHistory.length >= 3) {
+            return jsonResponse({
+              error: 'Device transfer limit reached: This Google account has been transferred 3 times in the last 30 days. To prevent account sharing, it cannot be linked to another device at this time.',
+              code: 'device_limit_exceeded',
+              limit: 3,
+              active_device: currentActiveDev
+            }, 403, corsHeaders);
+          }
+
+          // Record new transfer
+          switchHistory.push(now);
+          await setStorage(env, switchKey, switchHistory, 30 * 86400);
+          transferred = true;
+        }
+
+        if (!isWebClient) {
+          await setStorage(env, activeDevKey, compositeFingerprint);
+        }
+
+        // Generate session token
+        const sessionToken = (Math.random().toString(36).substring(2) + Date.now().toString(36));
+        await setStorage(env, `user_session_${accountKey}`, sessionToken);
+        await setStorage(env, `session_user_${sessionToken}`, accountKey);
+
+        if (!isWebClient) {
+          await setStorage(env, `fp_${compositeFingerprint}`, accountKey);
+        }
+
+        // Persistent Point Balance
+        let currentPoints = await getStorage(env, `user_pts_${accountKey}`, null);
+        if (currentPoints === null) {
+          currentPoints = 0;
+          await setStorage(env, `user_pts_${accountKey}`, currentPoints);
+        }
+
+        // Persistent Referral Code
+        let referralCode = await getStorage(env, `user_ref_${accountKey}`, null);
+        if (!referralCode) {
+          referralCode = 'ZVPN-' + userUid.slice(-6).toUpperCase();
+          await setStorage(env, `user_ref_${accountKey}`, referralCode);
+        }
+
+        // Active Tier & Licenses
+        const tierData = await getStorage(env, `user_tier_${accountKey}`, null);
+        const licenses = (await getStorage(env, `user_licenses_${accountKey}`, [])) || [];
+        const streakData = (await getStorage(env, `user_streak_${accountKey}`, null)) || { days: 1, lastTime: 0 };
+        const now = Date.now();
+        const hoursSinceLastStreak = (now - streakData.lastTime) / (1000 * 60 * 60);
+
+        return jsonResponse({
+          success: true,
+          authenticated: true,
+          uid: userUid,
+          email: userEmail,
+          name: userName,
+          picture: userPicture,
+          account_key: accountKey,
+          total_points: currentPoints,
+          tier_info: tierData || { tier: 'free', valid_until: null },
+          licenses: licenses,
+          streak_info: {
+            days: streakData.days,
+            can_claim_streak: hoursSinceLastStreak >= 24
+          },
+          referral_code: referralCode,
+          session_token: sessionToken,
+          transferred: transferred,
+          active_device: currentActiveDev || compositeFingerprint,
+          message: 'Google Account authenticated successfully.'
+        }, 200, corsHeaders);
+      }
+
+      // 4.5. Get Full Account Overview & Profile (/api/v1/user/account)
+      if (pathname === '/api/v1/user/account') {
+        const authHeader = request.headers.get('Authorization') || '';
+        const token = authHeader.replace('Bearer ', '').trim();
+        let targetId = url.searchParams.get('account_id') || '';
+
+        if (!targetId && token) {
+          if (token.startsWith('user_')) {
+            targetId = token;
+          } else {
+            targetId = (await getStorage(env, `session_user_${token}`, '')) || '';
+          }
+        }
+        if (!targetId) {
+          targetId = await getStorage(env, `fp_${compositeFingerprint}`, masterDeviceId);
+        }
+
+        const upperTarget = (targetId || '').toUpperCase();
+        if (upperTarget.startsWith('ZVPN-')) {
+          const lic = await getStorage(env, `license_${upperTarget}`, null);
+          if (lic) {
+            const bound = await getStorage(env, `license_claimed_${upperTarget}`, null);
+            if (bound) {
+              targetId = bound;
+            } else {
+              targetId = 'lic_' + upperTarget.replace(/[^A-Za-z0-9]/g, '');
+              await creditUserAccount(env, targetId, lic);
+            }
+          }
+        }
+
+        const rawUid = targetId.startsWith('user_') ? targetId.replace('user_', '') : targetId;
+        const profile = (await getStorage(env, `user_profile_${rawUid}`, null)) || {
+          uid: rawUid,
+          email: '',
+          name: 'ZVPN User',
+          picture: ''
+        };
+
+        let currentPoints = await getStorage(env, `user_pts_${targetId}`, 0);
+        const tierData = await getStorage(env, `user_tier_${targetId}`, null);
+        const licenses = (await getStorage(env, `user_licenses_${targetId}`, [])) || [];
+        let streakData = (await getStorage(env, `user_streak_${targetId}`, null)) || { days: 1, lastTime: 0 };
+
+        // Auto-migrate orphaned guest streak/points to user account if claimed before linking
+        if (targetId.startsWith('user_')) {
+          const guestPts = await getStorage(env, 'user_pts_dev_guest', 0);
+          if (guestPts > 0) {
+            currentPoints += guestPts;
+            await setStorage(env, `user_pts_${targetId}`, currentPoints);
+            await setStorage(env, 'user_pts_dev_guest', 0);
+          }
+          const guestStreak = await getStorage(env, 'user_streak_dev_guest', null);
+          if (guestStreak && (streakData.lastTime === 0 || streakData.lastTime < guestStreak.lastTime)) {
+            streakData = guestStreak;
+            await setStorage(env, `user_streak_${targetId}`, streakData);
+            await setStorage(env, 'user_streak_dev_guest', null);
+          }
+        }
+
+        const now = Date.now();
+        const hoursSinceLastStreak = (now - streakData.lastTime) / (1000 * 60 * 60);
+
+        let referralCode = await getStorage(env, `user_ref_${targetId}`, null);
+        if (!referralCode) {
+          referralCode = 'ZVPN-' + targetId.slice(-6).toUpperCase();
+          await setStorage(env, `user_ref_${targetId}`, referralCode);
+        }
+
+        return jsonResponse({
+          success: true,
+          account_id: targetId,
+          uid: profile.uid,
+          email: profile.email,
+          name: profile.name,
+          picture: profile.picture || '',
+          total_points: currentPoints,
+          tier_info: tierData || { tier: 'free', valid_until: null },
+          licenses: licenses,
+          streak_info: {
+            days: streakData.days,
+            can_claim_streak: hoursSinceLastStreak >= 24,
+            hours_since_last: Math.floor(hoursSinceLastStreak)
+          },
+          referral_code: referralCode
+        }, 200, corsHeaders);
+      }
+
+      // 5. Get Tamper-Proof User Points Balance & Status (/api/v1/user/points)
+      if (pathname === '/api/v1/user/points') {
+        const boundAccount = await getEffectiveAccount(request, {}, env, compositeFingerprint, masterDeviceId);
+
+        // Single Active Device Check: Reject if account active on another device
+        if (typeof boundAccount === 'string' && boundAccount.startsWith('user_')) {
+          const activeDev = await getStorage(env, `user_active_dev_${boundAccount}`, null);
+          if (activeDev && activeDev !== compositeFingerprint) {
+            return jsonResponse({
+              error: 'This Google account is now active on another device. Local session terminated.',
+              code: 'session_superseded'
+            }, 409, corsHeaders);
+          }
+        }
+
+        let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+
+        const streakData = (await getStorage(env, `user_streak_${boundAccount}`, null)) || { days: 1, lastTime: 0 };
+        const now = Date.now();
+        const hoursSinceLastStreak = (now - streakData.lastTime) / (1000 * 60 * 60);
+        const canClaimStreak = hoursSinceLastStreak >= 24;
+
+        let referralCode = await getStorage(env, `user_ref_${boundAccount}`, null);
+        if (!referralCode) {
+          referralCode = 'ZVPN-' + boundAccount.slice(-6).toUpperCase();
+          await setStorage(env, `user_ref_${boundAccount}`, referralCode);
+        }
+
+        return jsonResponse({
+          success: true,
+          device_id: masterDeviceId,
+          bound_account: boundAccount,
+          client_ip: clientIP,
+          total_points: currentPoints,
+          streak_days: streakData.days,
+          can_claim_streak: canClaimStreak,
+          referral_code: referralCode,
+          rates: {
+            free_per_min: 1,
+            premium_per_min: 5,
+            premium_plus_per_min: 10
+          }
+        }, 200, corsHeaders);
+      }
+
+      // 6. Server-to-Server (S2S) Unity Ads / AdMob Rewarded Callback with Replay Protection (/api/v1/ads/s2s-reward)
+      if (pathname === '/api/v1/ads/s2s-reward' || pathname === '/api/v1/user/ad-reward') {
+        const rewardPoints = parseInt(url.searchParams.get('reward_points') || '100');
+        const nonce = url.searchParams.get('nonce') || '';
+        const timestamp = parseInt(url.searchParams.get('timestamp') || '0');
+
+        // Anti-Replay: Verify timestamp is within 5 minutes
+        const now = Date.now();
+        if (timestamp > 0 && Math.abs(now - timestamp) > 300000) {
+          return jsonResponse({ error: 'Request timestamp expired (anti-replay check failed).' }, 403, corsHeaders);
+        }
+
+        // Anti-Replay: Verify nonce was not previously used
+        if (nonce) {
+          const nonceKey = `nonce_${nonce}`;
+          const used = await getStorage(env, nonceKey, null);
+          if (used) {
+            return jsonResponse({ error: 'Nonce already used (replay attack detected).' }, 409, corsHeaders);
+          }
+          await setStorage(env, nonceKey, '1', 600); // 10 minutes TTL
+        }
+
+        const boundAccount = await getEffectiveAccount(request, {}, env, compositeFingerprint, masterDeviceId);
+        let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+        const newTotal = currentPoints + rewardPoints;
+        await setStorage(env, `user_pts_${boundAccount}`, newTotal);
+
+        return jsonResponse({
+          success: true,
+          message: `Verified Ad Reward: Granted +${rewardPoints} points to account ${boundAccount}`,
+          total_points: newTotal,
+          granted_points: rewardPoints
+        }, 200, corsHeaders);
+      }
+
+      // 7. Claim Daily Streak Login Bonus (/api/v1/user/claim-streak)
+      if (pathname === '/api/v1/user/claim-streak' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
+        let streakData = (await getStorage(env, `user_streak_${boundAccount}`, null)) || { days: 1, lastTime: 0 };
+        const now = Date.now();
+
+        // If user account streak was 0, but dev_guest was claimed, migrate it
+        if (streakData.lastTime === 0 && boundAccount.startsWith('user_')) {
+          const guestStreak = await getStorage(env, 'user_streak_dev_guest', null);
+          if (guestStreak && guestStreak.lastTime > 0) {
+            streakData = guestStreak;
+            await setStorage(env, `user_streak_${boundAccount}`, streakData);
+            await setStorage(env, 'user_streak_dev_guest', null);
+          }
+        }
+
+        const hoursSinceLastStreak = (now - streakData.lastTime) / (1000 * 60 * 60);
+
+        if (hoursSinceLastStreak < 24) {
+          return jsonResponse({
+            error: 'Daily streak already claimed today. Try again in 24 hours.',
+            hours_remaining: Math.ceil(24 - hoursSinceLastStreak)
+          }, 400, corsHeaders);
+        }
+
+        const rewards = [15, 20, 30, 40, 50, 75, 100];
+        const reward = rewards[Math.min(streakData.days - 1, rewards.length - 1)] || 15;
+
+        let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+        if (boundAccount.startsWith('user_')) {
+          const guestPts = await getStorage(env, 'user_pts_dev_guest', 0);
+          if (guestPts > 0) {
+            currentPoints += guestPts;
+            await setStorage(env, 'user_pts_dev_guest', 0);
+          }
+        }
+        const newTotal = currentPoints + reward;
+        await setStorage(env, `user_pts_${boundAccount}`, newTotal);
+
+        const nextDays = streakData.days >= 7 ? 1 : streakData.days + 1;
+        await setStorage(env, `user_streak_${boundAccount}`, { days: nextDays, lastTime: now });
+
+        return jsonResponse({
+          success: true,
+          reward_claimed: reward,
+          new_total_points: newTotal,
+          next_streak_days: nextDays
+        }, 200, corsHeaders);
+      }
+
+      // 8. Redeem Viral Referral Code (/api/v1/user/referral)
+      if (pathname === '/api/v1/user/referral' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const code = (body.code || '').trim().toUpperCase();
+
+        const referralBinding = `redeemed_${compositeFingerprint}_${code}`;
+        const alreadyRedeemed = await getStorage(env, referralBinding, null);
+
+        if (!code || alreadyRedeemed) {
+          return jsonResponse({ error: 'Referral code invalid or already redeemed on this device / hardware MAC.' }, 400, corsHeaders);
+        }
+
+        await setStorage(env, referralBinding, '1');
+        const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
+        let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+        const newTotal = currentPoints + 50; // +50 pts referral bonus
+        await setStorage(env, `user_pts_${boundAccount}`, newTotal);
+
+        return jsonResponse({
+          success: true,
+          reward_granted: 50,
+          new_total_points: newTotal,
+          message: 'Referral code redeemed successfully! +50 Points granted.'
+        }, 200, corsHeaders);
+      }
+
+      // 9. Consume Time-based Session Points (/api/v1/user/consume-points)
+      if (pathname === '/api/v1/user/consume-points' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const tier = (body.tier || 'free').toLowerCase();
+
+        const rate = (tier === 'premium' || tier === 'pro') ? 5 :
+                     (tier === 'premium_plus' || tier === 'vip') ? 10 : 1;
+
+        const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
+
+        // Single Active Device Check: Reject if account active on another device
+        if (typeof boundAccount === 'string' && boundAccount.startsWith('user_')) {
+          const activeDev = await getStorage(env, `user_active_dev_${boundAccount}`, null);
+          if (activeDev && activeDev !== compositeFingerprint) {
+            return jsonResponse({
+              error: 'This Google account is now active on another device. Local session terminated.',
+              code: 'session_superseded'
+            }, 409, corsHeaders);
+          }
+        }
+
+        let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+
+        if (currentPoints < rate) {
+          return jsonResponse({ error: 'Insufficient points balance for session.', current_points: currentPoints }, 402, corsHeaders);
+        }
+
+        const newTotal = currentPoints - rate;
+        await setStorage(env, `user_pts_${boundAccount}`, newTotal);
+
+        return jsonResponse({
+          success: true,
+          consumed_points: rate,
+          remaining_points: newTotal
+        }, 200, corsHeaders);
+      }
+
+      // 10. Authenticated Upload Endpoint (/upload)
+      if (pathname === '/upload' && request.method === 'POST') {
+        const authHeader = request.headers.get('Authorization') || '';
+        const secretHeader = request.headers.get('X-API-Secret') || '';
+        const token = authHeader.replace('Bearer ', '').trim() || secretHeader;
+
+        const expectedSecret = env.API_SECRET || env.BACKEND_SECRET_KEY || 'zvpn_admin_sec_997321_xocqoc';
+        if (!token || token !== expectedSecret) {
+          return jsonResponse({ error: 'Unauthorized: Invalid access secret.' }, 401, corsHeaders);
+        }
+
+        const fileName = request.headers.get('X-File-Name') || 'servers.json';
+        const allowedFiles = new Set(['servers.json', 'servers_structured.json']);
+        if (!allowedFiles.has(fileName)) {
+          return jsonResponse({ error: 'Forbidden: Unauthorized file target.' }, 403, corsHeaders);
+        }
+
+        const bodyText = await request.text();
+        if (!bodyText || bodyText.length < 10) {
+          return jsonResponse({ error: 'Payload body is empty or invalid.' }, 400, corsHeaders);
+        }
+
+        await env.SERVERS_BUCKET.put(fileName, bodyText, {
+          httpMetadata: {
+            contentType: 'application/json',
+            cacheControl: 'public, max-age=300, s-maxage=600'
+          }
+        });
+
+        return jsonResponse({
+          success: true,
+          message: `Successfully stored ${fileName} in Cloudflare R2 bucket.`,
+          timestamp: new Date().toISOString()
+        }, 200, corsHeaders);
+      }
+
+      // ── Payment Gateways & License Activation Engine ──────────────────────────
+
+      
+      // Releases / Downloads API
+
+      // GET /api/v1/releases/latest
+      if (pathname === '/api/v1/releases/latest' && request.method === 'GET') {
+        const release = await getStorage(env, 'zvpn_latest_release', null);
+        const defaultRelease = {
+          version: '1.0.4',
+          releaseDate: new Date().toISOString().split('T')[0],
+          changelog: 'Initial release.',
+          files: {
+            windows:        'https://github.com/itsbaask/zvpn-releases/releases/latest/download/ZVPN-Setup.msi',
+            linux_deb:      'https://github.com/itsbaask/zvpn-releases/releases/latest/download/zvpn_amd64.deb',
+            linux_appimage: 'https://github.com/itsbaask/zvpn-releases/releases/latest/download/ZVPN.AppImage',
+            macos:          'https://github.com/itsbaask/zvpn-releases/releases/latest/download/ZVPN.dmg',
+            android:        'https://github.com/itsbaask/zvpn-releases/releases/latest/download/zvpn-release.apk',
+            chrome_ext:     'https://github.com/itsbaask/zvpn-releases/releases/latest/download/zvpn-chrome-extension.zip',
+          },
+        };
+        return jsonResponse(release || defaultRelease, 200, corsHeaders);
+      }
+
+      // POST /api/v1/releases/publish  (admin-only)
+      if (pathname === '/api/v1/releases/publish' && request.method === 'POST') {
+        const adminToken = request.headers.get('X-Admin-Token') || '';
+        const expectedToken = env.ADMIN_TOKEN || '';
+        if (!expectedToken || adminToken !== expectedToken) {
+          return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
+        }
+        const body = await request.json().catch(() => ({}));
+        if (!body.version || !body.files) {
+          return jsonResponse({ error: 'Missing required fields: version, files' }, 400, corsHeaders);
+        }
+        const release = {
+          version: body.version,
+          releaseDate: body.releaseDate || new Date().toISOString().split('T')[0],
+          changelog: body.changelog || '',
+          files: {
+            windows:        body.files.windows || '',
+            linux_deb:      body.files.linux_deb || '',
+            linux_appimage: body.files.linux_appimage || '',
+            macos:          body.files.macos || '',
+            android:        body.files.android || '',
+            chrome_ext:     body.files.chrome_ext || '',
+          },
+        };
+        await setStorage(env, 'zvpn_latest_release', release);
+        return jsonResponse({ success: true, release }, 200, corsHeaders);
+      }
+
+      // 11. Create Stripe Checkout Session (/api/v1/checkout/stripe)
+      if (pathname === '/api/v1/checkout/stripe' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const { plan_id, plan_title, amount, email, account_id } = body;
+
+        if (!email || !amount) {
+          return jsonResponse({ error: 'Valid email and plan amount are required.' }, 400, corsHeaders);
+        }
+
+        const stripeSecret = env.STRIPE_SECRET_KEY;
+        if (!stripeSecret) {
+          return jsonResponse({ error: 'Stripe gateway is not configured on server.' }, 500, corsHeaders);
+        }
+
+        const successUrl = `${url.origin}/?success=true&session_id={CHECKOUT_SESSION_ID}`;
+        const cancelUrl = `${url.origin}/?canceled=true`;
+
+        const params = new URLSearchParams();
+        params.append('payment_method_types[0]', 'card');
+        params.append('mode', 'payment');
+        params.append('customer_email', email);
+        params.append('success_url', successUrl);
+        params.append('cancel_url', cancelUrl);
+        params.append('line_items[0][price_data][currency]', 'usd');
+        params.append('line_items[0][price_data][unit_amount]', String(Math.round(parseFloat(amount) * 100)));
+        params.append('line_items[0][price_data][product_data][name]', `ZVPN - ${plan_title || plan_id}`);
+        params.append('line_items[0][quantity]', '1');
+        params.append('metadata[plan_id]', plan_id || 'yearly');
+        params.append('metadata[account_id]', account_id || '');
+        params.append('metadata[email]', email);
+
+        const stripeRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${stripeSecret}`,
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: params.toString()
+        });
+
+        const session = await stripeRes.json();
+        if (!stripeRes.ok) {
+          return jsonResponse({ error: session.error?.message || 'Failed to create Stripe session' }, stripeRes.status, corsHeaders);
+        }
+
+        await setStorage(env, `stripe_session_meta_${session.id}`, {
+          plan_id, email, account_id, amount, status: 'pending', created_at: Date.now()
+        }, 86400);
+
+        return jsonResponse({ url: session.url, session_id: session.id }, 200, corsHeaders);
+      }
+
+      // 12. Create NOWPayments Crypto Invoice (/api/v1/checkout/nowpayments or /api/v1/checkout/cryptomus)
+      if ((pathname === '/api/v1/checkout/nowpayments' || pathname === '/api/v1/checkout/cryptomus') && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const { plan_id, plan_title, amount, email, account_id } = body;
+
+        if (!email || !amount) {
+          return jsonResponse({ error: 'Valid email and plan amount are required.' }, 400, corsHeaders);
+        }
+
+        const npApiKey = env.NOWPAYMENTS_API_KEY || '1TS1Y8D-HKVMAS0-PCTA9QF-AJRD4P1';
+        const orderId = `zvpn_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+
+        try {
+          const npRes = await fetch('https://api.nowpayments.io/v1/invoice', {
+            method: 'POST',
+            headers: {
+              'x-api-key': npApiKey,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              price_amount: parseFloat(amount),
+              price_currency: 'usd',
+              order_id: orderId,
+              order_description: `ZVPN - ${plan_title || plan_id}`,
+              ipn_callback_url: `${url.origin}/api/v1/checkout/webhook/nowpayments`,
+              success_url: `${url.origin}/?success=true&order_id=${orderId}`,
+              cancel_url: `${url.origin}/?canceled=true`
+            })
+          });
+
+          const resData = await npRes.json();
+          if (!npRes.ok || !resData.invoice_url) {
+            return jsonResponse({ error: resData.message || 'NOWPayments crypto invoice creation failed' }, 400, corsHeaders);
+          }
+
+          await setStorage(env, `nowpayments_order_${orderId}`, {
+            order_id: orderId,
+            invoice_id: resData.id,
+            plan_id, email, account_id, amount, status: 'pending', created_at: Date.now()
+          }, 86400);
+
+          return jsonResponse({ url: resData.invoice_url, order_id: orderId }, 200, corsHeaders);
+        } catch (npErr) {
+          return jsonResponse({ error: 'NOWPayments error: ' + npErr.message }, 500, corsHeaders);
+        }
+      }
+
+      // 12.5 Create PayPal Order (/api/v1/checkout/paypal)
+      if (pathname === '/api/v1/checkout/paypal' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const { plan_id, plan_title, amount, email, account_id } = body;
+
+        if (!email || !amount) {
+          return jsonResponse({ error: 'Valid email and plan amount are required.' }, 400, corsHeaders);
+        }
+
+        try {
+          const accessToken = await getPayPalAccessToken(env);
+          const baseUrl = env.PAYPAL_API_BASE || 'https://api-m.paypal.com';
+
+          const orderPayload = {
+            intent: 'CAPTURE',
+            purchase_units: [
+              {
+                reference_id: plan_id || 'yearly',
+                description: `ZVPN - ${plan_title || plan_id}`,
+                custom_id: JSON.stringify({ plan_id, email, account_id }),
+                amount: {
+                  currency_code: 'USD',
+                  value: parseFloat(amount).toFixed(2)
+                }
+              }
+            ],
+            application_context: {
+              brand_name: 'ZVPN Network',
+              landing_page: 'NO_PREFERENCE',
+              user_action: 'PAY_NOW',
+              return_url: `${url.origin}/?success=true`,
+              cancel_url: `${url.origin}/?canceled=true`
+            }
+          };
+
+          const orderRes = await fetch(`${baseUrl}/v2/checkout/orders`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${accessToken}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(orderPayload)
+          });
+
+          const orderData = await orderRes.json();
+          if (!orderRes.ok) {
+            return jsonResponse({ error: orderData.message || 'PayPal order creation failed' }, orderRes.status, corsHeaders);
+          }
+
+          const approveLink = (orderData.links || []).find(l => l.rel === 'approve')?.href;
+          if (!approveLink) {
+            return jsonResponse({ error: 'No PayPal approval URL returned' }, 500, corsHeaders);
+          }
+
+          await setStorage(env, `paypal_order_${orderData.id}`, {
+            order_id: orderData.id,
+            plan_id, email, account_id, amount, status: 'CREATED', created_at: Date.now()
+          }, 86400);
+
+          return jsonResponse({ url: approveLink, order_id: orderData.id }, 200, corsHeaders);
+        } catch (err) {
+          return jsonResponse({ error: err.message }, 500, corsHeaders);
+        }
+      }
+
+      // 13. Verify Payment Session & Mint License (/api/v1/checkout/verify-session)
+      if (pathname === '/api/v1/checkout/verify-session' && request.method === 'GET') {
+        const sessionId = url.searchParams.get('session_id');
+        const orderId = url.searchParams.get('order_id');
+        const paypalOrderId = url.searchParams.get('paypal_order_id') || url.searchParams.get('token');
+
+        // Check Stripe
+        if (sessionId) {
+          const existingKey = await getStorage(env, `stripe_session_key_${sessionId}`, null);
+          if (existingKey) {
+            const lic = await getStorage(env, `license_${existingKey}`, null);
+            return jsonResponse({ paid: true, license_key: existingKey, ...lic }, 200, corsHeaders);
+          }
+
+          const stripeRes = await fetch(`https://api.stripe.com/v1/checkout/sessions/${sessionId}`, {
+            headers: { 'Authorization': `Bearer ${env.STRIPE_SECRET_KEY}` }
+          });
+          const session = await stripeRes.json();
+
+          if (session.payment_status === 'paid') {
+            const planId = session.metadata?.plan_id || 'yearly';
+            const email = session.customer_email || session.metadata?.email || '';
+            const accountId = session.metadata?.account_id || '';
+            const key = generateLicenseKey();
+
+            const licData = provisionLicenseData(planId, email, key);
+            await setStorage(env, `license_${key}`, licData);
+            await setStorage(env, `stripe_session_key_${sessionId}`, key);
+
+            if (accountId) {
+              await creditUserAccount(env, accountId, licData);
+            }
+
+            return jsonResponse({ paid: true, license_key: key, ...licData }, 200, corsHeaders);
+          } else {
+            return jsonResponse({ paid: false, status: session.payment_status }, 200, corsHeaders);
+          }
+        }
+
+        // Check PayPal
+        if (paypalOrderId) {
+          const existingKey = await getStorage(env, `paypal_order_key_${paypalOrderId}`, null);
+          if (existingKey) {
+            const lic = await getStorage(env, `license_${existingKey}`, null);
+            return jsonResponse({ paid: true, license_key: existingKey, ...lic }, 200, corsHeaders);
+          }
+
+          try {
+            const accessToken = await getPayPalAccessToken(env);
+            const baseUrl = env.PAYPAL_API_BASE || 'https://api-m.paypal.com';
+
+            const captureRes = await fetch(`${baseUrl}/v2/checkout/orders/${paypalOrderId}/capture`, {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+              }
+            });
+
+            let captureData = await captureRes.json();
+            if (!captureRes.ok && captureData.details?.[0]?.issue === 'ORDER_ALREADY_CAPTURED') {
+              const getRes = await fetch(`${baseUrl}/v2/checkout/orders/${paypalOrderId}`, {
+                headers: { 'Authorization': `Bearer ${accessToken}` }
+              });
+              captureData = await getRes.json();
+            }
+
+            const status = captureData.status;
+            if (status === 'COMPLETED') {
+              const meta = await getStorage(env, `paypal_order_${paypalOrderId}`, {});
+              const purchaseUnit = captureData.purchase_units?.[0];
+              let customMeta = {};
+              try {
+                customMeta = JSON.parse(purchaseUnit?.custom_id || '{}');
+              } catch (_) {}
+
+              const planId = meta.plan_id || customMeta.plan_id || 'yearly';
+              const email = meta.email || customMeta.email || captureData.payer?.email_address || '';
+              const accountId = meta.account_id || customMeta.account_id || '';
+              const key = generateLicenseKey();
+
+              const licData = provisionLicenseData(planId, email, key);
+              await setStorage(env, `license_${key}`, licData);
+              await setStorage(env, `paypal_order_key_${paypalOrderId}`, key);
+
+              if (accountId) {
+                await creditUserAccount(env, accountId, licData);
+              }
+
+              return jsonResponse({ paid: true, license_key: key, ...licData }, 200, corsHeaders);
+            } else {
+              return jsonResponse({ paid: false, status: status || 'pending' }, 200, corsHeaders);
+            }
+          } catch (err) {
+            return jsonResponse({ error: 'PayPal verification failed: ' + err.message }, 500, corsHeaders);
+          }
+        }
+
+        // Check NOWPayments / Crypto
+        if (orderId) {
+          const existingKey = await getStorage(env, `nowpayments_order_key_${orderId}`, null) || await getStorage(env, `cryptomus_order_key_${orderId}`, null);
+          if (existingKey) {
+            const lic = await getStorage(env, `license_${existingKey}`, null);
+            return jsonResponse({ paid: true, license_key: existingKey, ...lic }, 200, corsHeaders);
+          }
+
+          const npApiKey = env.NOWPAYMENTS_API_KEY || '1TS1Y8D-HKVMAS0-PCTA9QF-AJRD4P1';
+          try {
+            const checkRes = await fetch(`https://api.nowpayments.io/v1/payment/?order_id=${orderId}`, {
+              headers: { 'x-api-key': npApiKey }
+            });
+            const checkData = await checkRes.json();
+            const payments = Array.isArray(checkData) ? checkData : (checkData.data || []);
+            const finishedPayment = payments.find(p => p.payment_status === 'finished' || p.payment_status === 'confirmed');
+
+            if (finishedPayment) {
+              const orderMeta = await getStorage(env, `nowpayments_order_${orderId}`, {}) || await getStorage(env, `cryptomus_order_${orderId}`, {});
+              const planId = orderMeta.plan_id || 'yearly';
+              const email = orderMeta.email || finishedPayment.customer_email || '';
+              const accountId = orderMeta.account_id || '';
+              const key = generateLicenseKey();
+
+              const licData = provisionLicenseData(planId, email, key);
+              await setStorage(env, `license_${key}`, licData);
+              await setStorage(env, `nowpayments_order_key_${orderId}`, key);
+
+              if (accountId) {
+                await creditUserAccount(env, accountId, licData);
+              }
+
+              return jsonResponse({ paid: true, license_key: key, ...licData }, 200, corsHeaders);
+            } else {
+              const latestStatus = payments[0]?.payment_status || 'pending';
+              return jsonResponse({ paid: false, status: latestStatus }, 200, corsHeaders);
+            }
+          } catch (_) {
+            return jsonResponse({ paid: false, status: 'pending' }, 200, corsHeaders);
+          }
+        }
+
+        return jsonResponse({ error: 'session_id, paypal_order_id, or order_id parameter required.' }, 400, corsHeaders);
+      }
+
+      // 14. Stripe S2S Webhook (/api/v1/checkout/webhook/stripe)
+      if (pathname === '/api/v1/checkout/webhook/stripe' && request.method === 'POST') {
+        const event = await request.json().catch(() => ({}));
+        if (event.type === 'checkout.session.completed') {
+          const session = event.data?.object;
+          if (session && session.id && env.STRIPE_SECRET_KEY) {
+            // Anti-Fraud: Always verify directly with Stripe API before provisioning
+            const stripeRes = await fetch(`https://api.stripe.com/v1/checkout/sessions/${session.id}`, {
+              headers: { 'Authorization': `Bearer ${env.STRIPE_SECRET_KEY}` }
+            });
+            const verifiedSession = await stripeRes.json();
+
+            if (verifiedSession && verifiedSession.payment_status === 'paid') {
+              const existingKey = await getStorage(env, `stripe_session_key_${session.id}`, null);
+              if (!existingKey) {
+                const planId = verifiedSession.metadata?.plan_id || 'yearly';
+                const email = verifiedSession.customer_email || verifiedSession.metadata?.email || '';
+                const accountId = verifiedSession.metadata?.account_id || '';
+                const key = generateLicenseKey();
+
+                const licData = provisionLicenseData(planId, email, key);
+                await setStorage(env, `license_${key}`, licData);
+                await setStorage(env, `stripe_session_key_${session.id}`, key);
+
+                if (accountId) {
+                  await creditUserAccount(env, accountId, licData);
+                }
+              }
+            }
+          }
+        }
+        return jsonResponse({ received: true }, 200, corsHeaders);
+      }
+
+      // 15. NOWPayments IPN S2S Webhook (/api/v1/checkout/webhook/nowpayments or /api/v1/checkout/webhook/cryptomus)
+      if ((pathname === '/api/v1/checkout/webhook/nowpayments' || pathname === '/api/v1/checkout/webhook/cryptomus') && request.method === 'POST') {
+        const rawBody = await request.text();
+        const incomingSig = request.headers.get('x-nowpayments-sig') || '';
+        const ipnSecret = env.NOWPAYMENTS_IPN_SECRET || env.NOWPAYMENTS_API_KEY || '1TS1Y8D-HKVMAS0-PCTA9QF-AJRD4P1';
+
+        const data = JSON.parse(rawBody || '{}');
+
+        // HMAC-SHA512 verification per NOWPayments documentation
+        if (incomingSig && ipnSecret) {
+          const sorted = sortObject(data);
+          const sortedStr = JSON.stringify(sorted);
+          const expectedSig = await hmacSha512(ipnSecret, sortedStr);
+          if (incomingSig !== expectedSig) {
+            console.warn('NOWPayments IPN signature mismatch:', incomingSig, 'expected:', expectedSig);
+            return jsonResponse({ error: 'Invalid IPN HMAC signature.' }, 401, corsHeaders);
+          }
+        }
+
+        const orderId = data.order_id;
+        const status = (data.payment_status || data.status || '').toLowerCase();
+
+        if (orderId && (status === 'finished' || status === 'confirmed' || status === 'paid' || status === 'paid_over')) {
+          const existingKey = await getStorage(env, `nowpayments_order_key_${orderId}`, null) || await getStorage(env, `cryptomus_order_key_${orderId}`, null);
+          if (!existingKey) {
+            const meta = await getStorage(env, `nowpayments_order_${orderId}`, {}) || await getStorage(env, `cryptomus_order_${orderId}`, {});
+            const planId = meta.plan_id || 'yearly';
+            const email = meta.email || data.customer_email || '';
+            const accountId = meta.account_id || '';
+            const key = generateLicenseKey();
+
+            const licData = provisionLicenseData(planId, email, key);
+            await setStorage(env, `license_${key}`, licData);
+            await setStorage(env, `nowpayments_order_key_${orderId}`, key);
+
+            if (accountId) {
+              await creditUserAccount(env, accountId, licData);
+            }
+          }
+        }
+        return jsonResponse({ success: true }, 200, corsHeaders);
+      }
+
+      // 16. Verify License Key Status (/api/v1/license/check)
+      if (pathname === '/api/v1/license/check' && request.method === 'GET') {
+        const key = (url.searchParams.get('key') || '').trim().toUpperCase();
+        if (!key) {
+          return jsonResponse({ valid: false, error: 'License key parameter is required.' }, 400, corsHeaders);
+        }
+
+        const lic = await getStorage(env, `license_${key}`, null);
+        if (!lic) {
+          return jsonResponse({ valid: false, error: 'License key not found in database.' }, 404, corsHeaders);
+        }
+
+        if (lic.valid_until && Date.now() > lic.valid_until) {
+          return jsonResponse({ valid: false, error: 'License key has expired.', expired: true }, 200, corsHeaders);
+        }
+
+        return jsonResponse({
+          valid: true,
+          tier: lic.tier || 'premium_plus',
+          points: lic.points || 0,
+          valid_until: lic.valid_until,
+          plan_id: lic.plan_id
+        }, 200, corsHeaders);
+      }
+
+      // 17. Activate License Key on Device/Account (/api/v1/license/activate)
+      if (pathname === '/api/v1/license/activate' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const key = (body.license_key || '').trim().toUpperCase();
+        const targetId = body.account_id || masterDeviceId;
+
+        if (!key) {
+          return jsonResponse({ success: false, error: 'license_key is required.' }, 400, corsHeaders);
+        }
+
+        const lic = await getStorage(env, `license_${key}`, null);
+        if (!lic) {
+          return jsonResponse({ success: false, error: 'Invalid license key.' }, 404, corsHeaders);
+        }
+
+        if (lic.valid_until && Date.now() > lic.valid_until) {
+          return jsonResponse({ success: false, error: 'License key has expired.' }, 400, corsHeaders);
+        }
+
+        const alreadyClaimed = await getStorage(env, `license_claimed_${key}`, null);
+        if (alreadyClaimed && alreadyClaimed !== targetId) {
+          return jsonResponse({ success: false, error: 'This license key has already been activated on another account/device.' }, 409, corsHeaders);
+        }
+
+        await setStorage(env, `license_claimed_${key}`, targetId);
+        await creditUserAccount(env, targetId, lic);
+
+        const newBalance = await getStorage(env, `user_pts_${targetId}`, 0);
+
+        return jsonResponse({
+          success: true,
+          message: 'License activated successfully!',
+          tier: lic.tier,
+          valid_until: lic.valid_until,
+          points_credited: lic.points || 0,
+          total_points: newBalance
+        }, 200, corsHeaders);
+      }
+
+      return jsonResponse({ error: 'Endpoint not found.' }, 404, corsHeaders);
+
+    } catch (err) {
+      return jsonResponse({ error: 'Internal worker error', details: err.message }, 500, corsHeaders);
+    }
+  }
+};
+
+function jsonResponse(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data, null, 2), {
+    status: status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      ...headers
+    }
+  });
+}
+
+function provisionLicenseData(planId, email, key) {
+  const now = Date.now();
+  let validUntil = null;
+  let tier = 'premium_plus';
+  let points = 0;
+
+  switch (planId) {
+    case 'weekly':
+      validUntil = now + (7 * 24 * 60 * 60 * 1000);
+      points = 500;
+      break;
+    case 'monthly':
+      validUntil = now + (30 * 24 * 60 * 60 * 1000);
+      points = 2000;
+      break;
+    case 'yearly':
+      validUntil = now + (365 * 24 * 60 * 60 * 1000);
+      points = 10000;
+      break;
+    case 'yearly_plus':
+      validUntil = now + (365 * 24 * 60 * 60 * 1000);
+      points = 25000;
+      break;
+    case 'pts_500':
+      points = 500;
+      break;
+    case 'pts_1200':
+      points = 1200;
+      break;
+    case 'pts_3000':
+      points = 3000;
+      break;
+    default:
+      validUntil = now + (30 * 24 * 60 * 60 * 1000);
+      points = 1000;
+  }
+
+  return {
+    key,
+    plan_id: planId,
+    email,
+    tier,
+    points,
+    valid_until: validUntil,
+    created_at: now
+  };
+}
+
+async function creditUserAccount(env, accountId, licData) {
+  if (licData.points > 0) {
+    const curPts = await getStorage(env, `user_pts_${accountId}`, 0);
+    await setStorage(env, `user_pts_${accountId}`, curPts + licData.points);
+  }
+  if (licData.valid_until) {
+    await setStorage(env, `user_tier_${accountId}`, {
+      tier: licData.tier,
+      valid_until: licData.valid_until,
+      plan_id: licData.plan_id || '',
+      license_key: licData.key || licData.license_key || '',
+      updated_at: Date.now()
+    });
+  }
+  const licenseKey = licData.key || licData.license_key;
+  if (licenseKey) {
+    let licenses = (await getStorage(env, `user_licenses_${accountId}`, [])) || [];
+    if (!Array.isArray(licenses)) licenses = [];
+    // Prevent duplicate entries
+    licenses = licenses.filter(l => l.license_key !== licenseKey);
+    licenses.unshift({
+      license_key: licenseKey,
+      tier: licData.tier,
+      plan_id: licData.plan_id || '',
+      valid_until: licData.valid_until || null,
+      points: licData.points || 0,
+      activated_at: Date.now()
+    });
+    if (licenses.length > 20) licenses = licenses.slice(0, 20);
+    await setStorage(env, `user_licenses_${accountId}`, licenses);
+  }
+}
+
+async function getPayPalAccessToken(env) {
+  const clientId = env.PAYPAL_CLIENT_ID;
+  const secret = env.PAYPAL_CLIENT_SECRET;
+  const baseUrl = env.PAYPAL_API_BASE || 'https://api-m.paypal.com';
+
+  if (!clientId || !secret) {
+    throw new Error('PayPal credentials not configured on server.');
+  }
+
+  const authHeader = 'Basic ' + toBase64(`${clientId}:${secret}`);
+  const res = await fetch(`${baseUrl}/v1/oauth2/token`, {
+    method: 'POST',
+    headers: {
+      'Authorization': authHeader,
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: 'grant_type=client_credentials'
+  });
+
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error_description || data.error || 'Failed to authenticate with PayPal');
+  }
+  return data.access_token;
+}

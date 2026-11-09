@@ -1,0 +1,19 @@
+{
+  "appName":      { "message": "ZVPN — Бесплатный и безопасный VPN" },
+  "appDesc":      { "message": "Профессиональный VPN с системой баллов, рефералами и премиум-серверами." },
+  "connect":      { "message": "Подключить" },
+  "disconnect":   { "message": "Отключить" },
+  "connecting":   { "message": "Подключение…" },
+  "connected":    { "message": "Подключено" },
+  "notConnected": { "message": "Не подключено" },
+  "servers":      { "message": "Серверы" },
+  "earn":         { "message": "Заработать" },
+  "account":      { "message": "Аккаунт" },
+  "settings":     { "message": "Настройки" },
+  "points":       { "message": "Баллы" },
+  "streak":       { "message": "Серия" },
+  "watchAd":      { "message": "Смотреть рекламу" },
+  "upgrade":      { "message": "Улучшить" },
+  "activate":     { "message": "Активировать" },
+  "copy":         { "message": "Скопировать ссылку" }
+}

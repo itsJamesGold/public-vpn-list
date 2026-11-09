@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z VPN – Private, encrypted, fast</title>
+<meta name="description" content="Z VPN encrypts every connection and keeps no logs. 5,000+ servers in 80+ countries.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--k:#000;--w:#fff;--l:#c6ff00;--g:#9a9a9a;--g2:#555;--ln:#262626;
+--sans:"Geist","IBM Plex Sans Arabic",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+[dir=rtl]{--sans:"IBM Plex Sans Arabic","Geist",system-ui,sans-serif;--mono:"IBM Plex Sans Arabic",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;font-size:clamp(16px,.55vw + 8px,34px)}
+body{background:var(--k);color:var(--w);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--l);outline-offset:3px}
+.wrap{max-width:75rem;margin:0 auto;padding:0 1.75rem}
+.on-w{background:var(--w);color:var(--k)}
+.on-w .mut{color:var(--g2)}
+.mut{color:var(--g)}
+h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.05}
+h2{font-size:clamp(2rem,4.6vw,3.6rem);max-width:15ch}
+section{padding:clamp(72px,11vw,140px) 0}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+nav{display:flex;align-items:center;gap:1.75rem;height:4.25rem}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;text-decoration:none;letter-spacing:-.02em}
+.logo img{width:1.9rem;height:1.9rem;display:block}
+nav ul{display:flex;gap:26px;list-style:none;padding:0;margin-inline-start:auto;font-size:.95rem}
+nav ul a{text-decoration:none;color:var(--g)}
+nav ul a:hover{color:var(--w)}
+.lang{background:none;border:1px solid var(--ln);color:var(--w);font:inherit;font-size:.9rem;padding:8px 14px;cursor:pointer}
+.lang:hover{border-color:var(--w)}
+.btn{display:inline-block;font:500 1rem var(--sans);padding:15px 26px;text-decoration:none;border:1px solid var(--l);background:var(--l);color:var(--k);cursor:pointer}
+.btn:hover{background:var(--w);border-color:var(--w)}
+.btn.o{background:none;color:inherit;border-color:currentColor}
+.btn.o:hover{background:var(--w);color:var(--k)}
+.on-w .btn.o:hover{background:var(--k);color:var(--w);border-color:var(--k)}
+.btn.sm{padding:10px 18px;font-size:.92rem}
+
+/* hero */
+.hero{padding:clamp(70px,12vw,150px) 0 0}
+h1{font-family:var(--mono);font-size:clamp(2.3rem,7.2vw,6.2rem);letter-spacing:-.04em;line-height:1.02;max-width:14ch;min-height:3.1em}
+.hero .sub{max-width:52ch;font-size:1.2rem;margin:34px 0 38px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(70px,10vw,130px);border-top:1px solid var(--ln)}
+.stats div{padding:30px 0 34px;border-inline-end:1px solid var(--ln);padding-inline:24px}
+.stats div:first-child{padding-inline-start:0}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.03em;color:var(--l);line-height:1.1}
+.stats span{color:var(--g);font-size:.95rem}
+
+/* encryption */
+.enc{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,7vw,100px);align-items:start}
+.enc p.lead{font-size:1.2rem;max-width:40ch;margin-top:26px}
+dl{border-top:2px solid var(--k)}
+dl div{display:grid;grid-template-columns:11rem 1fr;gap:20px;padding:26px 0;border-bottom:1px solid #d4d4d4}
+dt{font-weight:500}
+dd{font-family:var(--mono);font-size:1.02rem;line-height:1.7}
+[dir=rtl] dd{font-family:var(--sans)}
+dd mark{background:var(--l);color:var(--k);padding:1px 6px}
+
+/* features */
+.feat h2{margin-bottom:56px}
+.rows{border-top:1px solid var(--ln)}
+.rows div{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--ln)}
+.rows h3{font-size:1.5rem;letter-spacing:-.02em;font-weight:500}
+.rows p{color:var(--g);max-width:52ch}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(2,1fr);max-width:860px;margin-top:56px;border:2px solid var(--k)}
+.plan{padding:36px 32px 40px;display:flex;flex-direction:column;gap:6px}
+.plan+.plan{border-inline-start:2px solid var(--k)}
+.plan.best{background:var(--l)}
+.plan h3{font-size:1.15rem;font-weight:700}
+.price{font-size:3.6rem;font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:14px}
+.price small{font-size:1rem;font-weight:400;letter-spacing:0;margin-inline-start:6px}
+.plan p{margin-bottom:22px}
+.plan .btn{margin-top:auto;text-align:center;background:var(--k);border-color:var(--k);color:var(--w)}
+.plan .btn:hover{background:var(--w);color:var(--k)}
+.was{height:1.5rem;font-size:.95rem;margin-top:12px}
+.was s{opacity:.65}
+.was b{margin-inline-start:8px;background:var(--k);color:var(--l);padding:1px 8px;font-weight:500;font-size:.85rem}
+.plan .price{margin-top:2px}
+.plan h3{display:flex;align-items:center;flex-wrap:wrap}
+.plan h3 em{font-style:normal;font-size:.78rem;background:var(--k);color:var(--l);padding:2px 9px;margin-inline-start:10px;font-weight:500}
+.note{margin-top:22px}
+
+/* download */
+.dl h2{max-width:13ch}
+.dl p{margin:26px 0 38px;max-width:44ch;font-size:1.2rem}
+
+.beta{margin-top:64px;padding-top:32px;border-top:1px solid var(--ln);max-width:720px}
+.beta h3{font-size:1.3rem;font-weight:500;margin-bottom:6px}
+.beta p{margin:0 0 22px;font-size:1rem;max-width:52ch}
+.tag{font-style:normal;font-size:.78rem;border:1px solid var(--l);color:var(--l);padding:0 7px;margin-inline-start:10px}
+.btn.o:hover .tag{color:var(--k);border-color:var(--k)}
+footer{border-top:1px solid var(--ln);padding:34px 0 44px;color:var(--g);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+footer button:hover{color:var(--w)}
+footer span:first-child{margin-inline-end:auto}
+dialog{max-width:640px;width:calc(100% - 40px);max-height:84vh;overflow:auto;background:var(--w);color:var(--k);border:0;padding:36px;direction:ltr;text-align:left}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog h2{font-size:1.7rem;margin-bottom:18px;max-width:none}
+dialog h4{margin:20px 0 4px}
+dialog p{font-size:.98rem;color:#333}
+dialog .btn{margin-top:26px;background:var(--k);border-color:var(--k);color:var(--w)}
+
+
+/* cinema */
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center}
+.hero .wrap{position:relative;z-index:2;width:100%}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#000 18%,rgba(0,0,0,.55) 45%,transparent 75%)}
+[dir=rtl] .hero::after{transform:scaleX(-1)}
+.flare{position:absolute;left:0;right:0;top:48%;height:2px;z-index:1;opacity:0;background:linear-gradient(90deg,transparent,var(--l),#fff,var(--l),transparent);box-shadow:0 0 40px 6px rgba(198,255,0,.35);animation:fl 2.6s 1.1s ease-out both}
+@keyframes fl{0%{opacity:0;transform:scaleX(.1)}25%{opacity:1}100%{opacity:0;transform:scaleX(1)}}
+.vig{position:fixed;inset:0;z-index:39;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.38))}
+.grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.08;mix-blend-mode:overlay;animation:gr .8s steps(6) infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.bar{position:fixed;left:0;right:0;height:15vh;background:#000;z-index:50;pointer-events:none;transition:transform 1.7s cubic-bezier(.7,0,.2,1) .35s}
+.bar.t{top:0}.bar.b{bottom:0}
+body.go .bar.t{transform:translateY(-100%)}body.go .bar.b{transform:translateY(100%)}
+#pg{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--l);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.demo{border-top:1px solid var(--ln)}
+.msg{display:block;width:100%;margin:2.8rem 0 1.8rem;background:none;border:0;border-bottom:2px solid var(--w);border-radius:0;color:var(--w);font:700 clamp(1.4rem,3.4vw,2.8rem)/1.3 var(--sans);padding:.7rem 0;outline:0}
+.msg:focus{border-color:var(--l)}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.pane{border:1px solid var(--ln);padding:1.8rem;min-height:12rem}
+.pane h3{font-size:1rem;color:var(--g);font-weight:500;margin-bottom:.9rem}
+.pane p{font-family:var(--mono);word-break:break-all;font-size:1.05rem;line-height:1.6}
+.pane.z{border-color:var(--l)}.pane.z p{color:var(--l)}
+.demo .small{font-size:.9rem;margin-top:1.4rem}
+.rows>div,.pane{background:radial-gradient(22rem circle at var(--mx,-99rem) var(--my,0),rgba(198,255,0,.1),transparent 70%)}
+.rv{opacity:0;transform:translateY(2rem);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.panes{grid-template-columns:1fr}.hero::after{background:linear-gradient(180deg,#000 38%,rgba(0,0,0,.4) 80%,transparent)}}
+@media(prefers-reduced-motion:reduce){.bar,.flare{display:none}.grain{animation:none}.rv{opacity:1;transform:none}}
+@media(max-width:860px){
+nav ul{display:none}.lang{margin-inline-start:auto}
+.stats{grid-template-columns:1fr 1fr}
+.stats div:nth-child(2){border:0}
+.stats div:nth-child(3){padding-inline-start:0;border-top:1px solid var(--ln)}
+.stats div:nth-child(4){border-top:1px solid var(--ln);padding-inline-start:24px}
+.enc,.rows div{grid-template-columns:1fr}
+dl div{grid-template-columns:1fr;gap:6px}
+.plans{grid-template-columns:1fr}
+.plan+.plan{border-inline-start:0;border-top:2px solid var(--k)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<i id="pg"></i><div class="vig"></div><div class="grain"></div><div class="bar t"></div><div class="bar b"></div>
+<noscript><style>.bar{display:none}</style></noscript>
+<header><div class="wrap"><nav>
+<a class="logo" href="#top"><img src="logo.svg" alt="" width="30" height="30">Z VPN</a>
+<ul>
+<li><a href="#encryption" data-i="n1">Encryption</a></li>
+<li><a href="#features" data-i="n2">Features</a></li>
+<li><a href="#pricing" data-i="n3">Pricing</a></li>
+</ul>
+<button class="lang" id="lang" type="button" aria-label="Language">العربية</button>
+<a class="btn sm" href="#download" data-i="n4">Get Z VPN</a>
+</nav></div></header>
+
+<main id="top">
+<section class="hero"><canvas id="gl" aria-hidden="true"></canvas><div class="flare"></div><div class="wrap">
+<h1 id="h1" aria-label="Nobody sees what you do online. Not even us.">Nobody sees what you do online. Not even us.</h1>
+<p class="sub mut" data-i="sub">Z VPN encrypts every connection on your device and keeps no record of it. 5,000+ servers in 80+ countries, built for people who take privacy seriously.</p>
+<div class="cta"><a class="btn" href="#download" data-i="c1">Download the app</a><a class="btn o" href="#pricing" data-i="c2">See pricing</a></div>
+<div class="stats">
+<div><b>5,000+</b><span data-i="s1">Servers</span></div>
+<div><b>80+</b><span data-i="s2">Countries</span></div>
+<div><b>10 Gbps</b><span data-i="s3">Server port speed</span></div>
+<div><b>99.99%</b><span data-i="s4">Uptime guaranteed</span></div>
+</div>
+</div></section>
+
+<section class="demo" id="demo"><div class="wrap">
+<h2 data-i="dm0">Type anything. Watch it disappear.</h2>
+<input id="msg" class="msg" value="Meet me at nine. Bring the documents." maxlength="120" aria-label="Your message" autocomplete="off">
+<div class="panes">
+<div class="pane"><h3 data-i="dm1">Without protection</h3><p id="pt"></p></div>
+<div class="pane z"><h3 data-i="dm2">With Z VPN</h3><p id="ct"></p></div>
+</div>
+<p class="mut small" data-i="dm3">Illustration: your browser encrypts this text with AES-256-GCM, using a random key it never shares.</p>
+</div></section>
+
+<section class="on-w" id="encryption"><div class="wrap enc">
+<div><h2 data-i="e1">Encrypted before it leaves your device.</h2><p class="lead mut" data-i="e2">Every packet is sealed with authenticated ciphers, so nobody between you and the internet can read it.</p></div>
+<dl>
+<div><dt data-i="d1">Ciphers</dt><dd>AES-256-GCM<br>ChaCha20-Poly1305</dd></div>
+<div><dt data-i="d2">Protocols</dt><dd>VLESS · Hysteria2 · WireGuard · TUIC · OpenVPN</dd></div>
+<div><dt data-i="d3">What we never store</dt><dd><mark data-i="d3a">IP addresses</mark> <mark data-i="d3b">DNS queries</mark> <mark data-i="d3c">Browsing history</mark> <mark data-i="d3d">Bandwidth history</mark></dd></div>
+</dl>
+</div></section>
+
+<section class="feat" id="features"><div class="wrap">
+<h2 data-i="f0">Built to disappear into your day.</h2>
+<div class="rows">
+<div><h3 data-i="f1">Strict no-logs</h3><p data-i="f1p">We do not track, collect, or share your browsing history or personal activity.</p></div>
+<div><h3 data-i="f2">Fast enough to forget</h3><p data-i="f2p">10 Gbps servers keep 4K streaming, gaming, and large downloads smooth.</p></div>
+<div><h3 data-i="f3">Gets past blocks</h3><p data-i="f3p">Modern protocols built to work around censorship and geo-restrictions.</p></div>
+<div><h3 data-i="f4">Smart server choice</h3><p data-i="f4p">Auto-routing picks the best server for you by latency and load.</p></div>
+<div><h3 data-i="f5">Android, fully ready</h3><p data-i="f5p">The Android app is complete and stable, with one-tap connect on Android 7.0 and up. Desktop apps are in beta.</p></div>
+<div><h3 data-i="f6">No limits</h3><p data-i="f6p">Unlimited devices and unlimited bandwidth on every plan.</p></div>
+</div>
+</div></section>
+
+<section class="on-w" id="pricing"><div class="wrap">
+<h2 data-i="p0">Two plans. Same protection on both.</h2>
+<div class="plans">
+<div class="plan"><h3><span data-i="p1">Monthly</span></h3><div class="was">&nbsp;</div><div class="price">$9.99<small data-i="mo">/month</small></div><p class="mut" data-i="p1p">Billed monthly. Cancel anytime. 24/7 support.</p><a class="btn" href="#download" data-i="pc">Choose plan</a></div>
+<div class="plan best"><h3><span data-i="p2">Yearly</span><em data-i="bd">Best value</em></h3><div class="was"><s>$9.99</s><b data-i="sv1">Save 42%</b></div><div class="price">$5.83<small data-i="mo">/month</small></div><p data-i="p2p">Billed $69.99 every year. 24/7 support.</p><a class="btn" href="#download" data-i="p2c">Get the yearly plan</a></div>
+</div>
+<p class="note mut" data-i="pn">Every plan: 5,000+ servers, unlimited devices, unlimited bandwidth, strict no-logs, and a 30-day money-back guarantee.</p>
+</div></section>
+
+<section class="dl" id="download"><div class="wrap">
+<h2 data-i="x1">Protected in under a minute.</h2>
+<p class="mut" data-i="x2">Install the Android app and tap connect. Not satisfied? We offer a 30-day money-back guarantee.</p>
+<div class="cta"><a class="btn" href="#" data-i="x3">Download for Android (APK)</a></div>
+<div class="beta">
+<h3 data-i="b0">Desktop apps are in beta</h3>
+<p class="mut" data-i="b1">Windows, macOS, and Linux versions are still being tested and may be unstable. Android is the stable release.</p>
+<div class="cta">
+<a class="btn o" href="#"><span data-i="x4">Windows (MSI)</span><em class="tag" data-i="tag">Beta</em></a>
+<a class="btn o" href="#"><span data-i="b2">macOS (DMG)</span><em class="tag" data-i="tag">Beta</em></a>
+<a class="btn o" href="#"><span data-i="b3">Linux (DEB, RPM, AppImage)</span><em class="tag" data-i="tag">Beta</em></a>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<span>© 2026 Z VPN</span>
+<button type="button" data-legal>Privacy Policy</button>
+<button type="button" data-legal>Terms of Service</button>
+</div></footer>
+
+<dialog id="legal">
+<h2>Terms of Service &amp; Privacy Policy</h2>
+<h4>1. Strict no-logs privacy policy</h4><p>Z VPN is built with privacy at its core. We do not monitor, record, log, or store any browsing data, IP addresses, DNS queries, or bandwidth history.</p>
+<h4>2. Data encryption and security</h4><p>All traffic through Z VPN servers is encrypted with modern, authenticated ciphers, including AES-256-GCM and ChaCha20-Poly1305.</p>
+<h4>3. Acceptable use</h4><p>Use Z VPN in compliance with applicable laws. Illegal activity, cyberattacks, spam, and abuse of server resources are prohibited.</p>
+<h4>4. Subscriptions and guarantees</h4><p>Subscriptions grant access to 5,000+ global servers. We offer a 30-day money-back guarantee.</p>
+<form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<script>
+const T={en:{},ar:{
+n1:"التشفير",n2:"المميزات",n3:"الأسعار",n4:"حمّل Z VPN",
+sub:"يشفّر Z VPN كل اتصال على جهازك ولا يحتفظ بأي سجل عنه. أكثر من 5,000 خادم في أكثر من 80 دولة، لمن يأخذون الخصوصية بجدية.",
+c1:"حمّل التطبيق",c2:"شاهد الأسعار",s1:"خادم",s2:"دولة",s3:"سرعة منفذ الخادم",s4:"وقت تشغيل مضمون",
+e1:"مشفّر قبل أن يغادر جهازك.",e2:"كل حزمة بيانات تُؤمَّن بشيفرات موثَّقة، فلا يستطيع أحد بينك وبين الإنترنت قراءتها.",
+d1:"الشيفرات",d2:"البروتوكولات",d3:"ما لا نخزّنه أبداً",d3a:"عناوين IP",d3b:"استعلامات DNS",d3c:"سجل التصفح",d3d:"سجل استهلاك البيانات",
+f0:"صُمم ليختفي داخل يومك.",
+f1:"سياسة عدم الاحتفاظ بالسجلات",f1p:"لا نتتبع ولا نجمع ولا نشارك سجل تصفحك أو نشاطك الشخصي.",
+f2:"سريع لدرجة أنك تنساه",f2p:"خوادم 10 جيجابت تُبقي بث 4K والألعاب والتنزيلات الكبيرة سلسة.",
+f3:"يتجاوز الحجب",f3p:"بروتوكولات حديثة مصممة لتجاوز الرقابة والقيود الجغرافية.",
+f4:"اختيار ذكي للخادم",f4p:"التوجيه التلقائي يختار أفضل خادم لك حسب زمن الاستجابة والحمل.",
+f5:"أندرويد جاهز بالكامل",f5p:"تطبيق أندرويد مكتمل ومستقر، باتصال بلمسة واحدة على أندرويد 7.0 وما بعده. تطبيقات الكمبيوتر في مرحلة تجريبية.",
+f6:"بلا حدود",f6p:"أجهزة غير محدودة واستهلاك غير محدود في كل الباقات.",
+p0:"باقتان. نفس الحماية في كلتيهما.",p1:"شهري",p2:"سنوي",mo:"/شهر",
+p1p:"تُدفع شهرياً. ألغِ متى شئت. دعم على مدار الساعة.",p2p:"تُدفع 69.99$ كل سنة. دعم على مدار الساعة.",sv1:"وفّر 42%",bd:"الأفضل قيمة",
+pc:"اختر الباقة",p2c:"احصل على الباقة السنوية",pn:"كل الباقات: أكثر من 5,000 خادم، أجهزة واستهلاك غير محدودين، عدم احتفاظ صارم بالسجلات، وضمان استرداد الأموال خلال 30 يوماً.",
+x1:"محمي في أقل من دقيقة.",x2:"ثبّت تطبيق أندرويد واضغط اتصال. وإن لم تكن راضياً فلدينا ضمان استرداد الأموال خلال 30 يوماً.",x3:"حمّل لأندرويد (APK)",x4:"ويندوز (MSI)",
+b0:"تطبيقات الكمبيوتر في مرحلة تجريبية",b1:"نسخ ويندوز وماك ولينكس ما زالت قيد الاختبار وقد تكون غير مستقرة. أندرويد هو الإصدار المستقر.",b2:"ماك (DMG)",b3:"لينكس (DEB وRPM وAppImage)",tag:"تجريبي",dm0:"اكتب أي شيء. وشاهده يختفي.",dm1:"بدون حماية",dm2:"مع Z VPN",dm3:"توضيح: متصفحك يشفّر هذا النص بـ AES-256-GCM بمفتاح عشوائي لا يشاركه مع أحد."}};
+const $=s=>document.querySelectorAll(s);
+$("[data-i]").forEach(e=>T.en[e.dataset.i]=e.innerHTML);
+const h1=document.getElementById("h1"),H={en:h1.textContent,ar:"لا أحد يرى ما تفعله على الإنترنت. حتى نحن."};
+let lang="en";
+function setLang(l){lang=l;const r=l=="ar";document.documentElement.lang=l;document.documentElement.dir=r?"rtl":"ltr";
+$("[data-i]").forEach(e=>e.innerHTML=T[l][e.dataset.i]??T.en[e.dataset.i]);
+h1.textContent=H[l];h1.setAttribute("aria-label",H[l]);
+document.getElementById("lang").textContent=r?"English":"العربية"}
+document.getElementById("lang").onclick=()=>setLang(lang=="en"?"ar":"en");
+
+/* one moment: the headline decrypts on load */
+(function(){const t=H.en;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const G="01abcdef9#$%&*+=?<>/\\|~",n=t.length,at=[...t].map((_,i)=>8+i*1.6+Math.random()*10);let f=0;
+(function s(){h1.textContent=[...t].map((c,i)=>c==" "||f>=at[i]?c:G[Math.random()*G.length|0]).join("");
+if(lang!="en")return;if(f++<at[n-1]+4)setTimeout(s,32);else h1.textContent=t})()})();
+
+
+/* cinema engine */
+(function(){
+const c=document.getElementById("gl"),x=c.getContext("2d"),N=4200,P=[],C=[],A=[];
+let W,H,D,R,run=true,mx=0,my=0,sx=0,sy=0;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;P.push([Math.cos(a)*r,y,Math.sin(a)*r])}
+for(let i=0;i<70;i++){const y=Math.random()*1.7-.85,r=Math.sqrt(1-y*y),a=Math.random()*6.283;C.push([Math.cos(a)*r,y,Math.sin(a)*r])}
+const mk=()=>({a:C[Math.random()*70|0],b:C[Math.random()*70|0],t:0,s:.005+Math.random()*.004});
+for(let i=0;i<7;i++){const o=mk();o.t=Math.random();A.push(o)}
+function rs(){D=Math.min(devicePixelRatio||1,2);const r=c.getBoundingClientRect();W=c.width=r.width*D;H=c.height=r.height*D;R=Math.min(W,H)*.44}
+const ro=(p,ry,rx)=>{const c1=Math.cos(ry),s1=Math.sin(ry),c2=Math.cos(rx),s2=Math.sin(rx),X=p[0]*c1+p[2]*s1,Z=-p[0]*s1+p[2]*c1;return[X,p[1]*c2-Z*s2,p[1]*s2+Z*c2]};
+function draw(ts){
+sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
+const ry=ts*.00007+sx*.5,rx=.4+sy*.25,m=innerWidth<860,rtl=document.documentElement.dir=="rtl";
+const cx=m?W*.5:W*(rtl?.3:.7),cy=m?H*.8:H*.52,Rr=m?W*.6:R;
+x.clearRect(0,0,W,H);
+const g=x.createRadialGradient(cx,cy,Rr*.85,cx,cy,Rr*1.18);g.addColorStop(0,"rgba(198,255,0,.12)");g.addColorStop(1,"rgba(198,255,0,0)");x.fillStyle=g;x.fillRect(0,0,W,H);x.strokeStyle="rgba(198,255,0,.22)";x.lineWidth=D*1.2;x.beginPath();x.arc(cx,cy,Rr,0,6.283);x.stroke();
+x.fillStyle="#fff";
+for(const p of P){const q=ro(p,ry,rx),f=q[2]>0,s=D*(f?2.2:1.2);x.globalAlpha=f?.4+.6*q[2]:.06;x.fillRect(cx+q[0]*Rr,cy-q[1]*Rr,s,s)}
+x.fillStyle="#c6ff00";x.globalAlpha=.9;
+for(const p of C){const q=ro(p,ry,rx);if(q[2]<0)continue;x.beginPath();x.arc(cx+q[0]*Rr,cy-q[1]*Rr,D*3,0,6.283);x.fill()}
+for(const a of A){a.t+=a.s;if(a.t>1.25)Object.assign(a,mk());
+const w=Math.acos(Math.min(1,a.a[0]*a.b[0]+a.a[1]*a.b[1]+a.a[2]*a.b[2]));if(w<.3)continue;
+for(let k=0;k<14;k++){const t=a.t-k*.018;if(t<0||t>1)continue;
+const u=Math.sin((1-t)*w)/Math.sin(w),v=Math.sin(t*w)/Math.sin(w),l=1+.3*Math.sin(Math.PI*t)*Math.min(w/2,1);
+const q=ro([(u*a.a[0]+v*a.b[0])*l,(u*a.a[1]+v*a.b[1])*l,(u*a.a[2]+v*a.b[2])*l],ry,rx);if(q[2]<-.2)continue;
+x.globalAlpha=(1-k/14)*.9;const s=D*(k?2:4);x.fillRect(cx+q[0]*Rr-s/2,cy-q[1]*Rr-s/2,s,s)}}
+x.globalAlpha=1}
+function loop(ts){if(!run)return;draw(ts);requestAnimationFrame(loop)}
+rs();addEventListener("resize",()=>{rs();if(still)draw(0)});
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+if(still)draw(0);else{new IntersectionObserver(e=>{const was=run;run=e[0].isIntersecting;if(run&&!was)requestAnimationFrame(loop)}).observe(c);requestAnimationFrame(loop)}
+})();
+
+/* live AES-256-GCM demo (real WebCrypto, random key, never leaves the page) */
+(async function(){
+const i=$("#msg")[0],pt=$("#pt")[0],ct=$("#ct")[0];let key;
+async function up(){pt.textContent=i.value;
+if(!(window.crypto&&crypto.subtle)){ct.textContent="Open this page over HTTPS to see live encryption.";return}
+key=key||await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt"]);
+const iv=crypto.getRandomValues(new Uint8Array(12)),e=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(i.value)));
+ct.textContent=[...iv,...e].map(b=>b.toString(16).padStart(2,"0")).join("")}
+i.addEventListener("input",up);up()})();
+
+/* stats count-up, reveals, spotlight, progress, opening */
+const still2=matchMedia("(prefers-reduced-motion:reduce)").matches;
+$(".stats b").forEach(b=>{const m=b.textContent.match(/[\d,.]+/);if(!m||still2)return;const full=b.textContent,n=parseFloat(m[0].replace(/,/g,"")),d=(m[0].split(".")[1]||"").length;
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const s=performance.now();(function f(t){const k=Math.min((t-s)/1600,1),v=n*(1-Math.pow(1-k,3));b.textContent=full.replace(m[0],v.toLocaleString("en",{minimumFractionDigits:d,maximumFractionDigits:d}));if(k<1)requestAnimationFrame(f)})(s)}).observe(b)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+$(".rows>div,.plan").forEach((e,k)=>{e.classList.add("rv");e.style.transitionDelay=(k%3)*.08+"s";io.observe(e)});
+$(".rows>div,.pane").forEach(e=>e.addEventListener("pointermove",v=>{const r=e.getBoundingClientRect();e.style.setProperty("--mx",v.clientX-r.left+"px");e.style.setProperty("--my",v.clientY-r.top+"px")}));
+const pg=document.getElementById("pg");addEventListener("scroll",()=>{pg.style.transform="scaleX("+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+")"},{passive:true});
+addEventListener("load",()=>setTimeout(()=>document.body.classList.add("go"),250));
+
+const dlg=document.getElementById("legal");$("[data-legal]").forEach(b=>b.onclick=()=>dlg.showModal());
+</script>
+</body>
+</html>

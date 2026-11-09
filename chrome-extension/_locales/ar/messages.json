@@ -1,0 +1,19 @@
+{
+  "appName":        { "message": "ZVPN — شبكة VPN مجانية وآمنة" },
+  "appDesc":        { "message": "VPN احترافي مع نظام النقاط والإحالات والخوادم المميزة. مجاني للأبد." },
+  "connect":        { "message": "اتصال" },
+  "disconnect":     { "message": "قطع الاتصال" },
+  "connecting":     { "message": "جارٍ الاتصال…" },
+  "connected":      { "message": "متصل" },
+  "notConnected":   { "message": "غير متصل" },
+  "servers":        { "message": "الخوادم" },
+  "earn":           { "message": "اكسب" },
+  "account":        { "message": "الحساب" },
+  "settings":       { "message": "الإعدادات" },
+  "points":         { "message": "النقاط" },
+  "streak":         { "message": "السلسلة" },
+  "watchAd":        { "message": "شاهد إعلاناً" },
+  "upgrade":        { "message": "ترقية" },
+  "activate":       { "message": "تفعيل" },
+  "copy":           { "message": "نسخ الرابط" }
+}

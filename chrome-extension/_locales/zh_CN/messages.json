@@ -1,0 +1,19 @@
+{
+  "appName":      { "message": "ZVPN — 免费安全的VPN" },
+  "appDesc":      { "message": "专业VPN，拥有积分系统、推荐计划和高级服务器。永久免费。" },
+  "connect":      { "message": "连接" },
+  "disconnect":   { "message": "断开" },
+  "connecting":   { "message": "连接中…" },
+  "connected":    { "message": "已连接" },
+  "notConnected": { "message": "未连接" },
+  "servers":      { "message": "服务器" },
+  "earn":         { "message": "赚积分" },
+  "account":      { "message": "账户" },
+  "settings":     { "message": "设置" },
+  "points":       { "message": "积分" },
+  "streak":       { "message": "连续天数" },
+  "watchAd":      { "message": "看广告" },
+  "upgrade":      { "message": "升级" },
+  "activate":     { "message": "激活" },
+  "copy":         { "message": "复制链接" }
+}
