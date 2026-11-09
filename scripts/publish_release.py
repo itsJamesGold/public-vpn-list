@@ -69,6 +69,7 @@ def main():
     p.add_argument('--appimage',  default='',     help='Linux .AppImage download URL')
     p.add_argument('--mac',       default='',     help='macOS DMG download URL')
     p.add_argument('--apk',       default='',     help='Android APK download URL')
+    p.add_argument('--chrome',    default='',     help='Chrome Extension ZIP download URL')
     args = p.parse_args()
 
     files = {
@@ -77,6 +78,7 @@ def main():
         'linux_appimage': args.appimage,
         'macos':          args.mac,
         'android':        args.apk,
+        'chrome_ext':     args.chrome,
     }
 
     print(f'Publishing ZVPN v{args.version} ...')
