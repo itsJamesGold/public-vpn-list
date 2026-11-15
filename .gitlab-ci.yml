@@ -27,20 +27,23 @@ sync_servers:
 build_linux:
   stage: build_desktop
   image: eclipse-temurin:17-jdk-jammy
+  needs: []
   rules:
-    - if: $BUILD_DESKTOP == "true"
+    - if: $CI_PIPELINE_SOURCE == "api"
+      when: manual
     - if: $CI_PIPELINE_SOURCE == "web"
       when: manual
   before_script:
     - apt-get update -qq && apt-get install -y -qq fakeroot dpkg-dev rpm curl file desktop-file-utils
   script:
     - chmod +x gradlew
-    - ./gradlew --no-daemon :desktop:packageDeb :desktop:createDistributable
+    - ./gradlew --no-daemon -Dorg.gradle.jvmargs="-Xmx3g" :desktop:packageDeb :desktop:createDistributable
     - ls -lh desktop/build/compose/binaries/main/deb/ || true
     - |
       DEB_FILE=$(find desktop/build/compose/binaries/main/deb/ -name "*.deb" | head -1)
-      if [ -n "$DEB_FILE" ] && [ -n "$GITLAB_TOKEN" ]; then
-        curl --header "PRIVATE-TOKEN: $GITLAB_TOKEN" --upload-file "$DEB_FILE" \
+      if [ -n "$DEB_FILE" ]; then
+        echo "Uploading $DEB_FILE to GitLab Package Registry..."
+        curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "$DEB_FILE" \
           "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/zvpn/1.0.4/zvpn_amd64.deb"
       fi
   artifacts:
