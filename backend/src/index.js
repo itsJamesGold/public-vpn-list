@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ZVPN Cloudflare Worker API Engine
  * High-performance edge endpoint reading VPN server profiles from R2 bucket.
  * Includes Anti-Tamper Multi-Layer Fingerprinting (Device ID, MAC Hash, Network ID, IP),
@@ -1016,12 +1016,12 @@ export default {
           releaseDate: new Date().toISOString().split('T')[0],
           changelog: 'Initial release.',
           files: {
-            windows:        'https://github.com/itsbaask/zvpn-releases/releases/latest/download/ZVPN-Setup.msi',
-            linux_deb:      'https://github.com/itsbaask/zvpn-releases/releases/latest/download/zvpn_amd64.deb',
-            linux_appimage: 'https://github.com/itsbaask/zvpn-releases/releases/latest/download/ZVPN.AppImage',
-            macos:          'https://github.com/itsbaask/zvpn-releases/releases/latest/download/ZVPN.dmg',
-            android:        'https://github.com/itsbaask/zvpn-releases/releases/latest/download/zvpn-release.apk',
-            chrome_ext:     'https://github.com/itsbaask/zvpn-releases/releases/latest/download/zvpn-chrome-extension.zip',
+            windows:        'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/ZVPN-Setup.msi',
+            linux_deb:      'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/zvpn_amd64.deb',
+            linux_appimage: 'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/ZVPN.AppImage',
+            macos:          'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/ZVPN.dmg',
+            android:        'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/zvpn-release.apk',
+            chrome_ext:     'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/zvpn-chrome-extension.zip',
           },
         };
         return jsonResponse(release || defaultRelease, 200, corsHeaders);
