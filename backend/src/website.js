@@ -1521,8 +1521,8 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <div class="dl-icon">🪟</div>
           <div class="dl-platform">Windows</div>
           <div class="dl-formats">Windows 10 / 11 — 64-bit</div>
-          <div class="dl-version" id="dl-ver-win">v—</div>
-          <a id="dl-link-win" href="#" class="dl-btn" download>
+          <div class="dl-version" id="dl-ver-win">v1.0.4</div>
+          <a id="dl-link-win" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-Setup.msi" class="dl-btn" download>
             ⬇ Download .MSI Installer
           </a>
         </div>
@@ -1531,13 +1531,13 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <div class="dl-card">
           <div class="dl-icon">🐧</div>
           <div class="dl-platform">Linux</div>
-          <div class="dl-formats">Ubuntu/Debian · Fedora · AppImage</div>
-          <div class="dl-version" id="dl-ver-linux">v—</div>
-          <a id="dl-link-deb" href="#" class="dl-btn" download>
+          <div class="dl-formats">Ubuntu / Debian · Fedora · Universal</div>
+          <div class="dl-version" id="dl-ver-linux">v1.0.4</div>
+          <a id="dl-link-deb" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn_1.0.4_amd64.deb" class="dl-btn" download>
             ⬇ Download .DEB (Ubuntu/Debian)
           </a>
-          <a id="dl-link-appimage" href="#" class="dl-btn secondary" download>
-            ⬇ Download .AppImage (Universal)
+          <a id="dl-link-appimage" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-1.0.4-linux-x86_64.tar.gz" class="dl-btn secondary" download>
+            ⬇ Download Portable (.tar.gz)
           </a>
         </div>
 
@@ -1546,9 +1546,9 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <div class="dl-icon">🍎</div>
           <div class="dl-platform">macOS</div>
           <div class="dl-formats">macOS 12 Monterey and later</div>
-          <div class="dl-version" id="dl-ver-mac">v—</div>
-          <a id="dl-link-mac" href="#" class="dl-btn" download>
-            ⬇ Download .DMG
+          <div class="dl-version" id="dl-ver-mac">v1.0.4</div>
+          <a id="dl-link-mac" href="javascript:void(0);" onclick="alert('ZVPN for macOS is undergoing final store packaging. It will be available for direct download shortly!'); return false;" class="dl-btn secondary" style="opacity:0.85;">
+            ⏳ Coming Soon (macOS)
           </a>
         </div>
 
@@ -1557,9 +1557,9 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <div class="dl-icon">🤖</div>
           <div class="dl-platform">Android</div>
           <div class="dl-formats">Android 8.0+ · ARM64 / x86_64</div>
-          <div class="dl-version" id="dl-ver-apk">v—</div>
+          <div class="dl-version" id="dl-ver-apk">v1.0.4</div>
           <div class="dl-android-badges">
-            <a id="dl-link-apk" href="#" class="dl-btn" download>
+            <a id="dl-link-apk" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn-arm64-v8a.apk.zip" class="dl-btn" download>
               ⬇ Download APK (Sideload)
             </a>
             <a href="https://play.google.com/store/apps/details?id=com.zvpn" target="_blank" rel="noopener" class="dl-btn secondary">
@@ -1585,7 +1585,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <div class="dl-platform">Chrome Extension</div>
           <div class="dl-formats">Chrome · Edge · Brave — MV3</div>
           <div class="dl-version" style="color:var(--accent)" id="dl-ver-ext">v1.0.4</div>
-          <a id="dl-link-ext" href="/api/v1/releases/latest?platform=chrome_ext" class="dl-btn" download>&#x2B07; Download Extension (.zip)</a>
+          <a id="dl-link-ext" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn-chrome-extension.zip" class="dl-btn" download>&#x2B07; Download Extension (.zip)</a>
           <a href="https://chrome.google.com/webstore" target="_blank" rel="noopener" class="dl-btn secondary" style="margin-top:0.4rem">&#x1F3EA; Chrome Web Store</a>
         </div>
 
