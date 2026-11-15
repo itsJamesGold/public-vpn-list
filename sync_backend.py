@@ -515,6 +515,7 @@ class EnterpriseMultiSourceSyncEngine:
                                     "source_name": "omgvpn",
                                     "source_id": sid,
                                     "protocol": "openvpn",
+                                    "transport": "udp",
                                     "server": target_host,
                                     "port": 1194,
                                     "exit_ip": target_host,
@@ -552,6 +553,7 @@ class EnterpriseMultiSourceSyncEngine:
                                     "source_name": "omgvpn",
                                     "source_id": sid,
                                     "protocol": "openvpn",
+                                    "transport": "udp",
                                     "server": target_host,
                                     "port": 1194,
                                     "exit_ip": target_host,
@@ -805,8 +807,8 @@ class EnterpriseMultiSourceSyncEngine:
             if not h or not p or p <= 0 or p > 65535:
                 return cand, False, None
 
-            # OpenVPN UDP special probe
-            if proto == "openvpn" and cand.get("transport") == "udp":
+            # OpenVPN UDP probe (defaults to UDP unless explicitly marked tcp)
+            if proto == "openvpn" and cand.get("transport") != "tcp":
                 try:
                     s_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
                     s_udp.settimeout(2.5)
