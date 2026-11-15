@@ -1,0 +1,702 @@
+[
+  {
+    "name": "United States",
+    "code": "US",
+    "flag": "🇺🇸",
+    "continent": "Americas",
+    "count": 4035
+  },
+  {
+    "name": "Japan",
+    "code": "JP",
+    "flag": "🇯🇵",
+    "continent": "Asia-Pacific",
+    "count": 2079
+  },
+  {
+    "name": "Canada",
+    "code": "CA",
+    "flag": "🇨🇦",
+    "continent": "Americas",
+    "count": 2055
+  },
+  {
+    "name": "South Korea",
+    "code": "KR",
+    "flag": "🇰🇷",
+    "continent": "Asia-Pacific",
+    "count": 1401
+  },
+  {
+    "name": "Germany",
+    "code": "DE",
+    "flag": "🇩🇪",
+    "continent": "Europe",
+    "count": 1276
+  },
+  {
+    "name": "United Kingdom",
+    "code": "GB",
+    "flag": "🇬🇧",
+    "continent": "Europe",
+    "count": 854
+  },
+  {
+    "name": "The Netherlands",
+    "code": "NL",
+    "flag": "🇳🇱",
+    "continent": "Europe",
+    "count": 735
+  },
+  {
+    "name": "France",
+    "code": "FR",
+    "flag": "🇫🇷",
+    "continent": "Europe",
+    "count": 478
+  },
+  {
+    "name": "Russia",
+    "code": "RU",
+    "flag": "🇷🇺",
+    "continent": "Europe",
+    "count": 458
+  },
+  {
+    "name": "Italy",
+    "code": "IT",
+    "flag": "🇮🇹",
+    "continent": "Europe",
+    "count": 305
+  },
+  {
+    "name": "Hong Kong",
+    "code": "HK",
+    "flag": "🇭🇰",
+    "continent": "Asia-Pacific",
+    "count": 268
+  },
+  {
+    "name": "Singapore",
+    "code": "SG",
+    "flag": "🇸🇬",
+    "continent": "Asia-Pacific",
+    "count": 240
+  },
+  {
+    "name": "Philippines",
+    "code": "PH",
+    "flag": "🇵🇭",
+    "continent": "Asia-Pacific",
+    "count": 183
+  },
+  {
+    "name": "Spain",
+    "code": "ES",
+    "flag": "🇪🇸",
+    "continent": "Europe",
+    "count": 176
+  },
+  {
+    "name": "Switzerland",
+    "code": "CH",
+    "flag": "🇨🇭",
+    "continent": "Europe",
+    "count": 153
+  },
+  {
+    "name": "Sweden",
+    "code": "SE",
+    "flag": "🇸🇪",
+    "continent": "Europe",
+    "count": 136
+  },
+  {
+    "name": "Türkiye",
+    "code": "TR",
+    "flag": "🇹🇷",
+    "continent": "Europe",
+    "count": 126
+  },
+  {
+    "name": "Thailand",
+    "code": "TH",
+    "flag": "🇹🇭",
+    "continent": "Asia-Pacific",
+    "count": 93
+  },
+  {
+    "name": "Australia",
+    "code": "AU",
+    "flag": "🇦🇺",
+    "continent": "Asia-Pacific",
+    "count": 90
+  },
+  {
+    "name": "Finland",
+    "code": "FI",
+    "flag": "🇫🇮",
+    "continent": "Europe",
+    "count": 87
+  },
+  {
+    "name": "Ukraine",
+    "code": "UA",
+    "flag": "🇺🇦",
+    "continent": "Europe",
+    "count": 86
+  },
+  {
+    "name": "Bulgaria",
+    "code": "BG",
+    "flag": "🇧🇬",
+    "continent": "Europe",
+    "count": 81
+  },
+  {
+    "name": "India",
+    "code": "IN",
+    "flag": "🇮🇳",
+    "continent": "Asia-Pacific",
+    "count": 79
+  },
+  {
+    "name": "South Africa",
+    "code": "ZA",
+    "flag": "🇿🇦",
+    "continent": "ME/Africa",
+    "count": 65
+  },
+  {
+    "name": "Belize",
+    "code": "BZ",
+    "flag": "🇧🇿",
+    "continent": "Americas",
+    "count": 63
+  },
+  {
+    "name": "Austria",
+    "code": "AT",
+    "flag": "🇦🇹",
+    "continent": "Europe",
+    "count": 61
+  },
+  {
+    "name": "Czechia",
+    "code": "CZ",
+    "flag": "🇨🇿",
+    "continent": "Europe",
+    "count": 59
+  },
+  {
+    "name": "United Arab Emirates",
+    "code": "AE",
+    "flag": "🇦🇪",
+    "continent": "Asia-Pacific",
+    "count": 53
+  },
+  {
+    "name": "Vietnam",
+    "code": "VN",
+    "flag": "🇻🇳",
+    "continent": "Asia-Pacific",
+    "count": 49
+  },
+  {
+    "name": "Poland",
+    "code": "PL",
+    "flag": "🇵🇱",
+    "continent": "Europe",
+    "count": 48
+  },
+  {
+    "name": "Saudi Arabia",
+    "code": "SA",
+    "flag": "🇸🇦",
+    "continent": "Asia-Pacific",
+    "count": 44
+  },
+  {
+    "name": "Indonesia",
+    "code": "ID",
+    "flag": "🇮🇩",
+    "continent": "Asia-Pacific",
+    "count": 41
+  },
+  {
+    "name": "Cyprus",
+    "code": "CY",
+    "flag": "🇨🇾",
+    "continent": "Europe",
+    "count": 40
+  },
+  {
+    "name": "Taiwan",
+    "code": "TW",
+    "flag": "🇹🇼",
+    "continent": "Asia-Pacific",
+    "count": 39
+  },
+  {
+    "name": "Serbia",
+    "code": "RS",
+    "flag": "🇷🇸",
+    "continent": "Europe",
+    "count": 38
+  },
+  {
+    "name": "China",
+    "code": "CN",
+    "flag": "🇨🇳",
+    "continent": "Asia-Pacific",
+    "count": 37
+  },
+  {
+    "name": "Romania",
+    "code": "RO",
+    "flag": "🇷🇴",
+    "continent": "Europe",
+    "count": 32
+  },
+  {
+    "name": "Belgium",
+    "code": "BE",
+    "flag": "🇧🇪",
+    "continent": "Europe",
+    "count": 31
+  },
+  {
+    "name": "Estonia",
+    "code": "EE",
+    "flag": "🇪🇪",
+    "continent": "Europe",
+    "count": 31
+  },
+  {
+    "name": "Croatia",
+    "code": "HR",
+    "flag": "🇭🇷",
+    "continent": "Europe",
+    "count": 27
+  },
+  {
+    "name": "Costa Rica",
+    "code": "CR",
+    "flag": "🇨🇷",
+    "continent": "Americas",
+    "count": 27
+  },
+  {
+    "name": "Brazil",
+    "code": "BR",
+    "flag": "🇧🇷",
+    "continent": "Americas",
+    "count": 27
+  },
+  {
+    "name": "Seychelles",
+    "code": "SC",
+    "flag": "🇸🇨",
+    "continent": "ME/Africa",
+    "count": 27
+  },
+  {
+    "name": "Ireland",
+    "code": "IE",
+    "flag": "🇮🇪",
+    "continent": "Europe",
+    "count": 25
+  },
+  {
+    "name": "Malaysia",
+    "code": "MY",
+    "flag": "🇲🇾",
+    "continent": "Asia-Pacific",
+    "count": 24
+  },
+  {
+    "name": "Kazakhstan",
+    "code": "KZ",
+    "flag": "🇰🇿",
+    "continent": "Asia-Pacific",
+    "count": 21
+  },
+  {
+    "name": "Lithuania",
+    "code": "LT",
+    "flag": "🇱🇹",
+    "continent": "Europe",
+    "count": 19
+  },
+  {
+    "name": "Mexico",
+    "code": "MX",
+    "flag": "🇲🇽",
+    "continent": "Americas",
+    "count": 19
+  },
+  {
+    "name": "Israel",
+    "code": "IL",
+    "flag": "🇮🇱",
+    "continent": "Asia-Pacific",
+    "count": 18
+  },
+  {
+    "name": "Chile",
+    "code": "CL",
+    "flag": "🇨🇱",
+    "continent": "Americas",
+    "count": 17
+  },
+  {
+    "name": "Hungary",
+    "code": "HU",
+    "flag": "🇭🇺",
+    "continent": "Europe",
+    "count": 16
+  },
+  {
+    "name": "Bangladesh",
+    "code": "BD",
+    "flag": "🇧🇩",
+    "continent": "Asia-Pacific",
+    "count": 16
+  },
+  {
+    "name": "Myanmar",
+    "code": "MM",
+    "flag": "🇲🇲",
+    "continent": "Asia-Pacific",
+    "count": 16
+  },
+  {
+    "name": "Niger",
+    "code": "NE",
+    "flag": "🇳🇪",
+    "continent": "ME/Africa",
+    "count": 16
+  },
+  {
+    "name": "Latvia",
+    "code": "LV",
+    "flag": "🇱🇻",
+    "continent": "Europe",
+    "count": 14
+  },
+  {
+    "name": "Isle of Man",
+    "code": "IM",
+    "flag": "🇮🇲",
+    "continent": "Europe",
+    "count": 12
+  },
+  {
+    "name": "Colombia",
+    "code": "CO",
+    "flag": "🇨🇴",
+    "continent": "Americas",
+    "count": 12
+  },
+  {
+    "name": "Cameroon",
+    "code": "CM",
+    "flag": "🇨🇲",
+    "continent": "ME/Africa",
+    "count": 12
+  },
+  {
+    "name": "Belarus",
+    "code": "BY",
+    "flag": "🇧🇾",
+    "continent": "Europe",
+    "count": 11
+  },
+  {
+    "name": "Pakistan",
+    "code": "PK",
+    "flag": "🇵🇰",
+    "continent": "Asia-Pacific",
+    "count": 11
+  },
+  {
+    "name": "Luxembourg",
+    "code": "LU",
+    "flag": "🇱🇺",
+    "continent": "Europe",
+    "count": 9
+  },
+  {
+    "name": "Denmark",
+    "code": "DK",
+    "flag": "🇩🇰",
+    "continent": "Europe",
+    "count": 8
+  },
+  {
+    "name": "Libya",
+    "code": "LY",
+    "flag": "🇱🇾",
+    "continent": "ME/Africa",
+    "count": 7
+  },
+  {
+    "name": "Iran",
+    "code": "IR",
+    "flag": "🇮🇷",
+    "continent": "Europe",
+    "count": 6
+  },
+  {
+    "name": "Azerbaijan",
+    "code": "AZ",
+    "flag": "🇦🇿",
+    "continent": "Asia-Pacific",
+    "count": 6
+  },
+  {
+    "name": "Greece",
+    "code": "GR",
+    "flag": "🇬🇷",
+    "continent": "Europe",
+    "count": 5
+  },
+  {
+    "name": "Peru",
+    "code": "PE",
+    "flag": "🇵🇪",
+    "continent": "Americas",
+    "count": 5
+  },
+  {
+    "name": "Ecuador",
+    "code": "EC",
+    "flag": "🇪🇨",
+    "continent": "Americas",
+    "count": 5
+  },
+  {
+    "name": "British Virgin Islands",
+    "code": "VG",
+    "flag": "🇻🇬",
+    "continent": "Americas",
+    "count": 5
+  },
+  {
+    "name": "Cambodia",
+    "code": "KH",
+    "flag": "🇰🇭",
+    "continent": "Asia-Pacific",
+    "count": 5
+  },
+  {
+    "name": "Armenia",
+    "code": "AM",
+    "flag": "🇦🇲",
+    "continent": "Asia-Pacific",
+    "count": 5
+  },
+  {
+    "name": "Iraq",
+    "code": "IQ",
+    "flag": "🇮🇶",
+    "continent": "Asia-Pacific",
+    "count": 5
+  },
+  {
+    "name": "Egypt",
+    "code": "EG",
+    "flag": "🇪🇬",
+    "continent": "ME/Africa",
+    "count": 5
+  },
+  {
+    "name": "Moldova",
+    "code": "MD",
+    "flag": "🇲🇩",
+    "continent": "Europe",
+    "count": 4
+  },
+  {
+    "name": "Argentina",
+    "code": "AR",
+    "flag": "🇦🇷",
+    "continent": "Americas",
+    "count": 4
+  },
+  {
+    "name": "Bahrain",
+    "code": "BH",
+    "flag": "🇧🇭",
+    "continent": "Asia-Pacific",
+    "count": 4
+  },
+  {
+    "name": "Slovakia",
+    "code": "SK",
+    "flag": "🇸🇰",
+    "continent": "Europe",
+    "count": 3
+  },
+  {
+    "name": "New Zealand",
+    "code": "NZ",
+    "flag": "🇳🇿",
+    "continent": "Asia-Pacific",
+    "count": 3
+  },
+  {
+    "name": "Oman",
+    "code": "OM",
+    "flag": "🇴🇲",
+    "continent": "Asia-Pacific",
+    "count": 3
+  },
+  {
+    "name": "Macao",
+    "code": "MO",
+    "flag": "🇲🇴",
+    "continent": "Asia-Pacific",
+    "count": 3
+  },
+  {
+    "name": "Uzbekistan",
+    "code": "UZ",
+    "flag": "🇺🇿",
+    "continent": "Asia-Pacific",
+    "count": 3
+  },
+  {
+    "name": "Ghana",
+    "code": "GH",
+    "flag": "🇬🇭",
+    "continent": "ME/Africa",
+    "count": 3
+  },
+  {
+    "name": "Portugal",
+    "code": "PT",
+    "flag": "🇵🇹",
+    "continent": "Europe",
+    "count": 2
+  },
+  {
+    "name": "Grenada",
+    "code": "GD",
+    "flag": "🇬🇩",
+    "continent": "Americas",
+    "count": 2
+  },
+  {
+    "name": "Dominican Republic",
+    "code": "DO",
+    "flag": "🇩🇴",
+    "continent": "Americas",
+    "count": 2
+  },
+  {
+    "name": "Yemen",
+    "code": "YE",
+    "flag": "🇾🇪",
+    "continent": "Asia-Pacific",
+    "count": 2
+  },
+  {
+    "name": "Georgia",
+    "code": "GE",
+    "flag": "🇬🇪",
+    "continent": "Asia-Pacific",
+    "count": 2
+  },
+  {
+    "name": "Qatar",
+    "code": "QA",
+    "flag": "🇶🇦",
+    "continent": "Asia-Pacific",
+    "count": 2
+  },
+  {
+    "name": "Nepal",
+    "code": "NP",
+    "flag": "🇳🇵",
+    "continent": "Asia-Pacific",
+    "count": 2
+  },
+  {
+    "name": "Mongolia",
+    "code": "MN",
+    "flag": "🇲🇳",
+    "continent": "Asia-Pacific",
+    "count": 2
+  },
+  {
+    "name": "Kyrgyzstan",
+    "code": "KG",
+    "flag": "🇰🇬",
+    "continent": "Asia-Pacific",
+    "count": 2
+  },
+  {
+    "name": "Marshall Islands",
+    "code": "MH",
+    "flag": "🇲🇭",
+    "continent": "Asia-Pacific",
+    "count": 2
+  },
+  {
+    "name": "Senegal",
+    "code": "SN",
+    "flag": "🇸🇳",
+    "continent": "ME/Africa",
+    "count": 2
+  },
+  {
+    "name": "Norway",
+    "code": "NO",
+    "flag": "🇳🇴",
+    "continent": "Europe",
+    "count": 1
+  },
+  {
+    "name": "Slovenia",
+    "code": "SI",
+    "flag": "🇸🇮",
+    "continent": "Europe",
+    "count": 1
+  },
+  {
+    "name": "Bolivia",
+    "code": "BO",
+    "flag": "🇧🇴",
+    "continent": "Americas",
+    "count": 1
+  },
+  {
+    "name": "Venezuela",
+    "code": "VE",
+    "flag": "🇻🇪",
+    "continent": "Americas",
+    "count": 1
+  },
+  {
+    "name": "Kuwait",
+    "code": "KW",
+    "flag": "🇰🇼",
+    "continent": "Asia-Pacific",
+    "count": 1
+  },
+  {
+    "name": "Palestine",
+    "code": "PS",
+    "flag": "🇵🇸",
+    "continent": "Asia-Pacific",
+    "count": 1
+  },
+  {
+    "name": "Nigeria",
+    "code": "NG",
+    "flag": "🇳🇬",
+    "continent": "ME/Africa",
+    "count": 1
+  }
+]

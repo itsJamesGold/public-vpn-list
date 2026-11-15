@@ -1,12 +1,12 @@
-// ZVPN Chrome Extension — Service Worker (MV3)
-// Handles: Proxy management, WebRTC leak shield, Points engine, Alarms, Notifications, Backend sync
+// ZVPN Chrome Extension — Enterprise Service Worker (MV3)
+// Real-time proxy routing, WebRTC anti-leak shield, points engine, multi-country server catalog
 
 const BACKEND = 'https://zvpn-backend.xocqoc.workers.dev';
 const CONNECT_ALARM = 'zvpn_session_tick';
 const STREAK_ALARM  = 'zvpn_daily_streak';
 const POINTS_SYNC_ALARM = 'zvpn_points_sync';
 
-// ─── State helpers ──────────────────────────────────────────────────────────
+// ─── State Helpers ──────────────────────────────────────────────────────────
 async function getState(key, def = null) {
   try {
     const r = await chrome.storage.local.get(key);
@@ -59,7 +59,7 @@ async function updateBadge(status) {
   }
 }
 
-// ─── WebRTC Leak Shield ─────────────────────────────────────────────────────
+// ─── WebRTC Anti-Leak Shield ────────────────────────────────────────────────
 async function setWebRTCShield(enable) {
   try {
     if (chrome.privacy && chrome.privacy.network && chrome.privacy.network.webRTCIPHandlingPolicy) {
@@ -77,7 +77,7 @@ async function setWebRTCShield(enable) {
   }
 }
 
-// ─── Account ID ─────────────────────────────────────────────────────────────
+// ─── Unique Device Account ──────────────────────────────────────────────────
 async function getAccountId() {
   let id = await getState('account_id');
   if (!id) {
@@ -162,9 +162,7 @@ async function applyProxy(server) {
     const port = parseInt(server?.port) || 1080;
 
     if (!server || !host) {
-      chrome.proxy.settings.clear({ scope: 'regular' }, () => {
-        resolve(false);
-      });
+      chrome.proxy.settings.clear({ scope: 'regular' }, () => resolve(false));
       return;
     }
 
@@ -173,7 +171,7 @@ async function applyProxy(server) {
     if (protocol.includes('https')) scheme = 'https';
     else if (protocol.includes('http')) scheme = 'http';
     else if (protocol.includes('socks4')) scheme = 'socks4';
-    else scheme = 'socks5'; // Default fallback for SOCKS/V2Ray/Shadowsocks
+    else scheme = 'socks5';
 
     const config = {
       mode: 'fixed_servers',
@@ -198,13 +196,11 @@ async function applyProxy(server) {
 
 async function clearProxy() {
   return new Promise((resolve) => {
-    chrome.proxy.settings.clear({ scope: 'regular' }, () => {
-      resolve(true);
-    });
+    chrome.proxy.settings.clear({ scope: 'regular' }, () => resolve(true));
   });
 }
 
-// ─── Connection Logic ────────────────────────────────────────────────────────
+// ─── Connection Lifecycle ────────────────────────────────────────────────────
 async function connect(server) {
   await updateBadge('connecting');
   const success = await applyProxy(server);
@@ -216,13 +212,11 @@ async function connect(server) {
   await setState('connected_at', now);
   await setSession('vpn_active', true);
 
-  // Start session tick (every 1 min = points earned)
   await chrome.alarms.clear(CONNECT_ALARM);
   await chrome.alarms.create(CONNECT_ALARM, { periodInMinutes: 1 });
 
   await updateBadge('connected');
 
-  // Desktop notification
   try {
     chrome.notifications.create('zvpn_connected', {
       type: 'basic',
@@ -259,7 +253,7 @@ async function disconnect() {
   return true;
 }
 
-// ─── Daily Streak ────────────────────────────────────────────────────────────
+// ─── Daily Streak Claim ──────────────────────────────────────────────────────
 async function checkDailyStreak() {
   const lastStreak = await getState('last_streak_date', null);
   const today = new Date().toDateString();
@@ -269,11 +263,9 @@ async function checkDailyStreak() {
   await setState('streak_count', streak);
   await setState('last_streak_date', today);
 
-  // Award streak bonus points locally + sync to backend
-  const bonus = Math.min(streak * 5, 50); // max 50 pts/day
+  const bonus = Math.min(streak * 5, 50);
   await addLocalPoints(bonus);
 
-  // Sync claim with backend
   await apiPost('/api/v1/user/claim-streak', { streak_day: streak, bonus_points: bonus });
 
   try {
@@ -286,7 +278,7 @@ async function checkDailyStreak() {
   } catch {}
 }
 
-// ─── Alarm Handler ───────────────────────────────────────────────────────────
+// ─── Alarms ──────────────────────────────────────────────────────────────────
 chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name === CONNECT_ALARM) {
     const isConn = await getState('connected', false);
@@ -297,7 +289,6 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     const pts = tier === 'premium_plus' ? 10 : tier === 'premium' ? 4 : 1;
     await addLocalPoints(pts);
 
-    // Sync to backend periodically
     const lastSync = await getState('points_synced_at', 0);
     if (Date.now() - lastSync > 5 * 60 * 1000) {
       await syncPointsFromBackend();
@@ -313,10 +304,10 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
   }
 });
 
-// ─── Message Handler (from popup/options) ───────────────────────────────────
+// ─── Message Dispatcher ──────────────────────────────────────────────────────
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   handleMessage(msg).then(sendResponse).catch(e => sendResponse({ error: e.message }));
-  return true; // keep channel open for async
+  return true;
 });
 
 async function handleMessage(msg) {
@@ -344,7 +335,14 @@ async function handleMessage(msg) {
     }
 
     case 'GET_SERVERS': {
-      const data = await apiGet('/api/v1/servers?limit=250');
+      const limit = msg.limit || 1000;
+      const data = await apiGet(`/api/v1/servers?limit=${limit}`);
+      return data || { servers: [] };
+    }
+
+    case 'GET_COUNTRY_SERVERS': {
+      const country = encodeURIComponent(msg.country || '');
+      const data = await apiGet(`/api/v1/servers?country=${country}&limit=100`);
       return data || { servers: [] };
     }
 
@@ -397,16 +395,14 @@ async function handleMessage(msg) {
   }
 }
 
-// ─── Lifecycle / Startup ─────────────────────────────────────────────────────
+// ─── Bootstrap ───────────────────────────────────────────────────────────────
 chrome.runtime.onInstalled.addListener(async (details) => {
   if (details.reason === 'install') {
-    // Award welcome bonus
     await addLocalPoints(100);
     await setState('streak_count', 1);
     await setState('install_date', Date.now());
   }
 
-  // Setup alarms
   await chrome.alarms.create(STREAK_ALARM, { periodInMinutes: 60 });
   await chrome.alarms.create(POINTS_SYNC_ALARM, { periodInMinutes: 10 });
 

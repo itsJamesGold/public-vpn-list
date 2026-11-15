@@ -3,277 +3,323 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZVPN</title>
+  <title>ZVPN — Secure & High Speed</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <!-- Header -->
-  <header class="header">
-    <div class="logo-wrap">
-      <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="lg1" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#c6ff00"/>
-            <stop offset="1" stop-color="#00e5ff"/>
-          </linearGradient>
-        </defs>
-        <circle cx="50" cy="50" r="48" fill="#0d0d12" stroke="url(#lg1)" stroke-width="2"/>
-        <text x="50" y="62" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif"
-              font-weight="800" font-size="36" fill="url(#lg1)">Z</text>
-      </svg>
-      <span class="logo-text">ZVPN</span>
-    </div>
-    <div class="header-right">
-      <div class="points-badge" id="headerPoints" title="Your Earned Points">
-        <span class="pts-icon">⚡</span>
-        <span id="ptsValue">—</span>
-        <span class="pts-label" data-i18n="points">PTS</span>
+  <header class="app-header">
+    <div class="brand-cluster">
+      <img src="../icons/app_icon.png" class="brand-logo" alt="ZVPN">
+      <div class="brand-text-wrap">
+        <span class="brand-name">ZVPN</span>
+        <span class="brand-edition">SECURE EDGE</span>
       </div>
-      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+    </div>
+    <div class="header-actions">
+      <!-- 7 Main Languages Selector -->
+      <select id="langSwitcher" class="lang-switcher" title="Change Language / تغيير اللغة">
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="zh_CN">🇨🇳 中文</option>
+      </select>
+
+      <!-- Points Wallet -->
+      <div class="points-pill" id="headerPoints" title="Points Balance">
+        <span class="pill-spark">⚡</span>
+        <span id="ptsValue">0</span>
+        <span class="pill-label" data-i18n="points">PTS</span>
+      </div>
+
+      <!-- Settings -->
+      <button class="settings-btn" id="settingsBtn" title="Settings">⚙</button>
     </div>
   </header>
 
-  <!-- Nav Tabs -->
-  <nav class="tab-nav">
-    <button class="tab-btn active" data-tab="home">🏠 <span data-i18n="home">Home</span></button>
-    <button class="tab-btn" data-tab="servers">🌍 <span data-i18n="servers">Servers</span></button>
-    <button class="tab-btn" data-tab="earn">💰 <span data-i18n="earn">Earn</span></button>
-    <button class="tab-btn" data-tab="account">👤 <span data-i18n="account">Account</span></button>
+  <!-- Navigation Tabs -->
+  <nav class="app-nav">
+    <button class="nav-tab active" data-tab="home">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label" data-i18n="home">Home</span>
+    </button>
+    <button class="nav-tab" data-tab="servers">
+      <span class="tab-icon">🌍</span>
+      <span class="tab-label" data-i18n="servers">Servers</span>
+    </button>
+    <button class="nav-tab" data-tab="earn">
+      <span class="tab-icon">💎</span>
+      <span class="tab-label" data-i18n="earn">Rewards</span>
+    </button>
+    <button class="nav-tab" data-tab="account">
+      <span class="tab-icon">👤</span>
+      <span class="tab-label" data-i18n="account">Account</span>
+    </button>
   </nav>
 
-  <!-- ─── Tab: Home ──────────────────────────────────────────── -->
-  <section class="tab-panel active" id="tab-home">
-    <!-- Connection Status -->
-    <div class="conn-status" id="connStatus">
-      <div class="conn-orb" id="connOrb">
-        <div class="orb-ring"></div>
-        <div class="orb-core">
-          <span id="orbIcon">🔒</span>
-        </div>
+  <!-- ════════════════════ TAB 1: HOME (HERO SCREEN) ════════════════════ -->
+  <main class="tab-content active" id="tab-home">
+    <div class="hero-container">
+      <!-- Central Hero Power Button -->
+      <div class="hero-power-cluster">
+        <div class="power-aura" id="powerAura"></div>
+        <div class="power-ring" id="powerRing"></div>
+        <div class="power-conic-spinner" id="powerSpinner" style="display:none"></div>
+        
+        <button class="hero-power-btn" id="heroPowerBtn" title="Click to Connect/Disconnect">
+          <img src="../icons/logo_disconnected.png" id="heroLogo" class="hero-brand-logo" alt="ZVPN Status">
+        </button>
       </div>
-      <div class="conn-info">
-        <div class="conn-label" id="connLabel" data-i18n="notConnected">Not Connected</div>
-        <div class="conn-sub" id="connSub" data-i18n="trafficUnprotected">Your traffic is unprotected</div>
-        <div class="conn-timer" id="connTimer" style="display:none">⏱ 00:00:00</div>
+
+      <!-- Status Pill -->
+      <div class="status-pill unprotected" id="statusPill">
+        <span class="status-indicator"></span>
+        <span class="status-text" id="statusPillText" data-i18n="unprotected">UNPROTECTED</span>
       </div>
+
+      <!-- Live Duration Timer -->
+      <div class="live-timer" id="sessionTimer" style="display:none">
+        <span class="timer-icon">⏱</span>
+        <span id="timerText">00:00:00</span>
+      </div>
+
+      <!-- Protection Subtitle -->
+      <div class="protection-sub" id="connSubText" data-i18n="trafficUnprotected">Your traffic is exposed & unencrypted</div>
     </div>
 
-    <!-- Selected Server -->
-    <div class="selected-server card" id="selectedServerCard" title="Click to change server">
-      <div class="server-flag" id="selFlag">🌐</div>
-      <div class="server-info">
-        <div class="server-name" id="selName" data-i18n="selectServer">Select a server</div>
-        <div class="server-meta" id="selMeta">—</div>
+    <!-- Active Location Tile -->
+    <div class="location-card" id="selectedServerCard" title="Click to change location">
+      <div class="location-flag" id="selFlag">🌐</div>
+      <div class="location-info">
+        <div class="location-title" id="selName" data-i18n="selectServer">Select Server Location</div>
+        <div class="location-meta" id="selMeta">Tap to select fastest location</div>
       </div>
-      <div class="server-tier-badge" id="selTier"></div>
+      <div class="location-tier" id="selTier"></div>
+      <div class="location-arrow">›</div>
     </div>
 
-    <!-- Connect Button -->
-    <button class="connect-btn" id="connectBtn">
-      <span id="connectBtnText" data-i18n="connect">Connect</span>
-      <div class="btn-spinner" id="connectSpinner" style="display:none"></div>
-    </button>
-
-    <!-- Quick Stats -->
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-icon">🔥</div>
-        <div class="stat-val" id="streakVal">0</div>
-        <div class="stat-label" data-i18n="dayStreak">Day Streak</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon">⚡</div>
-        <div class="stat-val" id="ptsHome">0</div>
-        <div class="stat-label" data-i18n="points">Points</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon">🌐</div>
-        <div class="stat-val" id="serversCount">—</div>
-        <div class="stat-label" data-i18n="totalServers">Servers</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Tab: Servers ──────────────────────────────────────── -->
-  <section class="tab-panel" id="tab-servers">
-    <!-- Fastest Server Quick Bar -->
-    <div class="fastest-bar card" id="fastestServerBtn">
+    <!-- Quick Action: Auto-Connect Fastest Server -->
+    <div class="fastest-bar" id="fastestBar">
       <div class="fastest-icon">⚡</div>
       <div class="fastest-info">
-        <div class="fastest-title" data-i18n="fastestServer">⚡ Fastest Location</div>
-        <div class="fastest-sub" id="fastestSub">Auto-selects optimal latency</div>
+        <div class="fastest-title" data-i18n="fastestLocation">⚡ Fastest Location</div>
+        <div class="fastest-sub" id="fastestSub" data-i18n="fastestLocationSub">Auto-selects lowest ping & fastest route</div>
       </div>
-      <button class="fastest-action" data-i18n="connect">Connect</button>
+      <button class="fastest-btn" id="fastestBtn" data-i18n="connect">Connect</button>
     </div>
 
-    <div class="search-bar">
-      <input type="text" id="serverSearch" placeholder="🔍 Search country or city…" data-i18n="searchPlaceholder" class="search-input">
-      <select id="tierFilter" class="tier-select">
+    <!-- Bottom Quick Stats -->
+    <div class="quick-stats-grid">
+      <div class="stat-box">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-number" id="streakVal">1</div>
+        <div class="stat-caption" data-i18n="dayStreak">Day Streak</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-number" id="ptsHome">0</div>
+        <div class="stat-caption" data-i18n="points">Points</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon">🌐</div>
+        <div class="stat-number" id="serversCount">16.4K+</div>
+        <div class="stat-caption" data-i18n="totalServers">Servers</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ════════════════════ TAB 2: SERVERS (16,400+ SERVERS) ════════════════════ -->
+  <main class="tab-content" id="tab-servers">
+    <!-- Network Header Banner -->
+    <div class="network-banner">
+      <div class="network-badge">GLOBAL NETWORK</div>
+      <div class="network-title">16,400+ Servers · 100+ Countries</div>
+      <div class="network-sub">Next-gen high-speed proxies & quantum-resistant tunnels</div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="server-search-wrap">
+      <div class="search-input-box">
+        <span class="search-glass">🔍</span>
+        <input type="text" id="serverSearch" placeholder="Search 100+ countries, cities, or codes…" data-i18n="searchPlaceholder" class="search-box-input">
+      </div>
+      <select id="tierFilter" class="tier-dropdown">
         <option value="" data-i18n="allTiers">All Tiers</option>
         <option value="free" data-i18n="free">Free</option>
         <option value="premium" data-i18n="premium">Premium</option>
         <option value="premium_plus" data-i18n="premiumPlus">Premium+</option>
       </select>
     </div>
-    <div class="server-list" id="serverList">
-      <div class="loading-state">
-        <div class="spinner"></div>
-        <span>Loading servers…</span>
+
+    <!-- Country Catalog List -->
+    <div class="country-catalog" id="countryCatalog">
+      <div class="loading-catalog">
+        <div class="catalog-spinner"></div>
+        <span>Loading global catalog…</span>
       </div>
     </div>
-  </section>
+  </main>
 
-  <!-- ─── Tab: Earn ─────────────────────────────────────────── -->
-  <section class="tab-panel" id="tab-earn">
-    <div class="earn-balance card">
-      <div class="earn-icon">⚡</div>
-      <div class="earn-pts" id="earnPts">0 PTS</div>
-      <div class="earn-sub" data-i18n="balanceSub">Earn points by connecting, daily streaks, or ads</div>
+  <!-- ════════════════════ TAB 3: REWARDS (EARN) ════════════════════ -->
+  <main class="tab-content" id="tab-earn">
+    <!-- Points Wallet Banner -->
+    <div class="points-wallet-card">
+      <div class="wallet-spark">⚡</div>
+      <div class="wallet-amount" id="earnPts">0 PTS</div>
+      <div class="wallet-sub" data-i18n="balanceSub">Earn points by connecting, daily streaks, or ads</div>
+      <div class="wallet-multiplier">Multipliers: Free 1x · Premium 4x · Premium+ 10x</div>
     </div>
 
-    <!-- Ways to Earn -->
-    <div class="earn-methods">
+    <!-- Earning Methods -->
+    <div class="earn-cards-list">
       <!-- Watch Ad -->
-      <div class="earn-card card">
-        <div class="earn-card-left">
-          <div class="earn-card-icon">📺</div>
-          <div>
-            <div class="earn-card-title" data-i18n="watchAd">Watch Ad</div>
-            <div class="earn-card-sub" data-i18n="watchAdSub">+20 PTS per sponsored ad</div>
-          </div>
+      <div class="earn-row-card">
+        <div class="earn-row-icon">📺</div>
+        <div class="earn-row-info">
+          <div class="earn-row-title" data-i18n="watchAd">Watch Ad</div>
+          <div class="earn-row-sub" data-i18n="watchAdSub">+20 PTS per sponsored video</div>
         </div>
         <button class="earn-action-btn" id="watchAdBtn" data-i18n="watch">Watch</button>
       </div>
 
       <!-- Daily Streak -->
-      <div class="earn-card card">
-        <div class="earn-card-left">
-          <div class="earn-card-icon">🔥</div>
-          <div>
-            <div class="earn-card-title" data-i18n="dailyStreak">Daily Streak</div>
-            <div class="earn-card-sub" data-i18n="dailyStreakSub">+5–50 PTS daily login bonus</div>
-          </div>
+      <div class="earn-row-card">
+        <div class="earn-row-icon">🔥</div>
+        <div class="earn-row-info">
+          <div class="earn-row-title" data-i18n="dailyStreak">Daily Login</div>
+          <div class="earn-row-sub" data-i18n="dailyStreakSub">+5–50 PTS daily login bonus</div>
         </div>
-        <div class="streak-badge" id="streakBadge">Day <span id="streakDayEarn">0</span></div>
+        <div class="streak-pill" id="streakBadge">Day <span id="streakDayEarn">1</span></div>
       </div>
 
-      <!-- Referral -->
-      <div class="earn-card card">
-        <div class="earn-card-left">
-          <div class="earn-card-icon">🤝</div>
-          <div>
-            <div class="earn-card-title" data-i18n="inviteFriends">Invite Friends</div>
-            <div class="earn-card-sub" data-i18n="inviteFriendsSub">+100 PTS per active referral</div>
-          </div>
+      <!-- Invite Friends -->
+      <div class="earn-row-card">
+        <div class="earn-row-icon">🤝</div>
+        <div class="earn-row-info">
+          <div class="earn-row-title" data-i18n="inviteFriends">Invite Friends</div>
+          <div class="earn-row-sub" data-i18n="inviteFriendsSub">+100 PTS per active referral</div>
         </div>
         <button class="earn-action-btn" id="copyRefBtn" data-i18n="copyLink">Copy Link</button>
       </div>
 
-      <!-- Connect to Earn -->
-      <div class="earn-card card">
-        <div class="earn-card-left">
-          <div class="earn-card-icon">🌐</div>
-          <div>
-            <div class="earn-card-title" data-i18n="useVpn">Connect & Earn</div>
-            <div class="earn-card-sub" data-i18n="useVpnSub">Earn 1–10 PTS per minute connected</div>
-          </div>
+      <!-- Connect & Earn -->
+      <div class="earn-row-card">
+        <div class="earn-row-icon">🌐</div>
+        <div class="earn-row-info">
+          <div class="earn-row-title" data-i18n="useVpn">Connect & Earn</div>
+          <div class="earn-row-sub" data-i18n="useVpnSub">Earn 1–10 PTS per minute connected</div>
         </div>
-        <div class="rate-badge">1–10 PTS/min</div>
+        <div class="rate-pill">1–10 PTS/min</div>
       </div>
     </div>
 
-    <!-- Upgrade CTA -->
-    <div class="upgrade-banner" id="upgradeBanner">
-      <div class="upgrade-left">
-        <div class="upgrade-title" data-i18n="goPremium">🚀 Upgrade to Premium</div>
-        <div class="upgrade-sub" data-i18n="goPremiumSub">10x earning speed + ultra-fast 10Gbps servers</div>
+    <!-- Upgrade Banner -->
+    <div class="upgrade-cta-card">
+      <div class="cta-text">
+        <div class="cta-title" data-i18n="goPremium">🚀 Upgrade to Premium</div>
+        <div class="cta-sub" data-i18n="goPremiumSub">10x earning speed + ultra-fast 10Gbps servers</div>
       </div>
-      <button class="upgrade-btn" id="upgradeBtn" data-i18n="upgrade">Upgrade</button>
+      <button class="cta-btn" id="upgradeBtn" data-i18n="upgrade">Upgrade</button>
     </div>
-  </section>
+  </main>
 
-  <!-- ─── Tab: Account ──────────────────────────────────────── -->
-  <section class="tab-panel" id="tab-account">
-    <!-- Account ID -->
-    <div class="account-card card">
-      <div class="acct-icon">👤</div>
-      <div class="acct-info">
-        <div class="acct-label" data-i18n="deviceAccount">Device Account ID</div>
-        <div class="acct-id-row">
-          <div class="acct-id" id="accountIdDisplay">loading…</div>
-          <button class="copy-btn" id="copyAccountIdBtn" title="Copy Account ID">📋</button>
+  <!-- ════════════════════ TAB 4: ACCOUNT ════════════════════ -->
+  <main class="tab-content" id="tab-account">
+    <!-- Account Card -->
+    <div class="account-profile-card">
+      <div class="profile-avatar">👤</div>
+      <div class="profile-details">
+        <div class="profile-label" data-i18n="deviceAccount">Device Account ID</div>
+        <div class="profile-id-row">
+          <span class="profile-id" id="accountIdDisplay">loading…</span>
+          <button class="copy-icon-btn" id="copyAccountIdBtn" title="Copy Account ID">📋</button>
         </div>
       </div>
     </div>
 
-    <!-- License Key -->
-    <div class="card license-section">
-      <div class="section-title" data-i18n="licenseKey">🔑 License / Voucher Key</div>
-      <div class="license-row">
-        <input type="text" id="licenseInput" placeholder="ZVPN-XXXX-XXXX-XXXX" data-i18n="licensePlaceholder" class="license-input">
-        <button class="license-btn" id="activateBtn" data-i18n="activate">Activate</button>
+    <!-- License Key Section -->
+    <div class="card-section">
+      <div class="section-heading" data-i18n="licenseKey">🔑 License / Voucher Key</div>
+      <div class="license-input-cluster">
+        <input type="text" id="licenseInput" placeholder="ZVPN-XXXX-XXXX-XXXX" data-i18n="licensePlaceholder" class="license-box">
+        <button class="license-submit-btn" id="activateBtn" data-i18n="activate">Activate</button>
       </div>
-      <div class="license-msg" id="licenseMsg"></div>
+      <div class="license-feedback" id="licenseMsg"></div>
     </div>
 
-    <!-- Payment Upgrade -->
-    <div class="card payment-section">
-      <div class="section-title" data-i18n="upgradePlan">💳 Upgrade Plan</div>
-      <div class="plan-grid">
-        <div class="plan-card" data-plan="premium_monthly">
-          <div class="plan-name">Premium</div>
-          <div class="plan-price">$4.99<span>/mo</span></div>
-          <div class="plan-features">4x Points · 10Gbps Speed</div>
+    <!-- Upgrade Plans -->
+    <div class="card-section">
+      <div class="section-heading" data-i18n="upgradePlan">💳 Upgrade Subscription</div>
+      <div class="plans-duo-grid">
+        <div class="plan-tile" data-plan="premium_monthly">
+          <div class="plan-title">Premium</div>
+          <div class="plan-cost">$4.99<span>/mo</span></div>
+          <div class="plan-perks">4x Points · 10Gbps Speed</div>
         </div>
-        <div class="plan-card featured selected" data-plan="premium_plus_monthly">
-          <div class="plan-badge">BEST VALUE</div>
-          <div class="plan-name">Premium+</div>
-          <div class="plan-price">$9.99<span>/mo</span></div>
-          <div class="plan-features">10x Points · All 16,400+ Servers</div>
+        <div class="plan-tile featured selected" data-plan="premium_plus_monthly">
+          <div class="plan-badge-top">BEST VALUE</div>
+          <div class="plan-title">Premium+</div>
+          <div class="plan-cost">$9.99<span>/mo</span></div>
+          <div class="plan-perks">10x Points · All 16,400+ Nodes</div>
         </div>
       </div>
-      <div class="payment-methods">
-        <button class="pay-btn" data-gw="stripe">💳 Card (Stripe)</button>
-        <button class="pay-btn" data-gw="paypal">🅿 PayPal</button>
-        <button class="pay-btn" data-gw="nowpayments">₿ Crypto</button>
+      <div class="payment-buttons-row">
+        <button class="pay-gateway-btn" data-gw="stripe">💳 Card (Stripe)</button>
+        <button class="pay-gateway-btn" data-gw="paypal">🅿 PayPal</button>
+        <button class="pay-gateway-btn" data-gw="nowpayments">₿ Crypto</button>
       </div>
     </div>
 
-    <!-- App Links for Other Platforms -->
-    <div class="app-links card">
-      <div class="section-title" data-i18n="getApps">📱 Get ZVPN on Other Devices</div>
-      <div class="app-links-grid">
-        <button class="app-link-btn" data-url="https://play.google.com/store/apps/details?id=com.zvpn.vpn">🤖 Android APK</button>
-        <button class="app-link-btn" data-url="https://zvpn-backend.xocqoc.workers.dev/#downloads">🪟 Windows MSI</button>
-        <button class="app-link-btn" data-url="https://zvpn-backend.xocqoc.workers.dev/#downloads">🐧 Linux (.deb)</button>
-        <button class="app-link-btn" data-url="https://zvpn-backend.xocqoc.workers.dev">🌐 Official Web</button>
+    <!-- Multi-Platform Ecosystem -->
+    <div class="card-section">
+      <div class="section-heading" data-i18n="getApps">📱 Get ZVPN on Other Devices</div>
+      <div class="apps-download-grid">
+        <button class="app-download-card" data-url="https://play.google.com/store/apps/details?id=com.zvpn.vpn">
+          <span class="app-icon">🤖</span>
+          <span class="app-name">Android APK</span>
+        </button>
+        <button class="app-download-card" data-url="https://zvpn-backend.xocqoc.workers.dev/#downloads">
+          <span class="app-icon">🪟</span>
+          <span class="app-name">Windows MSI</span>
+        </button>
+        <button class="app-download-card" data-url="https://zvpn-backend.xocqoc.workers.dev/#downloads">
+          <span class="app-icon">🐧</span>
+          <span class="app-name">Linux DEB</span>
+        </button>
+        <button class="app-download-card" data-url="https://zvpn-backend.xocqoc.workers.dev">
+          <span class="app-icon">🌐</span>
+          <span class="app-name">Web Portal</span>
+        </button>
       </div>
     </div>
-  </section>
+  </main>
 
   <!-- Payment Modal -->
-  <div class="modal-overlay" id="paymentModal" style="display:none">
-    <div class="modal">
-      <div class="modal-header">
-        <span class="modal-title" data-i18n="upgradePlan">Choose Payment</span>
-        <button class="modal-close" id="modalClose">✕</button>
+  <div class="modal-backdrop" id="paymentModal" style="display:none">
+    <div class="modal-sheet">
+      <div class="sheet-header">
+        <span class="sheet-title" data-i18n="upgradePlan">Choose Payment</span>
+        <button class="sheet-close" id="modalClose">✕</button>
       </div>
-      <div class="modal-body">
-        <div class="modal-plan" id="modalPlanName">Premium+ Monthly — $9.99</div>
-        <div class="modal-methods">
-          <button class="modal-pay-btn" id="modalStripe">💳 Pay with Card (Stripe Checkout)</button>
-          <button class="modal-pay-btn" id="modalPaypal">🅿 Pay with PayPal</button>
-          <button class="modal-pay-btn" id="modalCrypto">₿ Pay with Crypto (USDT / BTC)</button>
+      <div class="sheet-body">
+        <div class="sheet-plan-name" id="modalPlanName">Premium+ Monthly — $9.99</div>
+        <div class="sheet-gateways">
+          <button class="gateway-btn-lg" id="modalStripe">💳 Pay with Card (Stripe Checkout)</button>
+          <button class="gateway-btn-lg" id="modalPaypal">🅿 Pay with PayPal</button>
+          <button class="gateway-btn-lg" id="modalCrypto">₿ Pay with Crypto (USDT / BTC / TON)</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
+  <!-- Notification Toast -->
+  <div class="app-toast" id="toast"></div>
 
   <script src="popup.js"></script>
 </body>

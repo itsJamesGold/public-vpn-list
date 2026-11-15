@@ -1,19 +1,194 @@
 {
-  "appName":      { "message": "ZVPN — 免费安全的VPN" },
-  "appDesc":      { "message": "专业VPN，拥有积分系统、推荐计划和高级服务器。永久免费。" },
-  "connect":      { "message": "连接" },
-  "disconnect":   { "message": "断开" },
-  "connecting":   { "message": "连接中…" },
-  "connected":    { "message": "已连接" },
-  "notConnected": { "message": "未连接" },
-  "servers":      { "message": "服务器" },
-  "earn":         { "message": "赚积分" },
-  "account":      { "message": "账户" },
-  "settings":     { "message": "设置" },
-  "points":       { "message": "积分" },
-  "streak":       { "message": "连续天数" },
-  "watchAd":      { "message": "看广告" },
-  "upgrade":      { "message": "升级" },
-  "activate":     { "message": "激活" },
-  "copy":         { "message": "复制链接" }
+  "appName": {
+    "message": "ZVPN — 免费、高速且安全的 VPN"
+  },
+  "appDesc": {
+    "message": "专业级高速 VPN，具有积分奖励、推荐邀请和全球高速加密节点。"
+  },
+  "home": {
+    "message": "首页"
+  },
+  "servers": {
+    "message": "服务器"
+  },
+  "earn": {
+    "message": "福利积分"
+  },
+  "account": {
+    "message": "账户"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "connect": {
+    "message": "立即连接"
+  },
+  "disconnect": {
+    "message": "断开连接"
+  },
+  "connecting": {
+    "message": "正在连接…"
+  },
+  "disconnecting": {
+    "message": "正在断开…"
+  },
+  "connected": {
+    "message": "已连接并受保护"
+  },
+  "notConnected": {
+    "message": "未连接"
+  },
+  "protected": {
+    "message": "安全受保护"
+  },
+  "unprotected": {
+    "message": "未受保护"
+  },
+  "trafficProtected": {
+    "message": "您的流量已完全高强度加密"
+  },
+  "trafficUnprotected": {
+    "message": "您的网络流量处于未加密状态"
+  },
+  "selectServer": {
+    "message": "选择服务器位置"
+  },
+  "fastestLocation": {
+    "message": "⚡ 最快智能节点"
+  },
+  "fastestLocationSub": {
+    "message": "自动优选最低延迟与最高速度节点"
+  },
+  "allTiers": {
+    "message": "全部等级"
+  },
+  "allLocations": {
+    "message": "所有国家与地区"
+  },
+  "free": {
+    "message": "免费"
+  },
+  "premium": {
+    "message": "高级"
+  },
+  "premiumPlus": {
+    "message": "尊享 Plus"
+  },
+  "searchPlaceholder": {
+    "message": "🔍 搜索国家、城市或代码…"
+  },
+  "noServersFound": {
+    "message": "未找到相关节点"
+  },
+  "dayStreak": {
+    "message": "连续签到"
+  },
+  "points": {
+    "message": "积分"
+  },
+  "totalServers": {
+    "message": "服务器"
+  },
+  "totalCountries": {
+    "message": "国家与地区"
+  },
+  "duration": {
+    "message": "连接时长"
+  },
+  "balance": {
+    "message": "积分总额"
+  },
+  "balanceSub": {
+    "message": "连接网络、每日打卡或观看广告赚取积分"
+  },
+  "watchAd": {
+    "message": "观看广告"
+  },
+  "watchAdSub": {
+    "message": "每条广告可获得 +20 积分"
+  },
+  "watch": {
+    "message": "观看"
+  },
+  "dailyStreak": {
+    "message": "每日打卡"
+  },
+  "dailyStreakSub": {
+    "message": "每日登录奖励 +5–50 积分"
+  },
+  "inviteFriends": {
+    "message": "邀请好友"
+  },
+  "inviteFriendsSub": {
+    "message": "每邀请一位活跃好友立得 +100 积分"
+  },
+  "copyLink": {
+    "message": "复制链接"
+  },
+  "useVpn": {
+    "message": "边连边赚"
+  },
+  "useVpnSub": {
+    "message": "连接期间每分钟奖励 1–10 积分"
+  },
+  "goPremium": {
+    "message": "🚀 升级至高级会员"
+  },
+  "goPremiumSub": {
+    "message": "享有 10 倍积攒速度与 10Gbps 超高速线路"
+  },
+  "upgrade": {
+    "message": "立即升级"
+  },
+  "deviceAccount": {
+    "message": "设备账户标识码"
+  },
+  "copyAccountId": {
+    "message": "复制标识码"
+  },
+  "licenseKey": {
+    "message": "🔑 激活码 / 优惠码"
+  },
+  "licensePlaceholder": {
+    "message": "ZVPN-XXXX-XXXX-XXXX"
+  },
+  "activate": {
+    "message": "激活"
+  },
+  "upgradePlan": {
+    "message": "💳 会员订阅方案"
+  },
+  "getApps": {
+    "message": "📱 在其他设备上安装 ZVPN"
+  },
+  "android": {
+    "message": "安卓 APK"
+  },
+  "windows": {
+    "message": "Windows MSI"
+  },
+  "linux": {
+    "message": "Linux DEB"
+  },
+  "website": {
+    "message": "官方网站"
+  },
+  "copied": {
+    "message": "✓ 已复制到剪贴板！"
+  },
+  "connectedTo": {
+    "message": "✓ 已成功连接至 "
+  },
+  "switchedTo": {
+    "message": "⚡ 已快速切换至 "
+  },
+  "adRewardEarned": {
+    "message": "🎉 已获得 +20 积分奖励！"
+  },
+  "adCooldown": {
+    "message": "⏳ 距离下一次广告还剩 "
+  },
+  "saveSettings": {
+    "message": "保存设置"
+  }
 }
