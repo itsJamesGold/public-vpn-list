@@ -1573,9 +1573,9 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <div class="dl-icon">📱</div>
           <div class="dl-platform">iOS / iPadOS</div>
           <div class="dl-formats">iPhone · iPad · iOS 15+</div>
-          <div class="dl-version">App Store</div>
-          <a href="https://apps.apple.com/app/zvpn/id0000000000" target="_blank" rel="noopener" class="dl-btn">
-            ⬇ App Store
+          <div class="dl-version" style="color:var(--text-muted)">In App Store Review</div>
+          <a id="dl-link-ios" href="javascript:void(0);" onclick="alert('ZVPN iOS is undergoing Apple App Store review and will be released directly on the App Store upon approval.'); return false;" class="dl-btn secondary">
+            ⏳ Coming Soon (App Store)
           </a>
         </div>
 
@@ -1609,20 +1609,33 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
         document.getElementById('dl-version-badge').textContent = 'v' + ver;
 
-        const setLink = (id, url) => {
+        const setLink = (id, url, name) => {
           const el = document.getElementById(id);
-          if (el && url) { el.href = url; }
+          if (!el) return;
+          if (url && url !== '#' && !url.includes('id0000000000')) {
+            el.href = url;
+            el.style.opacity = '1';
+            el.onclick = null;
+          } else {
+            el.href = 'javascript:void(0);';
+            el.style.opacity = '0.85';
+            el.innerHTML = '⏳ Coming Soon (' + (name || 'Finalizing') + ')';
+            el.onclick = (e) => {
+              e.preventDefault();
+              alert('ZVPN for ' + (name || 'this platform') + ' is currently undergoing final store packaging and verification. It will be available for direct download shortly!');
+            };
+          }
         };
         const setVer = (id) => {
           const el = document.getElementById(id);
           if (el) el.textContent = 'v' + ver;
         };
 
-        setLink('dl-link-win',      f.windows);
-        setLink('dl-link-deb',      f.linux_deb);
-        setLink('dl-link-appimage', f.linux_appimage);
-        setLink('dl-link-mac',      f.macos);
-        setLink('dl-link-apk',      f.android);
+        setLink('dl-link-win',      f.windows,        'Windows');
+        setLink('dl-link-deb',      f.linux_deb,      'Linux DEB');
+        setLink('dl-link-appimage', f.linux_appimage, 'Linux AppImage');
+        setLink('dl-link-mac',      f.macos,          'macOS');
+        setLink('dl-link-apk',      f.android,        'Android');
 
         ['dl-ver-win','dl-ver-linux','dl-ver-mac','dl-ver-apk'].forEach(setVer);
       })

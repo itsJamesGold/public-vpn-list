@@ -3,14 +3,15 @@
 
 stages:
   - sync
+  - build_desktop
 
 sync_servers:
   stage: sync
   image: python:3.10
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_PIPELINE_SOURCE == "web"  # Allows manual run from GitLab UI
-    - if: $CI_PIPELINE_SOURCE == "api"  # Allows manual run via GitLab API
+    - if: $CI_PIPELINE_SOURCE == "web" && $BUILD_DESKTOP != "true"
+    - if: $CI_PIPELINE_SOURCE == "api" && $BUILD_DESKTOP != "true"
   before_script:
     - python -m pip install --upgrade pip
     - pip install requests beautifulsoup4 boto3 cloudscraper geoip2
@@ -22,3 +23,27 @@ sync_servers:
       - output/servers.json
       - output/servers_structured.json
     expire_in: 7 days
+
+build_linux:
+  stage: build_desktop
+  image: eclipse-temurin:17-jdk-jammy
+  rules:
+    - if: $BUILD_DESKTOP == "true"
+    - if: $CI_PIPELINE_SOURCE == "web"
+      when: manual
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq fakeroot dpkg-dev rpm curl file desktop-file-utils
+  script:
+    - chmod +x gradlew
+    - ./gradlew --no-daemon :desktop:packageDeb :desktop:createDistributable
+    - ls -lh desktop/build/compose/binaries/main/deb/ || true
+    - |
+      DEB_FILE=$(find desktop/build/compose/binaries/main/deb/ -name "*.deb" | head -1)
+      if [ -n "$DEB_FILE" ] && [ -n "$GITLAB_TOKEN" ]; then
+        curl --header "PRIVATE-TOKEN: $GITLAB_TOKEN" --upload-file "$DEB_FILE" \
+          "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/zvpn/1.0.4/zvpn_amd64.deb"
+      fi
+  artifacts:
+    paths:
+      - desktop/build/compose/binaries/main/deb/*.deb
+    expire_in: 14 days
