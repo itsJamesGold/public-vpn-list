@@ -11,6 +11,19 @@ import { md5, generateLicenseKey, toBase64, hmacSha512, sortObject } from './cry
 import { ZVPN_LOGO_SVG } from './logo.js';
 
 // In-Memory Fast Edge Cache Stores (Layer 1 Cache)
+
+const PLAN_CATALOG = {
+  'premium_monthly':      { amount: 4.99,  title: 'Premium (Monthly)', tier: 'premium', points: 2000 },
+  'premium_plus_monthly': { amount: 9.99,  title: 'Premium+ (Monthly)', tier: 'premium_plus', points: 5000 },
+  'monthly':              { amount: 4.99,  title: 'Standard Monthly', tier: 'premium', points: 2000 },
+  'yearly':               { amount: 39.99, title: 'Annual VIP Pass', tier: 'premium_plus', points: 10000 },
+  'yearly_plus':          { amount: 49.99, title: 'Annual VIP+ Pass', tier: 'premium_plus', points: 25000 },
+  'lifetime':             { amount: 89.99, title: 'Lifetime Unlimited', tier: 'premium_plus', points: 50000 },
+  'pts_500':              { amount: 0.99,  title: '500 Points Pack', tier: 'free', points: 500 },
+  'pts_1200':             { amount: 1.99,  title: '1,200 Points Pack', tier: 'free', points: 1200 },
+  'pts_3000':             { amount: 3.99,  title: '3,000 Points Pack', tier: 'free', points: 3000 }
+};
+
 const USER_POINTS_STORE = new Map();
 const USER_STREAK_STORE = new Map();
 const USER_REFERRALS_STORE = new Map();
@@ -818,29 +831,61 @@ export default {
         }, 200, corsHeaders);
       }
 
-      // 6. Server-to-Server (S2S) Unity Ads / AdMob Rewarded Callback with Replay Protection (/api/v1/ads/s2s-reward)
+      // 6. Server-to-Server (S2S) Unity Ads / AdMob Rewarded Callback with Anti-Cheat & Rate Limiting (/api/v1/ads/s2s-reward)
       if (pathname === '/api/v1/ads/s2s-reward' || pathname === '/api/v1/user/ad-reward') {
-        const rewardPoints = parseInt(url.searchParams.get('reward_points') || '100');
-        const nonce = url.searchParams.get('nonce') || '';
-        const timestamp = parseInt(url.searchParams.get('timestamp') || '0');
+        const body = request.method === 'POST' ? await request.json().catch(() => ({})) : {};
+        const rawPoints = parseInt(url.searchParams.get('reward_points') || body.reward_points || '20');
+        // Security: Strict points ceiling (max 50 pts per ad to prevent points injection)
+        const rewardPoints = Math.min(Math.max(5, isNaN(rawPoints) ? 20 : rawPoints), 50);
 
-        // Anti-Replay: Verify timestamp is within 5 minutes
+        const nonce = (url.searchParams.get('nonce') || body.nonce || '').trim();
+        const timestamp = parseInt(url.searchParams.get('timestamp') || body.timestamp || '0');
         const now = Date.now();
+
+        // Security: Mandatory nonce with minimum entropy
+        if (!nonce || nonce.length < 6) {
+          return jsonResponse({ error: 'Valid nonce parameter is required for ad verification.' }, 400, corsHeaders);
+        }
+
+        // Security: Anti-Replay timestamp window (5 minutes)
         if (timestamp > 0 && Math.abs(now - timestamp) > 300000) {
           return jsonResponse({ error: 'Request timestamp expired (anti-replay check failed).' }, 403, corsHeaders);
         }
 
-        // Anti-Replay: Verify nonce was not previously used
-        if (nonce) {
-          const nonceKey = `nonce_${nonce}`;
-          const used = await getStorage(env, nonceKey, null);
-          if (used) {
-            return jsonResponse({ error: 'Nonce already used (replay attack detected).' }, 409, corsHeaders);
-          }
-          await setStorage(env, nonceKey, '1', 600); // 10 minutes TTL
+        // Security: Anti-Replay nonce registry (24 hours TTL)
+        const nonceKey = `nonce_${nonce}`;
+        const used = await getStorage(env, nonceKey, null);
+        if (used) {
+          return jsonResponse({ error: 'Nonce already used (replay attack detected).' }, 409, corsHeaders);
         }
+        await setStorage(env, nonceKey, '1', 86400);
 
-        const boundAccount = await getEffectiveAccount(request, {}, env, compositeFingerprint, masterDeviceId);
+        const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
+
+        // Security: Rate-limit ad claims (Maximum 1 reward every 90 seconds per account)
+        const lastAdKey = `user_last_ad_${boundAccount}`;
+        const lastAdTime = await getStorage(env, lastAdKey, 0);
+        if (lastAdTime && (now - lastAdTime) < 90000) {
+          const waitSec = Math.ceil((90000 - (now - lastAdTime)) / 1000);
+          return jsonResponse({
+            error: `Ad reward cooldown active. Please wait ${waitSec} seconds.`,
+            cooldown_seconds: waitSec
+          }, 429, corsHeaders);
+        }
+        await setStorage(env, lastAdKey, now, 86400);
+
+        // Security: Daily cap of 30 ads per account per 24 hours
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const dailyAdCountKey = `user_ad_count_${boundAccount}_${todayStr}`;
+        const dailyCount = await getStorage(env, dailyAdCountKey, 0);
+        if (dailyCount >= 30) {
+          return jsonResponse({
+            error: 'Daily ad reward limit reached (30 ads/day). Please return tomorrow!',
+            daily_limit_reached: true
+          }, 429, corsHeaders);
+        }
+        await setStorage(env, dailyAdCountKey, dailyCount + 1, 86400);
+
         let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
         const newTotal = currentPoints + rewardPoints;
         await setStorage(env, `user_pts_${boundAccount}`, newTotal);
@@ -1058,11 +1103,13 @@ export default {
       // 11. Create Stripe Checkout Session (/api/v1/checkout/stripe)
       if (pathname === '/api/v1/checkout/stripe' && request.method === 'POST') {
         const body = await request.json().catch(() => ({}));
-        const { plan_id, plan_title, amount, email, account_id } = body;
-
-        if (!email || !amount) {
-          return jsonResponse({ error: 'Valid email and plan amount are required.' }, 400, corsHeaders);
-        }
+        const rawPlanId = body.plan_id || body.plan || 'premium_plus_monthly';
+        const planMeta = PLAN_CATALOG[rawPlanId] || { amount: 9.99, title: 'Premium+ Monthly', tier: 'premium_plus' };
+        const plan_id = rawPlanId;
+        const plan_title = body.plan_title || planMeta.title;
+        const amount = parseFloat(body.amount) || planMeta.amount;
+        const account_id = body.account_id || masterDeviceId || 'dev_guest';
+        const email = (body.email && body.email.includes('@')) ? body.email : `${account_id}@client.zvpn.net`;
 
         const stripeSecret = env.STRIPE_SECRET_KEY;
         if (!stripeSecret) {
@@ -1110,11 +1157,13 @@ export default {
       // 12. Create NOWPayments Crypto Invoice (/api/v1/checkout/nowpayments or /api/v1/checkout/cryptomus)
       if ((pathname === '/api/v1/checkout/nowpayments' || pathname === '/api/v1/checkout/cryptomus') && request.method === 'POST') {
         const body = await request.json().catch(() => ({}));
-        const { plan_id, plan_title, amount, email, account_id } = body;
-
-        if (!email || !amount) {
-          return jsonResponse({ error: 'Valid email and plan amount are required.' }, 400, corsHeaders);
-        }
+        const rawPlanId = body.plan_id || body.plan || 'premium_plus_monthly';
+        const planMeta = PLAN_CATALOG[rawPlanId] || { amount: 9.99, title: 'Premium+ Monthly', tier: 'premium_plus' };
+        const plan_id = rawPlanId;
+        const plan_title = body.plan_title || planMeta.title;
+        const amount = parseFloat(body.amount) || planMeta.amount;
+        const account_id = body.account_id || masterDeviceId || 'dev_guest';
+        const email = (body.email && body.email.includes('@')) ? body.email : `${account_id}@client.zvpn.net`;
 
         const npApiKey = env.NOWPAYMENTS_API_KEY || '1TS1Y8D-HKVMAS0-PCTA9QF-AJRD4P1';
         const orderId = `zvpn_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
@@ -1157,11 +1206,13 @@ export default {
       // 12.5 Create PayPal Order (/api/v1/checkout/paypal)
       if (pathname === '/api/v1/checkout/paypal' && request.method === 'POST') {
         const body = await request.json().catch(() => ({}));
-        const { plan_id, plan_title, amount, email, account_id } = body;
-
-        if (!email || !amount) {
-          return jsonResponse({ error: 'Valid email and plan amount are required.' }, 400, corsHeaders);
-        }
+        const rawPlanId = body.plan_id || body.plan || 'premium_plus_monthly';
+        const planMeta = PLAN_CATALOG[rawPlanId] || { amount: 9.99, title: 'Premium+ Monthly', tier: 'premium_plus' };
+        const plan_id = rawPlanId;
+        const plan_title = body.plan_title || planMeta.title;
+        const amount = parseFloat(body.amount) || planMeta.amount;
+        const account_id = body.account_id || masterDeviceId || 'dev_guest';
+        const email = (body.email && body.email.includes('@')) ? body.email : `${account_id}@client.zvpn.net`;
 
         try {
           const accessToken = await getPayPalAccessToken(env);
@@ -1474,10 +1525,22 @@ export default {
           return jsonResponse({ success: false, error: 'license_key is required.' }, 400, corsHeaders);
         }
 
+        // Security: Anti-Brute-Force Rate Limiting (Max 5 failed attempts in 15 mins per IP)
+        const rateLimitKey = `lic_fail_${clientIP}`;
+        const failedAttempts = await getStorage(env, rateLimitKey, 0);
+        if (failedAttempts >= 5) {
+          return jsonResponse({
+            success: false,
+            error: 'Too many failed license activation attempts. Please wait 15 minutes.'
+          }, 429, corsHeaders);
+        }
+
         const lic = await getStorage(env, `license_${key}`, null);
         if (!lic) {
+          await setStorage(env, rateLimitKey, failedAttempts + 1, 900);
           return jsonResponse({ success: false, error: 'Invalid license key.' }, 404, corsHeaders);
         }
+        await setStorage(env, rateLimitKey, 0);
 
         if (lic.valid_until && Date.now() > lic.valid_until) {
           return jsonResponse({ success: false, error: 'License key has expired.' }, 400, corsHeaders);
@@ -1528,6 +1591,16 @@ function provisionLicenseData(planId, email, key) {
   let points = 0;
 
   switch (planId) {
+    case 'premium_monthly':
+      validUntil = now + (30 * 24 * 60 * 60 * 1000);
+      points = 2000;
+      tier = 'premium';
+      break;
+    case 'premium_plus_monthly':
+      validUntil = now + (30 * 24 * 60 * 60 * 1000);
+      points = 5000;
+      tier = 'premium_plus';
+      break;
     case 'weekly':
       validUntil = now + (7 * 24 * 60 * 60 * 1000);
       points = 500;

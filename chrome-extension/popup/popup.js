@@ -654,8 +654,8 @@ function setupPaymentModal() {
     $('paymentModal').style.display = 'none';
     showToast('⏳ Connecting to secure checkout…');
     const r = await send({ type: 'CHECKOUT', gateway: gw, plan: selectedPlan });
-    if (r?.checkout_url || r?.url || r?.redirect_url) {
-      const url = r.checkout_url || r.url || r.redirect_url;
+    if (r?.checkout_url || r?.url || r?.redirect_url || r?.invoice_url) {
+      const url = r.checkout_url || r.url || r.redirect_url || r.invoice_url;
       await send({ type: 'OPEN_TAB', url });
     } else if (r?.error) {
       showToast('✕ ' + r.error);
