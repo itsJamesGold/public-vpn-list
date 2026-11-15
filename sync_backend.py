@@ -906,14 +906,14 @@ class EnterpriseMultiSourceSyncEngine:
                 except Exception:
                     return False, None
 
-            # Stage 1: Primary attempt with adaptive 3.5s timeout
-            res_single = try_single_attempt(3.5)
+            # Stage 1: Primary attempt with adaptive 2.5s timeout
+            res_single = try_single_attempt(2.5)
             if res_single and res_single[0]:
                 return cand, True, res_single[1]
 
-            # Stage 2: Retry once to protect against temporary network jitter / packet loss
-            time.sleep(0.15)
-            res_retry = try_single_attempt(2.5)
+            # Stage 2: Fast retry once to protect against temporary network jitter / packet loss
+            time.sleep(0.05)
+            res_retry = try_single_attempt(2.0)
             if res_retry and res_retry[0]:
                 return cand, True, res_retry[1]
 
@@ -924,7 +924,7 @@ class EnterpriseMultiSourceSyncEngine:
         completed = 0
         t0 = time.time()
 
-        with ThreadPoolExecutor(max_workers=200) as executor:
+        with ThreadPoolExecutor(max_workers=350) as executor:
             futures = [executor.submit(deep_probe_endpoint, c) for c in self.raw_candidates]
             for fut in as_completed(futures):
                 cand, is_online, lat = fut.result()
@@ -970,7 +970,7 @@ class EnterpriseMultiSourceSyncEngine:
         pvl_to_fetch = [s for s in self.verified_servers if s.get("source_name") == "publicvpnlist" and not s.get("raw_uri") and not s.get("config_data")]
         if pvl_to_fetch:
             logger.info(f"Downloading configurations for {len(pvl_to_fetch)} verified PublicVPNList online servers...")
-            with ThreadPoolExecutor(max_workers=20) as executor:
+            with ThreadPoolExecutor(max_workers=50) as executor:
                 list(executor.map(fetch_pvl_config, pvl_to_fetch))
 
     def _build_catalogs_and_save(self):
@@ -1235,7 +1235,7 @@ class EnterpriseMultiSourceSyncEngine:
                             "Authorization": f"Bearer {secret}",
                             "X-File-Name": fn
                         }
-                        res = self.session.post(upload_url, json=payload, headers=headers, timeout=30)
+                        res = self.session.post(upload_url, json=payload, headers=headers, timeout=60)
                         if res.status_code == 200:
                             logger.info(f"Worker HTTP Sync successful for {fn}")
                         else:
