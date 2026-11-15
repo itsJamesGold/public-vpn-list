@@ -1,5 +1,5 @@
 // ZVPN Chrome Extension — Service Worker (MV3)
-// Handles: Proxy management, Points engine, Alarms, Notifications, Backend sync
+// Handles: Proxy management, WebRTC leak shield, Points engine, Alarms, Notifications, Backend sync
 
 const BACKEND = 'https://zvpn-backend.xocqoc.workers.dev';
 const CONNECT_ALARM = 'zvpn_session_tick';
@@ -8,27 +8,80 @@ const POINTS_SYNC_ALARM = 'zvpn_points_sync';
 
 // ─── State helpers ──────────────────────────────────────────────────────────
 async function getState(key, def = null) {
-  const r = await chrome.storage.local.get(key);
-  return r[key] !== undefined ? r[key] : def;
+  try {
+    const r = await chrome.storage.local.get(key);
+    return r[key] !== undefined ? r[key] : def;
+  } catch {
+    return def;
+  }
 }
+
 async function setState(key, val) {
-  await chrome.storage.local.set({ [key]: val });
+  try {
+    await chrome.storage.local.set({ [key]: val });
+  } catch (e) {
+    console.warn('[ZVPN SW] setState error:', e);
+  }
 }
+
 async function getSession(key, def = null) {
   try {
     const r = await chrome.storage.session.get(key);
     return r[key] !== undefined ? r[key] : def;
-  } catch { return def; }
+  } catch {
+    return def;
+  }
 }
+
 async function setSession(key, val) {
-  try { await chrome.storage.session.set({ [key]: val }); } catch {}
+  try {
+    await chrome.storage.session.set({ [key]: val });
+  } catch {}
+}
+
+// ─── Toolbar Action Badge ───────────────────────────────────────────────────
+async function updateBadge(status) {
+  try {
+    if (status === 'connected') {
+      await chrome.action.setBadgeText({ text: 'ON' });
+      await chrome.action.setBadgeBackgroundColor({ color: '#2ed573' });
+      await chrome.action.setTitle({ title: 'ZVPN: Protected ✓' });
+    } else if (status === 'connecting') {
+      await chrome.action.setBadgeText({ text: '…' });
+      await chrome.action.setBadgeBackgroundColor({ color: '#ffa502' });
+      await chrome.action.setTitle({ title: 'ZVPN: Connecting…' });
+    } else {
+      await chrome.action.setBadgeText({ text: '' });
+      await chrome.action.setTitle({ title: 'ZVPN: Disconnected' });
+    }
+  } catch (e) {
+    console.warn('[ZVPN SW] updateBadge error:', e);
+  }
+}
+
+// ─── WebRTC Leak Shield ─────────────────────────────────────────────────────
+async function setWebRTCShield(enable) {
+  try {
+    if (chrome.privacy && chrome.privacy.network && chrome.privacy.network.webRTCIPHandlingPolicy) {
+      if (enable) {
+        chrome.privacy.network.webRTCIPHandlingPolicy.set({
+          value: 'disable_non_proxied_udp',
+          scope: 'regular'
+        });
+      } else {
+        chrome.privacy.network.webRTCIPHandlingPolicy.clear({ scope: 'regular' });
+      }
+    }
+  } catch (e) {
+    console.warn('[ZVPN SW] WebRTC Shield warning:', e);
+  }
 }
 
 // ─── Account ID ─────────────────────────────────────────────────────────────
 async function getAccountId() {
   let id = await getState('account_id');
   if (!id) {
-    id = 'ext_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    id = 'ext_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
     await setState('account_id', id);
   }
   return id;
@@ -39,7 +92,11 @@ async function apiGet(path) {
   try {
     const accountId = await getAccountId();
     const r = await fetch(`${BACKEND}${path}`, {
-      headers: { 'X-Device-ID': accountId, 'X-Platform': 'chrome-extension' }
+      headers: {
+        'X-Device-ID': accountId,
+        'X-Platform': 'chrome-extension',
+        'Accept': 'application/json'
+      }
     });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return await r.json();
@@ -49,7 +106,7 @@ async function apiGet(path) {
   }
 }
 
-async function apiPost(path, body) {
+async function apiPost(path, body = {}) {
   try {
     const accountId = await getAccountId();
     const r = await fetch(`${BACKEND}${path}`, {
@@ -57,9 +114,10 @@ async function apiPost(path, body) {
       headers: {
         'Content-Type': 'application/json',
         'X-Device-ID': accountId,
-        'X-Platform': 'chrome-extension'
+        'X-Platform': 'chrome-extension',
+        'Accept': 'application/json'
       },
-      body: JSON.stringify({ ...body, account_id: accountId })
+      body: JSON.stringify({ ...body, account_id: accountId, device_id: accountId })
     });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return await r.json();
@@ -73,19 +131,26 @@ async function apiPost(path, body) {
 async function getLocalPoints() {
   return await getState('points_balance', 0);
 }
+
 async function addLocalPoints(n) {
   const cur = await getLocalPoints();
   const next = Math.max(0, cur + n);
   await setState('points_balance', next);
   return next;
 }
+
 async function syncPointsFromBackend() {
   const accountId = await getAccountId();
   const data = await apiGet(`/api/v1/user/points?account_id=${accountId}`);
-  if (data && typeof data.points === 'number') {
-    await setState('points_balance', data.points);
-    await setState('points_synced_at', Date.now());
-    return data.points;
+  if (data) {
+    const pts = data.total_points !== undefined ? data.total_points : data.points;
+    if (typeof pts === 'number') {
+      await setState('points_balance', pts);
+      await setState('points_synced_at', Date.now());
+      if (data.streak_days) await setState('streak_count', data.streak_days);
+      if (data.referral_code) await setState('referral_code', data.referral_code);
+      return pts;
+    }
   }
   return await getLocalPoints();
 }
@@ -93,72 +158,105 @@ async function syncPointsFromBackend() {
 // ─── Proxy Management ────────────────────────────────────────────────────────
 async function applyProxy(server) {
   return new Promise((resolve) => {
-    if (!server || !server.ip || !server.port) {
-      chrome.proxy.settings.clear({ scope: 'regular' }, resolve);
+    const host = server?.host || server?.ip;
+    const port = parseInt(server?.port) || 1080;
+
+    if (!server || !host) {
+      chrome.proxy.settings.clear({ scope: 'regular' }, () => {
+        resolve(false);
+      });
       return;
     }
 
     const protocol = (server.protocol || 'socks5').toLowerCase();
     let scheme = 'socks5';
-    if (protocol.includes('http')) scheme = 'http';
+    if (protocol.includes('https')) scheme = 'https';
+    else if (protocol.includes('http')) scheme = 'http';
     else if (protocol.includes('socks4')) scheme = 'socks4';
+    else scheme = 'socks5'; // Default fallback for SOCKS/V2Ray/Shadowsocks
 
     const config = {
       mode: 'fixed_servers',
       rules: {
         singleProxy: {
           scheme: scheme,
-          host: server.ip,
-          port: parseInt(server.port) || 1080
+          host: host,
+          port: port
         },
-        bypassList: ['localhost', '127.0.0.1', '::1']
+        bypassList: ['localhost', '127.0.0.1', '::1', '<local>']
       }
     };
 
-    chrome.proxy.settings.set({ value: config, scope: 'regular' }, resolve);
+    chrome.proxy.settings.set({ value: config, scope: 'regular' }, () => {
+      if (chrome.runtime.lastError) {
+        console.warn('[ZVPN SW] Proxy set warning:', chrome.runtime.lastError.message);
+      }
+      resolve(true);
+    });
   });
 }
 
 async function clearProxy() {
   return new Promise((resolve) => {
-    chrome.proxy.settings.clear({ scope: 'regular' }, resolve);
+    chrome.proxy.settings.clear({ scope: 'regular' }, () => {
+      resolve(true);
+    });
   });
 }
 
 // ─── Connection Logic ────────────────────────────────────────────────────────
 async function connect(server) {
-  await applyProxy(server);
+  await updateBadge('connecting');
+  const success = await applyProxy(server);
+  await setWebRTCShield(true);
+
+  const now = Date.now();
   await setState('connected', true);
   await setState('connected_server', server);
-  await setState('connected_at', Date.now());
+  await setState('connected_at', now);
   await setSession('vpn_active', true);
 
   // Start session tick (every 1 min = points earned)
   await chrome.alarms.clear(CONNECT_ALARM);
   await chrome.alarms.create(CONNECT_ALARM, { periodInMinutes: 1 });
 
-  // Notify
-  chrome.notifications.create('zvpn_connected', {
-    type: 'basic',
-    iconUrl: '../icons/icon48.png',
-    title: 'ZVPN Connected ✓',
-    message: `Connected to ${server.country || 'VPN'} — ${server.protocol || 'Proxy'}`
-  });
+  await updateBadge('connected');
+
+  // Desktop notification
+  try {
+    chrome.notifications.create('zvpn_connected', {
+      type: 'basic',
+      iconUrl: 'icons/icon48.png',
+      title: 'ZVPN Connected ✓',
+      message: `Protected via ${server.country || 'Global Server'} (${server.protocol || 'SOCKS5'})`
+    });
+  } catch {}
+
+  return success;
 }
 
 async function disconnect() {
   await clearProxy();
+  await setWebRTCShield(false);
+
   await setState('connected', false);
   await setState('connected_server', null);
+  await setState('connected_at', null);
   await setSession('vpn_active', false);
   await chrome.alarms.clear(CONNECT_ALARM);
 
-  chrome.notifications.create('zvpn_disconnected', {
-    type: 'basic',
-    iconUrl: '../icons/icon48.png',
-    title: 'ZVPN Disconnected',
-    message: 'Your connection has been closed.'
-  });
+  await updateBadge('disconnected');
+
+  try {
+    chrome.notifications.create('zvpn_disconnected', {
+      type: 'basic',
+      iconUrl: 'icons/icon48.png',
+      title: 'ZVPN Disconnected',
+      message: 'Your connection has been disconnected.'
+    });
+  } catch {}
+
+  return true;
 }
 
 // ─── Daily Streak ────────────────────────────────────────────────────────────
@@ -167,7 +265,7 @@ async function checkDailyStreak() {
   const today = new Date().toDateString();
   if (lastStreak === today) return;
 
-  const streak = await getState('streak_count', 0) + 1;
+  const streak = (await getState('streak_count', 0)) + 1;
   await setState('streak_count', streak);
   await setState('last_streak_date', today);
 
@@ -175,28 +273,31 @@ async function checkDailyStreak() {
   const bonus = Math.min(streak * 5, 50); // max 50 pts/day
   await addLocalPoints(bonus);
 
-  // Try to sync streak with backend
-  await apiPost('/api/v1/user/streak', { streak_day: streak, bonus_points: bonus });
+  // Sync claim with backend
+  await apiPost('/api/v1/user/claim-streak', { streak_day: streak, bonus_points: bonus });
 
-  chrome.notifications.create('zvpn_streak', {
-    type: 'basic',
-    iconUrl: '../icons/icon48.png',
-    title: `🔥 Day ${streak} Streak!`,
-    message: `+${bonus} bonus points for staying active!`
-  });
+  try {
+    chrome.notifications.create('zvpn_streak', {
+      type: 'basic',
+      iconUrl: 'icons/icon48.png',
+      title: `🔥 Day ${streak} Streak!`,
+      message: `+${bonus} bonus points for staying active today!`
+    });
+  } catch {}
 }
 
 // ─── Alarm Handler ───────────────────────────────────────────────────────────
 chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name === CONNECT_ALARM) {
-    // Award points per minute of connection
+    const isConn = await getState('connected', false);
+    if (!isConn) return;
+
     const server = await getState('connected_server', null);
-    if (!server) return;
-    const tier = server.tier || 'free';
+    const tier = server?.tier || 'free';
     const pts = tier === 'premium_plus' ? 10 : tier === 'premium' ? 4 : 1;
     await addLocalPoints(pts);
 
-    // Sync to backend every 5 mins
+    // Sync to backend periodically
     const lastSync = await getState('points_synced_at', 0);
     if (Date.now() - lastSync > 5 * 60 * 1000) {
       await syncPointsFromBackend();
@@ -221,28 +322,29 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 async function handleMessage(msg) {
   switch (msg.type) {
     case 'GET_STATE': {
-      const [connected, server, points, streak, accountId] = await Promise.all([
+      const [connected, server, points, streak, accountId, connectedAt] = await Promise.all([
         getState('connected', false),
         getState('connected_server', null),
         getLocalPoints(),
         getState('streak_count', 0),
-        getAccountId()
+        getAccountId(),
+        getState('connected_at', null)
       ]);
-      return { connected, server, points, streak, accountId };
+      return { connected, server, points, streak, accountId, connectedAt };
     }
 
     case 'CONNECT': {
-      await connect(msg.server);
-      return { ok: true };
+      const ok = await connect(msg.server);
+      return { ok };
     }
 
     case 'DISCONNECT': {
-      await disconnect();
-      return { ok: true };
+      const ok = await disconnect();
+      return { ok };
     }
 
     case 'GET_SERVERS': {
-      const data = await apiGet('/api/v1/servers?limit=200');
+      const data = await apiGet('/api/v1/servers?limit=250');
       return data || { servers: [] };
     }
 
@@ -252,10 +354,12 @@ async function handleMessage(msg) {
     }
 
     case 'AD_REWARD': {
-      // Award ad points locally
       const pts = await addLocalPoints(20);
-      // Sync to backend
-      await apiPost('/api/v1/user/ad-reward', { reward_points: 20, source: 'chrome_ext' });
+      const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      await apiPost(`/api/v1/user/ad-reward?reward_points=20&nonce=${nonce}&timestamp=${Date.now()}`, {
+        reward_points: 20,
+        source: 'chrome_ext'
+      });
       return { points: pts };
     }
 
@@ -266,7 +370,11 @@ async function handleMessage(msg) {
 
     case 'GET_REFERRAL': {
       const accountId = await getAccountId();
-      return { referral_code: accountId.slice(-8).toUpperCase(), account_id: accountId };
+      let ref = await getState('referral_code', null);
+      if (!ref) {
+        ref = 'ZVPN-' + accountId.slice(-6).toUpperCase();
+      }
+      return { referral_code: ref, account_id: accountId };
     }
 
     case 'CHECKOUT': {
@@ -289,29 +397,32 @@ async function handleMessage(msg) {
   }
 }
 
-// ─── Startup ─────────────────────────────────────────────────────────────────
+// ─── Lifecycle / Startup ─────────────────────────────────────────────────────
 chrome.runtime.onInstalled.addListener(async (details) => {
   if (details.reason === 'install') {
     // Award welcome bonus
     await addLocalPoints(100);
-    await setState('streak_count', 0);
+    await setState('streak_count', 1);
     await setState('install_date', Date.now());
   }
 
-  // Setup recurring alarms
-  await chrome.alarms.create(STREAK_ALARM, { periodInMinutes: 60 }); // check hourly
+  // Setup alarms
+  await chrome.alarms.create(STREAK_ALARM, { periodInMinutes: 60 });
   await chrome.alarms.create(POINTS_SYNC_ALARM, { periodInMinutes: 10 });
 
-  // Check streak on install/update
   await checkDailyStreak();
 });
 
 chrome.runtime.onStartup.addListener(async () => {
   await checkDailyStreak();
-  // Restore proxy if was connected
   const wasConnected = await getState('connected', false);
   const server = await getState('connected_server', null);
   if (wasConnected && server) {
     await applyProxy(server);
+    await updateBadge('connected');
+    await setWebRTCShield(true);
+  } else {
+    await updateBadge('disconnected');
+    await setWebRTCShield(false);
   }
 });

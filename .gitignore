@@ -60,3 +60,5 @@ scratch/
 
 .dev.vars
 .dev.vars.*
+
+chrome-extension/*.zip

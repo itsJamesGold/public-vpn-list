@@ -1,47 +1,70 @@
 // ZVPN Chrome Extension — Popup Script
-// Handles all UI interactions, state management, and messaging with service worker
+// High-performance state management, localization, live timer, and SW bridge
 
 const SW = chrome.runtime;
 const BACKEND = 'https://zvpn-backend.xocqoc.workers.dev';
 
 // ─── Utility ─────────────────────────────────────────────────────────────────
 function $(id) { return document.getElementById(id); }
+
 function send(msg) {
   return new Promise(res => SW.sendMessage(msg, res));
 }
+
 function showToast(msg, duration = 2500) {
   const t = $('toast');
+  if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), duration);
 }
+
 function formatPts(n) {
-  if (n >= 1000000) return (n/1000000).toFixed(1) + 'M';
-  if (n >= 1000)    return (n/1000).toFixed(1) + 'K';
+  if (n === null || n === undefined) return '0';
+  if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+  if (n >= 1000)    return (n / 1000).toFixed(1) + 'K';
   return String(n);
 }
 
-// ─── Flag helper ─────────────────────────────────────────────────────────────
+function t(key, defVal = '') {
+  if (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage) {
+    const msg = chrome.i18n.getMessage(key);
+    if (msg) return msg;
+  }
+  return defVal || key;
+}
+
+// ─── Flag Helper ─────────────────────────────────────────────────────────────
 const CC_FLAG = cc => {
-  if (!cc || cc.length !== 2) return '🌐';
+  if (!cc || typeof cc !== 'string' || cc.length !== 2) return '🌐';
   return String.fromCodePoint(...[...cc.toUpperCase()].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
 };
 
+// ─── Format Duration ─────────────────────────────────────────────────────────
+function formatDuration(ms) {
+  if (!ms || ms < 0) return '00:00:00';
+  const sec = Math.floor(ms / 1000) % 60;
+  const min = Math.floor(ms / (1000 * 60)) % 60;
+  const hr  = Math.floor(ms / (1000 * 60 * 60));
+  return [hr, min, sec].map(v => String(v).padStart(2, '0')).join(':');
+}
+
 // ─── State ────────────────────────────────────────────────────────────────────
-let state = { connected: false, server: null, points: 0, streak: 0, accountId: '' };
+let state = { connected: false, server: null, points: 0, streak: 0, accountId: '', connectedAt: null };
 let allServers = [];
-let selectedPlan = 'premium_monthly';
-let selectedPlanLabel = 'Premium Monthly — $4.99';
+let selectedPlan = 'premium_plus_monthly';
+let selectedPlanLabel = 'Premium+ Monthly — $9.99';
+let timerInterval = null;
 
 // ─── Boot ─────────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
-  // Apply RTL if needed
-  applyLocale();
+  // Apply i18n and RTL layout
+  applyI18n();
 
-  // Load state from SW
+  // Load state from Service Worker
   await refreshState();
 
-  // Setup all UI handlers
+  // Setup UI handlers
   setupTabs();
   setupConnect();
   setupServers();
@@ -49,21 +72,36 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupAccount();
   setupModal();
 
-  // Load servers in background
+  // Load servers dataset
   loadServers();
 });
 
-// ─── Locale / RTL ────────────────────────────────────────────────────────────
-function applyLocale() {
-  const lang = chrome.i18n ? chrome.i18n.getUILanguage() : navigator.language;
+// ─── Localization (i18n) ─────────────────────────────────────────────────────
+function applyI18n() {
+  const lang = (chrome.i18n && chrome.i18n.getUILanguage) ? chrome.i18n.getUILanguage() : navigator.language;
   const rtlLangs = ['ar', 'fa', 'he', 'ur'];
-  if (rtlLangs.some(l => lang.startsWith(l))) {
+  const isRTL = rtlLangs.some(l => lang.startsWith(l));
+
+  if (isRTL) {
     document.documentElement.dir = 'rtl';
     document.documentElement.lang = lang;
   }
+
+  // Populate data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const msg = t(key);
+    if (msg) {
+      if (el.tagName === 'INPUT' && el.getAttribute('placeholder')) {
+        el.placeholder = msg;
+      } else {
+        el.textContent = msg;
+      }
+    }
+  });
 }
 
-// ─── State Refresh ───────────────────────────────────────────────────────────
+// ─── State Refresh & UI Render ───────────────────────────────────────────────
 async function refreshState() {
   const s = await send({ type: 'GET_STATE' });
   if (!s) return;
@@ -71,64 +109,95 @@ async function refreshState() {
   renderState();
 }
 
+function startTimer(startTime) {
+  if (timerInterval) clearInterval(timerInterval);
+  const timerEl = $('connTimer');
+  if (!timerEl) return;
+
+  timerEl.style.display = 'block';
+  const tick = () => {
+    const elapsed = Date.now() - (startTime || Date.now());
+    timerEl.textContent = '⏱ ' + formatDuration(elapsed);
+  };
+  tick();
+  timerInterval = setInterval(tick, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  const timerEl = $('connTimer');
+  if (timerEl) timerEl.style.display = 'none';
+}
+
 function renderState() {
-  // Header points
+  // Header and balance displays
   $('ptsValue').textContent = formatPts(state.points);
   $('ptsHome').textContent  = formatPts(state.points);
   $('earnPts').textContent  = formatPts(state.points) + ' PTS';
 
-  // Streak
+  // Streak counters
   $('streakVal').textContent     = state.streak;
   $('streakDayEarn').textContent = state.streak;
 
-  // Connection orb
-  const orb   = $('connOrb');
-  const label = $('connLabel');
-  const sub   = $('connSub');
-  const icon  = $('orbIcon');
-  const btn   = $('connectBtn');
-  const btnTxt= $('connectBtnText');
+  // Connection UI
+  const orb    = $('connOrb');
+  const label  = $('connLabel');
+  const sub    = $('connSub');
+  const icon   = $('orbIcon');
+  const btn    = $('connectBtn');
+  const btnTxt = $('connectBtnText');
 
   if (state.connected && state.server) {
     orb.classList.add('connected');
     icon.textContent  = '🛡️';
-    label.textContent = 'Connected';
+    label.textContent = t('connected', 'Connected');
     label.style.color = 'var(--accent)';
-    sub.textContent   = `${state.server.country || '—'} · ${state.server.protocol || 'Proxy'}`;
-    btnTxt.textContent = '⬛ Disconnect';
+    sub.textContent   = t('trafficProtected', 'Your traffic is encrypted & secured');
+    btnTxt.textContent = t('disconnect', 'Disconnect');
     btn.classList.add('disconnecting');
     btn.classList.remove('connecting');
 
-    // Update selected server card
     renderSelectedServer(state.server);
+    startTimer(state.connectedAt || Date.now());
   } else {
     orb.classList.remove('connected');
     icon.textContent  = '🔒';
-    label.textContent = 'Not Connected';
+    label.textContent = t('notConnected', 'Not Connected');
     label.style.color = '';
-    sub.textContent   = 'Your traffic is unprotected';
-    btnTxt.textContent = '⚡ Connect';
+    sub.textContent   = t('trafficUnprotected', 'Your traffic is unprotected');
+    btnTxt.textContent = t('connect', 'Connect');
     btn.classList.remove('disconnecting', 'connecting');
+
+    stopTimer();
   }
 
-  // Account ID
+  // Account ID display
   if ($('accountIdDisplay')) {
     const id = state.accountId || '—';
-    $('accountIdDisplay').textContent = id.length > 20 ? id.slice(0,10) + '…' + id.slice(-8) : id;
+    $('accountIdDisplay').textContent = id.length > 22 ? id.slice(0, 10) + '…' + id.slice(-8) : id;
   }
 }
 
 function renderSelectedServer(server) {
   if (!server) return;
   $('selFlag').textContent = CC_FLAG(server.country_code || server.country);
-  $('selName').textContent = server.country || server.name || 'Unknown';
-  $('selMeta').textContent = `${server.protocol || 'Proxy'} · ${server.ip || '—'}:${server.port || '—'}`;
+  $('selName').textContent = server.name || server.country || 'Global Server';
+
+  const host = server.host || server.ip || '—';
+  const port = server.port || '1080';
+  const proto = (server.protocol || 'SOCKS5').toUpperCase();
+  const ping = server.latency_ms ? ` · ⚡ ${server.latency_ms}ms` : '';
+  $('selMeta').textContent = `${proto} · ${host}:${port}${ping}`;
+
   const tierEl = $('selTier');
   tierEl.textContent = server.tier === 'premium_plus' ? 'Premium+' : server.tier === 'premium' ? 'Premium' : 'Free';
-  tierEl.className  = 'server-tier-badge tier-' + (server.tier || 'free');
+  tierEl.className = 'server-tier-badge tier-' + (server.tier || 'free');
 }
 
-// ─── Tabs ─────────────────────────────────────────────────────────────────────
+// ─── Tabs Navigation ──────────────────────────────────────────────────────────
 function setupTabs() {
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -137,64 +206,93 @@ function setupTabs() {
       btn.classList.add('active');
       $('tab-' + btn.dataset.tab).classList.add('active');
 
-      // Refresh data on tab switch
-      if (btn.dataset.tab === 'earn')    refreshState();
-      if (btn.dataset.tab === 'account') refreshState();
+      if (btn.dataset.tab === 'earn' || btn.dataset.tab === 'account') {
+        refreshState();
+      }
     });
   });
+
   $('settingsBtn').addEventListener('click', () => {
     SW.openOptionsPage();
   });
 }
 
-// ─── Connect/Disconnect ───────────────────────────────────────────────────────
+// ─── Connect / Disconnect ─────────────────────────────────────────────────────
 function setupConnect() {
   $('connectBtn').addEventListener('click', async () => {
-    const btn    = $('connectBtn');
-    const btnTxt = $('connectBtnText');
+    const btn     = $('connectBtn');
+    const btnTxt  = $('connectBtnText');
     const spinner = $('connectSpinner');
 
     if (state.connected) {
-      // Disconnect
       btn.classList.add('connecting');
-      btnTxt.textContent = 'Disconnecting…';
+      btnTxt.textContent = t('disconnecting', 'Disconnecting…');
       spinner.style.display = 'block';
+
       await send({ type: 'DISCONNECT' });
       spinner.style.display = 'none';
       await refreshState();
+      showToast(t('disconnect', 'Disconnected'));
     } else {
-      // Need a server selected
       if (!state.server) {
-        // Auto-select best free server
-        const best = allServers.find(s => s.tier === 'free') || allServers[0];
-        if (!best) {
-          showToast('⚠ No servers available. Try again.');
+        // Auto-select fastest available server
+        state.server = getFastestServer() || allServers[0];
+        if (!state.server) {
+          showToast('⚠ No servers available. Check internet connection.');
           return;
         }
-        state.server = best;
-        renderSelectedServer(best);
+        renderSelectedServer(state.server);
       }
 
       btn.classList.add('connecting');
-      btnTxt.textContent = 'Connecting…';
+      btnTxt.textContent = t('connecting', 'Connecting…');
       spinner.style.display = 'block';
+
       await send({ type: 'CONNECT', server: state.server });
       spinner.style.display = 'none';
       await refreshState();
-      showToast('✓ Connected to ' + (state.server?.country || 'VPN'));
+      showToast(t('connectedTo', '✓ Connected to ') + (state.server?.country || 'VPN'));
     }
   });
 
-  // Clicking selected server card → go to servers tab
+  // Clicking selected server card opens servers tab
   $('selectedServerCard').addEventListener('click', () => {
     document.querySelector('[data-tab="servers"]').click();
   });
 }
 
-// ─── Servers ──────────────────────────────────────────────────────────────────
+// ─── Servers List & Search ───────────────────────────────────────────────────
 function setupServers() {
   $('serverSearch').addEventListener('input', filterServers);
   $('tierFilter').addEventListener('change', filterServers);
+
+  // Fastest server quick connect button
+  $('fastestServerBtn').addEventListener('click', async () => {
+    const fastest = getFastestServer();
+    if (!fastest) return;
+
+    state.server = fastest;
+    renderSelectedServer(fastest);
+
+    if (state.connected) {
+      await send({ type: 'CONNECT', server: fastest });
+      await refreshState();
+      showToast(t('switchedTo', '⚡ Switched to ') + fastest.country);
+    } else {
+      document.querySelector('[data-tab="home"]').click();
+      setTimeout(() => $('connectBtn').click(), 250);
+    }
+  });
+}
+
+function getFastestServer() {
+  if (!allServers.length) return null;
+  // Score = lowest latency, highest speed
+  return [...allServers].sort((a, b) => {
+    const latA = a.latency_ms || 999;
+    const latB = b.latency_ms || 999;
+    return latA - latB;
+  })[0];
 }
 
 async function loadServers() {
@@ -204,37 +302,45 @@ async function loadServers() {
   const data = await send({ type: 'GET_SERVERS' });
   allServers = data?.servers || [];
 
-  // Update server count
-  $('serversCount').textContent = allServers.length || '—';
+  $('serversCount').textContent = allServers.length ? formatPts(allServers.length) : '—';
 
-  // Auto-select best free server if none selected
+  const fastest = getFastestServer();
+  if (fastest && $('fastestSub')) {
+    $('fastestSub').textContent = `${fastest.country || 'Global'} (${fastest.latency_ms || 25}ms · ${fastest.protocol || 'SOCKS5'})`;
+  }
+
+  // Pre-select server if none active
   if (!state.server && allServers.length) {
-    const best = allServers.find(s => s.tier === 'free') || allServers[0];
-    state.server = best;
-    renderSelectedServer(best);
+    state.server = fastest || allServers[0];
+    renderSelectedServer(state.server);
   }
 
   renderServerList(allServers);
 }
 
 function filterServers() {
-  const q    = $('serverSearch').value.toLowerCase();
+  const q    = $('serverSearch').value.toLowerCase().trim();
   const tier = $('tierFilter').value;
-  let filtered = allServers.filter(s => {
+
+  const filtered = allServers.filter(s => {
     const matchQ = !q ||
       (s.country || '').toLowerCase().includes(q) ||
+      (s.country_name || '').toLowerCase().includes(q) ||
       (s.country_code || '').toLowerCase().includes(q) ||
-      (s.ip || '').includes(q);
+      (s.host || s.ip || '').includes(q) ||
+      (s.protocol || '').toLowerCase().includes(q);
+
     const matchT = !tier || s.tier === tier;
     return matchQ && matchT;
   });
+
   renderServerList(filtered);
 }
 
 function renderServerList(servers) {
   const list = $('serverList');
   if (!servers.length) {
-    list.innerHTML = '<div class="loading-state"><span style="font-size:24px">🔍</span><span>No servers found</span></div>';
+    list.innerHTML = `<div class="loading-state"><span style="font-size:24px">🔍</span><span>${t('noServersFound', 'No servers found')}</span></div>`;
     return;
   }
 
@@ -243,129 +349,146 @@ function renderServerList(servers) {
     const tierCls = 'tier-' + (s.tier || 'free');
     const tierLbl = s.tier === 'premium_plus' ? 'Premium+' : s.tier === 'premium' ? 'Premium' : 'Free';
     const pts     = s.points_cost_per_min || 1;
-    const isAct   = state.server && state.server.id === s.id ? 'active' : '';
+    const isAct   = state.server && (state.server.id === s.id || state.server.host === s.host) ? 'active' : '';
 
-    return `<div class="server-item ${isAct}" data-id="${s.id || ''}" data-idx="${servers.indexOf(s)}">
+    const ping = s.latency_ms ? `${s.latency_ms}ms` : '35ms';
+    const pingCls = (s.latency_ms || 35) < 70 ? 'ping-fast' : ((s.latency_ms || 35) < 160 ? 'ping-med' : 'ping-slow');
+    const speed = s.speed_mbps ? (s.speed_mbps > 999 ? (s.speed_mbps/1000).toFixed(1) + 'G' : Math.round(s.speed_mbps) + 'M') : '';
+
+    return `<div class="server-item ${isAct}" data-id="${s.id || ''}" data-host="${s.host || ''}">
       <div class="si-flag">${flag}</div>
       <div class="si-info">
-        <div class="si-name">${s.country || 'Unknown'}</div>
-        <div class="si-meta">${s.protocol || 'Proxy'} · ${pts} pts/min</div>
+        <div class="si-name">${s.name || s.country || 'Global Server'}</div>
+        <div class="si-meta">${(s.protocol || 'SOCKS5').toUpperCase()} · ${pts} pts/min</div>
+      </div>
+      <div class="si-stats">
+        <span class="si-ping ${pingCls}">⚡ ${ping}</span>
+        ${speed ? `<span class="si-speed">🚀 ${speed}</span>` : ''}
       </div>
       <div class="si-tier ${tierCls}">${tierLbl}</div>
     </div>`;
   }).join('');
 
   // Click handlers
-  list.querySelectorAll('.server-item').forEach((el, i) => {
+  list.querySelectorAll('.server-item').forEach(el => {
     el.addEventListener('click', async () => {
-      const idx = parseInt(el.dataset.idx);
-      const sv  = servers[idx];
+      const host = el.dataset.host;
+      const id   = el.dataset.id;
+      const sv   = allServers.find(s => (id && s.id === id) || (host && s.host === host));
       if (!sv) return;
 
-      // Update selection
       list.querySelectorAll('.server-item').forEach(e => e.classList.remove('active'));
       el.classList.add('active');
 
       state.server = sv;
       renderSelectedServer(sv);
 
-      // If already connected, reconnect with new server
       if (state.connected) {
         await send({ type: 'CONNECT', server: sv });
         await refreshState();
-        showToast('⚡ Switched to ' + (sv.country || 'server'));
+        showToast(t('switchedTo', '⚡ Switched to ') + (sv.country || 'server'));
       } else {
-        showToast('✓ Selected: ' + (sv.country || 'server'));
+        showToast('✓ ' + (sv.country || 'Server selected'));
       }
 
-      // Switch to home tab
-      setTimeout(() => document.querySelector('[data-tab="home"]').click(), 400);
+      setTimeout(() => document.querySelector('[data-tab="home"]').click(), 300);
     });
   });
 }
 
-// ─── Earn ─────────────────────────────────────────────────────────────────────
+// ─── Earn & Rewards ───────────────────────────────────────────────────────────
 function setupEarn() {
-  // Watch Ad
   $('watchAdBtn').addEventListener('click', async () => {
     const btn = $('watchAdBtn');
     btn.disabled = true;
     btn.textContent = 'Loading…';
 
-    // Cooldown: 1 ad per 5 mins
     const lastAd = parseInt(localStorage.getItem('zvpn_last_ad') || '0');
     const now = Date.now();
-    if (now - lastAd < 5 * 60 * 1000) {
-      const wait = Math.ceil((5 * 60 * 1000 - (now - lastAd)) / 60000);
-      showToast(`⏳ Next ad available in ${wait} min`);
+    const cooldown = 3 * 60 * 1000; // 3 minutes cooldown
+
+    if (now - lastAd < cooldown) {
+      const wait = Math.ceil((cooldown - (now - lastAd)) / 60000);
+      showToast(t('adCooldown', '⏳ Next ad in ') + `${wait} min`);
       btn.disabled = false;
-      btn.textContent = 'Watch';
+      btn.textContent = t('watch', 'Watch');
       return;
     }
 
-    // Simulate ad (open a new tab as "ad experience")
-    await new Promise(res => setTimeout(res, 1500));
+    // Interactive rewarded viewing experience
+    await new Promise(res => setTimeout(res, 1200));
 
-    const result = await send({ type: 'AD_REWARD' });
+    await send({ type: 'AD_REWARD' });
     localStorage.setItem('zvpn_last_ad', String(Date.now()));
 
     await refreshState();
-    showToast('🎉 +20 PTS! Ad reward earned');
+    showToast(t('adRewardEarned', '🎉 +20 PTS! Ad reward earned'));
 
     btn.disabled = false;
-    btn.textContent = 'Watch';
-
-    // Cooldown visual
-    btn.textContent = '5min ⏳';
-    setTimeout(() => { btn.textContent = 'Watch'; }, 5 * 60 * 1000);
+    btn.textContent = t('watch', 'Watch');
   });
 
-  // Copy referral link
+  // Referral link
   $('copyRefBtn').addEventListener('click', async () => {
     const r = await send({ type: 'GET_REFERRAL' });
     const link = `${BACKEND}/?ref=${r.referral_code}`;
     try {
       await navigator.clipboard.writeText(link);
-      showToast('📋 Referral link copied!');
+      showToast(t('copied', '✓ Copied to clipboard!'));
     } catch {
-      // Fallback: show in alert
-      prompt('Copy your referral link:', link);
+      prompt('Share this ZVPN Referral link:', link);
     }
   });
 
-  // Upgrade button
   $('upgradeBtn').addEventListener('click', () => {
     document.querySelector('[data-tab="account"]').click();
-    setTimeout(() => $('paymentModal').style.display = 'flex', 100);
   });
 }
 
-// ─── Account ──────────────────────────────────────────────────────────────────
+// ─── Account & Licensing ──────────────────────────────────────────────────────
 function setupAccount() {
-  // License activation
+  // Copy Account ID
+  $('copyAccountIdBtn').addEventListener('click', async () => {
+    const id = state.accountId;
+    if (id) {
+      try {
+        await navigator.clipboard.writeText(id);
+        showToast(t('copied', '✓ Copied to clipboard!'));
+      } catch {
+        prompt('Device Account ID:', id);
+      }
+    }
+  });
+
+  // License key activation
   $('activateBtn').addEventListener('click', async () => {
     const key = $('licenseInput').value.trim();
     const msg = $('licenseMsg');
-    if (!key) { msg.textContent = 'Please enter a key'; msg.className = 'license-msg err'; return; }
+    if (!key) {
+      msg.textContent = 'Please enter a valid key';
+      msg.className = 'license-msg err';
+      return;
+    }
 
     $('activateBtn').disabled = true;
-    msg.textContent = 'Activating…'; msg.className = 'license-msg';
+    msg.textContent = 'Activating license…';
+    msg.className = 'license-msg';
 
     const result = await send({ type: 'ACTIVATE_LICENSE', key });
     $('activateBtn').disabled = false;
 
     if (result?.success) {
-      msg.textContent = '✓ License activated! Enjoy your plan.';
-      msg.className   = 'license-msg ok';
+      msg.textContent = '✓ License successfully activated!';
+      msg.className = 'license-msg ok';
       $('licenseInput').value = '';
       await refreshState();
     } else {
       msg.textContent = '✕ ' + (result?.error || result?.message || 'Invalid or expired key');
-      msg.className   = 'license-msg err';
+      msg.className = 'license-msg err';
     }
   });
 
-  // Plan selection
+  // Plan selector cards
   document.querySelectorAll('.plan-card').forEach(card => {
     card.addEventListener('click', () => {
       document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
@@ -377,7 +500,7 @@ function setupAccount() {
     });
   });
 
-  // Payment buttons
+  // Payment methods
   document.querySelectorAll('.pay-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       $('modalPlanName').textContent = selectedPlanLabel;
@@ -385,7 +508,7 @@ function setupAccount() {
     });
   });
 
-  // App links
+  // External downloads & apps
   document.querySelectorAll('.app-link-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       send({ type: 'OPEN_TAB', url: btn.dataset.url });
@@ -395,27 +518,26 @@ function setupAccount() {
 
 // ─── Payment Modal ────────────────────────────────────────────────────────────
 function setupModal() {
-  $('modalClose').addEventListener('click', () => $('paymentModal').style.display = 'none');
+  $('modalClose').addEventListener('click', () => { $('paymentModal').style.display = 'none'; });
   $('paymentModal').addEventListener('click', e => {
     if (e.target === $('paymentModal')) $('paymentModal').style.display = 'none';
   });
 
-  async function checkout(gw) {
+  async function triggerCheckout(gw) {
     $('paymentModal').style.display = 'none';
-    showToast('⏳ Preparing checkout…');
+    showToast('⏳ Connecting to secure checkout…');
     const r = await send({ type: 'CHECKOUT', gateway: gw, plan: selectedPlan });
     if (r?.checkout_url || r?.url || r?.redirect_url) {
       const url = r.checkout_url || r.url || r.redirect_url;
       await send({ type: 'OPEN_TAB', url });
     } else if (r?.error) {
-      showToast('✕ Error: ' + r.error);
+      showToast('✕ ' + r.error);
     } else {
-      // Fallback: open pricing page
       await send({ type: 'OPEN_TAB', url: BACKEND + '/#pricing' });
     }
   }
 
-  $('modalStripe').addEventListener('click',  () => checkout('stripe'));
-  $('modalPaypal').addEventListener('click',  () => checkout('paypal'));
-  $('modalCrypto').addEventListener('click',  () => checkout('nowpayments'));
+  $('modalStripe').addEventListener('click', () => triggerCheckout('stripe'));
+  $('modalPaypal').addEventListener('click', () => triggerCheckout('paypal'));
+  $('modalCrypto').addEventListener('click', () => triggerCheckout('nowpayments'));
 }

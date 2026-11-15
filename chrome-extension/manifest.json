@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ZVPN — Free & Secure VPN",
+  "name": "__MSG_appName__",
   "short_name": "ZVPN",
-  "description": "Professional VPN with Earn Points, Referrals & Premium Servers. Free forever.",
+  "description": "__MSG_appDesc__",
   "version": "1.0.4",
   "version_name": "1.0.4",
 
@@ -38,7 +38,8 @@
     "activeTab",
     "scripting",
     "webRequest",
-    "identity"
+    "identity",
+    "privacy"
   ],
 
   "host_permissions": [
