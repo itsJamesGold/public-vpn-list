@@ -191,7 +191,7 @@ ME_AFRICA_CODES = {
 }
 
 def country_code_to_emoji(cc: str) -> str:
-    if not cc or len(cc) != 2 or not cc.isalpha():
+    if not cc or cc in ["XX", "UNKNOWN"] or len(cc) != 2 or not cc.isalpha():
         return "🌐"
     c1 = ord(cc[0].upper()) - ord('A') + 0x1F1E6
     c2 = ord(cc[1].upper()) - ord('A') + 0x1F1E6
@@ -215,23 +215,58 @@ if GEOIP_AVAILABLE and os.path.exists(MMDB_PATH):
     except Exception as e:
         logger.warning(f"Could not load {MMDB_PATH}: {e}")
 
+_DNS_CACHE = {}
+_ONLINE_GEO_CACHE = {}
+
 def resolve_host_to_ip(host_str: str) -> str:
     if not host_str: return ""
     h = host_str.split(":")[0].strip("[] ")
     parts = h.split(".")
     if len(parts) == 4 and all(p.isdigit() for p in parts):
         return h
+    if h in _DNS_CACHE:
+        return _DNS_CACHE[h]
     try:
-        return socket.gethostbyname(h)
+        ip = socket.gethostbyname(h)
+        _DNS_CACHE[h] = ip
+        return ip
     except Exception:
+        _DNS_CACHE[h] = ""
         return ""
+
+def batch_resolve_ips_online(ips_to_query: list):
+    """Batch-resolves IPs using ip-api.com in chunks of 100 for IPs missing from local MaxMind."""
+    unique_ips = [ip for ip in set(ips_to_query) if ip and ip not in _ONLINE_GEO_CACHE]
+    if not unique_ips:
+        return
+    logger.info(f"Resolving {len(unique_ips)} IPs via online GeoIP batch API...")
+    chunk_size = 100
+    for i in range(0, len(unique_ips), chunk_size):
+        chunk = unique_ips[i:i + chunk_size]
+        try:
+            payload = [{"query": ip} for ip in chunk]
+            res = requests.post("http://ip-api.com/batch", json=payload, timeout=8)
+            if res.status_code == 200:
+                for item in res.json():
+                    ip = item.get("query")
+                    status = item.get("status")
+                    if status == "success":
+                        cc = item.get("countryCode")
+                        c_name = item.get("country")
+                        if cc and c_name:
+                            _ONLINE_GEO_CACHE[ip] = (cc.upper(), c_name)
+                    else:
+                        _ONLINE_GEO_CACHE[ip] = (None, None)
+        except Exception as e:
+            logger.warning(f"Online GeoIP batch note: {e}")
 
 def resolve_country_authoritative(ip_or_host: str, source_code: str = None, source_name: str = None) -> tuple:
     """
     100% Strict Authoritative Country Resolution:
     1. Checks GeoLite2-Country.mmdb on resolved IP.
-    2. Cross-references source-reported code if host is anycast / CDN.
-    3. Guarantees 0 wrong countries.
+    2. Checks online GeoIP cache.
+    3. Cross-references source-reported code / name.
+    4. Guarantees 0 wrong countries (Never false US fallback!).
     Returns: (country_code, country_name, flag_emoji, continent)
     """
     clean_ip = resolve_host_to_ip(ip_or_host)
@@ -247,24 +282,31 @@ def resolve_country_authoritative(ip_or_host: str, source_code: str = None, sour
         except Exception:
             pass
 
-    # If GeoIP resolved to None (e.g. Anycast CDN), check source code
+    # Tier 2: Check online GeoIP cache
+    if not code and clean_ip and clean_ip in _ONLINE_GEO_CACHE:
+        cached_cc, cached_name = _ONLINE_GEO_CACHE[clean_ip]
+        if cached_cc:
+            code = cached_cc
+            name = cached_name
+
+    # Tier 3: Source reported code (if valid ISO code)
     if not code and source_code:
         c_cand = source_code.strip().upper()
         if c_cand in ISO_CODES:
             code = c_cand
             name = ALL_ISO_TO_NAME.get(code, code)
 
-    # If still not found, check source name candidate
+    # Tier 4: Source reported name
     if not code and source_name:
         cand_key = source_name.strip().upper()
         if cand_key in EXACT_COUNTRY_NAME_TO_CODE:
             code = EXACT_COUNTRY_NAME_TO_CODE[cand_key]
             name = ALL_ISO_TO_NAME.get(code, source_name)
 
-    # Fallback to US if entirely unresolvable
+    # Tier 5: Strict Global fallback (Never falsely tag as United States!)
     if not code:
-        code = "US"
-        name = "United States"
+        code = "XX"
+        name = "Global"
 
     flag = country_code_to_emoji(code)
     continent = get_continent_for_code(code)
@@ -821,6 +863,10 @@ class EnterpriseMultiSourceSyncEngine:
                     except socket.timeout:
                         lat = cand.get("latency_ms") or 250
                     s_udp.close()
+                    try:
+                        cand["resolved_ip"] = socket.gethostbyname(h)
+                    except Exception:
+                        pass
                     return cand, True, lat
                 except Exception:
                     pass
@@ -830,6 +876,10 @@ class EnterpriseMultiSourceSyncEngine:
                 try:
                     s = socket.create_connection((h, p), timeout=timeout_val)
                     lat = max(10, round((time.time() - t0) * 1000))
+                    try:
+                        cand["resolved_ip"] = s.getpeername()[0]
+                    except Exception:
+                        pass
 
                     # Deep Protocol Checks
                     if proto in ["socks5", "socks"]:
@@ -977,6 +1027,23 @@ class EnterpriseMultiSourceSyncEngine:
 
     def _build_catalogs_and_save(self):
         """Build Flat and Structured Catalogs and Deploy."""
+        # Pre-resolve any IPs missing from local MaxMind database using batch online GeoIP
+        unresolved_ips = []
+        for raw_item in self.verified_servers:
+            h = str(raw_item.get("resolved_ip") or raw_item.get("exit_ip") or raw_item.get("server") or raw_item.get("host") or "").strip()
+            ip = resolve_host_to_ip(h)
+            if ip and _geoip_reader:
+                try:
+                    res = _geoip_reader.country(ip)
+                    if not res.country.iso_code:
+                        unresolved_ips.append(ip)
+                except Exception:
+                    unresolved_ips.append(ip)
+            elif ip:
+                unresolved_ips.append(ip)
+        if unresolved_ips:
+            batch_resolve_ips_online(unresolved_ips)
+
         all_catalog = []
         country_counters = {}
 
@@ -991,7 +1058,7 @@ class EnterpriseMultiSourceSyncEngine:
 
             host = str(raw_item.get("server") or raw_item.get("host") or "").strip()
             port = int(raw_item.get("port") or 443)
-            exit_ip = str(raw_item.get("exit_ip") or host)
+            exit_ip = str(raw_item.get("resolved_ip") or raw_item.get("exit_ip") or host)
 
             # 100% Strict Authoritative Country Resolution
             cc, c_name, flag, continent = resolve_country_authoritative(

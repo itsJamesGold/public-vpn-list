@@ -14,6 +14,7 @@ sync_servers:
   before_script:
     - python -m pip install --upgrade pip
     - pip install requests beautifulsoup4 boto3 cloudscraper geoip2
+    - test -f GeoLite2-Country.mmdb || curl -L -o GeoLite2-Country.mmdb https://raw.githubusercontent.com/alireza0/GeoLite2-Country.mmdb/main/GeoLite2-Country.mmdb
   script:
     - python sync_backend.py
   artifacts:
