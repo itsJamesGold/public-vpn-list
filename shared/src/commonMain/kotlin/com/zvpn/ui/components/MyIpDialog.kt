@@ -1,5 +1,8 @@
 package com.zvpn.ui.components
 
+import org.jetbrains.compose.resources.stringResource
+import com.zvpn.shared.resources.*
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -61,7 +64,7 @@ fun MyIpDialog(
                         modifier = Modifier.size(20.dp),
                     )
                 }
-                Text("My IP Information", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.my_ip_info_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
         },
         text = {
@@ -88,11 +91,11 @@ fun MyIpDialog(
                         val country = info.country?.takeIf { it.isNotBlank() } ?: "Unknown"
                         val city = info.city?.takeIf { it.isNotBlank() } ?: "Unknown"
                         val isp = info.isp?.takeIf { it.isNotBlank() } ?: "Unknown"
-                        IpDetailRow("IP Address", ip)
-                        IpDetailRow("Country", "$country (${info.countryCode ?: "??"})")
-                        IpDetailRow("City", city)
-                        IpDetailRow("ISP / Org", isp)
-                        IpDetailRow("Connection Status", if (info.underVpn) "Protected (VPN Active)" else "Direct (Unprotected)")
+                        IpDetailRow(stringResource(Res.string.my_ip_label_ip), ip)
+                        IpDetailRow(stringResource(Res.string.my_ip_label_country), "$country (${info.countryCode ?: "??"})")
+                        IpDetailRow(stringResource(Res.string.my_ip_label_city), city)
+                        IpDetailRow(stringResource(Res.string.my_ip_label_isp), isp)
+                        IpDetailRow(stringResource(Res.string.my_ip_label_status), if (info.underVpn) stringResource(Res.string.my_ip_status_protected) else stringResource(Res.string.my_ip_status_direct))
                     }
                 }
             }
@@ -104,13 +107,13 @@ fun MyIpDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextButton(onClick = { loadIpInfo() }) {
-                    Text("Refresh")
+                    Text(stringResource(Res.string.info_refresh))
                 }
                 Button(
                     onClick = onDismiss,
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Close")
+                    Text(stringResource(Res.string.action_close))
                 }
             }
         }

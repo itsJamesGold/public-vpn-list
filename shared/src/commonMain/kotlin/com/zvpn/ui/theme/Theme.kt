@@ -134,13 +134,23 @@ fun ZVpnTheme(
     val scaled = remember(density, fontScale) {
         if (fontScale == 1f) density else Density(density.density, density.fontScale * fontScale)
     }
+    val layoutDirection = if (languageTag == "ar" || languageTag == "fa") {
+        androidx.compose.ui.unit.LayoutDirection.Rtl
+    } else {
+        androidx.compose.ui.unit.LayoutDirection.Ltr
+    }
+
     MaterialExpressiveTheme(
         colorScheme = colorScheme,
         motionScheme = MotionScheme.expressive(),
         shapes = ZShapes,
         typography = typographyFor(languageTag),
     ) {
-        CompositionLocalProvider(LocalDensity provides scaled, content = content)
+        CompositionLocalProvider(
+            LocalDensity provides scaled,
+            androidx.compose.ui.platform.LocalLayoutDirection provides layoutDirection,
+            content = content
+        )
     }
 }
 

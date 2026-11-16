@@ -23,11 +23,11 @@ object ProfileToServerMapper {
     /** Protocols that are inherently premium_plus */
     private val PREMIUM_PLUS_PROTOS = setOf("hysteria2", "tuic", "juicity")
 
-    fun countryNameFromCode(cc: String): String {
-        if (cc == "XX" || cc.isBlank()) return "United States"
-        val locale = java.util.Locale.Builder().setRegion(cc.uppercase()).build()
-        val name = locale.getDisplayCountry(java.util.Locale.ENGLISH)
-        return if (name.isNotBlank() && name != cc.uppercase()) name else "United States"
+    fun countryNameFromCode(cc: String, targetLocale: java.util.Locale = java.util.Locale.getDefault()): String {
+        val region = if (cc == "XX" || cc.isBlank()) "US" else cc.uppercase()
+        val locale = java.util.Locale.Builder().setRegion(region).build()
+        val name = locale.getDisplayCountry(targetLocale)
+        return if (name.isNotBlank() && name != region) name else if (region == "US") "United States" else region
     }
 
     fun flagFromCode(cc: String): String {

@@ -1,11 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Z VPN</string>
+    <string name="app_name">ZVPN</string>
     <string name="brand_tagline">Private. Fast. Yours.</string>
-
     <string name="nav_home">Home</string>
     <string name="nav_servers">Servers</string>
     <string name="nav_browser">Browser</string>
-
     <string name="servers_count">%1$d servers</string>
     <string name="servers_add">Add server</string>
     <string name="servers_add_clipboard">Import from clipboard</string>
@@ -26,7 +25,6 @@
     <string name="action_save">Save</string>
     <string name="action_add">Add</string>
     <string name="locked_cannot_share">Locked configs can't be re-shared</string>
-
     <string name="manual_protocol">Protocol</string>
     <string name="manual_remark">Name</string>
     <string name="manual_address">Address</string>
@@ -47,7 +45,6 @@
     <string name="manual_cipher_suites">Cipher suites (unsafe fp)</string>
     <string name="manual_public_key">Public key (pbk)</string>
     <string name="manual_short_id">Short ID (sid)</string>
-
     <string name="subs_title">Subscriptions</string>
     <string name="subs_add">Add subscription</string>
     <string name="subs_add_and_fetch">Add and fetch</string>
@@ -73,7 +70,6 @@
     <string name="subs_rename">Rename group</string>
     <string name="subs_delete_confirm_title">Delete subscription?</string>
     <string name="subs_delete_confirm_body">“%1$s” and all its servers will be removed.</string>
-
     <string name="info_details">Connection details</string>
     <string name="info_ipv4">IPv4</string>
     <string name="info_ipv6">IPv6</string>
@@ -83,7 +79,6 @@
     <string name="info_no_ip">Looking up address…</string>
     <string name="info_no_ipv6">Not available</string>
     <string name="info_unknown_location">Unknown location</string>
-
     <string name="vault_pick_servers">Pick servers to lock</string>
     <string name="vault_form_name">Display name</string>
     <string name="vault_name_numbered">Multiple servers are numbered automatically</string>
@@ -91,19 +86,16 @@
     <string name="vault_toggle_password">Show or hide password</string>
     <string name="nav_locked">Vault</string>
     <string name="nav_settings">Settings</string>
-
     <string name="state_idle">Not connected</string>
     <string name="state_connecting">Connecting…</string>
     <string name="state_connected">Connected</string>
     <string name="state_reconnecting">Reconnecting…</string>
     <string name="state_disconnecting">Disconnecting…</string>
     <string name="state_error">Connection failed</string>
-
     <string name="action_connect">Connect</string>
     <string name="action_disconnect">Disconnect</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_retry">Retry</string>
-
     <string name="home_no_config_title">No active server</string>
     <string name="home_no_config_body">Select a server to get started.</string>
     <string name="home_select_config">Select a server</string>
@@ -111,10 +103,8 @@
     <string name="home_download">Download</string>
     <string name="home_duration">Duration</string>
     <string name="home_ping">Ping</string>
-
     <string name="home_tap_to_change_vault">Tap to choose a locked config</string>
     <string name="home_tap_to_change">Tap to change server</string>
-
     <string name="configs_title">Configs</string>
     <string name="configs_empty_title">No configs yet</string>
     <string name="configs_empty_body">Add a server config by pasting a share link, importing JSON, or scanning a QR code.</string>
@@ -125,7 +115,6 @@
     <string name="configs_set_active">Set active</string>
     <string name="config_active">Active</string>
     <string name="config_ping">ping</string>
-
     <string name="vault_title">Vault</string>
     <string name="vault_intro_title">Locked configs</string>
     <string name="vault_intro_body">Share a server as a .zsx file. The app connects without showing the config, but Z VPN is open source, so this keeps it out of sight rather than secret. A password decides who can import it.</string>
@@ -133,7 +122,6 @@
     <string name="vault_import">Import .zsx file</string>
     <string name="vault_empty_title">Your vault is empty</string>
     <string name="vault_empty_body">Create a locked config to share privately, or import a .zsx someone sent you.</string>
-
     <string name="settings_title">Settings</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>
@@ -191,7 +179,6 @@
     <string name="settings_speed_notif_sub">Display live upload and download rates</string>
     <string name="settings_confirm_remove">Confirm before removing</string>
     <string name="settings_confirm_remove_sub">Ask before deleting a server</string>
-
     <string name="action_edit">Edit</string>
     <string name="sort_by_results">Sort by test results</string>
     <string name="del_duplicates">Delete duplicates</string>
@@ -216,7 +203,6 @@
     <string name="singbox_json_invalid">Not valid sing-box JSON</string>
     <string name="servers_usage">↓\u00A0%1$s · ↑\u00A0%2$s</string>
     <string name="saved">Saved</string>
-
     <string name="ping_test">Test latency</string>
     <string name="ping_tcp">TCP ping</string>
     <string name="ping_real">Real delay</string>
@@ -225,16 +211,13 @@
     <string name="ping_stop">Stop testing</string>
     <string name="ping_progress_real">Real delay… %1$d / %2$d</string>
     <string name="ping_progress_tcp">TCP ping… %1$d / %2$d</string>
-
     <string name="manual_username">Username</string>
     <string name="manual_auth">Auth string</string>
     <string name="manual_private_key">Private key</string>
     <string name="manual_peer_public_key">Peer public key</string>
     <string name="manual_local_address">Local address</string>
-
     <string name="settings_about">About</string>
     <string name="settings_version">Version</string>
-
     <string name="hold_to_connect">Hold to connect</string>
     <string name="hold_to_disconnect">Hold to disconnect</string>
     <string name="transport_unsupported">This transport (%1$s) was removed from the Xray core and can't be used</string>
@@ -249,7 +232,6 @@
     <string name="config_added">Config added</string>
     <string name="config_invalid">Couldn't read that config</string>
     <string name="coming_soon">Coming soon</string>
-
     <string name="vault_create_title">Create locked config</string>
     <string name="vault_form_source">Server config</string>
     <string name="vault_form_name_en">Name (English)</string>
@@ -268,11 +250,9 @@
     <string name="zvx_imported">Locked config imported</string>
     <string name="zvx_invalid">Not a valid .zsx file</string>
     <string name="zvx_legacy">This locked config was made by an older version of Z VPN. Ask whoever shared it for a new copy.</string>
-
     <string name="cd_app_logo">Z VPN logo</string>
     <string name="cd_connection_status">Connection status</string>
     <string name="cd_settings">Open settings</string>
-
     <string name="manual_encryption">Encryption</string>
     <string name="manual_header_type">Header type</string>
     <string name="manual_mode">Mode</string>
@@ -297,7 +277,6 @@
     <string name="mode_vpn_explained_body">Creates a system tunnel so every app is routed. This is the normal choice.</string>
     <string name="mode_proxy_explained">Proxy only</string>
     <string name="mode_proxy_explained_body">Runs the local SOCKS proxy (and HTTP, if enabled) without a tunnel. Only apps you point at the port are routed. Works with Xray configs; other engines always run as a VPN.</string>
-
     <string name="mode_system_proxy">System proxy</string>
     <string name="mode_system_proxy_body">Sets the system proxy on GNOME, KDE, Windows or macOS. Browsers and most apps follow it, and no administrator rights are needed. This is the default.</string>
     <string name="mode_socks">SOCKS only</string>
@@ -306,7 +285,6 @@
     <string name="mode_tun_body">Sends every app through a virtual network adapter, including apps that ignore the system proxy. Asks for administrator rights each time you connect. Tor and Psiphon keep using the system proxy.</string>
     <string name="group_all">All</string>
     <string name="group_manual">Manual</string>
-
     <string name="about_version">Version %1$s</string>
     <string name="about_built_on">Fast, secure, and private VPN &amp; VPN Client application.</string>
     <string name="about_telegram">Telegram channel</string>
@@ -315,7 +293,6 @@
     <string name="about_source_body">The core that carries your traffic is built on open-source projects licensed under GPL-3.0, LGPL-3.0 and MPL-2.0. Our patched sources are published, as those licences require.</string>
     <string name="about_source_xray">Xray core — our patches</string>
     <string name="about_source_lib">Android core library — our patches</string>
-
     <string name="routing_title">Routing</string>
     <string name="routing_subtitle">Choose which traffic goes through the tunnel</string>
     <string name="routing_domain_strategy">Domain strategy</string>
@@ -386,7 +363,6 @@
     <string name="rule_delete_confirm_body">“%1$s” will be removed from your routing rules.</string>
     <string name="routing_preset_duplicate">That rule is already in your list</string>
     <string name="routing_domain_strategy_hint">IPIfNonMatch resolves a domain and retries the match on its IP when no domain rule matched — that is what makes country IP rules such as geoip:ir work for ordinary browsing. AsIs never resolves, so it is faster but IP rules only match connections made straight to an IP.</string>
-
     <string name="per_app_title">Per-app proxy</string>
     <string name="per_app_subtitle">Pick which apps use the tunnel</string>
     <string name="per_app_mode_off">Off (all apps)</string>
@@ -406,7 +382,6 @@
     <string name="per_app_export_ok">App list copied to clipboard</string>
     <string name="per_app_unsupported">Per-app routing is an Android feature. On desktop the tunnel carries the whole system, so there is no per-app list to choose from.</string>
     <string name="per_app_reconnect_hint">Reconnect for changes to take effect.</string>
-
     <string name="assets_title">Asset files</string>
     <string name="assets_subtitle">geoip.dat and geosite.dat used by routing</string>
     <string name="assets_download">Download latest</string>
@@ -419,7 +394,6 @@
     <string name="assets_source">Data source</string>
     <string name="assets_source_hint">Sources differ: only Chocolate4U carries the Iran categories and only runetfreedom the Russian ones. A rule naming a category your files lack stops the core from starting.</string>
     <string name="assets_bundled_note">Data files ship with the app, so routing works out of the box. Download to get a fresher copy.</string>
-
     <string name="option_none">None</string>
     <string name="title_ui_settings">Interface</string>
     <string name="summary_ui_settings">Theme, language, list layout</string>
@@ -437,7 +411,6 @@
     <string name="summary_advanced">Delay test URLs, concurrency, auto connect</string>
     <string name="title_mode_settings">Mode</string>
     <string name="summary_mode_settings">VPN or local proxy only</string>
-
     <string name="title_pref_speed_enabled">Enable speed display</string>
     <string name="summary_pref_speed_enabled">Show current speeds in the notification</string>
     <string name="title_pref_confirm_remove">Delete config confirmation</string>
@@ -465,7 +438,6 @@
     <string name="title_pref_dynamic_color">Enable dynamic color</string>
     <string name="summary_pref_dynamic_color">Takes colours from the wallpaper. Android 12+ only</string>
     <string name="title_pref_ui_mode_night">Theme</string>
-
     <string name="title_pref_ipv6_enabled">Enable IPv6</string>
     <string name="summary_pref_ipv6_enabled">Add IPv6 address and routes to the VPN interface</string>
     <string name="title_pref_prefer_ipv6">Prefer IPv6</string>
@@ -489,7 +461,6 @@
     <string name="tun_engine_sub">What turns the packets Android sends into the tunnel back into proxied connections. zeptun keeps warm connections ready and bounds its own memory; the older engine is here in case a device disagrees.</string>
     <string name="title_pref_hev_tunnel_rw_timeout">Hev TUN read/write timeout</string>
     <string name="summary_pref_hev_tunnel_rw_timeout">Seconds, as tcp,udp</string>
-
     <string name="title_pref_sniffing_enabled">Enable sniffing</string>
     <string name="summary_pref_sniffing_enabled">Detect destination domains from traffic</string>
     <string name="title_pref_route_only_enabled">Enable routeOnly</string>
@@ -512,32 +483,26 @@
     <string name="summary_pref_dns_hosts">Format: domain:address, comma separated</string>
     <string name="title_core_loglevel">Log level</string>
     <string name="title_outbound_domain_resolve_method">Outbound domain resolution</string>
-
     <string name="title_pref_mux_enabled">Enable mux</string>
     <string name="summary_pref_mux_enabled">Faster, but connectivity can become unstable</string>
     <string name="title_pref_mux_concurrency">TCP connections</string>
     <string name="summary_pref_mux_concurrency">Range -1 to 1024</string>
     <string name="title_pref_mux_xudp_concurrency">XUDP connections</string>
     <string name="title_pref_mux_xudp_quic">QUIC handling in the mux tunnel</string>
-
     <string name="title_pref_fragment_enabled">Enable fragmenting</string>
     <string name="title_pref_fragment_packets">Fragment packets</string>
     <string name="title_pref_fragment_length">Fragment length</string>
     <string name="summary_pref_fragment_range">Format: min-max</string>
     <string name="title_pref_fragment_interval">Fragment interval</string>
     <string name="title_pref_fragment_maxsplit">Fragment max split</string>
-
     <string name="title_pref_is_booted">Auto connect at startup</string>
     <string name="summary_pref_is_booted">Connects to the selected server on boot. May not always succeed</string>
     <string name="title_pref_delay_test_url">Real delay test URL</string>
     <string name="title_pref_real_ping_concurrency">Concurrent real-delay tests</string>
     <string name="title_pref_ip_api_url">Connection info URL</string>
-
     <string name="title_mode">Mode</string>
     <string name="title_mode_help">How the modes differ</string>
-
     <string name="title_pref_geo_files_source">Geo file source</string>
-
     <string name="title_pref_auto_test_after_update">Test after updating a subscription</string>
     <string name="title_pref_auto_remove_invalid">Delete invalid configs after testing</string>
     <string name="title_pref_auto_sort_after_test">Sort by result after testing</string>
@@ -756,7 +721,6 @@
     <string name="openconnect_token_secret">Token secret</string>
     <string name="openconnect_disable_dtls">Disable DTLS</string>
     <string name="ikev2_add_title">Add IKEv2/IPsec</string>
-
     <string name="proxychain_add_title">Proxy chain</string>
     <string name="proxychain_desc">Route through several servers in order. Traffic enters the first hop and leaves through the last (the exit).</string>
     <string name="proxychain_selected">Chain order (last hop = exit)</string>
@@ -799,7 +763,6 @@
     <string name="action_ok">OK</string>
     <string name="real_delay_note_title">About real delay</string>
     <string name="real_delay_note_body">Real delay is only measured for configs that run on the Xray core\nTor and Psiphon and the DNS tunnels and SSH and OpenConnect and IKEv2 each use their own engine so no number is shown for them\nSo if you do not see a number next to a server it does not mean that server is broken</string>
-
     <string name="personalize_tiles_title">Home traffic tiles</string>
     <string name="personalize_title">Personalization</string>
     <string name="personalize_download">Download — icon and number</string>
@@ -842,7 +805,6 @@
     <string name="personalize_reset">Reset</string>
     <string name="personalize_default">Theme default</string>
     <string name="personalize_hex">Hex</string>
-
     <string name="vault_experimental_badge">Experimental</string>
     <string name="vault_experimental_note">The Vault is still early — the format may change and it will get better over time.</string>
     <string name="support_title">Our Support</string>
@@ -877,7 +839,6 @@
     <string name="speedtest_via_tunnel">Via tunnel</string>
     <string name="speedtest_via_default_route">Via tunnel (default route)</string>
     <string name="speedtest_via_direct">Direct connection</string>
-
     <string name="summary_pref_hev_tunnel_always_on">Always on — the hev tunnel is the bridge between the system TUN and the core, so VPN mode needs it.</string>
     <string name="update_available_title">Update available</string>
     <string name="update_whats_new">What's new</string>
@@ -940,7 +901,7 @@
     <string name="import_err_ovpn_no_remote">This OpenVPN profile names no server (no \"remote\" line).</string>
     <string name="import_err_ovpn_tap">OpenVPN profiles in TAP mode cannot run on Android.</string>
     <string name="import_err_amnezia_backup">That is an Amnezia backup. Restore it in Amnezia, then share the server from there.</string>
-    <string name="import_err_amnezia_subscription">That is an Amnezia Free/Premium key. Those servers are only reachable from Amnezia&#8217;s own app.</string>
+    <string name="import_err_amnezia_subscription">That is an Amnezia Free/Premium key. Those servers are only reachable from Amnezia’s own app.</string>
     <string name="import_err_amnezia_unsupported">This Amnezia config only offers OpenVPN over Cloak or over Shadowsocks, which Amnezia itself no longer supports.</string>
     <string name="import_err_ovpn_files">This profile keeps its certificates in separate files. Ask your provider for the single-file (inline) version.</string>
     <string name="import_err_ovpn_creds">This profile signs in with a certificate store (pkcs12 / smartcard), which the app cannot use.</string>
@@ -950,14 +911,12 @@
     <string name="speedtest_bufferbloat">Bufferbloat</string>
     <string name="speedtest_data_used">Data used: %1$s MB</string>
     <string name="speedtest_data_note">Uses up to %1$d MB per run</string>
-
     <string name="add_group_import">Import</string>
     <string name="add_group_tunnels">Tunnels</string>
     <string name="add_group_dns">DNS tunnels</string>
     <string name="add_group_vpn">VPN protocols</string>
     <string name="add_group_chains">Chains</string>
     <string name="add_group_subscription">Subscription</string>
-
     <string name="battery_opt_title">Battery optimisation</string>
     <string name="battery_opt_on">Battery optimisation is on for Z VPN and can drop the tunnel in the background. Tap to open the system list and choose Don’t optimise.</string>
     <string name="battery_opt_off">Z VPN is exempt. The tunnel will not be paused to save battery.</string>
@@ -999,7 +958,6 @@
     <string name="openconnect_p12_loaded">Bundle loaded</string>
     <string name="openconnect_p12_note">The bundle is used instead of the PEM fields. Its passphrase is the key password.</string>
     <string name="openconnect_load_file">Load from file</string>
-
     <string name="cert_choose">Choose</string>
     <string name="cert_import_file">Import from file…</string>
     <string name="cert_clear">Clear</string>
@@ -1010,7 +968,6 @@
     <string name="cert_error_not_bundle">That file is not a PKCS#12 bundle (.p12 or .pfx).</string>
     <string name="cert_error_not_certificate">That file is not a certificate.</string>
     <string name="cert_error_install_failed">This device cannot install certificates.</string>
-
     <string name="map_title">Map</string>
     <string name="map_subtitle">Where you connect from, and where you come out</string>
     <string name="map_you">You are here</string>
@@ -1028,7 +985,6 @@
     <string name="map_server">Server</string>
     <string name="map_fab">Open map</string>
     <string name="map_settings_sub">See where your connection starts and where it exits</string>
-
     <string name="privacy_title">Terms &amp; Privacy Policy</string>
     <string name="privacy_settings_sub">Privacy and data security summary</string>
     <string name="privacy_subtitle">A concise summary of our privacy and security policy</string>
@@ -1049,10 +1005,10 @@
     <string name="mtu_probed_public">Your server did not answer probes, so %1$s was measured instead. Treat the result as an estimate for a different path.</string>
     <string name="mtu_overhead">Tunnel framing subtracted: %1$s</string>
     <string name="mtu_unconfirmed">The boundary could not be re-tested, so this is approximate. Run it again on a quieter network.</string>
-    <string name="my_ip_title">My IP Info</string>
-    <string name="my_ip_subtitle">Inspect public IP, ISP, location, and network failover APIs</string>
-    <string name="my_ip_copied">IP address copied</string>
-    <string name="my_ip_failover_note">Connected to 4 redundant geo-IP services (ipwho.is, ip.sb, ipapi.co, ipinfo.io) with instant failover and zero downtime.</string>
+    <string name="my_ip_title">Meine IP-Informationen</string>
+    <string name="my_ip_subtitle">Öffentliche IP- und Geolokalisierungsdetails</string>
+    <string name="my_ip_copied">IP in die Zwischenablage kopiert</string>
+    <string name="my_ip_failover_note">Über Backup-Telemetrie aufgelöst</string>
     <string name="mtu_link_known">Link MTU %1$d</string>
     <string name="mtu_vpn_active">A VPN is active. Disconnect first, then try again.</string>
     <string name="mtu_not_measurable">This network filters ICMP, so the path could not be measured. 1280 is the safe fallback.</string>
@@ -1110,7 +1066,6 @@
     <string name="nav_style_full">Full width</string>
     <string name="nav_style_underline">Underline</string>
     <string name="nav_style_minimal">Minimal</string>
-
     <string name="ikev2_secret_stored">Already saved. Leave blank to keep it, or type a new one to replace it.</string>
     <string name="fault_heading_connect">Could not connect</string>
     <string name="fault_heading_health">Connected, but traffic is not getting through</string>
@@ -1245,7 +1200,6 @@
     <string name="title_singbox_ntp">Set the time from a server</string>
     <string name="summary_singbox_ntp">VMess and REALITY refuse a device whose clock has drifted</string>
     <string name="title_singbox_ntp_server">Time server</string>
-
     <string name="onb_next">Next</string>
     <string name="onb_back">Back</string>
     <string name="onb_theme_title">Light or dark?</string>
@@ -1394,4 +1348,55 @@
     <string name="update_check_summary_github">Look for a newer version on GitHub</string>
     <string name="rate_title_github">Z VPN on GitHub</string>
     <string name="rate_summary_github">Open the project page to star it, report a problem or read the code</string>
+    <string name="servers_auto_correction_progress">Server werden optimiert...</string>
+    <string name="servers_auto_correction_success">Server erfolgreich optimiert</string>
+    <string name="add_free_hint">Verdienen Sie Punkte durch das Ansehen von Werbung, um Premium-Server freizuschalten</string>
+    <string name="add_free_badge">Kostenlose Punkte</string>
+    <string name="servers_auto_correction">Server automatisch korrigieren</string>
+    <string name="servers_auto_correction_dialog_msg">Automatische Diagnose und Korrektur für alle konfigurierten Server ausführen?</string>
+    <string name="support_usdt_note">USDT-Zahlungen über TRC20- und BEP20-Netzwerke</string>
+    <string name="servers_auto_correction_dialog_title">Server optimieren</string>
+    <string name="privacy_encrypted_tunnel">Verschlüsselter No-Log-Tunnel</string>
+    <string name="notif_no_points_title">VPN getrennt — Keine Punkte</string>
+    <string name="notif_no_points_text">Ihr Punkteguthaben ist aufgebraucht. Sehen Sie sich Werbung an oder abonnieren Sie.</string>
+    <string name="notif_no_points_big">Ihr Punkteguthaben hat 0 erreicht und der VPN-Tunnel wurde gestoppt.
+Sehen Sie sich Werbung an, um Bonuspunkte zu erhalten, oder upgraden Sie auf Premium.</string>
+    <string name="notif_smart_grace_title">⚡ Punkte niedrig — Smart Grace Shield aktiv</string>
+    <string name="notif_smart_grace_text">Tippen Sie, um 1 kurze Werbung anzusehen und die VPN-Verbindung aufrechtzuerhalten!</string>
+    <string name="notif_smart_grace_big">Punkte haben 0 erreicht! Smart Grace Shield hält Ihre Verbindung für %1$d Sekunden aufrecht.
+Tippen Sie jetzt, um Werbung anzusehen.</string>
+    <string name="tray_status_connected">Verbunden</string>
+    <string name="tray_status_connecting">Verbindung wird hergestellt…</string>
+    <string name="tray_status_disconnecting">Verbindung wird getrennt…</string>
+    <string name="tray_status_failed">Verbindung fehlgeschlagen</string>
+    <string name="tray_status_disconnected">Nicht verbunden</string>
+    <string name="tray_notif_connected">Verbunden · %1$s</string>
+    <string name="tray_notif_disconnected">Getrennt</string>
+    <string name="tray_notif_failed">Konnte keine Verbindung herstellen</string>
+    <string name="tray_action_connect">Verbinden</string>
+    <string name="tray_action_disconnect">Trennen</string>
+    <string name="tray_menu_server">Server</string>
+    <string name="tray_menu_settings">Einstellungen</string>
+    <string name="tray_menu_quit">Beenden</string>
+    <string name="tray_brand">ZVPN</string>
+    <string name="action_sign_out">Abmelden</string>
+    <string name="sign_out_confirm_msg">Möchten Sie sich wirklich von %1$s abmelden?</string>
+    <string name="signed_out_success">Erfolgreich abgemeldet</string>
+    <string name="copy_ip_address">IP-Adresse kopieren</string>
+    <string name="my_ip_info_title">Meine IP-Informationen</string>
+    <string name="my_ip_label_ip">IP-Adresse</string>
+    <string name="my_ip_label_country">Land</string>
+    <string name="my_ip_label_city">Stadt</string>
+    <string name="my_ip_label_isp">ISP / Organisation</string>
+    <string name="my_ip_label_status">Verbindungsstatus</string>
+    <string name="my_ip_status_protected">Geschützt (VPN aktiv)</string>
+    <string name="my_ip_status_direct">Direkt (Ungeschützt)</string>
+    <string name="server_search_hint">Land oder Server suchen</string>
+    <string name="fastest_server_title">Schnellster Server</string>
+    <string name="filter_title">Filter</string>
+    <string name="filter_region">Region</string>
+    <string name="filter_protocol">Protokoll</string>
+    <string name="filter_sort">Sortieren</string>
+    <string name="filter_apply">Anwenden</string>
+    <string name="filter_reset">Filter zurücksetzen</string>
 </resources>

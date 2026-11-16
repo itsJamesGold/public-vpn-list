@@ -2,6 +2,9 @@
 
 package com.zvpn.ui.servers
 
+import org.jetbrains.compose.resources.stringResource
+import com.zvpn.shared.resources.*
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -543,7 +546,7 @@ private fun SearchRow(
         TextField(
             value = query,
             onValueChange = onQueryChange,
-            placeholder = { Text("Search country or server", style = MaterialTheme.typography.bodyMedium) },
+            placeholder = { Text(stringResource(Res.string.server_search_hint), style = MaterialTheme.typography.bodyMedium) },
             singleLine = true,
             modifier = Modifier.weight(1f),
             shape = RoundedCornerShape(16.dp),
@@ -664,7 +667,7 @@ private fun AutoSelectBanner(server: PublicServer, onClick: () -> Unit) {
     ) {
         Icon(painterResource(Res.drawable.ic_bolt), null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(24.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text("Fastest server", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = scheme.onPrimaryContainer)
+            Text(stringResource(Res.string.fastest_server_title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = scheme.onPrimaryContainer)
             Text(
                 subtitle,
                 style = MaterialTheme.typography.bodySmall,
@@ -676,7 +679,7 @@ private fun AutoSelectBanner(server: PublicServer, onClick: () -> Unit) {
         Box(
             modifier = Modifier.clip(CircleShape).background(scheme.primary).padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
-            Text("Connect", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = scheme.onPrimary)
+            Text(stringResource(Res.string.action_connect), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = scheme.onPrimary)
         }
     }
 }
@@ -901,9 +904,9 @@ private fun FilterBottomSheet(
                 .padding(horizontal = 22.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("Filters", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(stringResource(Res.string.filter_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
 
-            Text("Region", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            Text(stringResource(Res.string.filter_region), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -917,7 +920,7 @@ private fun FilterBottomSheet(
                 }
             }
 
-            Text("Protocol", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            Text(stringResource(Res.string.filter_protocol), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ProtocolFilter.entries.chunked(2).forEach { pair ->
                     Row(
@@ -959,7 +962,7 @@ private fun FilterBottomSheet(
                 }
             }
 
-            Text("Sort", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            Text(stringResource(Res.string.filter_sort), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -978,7 +981,7 @@ private fun FilterBottomSheet(
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 shape = RoundedCornerShape(16.dp),
             ) {
-                Text("Apply", fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.filter_apply), fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(8.dp))
         }
@@ -1008,7 +1011,7 @@ private fun EmptyResults(message: String, showReset: Boolean, onReset: () -> Uni
         )
         if (showReset) {
             FilledTonalButton(onClick = onReset, shape = RoundedCornerShape(16.dp)) {
-                Text("Reset filters", fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.filter_reset), fontWeight = FontWeight.Bold)
             }
         }
     }

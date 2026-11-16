@@ -1,4 +1,4 @@
-package com.zvpn.desktop
+﻿package com.zvpn.desktop
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
@@ -26,17 +26,11 @@ import coil3.svg.SvgDecoder
 import com.zvpn.core.VpnManager
 import com.zvpn.data.config.ConfigRepository
 import com.zvpn.domain.model.ConnectionState
-import com.zvpn.shared.resources.Res
-import com.zvpn.shared.resources.ic_tray_connected
-import com.zvpn.shared.resources.ic_tray_connecting
-import com.zvpn.shared.resources.ic_tray_disconnected
-import com.zvpn.shared.resources.ic_z_mark
-import com.zvpn.shared.resources.zvx_expired
-import com.zvpn.shared.resources.zvx_invalid
-import com.zvpn.shared.resources.zvx_legacy
+import com.zvpn.shared.resources.*
 import com.zvpn.core.VaultImportBus
 import com.zvpn.crypto.ZvxLegacyException
 import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.stringResource
 import com.zvpn.domain.ads.PointsManager
 import com.zvpn.domain.billing.LicenseManager
 import com.zvpn.domain.config.LocalProxy
@@ -205,20 +199,31 @@ fun main(args: Array<String>) {
             val activeId by configRepository.activeId.collectAsState()
             val settings by desktopSettings.settings.collectAsState()
             var previous by remember { mutableStateOf(status.state) }
+            val labelConnected = stringResource(Res.string.tray_status_connected)
+            val labelConnecting = stringResource(Res.string.tray_status_connecting)
+            val labelDisconnecting = stringResource(Res.string.tray_status_disconnecting)
+            val labelFailed = stringResource(Res.string.tray_status_failed)
+            val labelDisconnected = stringResource(Res.string.tray_status_disconnected)
+            val labelActionConnect = stringResource(Res.string.tray_action_connect)
+            val labelActionDisconnect = stringResource(Res.string.tray_action_disconnect)
+            val labelMenuServer = stringResource(Res.string.tray_menu_server)
+            val labelMenuQuit = stringResource(Res.string.tray_menu_quit)
+            val brandName = stringResource(Res.string.tray_brand)
+
             LaunchedEffect(status.state) {
                 val was = previous
                 previous = status.state
                 val notice = when {
                     status.state == ConnectionState.Connected && was != ConnectionState.Connected ->
-                        Notification("zvpn", "Connected · ${status.serverName ?: "tunnel up"}", Notification.Type.Info)
+                        Notification(brandName, "$labelConnected · ${status.serverName ?: "tunnel up"}", Notification.Type.Info)
                     status.state == ConnectionState.Error ->
                         Notification(
-                            "zvpn",
-                            "Could not connect" + (status.error?.takeIf { it.isNotBlank() }?.let { ": ${it.take(140)}" } ?: ""),
+                            brandName,
+                            labelFailed + (status.error?.takeIf { it.isNotBlank() }?.let { ": ${it.take(140)}" } ?: ""),
                             Notification.Type.Error,
                         )
                     status.state == ConnectionState.Idle && was == ConnectionState.Disconnecting ->
-                        Notification("zvpn", "Disconnected", Notification.Type.None)
+                        Notification(brandName, labelDisconnected, Notification.Type.None)
                     else -> null
                 }
                 notice?.let {
@@ -226,38 +231,38 @@ fun main(args: Array<String>) {
                 }
             }
             val statusLine = when {
-                connected -> "Connected · ${status.serverName ?: ""}".trimEnd(' ', '·')
-                status.state == ConnectionState.Connecting -> "Connecting…"
-                status.state == ConnectionState.Disconnecting -> "Disconnecting…"
-                status.state == ConnectionState.Error -> "Connection failed"
-                else -> "Not connected"
+                connected -> "$labelConnected · ${status.serverName ?: ""}".trimEnd(' ', '·')
+                status.state == ConnectionState.Connecting -> labelConnecting
+                status.state == ConnectionState.Disconnecting -> labelDisconnecting
+                status.state == ConnectionState.Error -> labelFailed
+                else -> labelDisconnected
             }
             val tip = buildString {
-                append("ZedSecure · ").append(statusLine)
+                append("$brandName · ").append(statusLine)
                 if (connected) {
-                    append("\n↓ ").append(humanBps(status.downloadBps)).append("   ↑ ").append(humanBps(status.uploadBps))
+                    append("\nâ†“ ").append(humanBps(status.downloadBps)).append("   â†‘ ").append(humanBps(status.uploadBps))
                 }
             }
             val active = profiles.firstOrNull { it.id == activeId }
             val shown = (listOfNotNull(active) + profiles.filter { it.id != activeId }).take(TRAY_SERVERS)
             val proxyPort = VpnManager.activeSocksPort ?: LocalProxy.SOCKS_PORT
             val entries = buildList {
-                add(TrayEntry.Action("ZedSecure ${AppInfo.versionName}", enabled = false))
+                add(TrayEntry.Action("$brandName ${AppInfo.versionName}", enabled = false))
                 add(TrayEntry.Action(statusLine, enabled = false))
                 if (connected) {
-                    add(TrayEntry.Action("↓ ${humanBps(status.downloadBps)}    ↑ ${humanBps(status.uploadBps)}", enabled = false))
+                    add(TrayEntry.Action("â†“ ${humanBps(status.downloadBps)}    â†‘ ${humanBps(status.uploadBps)}", enabled = false))
                 }
                 add(TrayEntry.Separator)
                 add(
                     TrayEntry.Action(
-                        if (connected || connecting) "Disconnect" else "Connect",
+                        if (connected || connecting) labelActionDisconnect else labelActionConnect,
                         enabled = status.state != ConnectionState.Disconnecting,
                     ) { DesktopVpn.toggle(configRepository) },
                 )
                 if (profiles.isNotEmpty()) {
                     add(
                         TrayEntry.Sub(
-                            "Server",
+                            labelMenuServer,
                             shown.map { profile ->
                                 TrayEntry.Check(profile.name.take(48), checked = profile.id == activeId) {
                                     if (profile.id != activeId) {
@@ -268,7 +273,7 @@ fun main(args: Array<String>) {
                             } + if (profiles.size > shown.size) {
                                 listOf(
                                     TrayEntry.Separator,
-                                    TrayEntry.Action("All ${profiles.size} servers…") { windowVisible = true; raiseWindow++ },
+                                    TrayEntry.Action("All ${profiles.size} serversâ€¦") { windowVisible = true; raiseWindow++ },
                                 )
                             } else {
                                 emptyList()
@@ -301,7 +306,7 @@ fun main(args: Array<String>) {
                     windowVisible = !windowVisible
                     if (windowVisible) raiseWindow++
                 })
-                add(TrayEntry.Action("Quit ZedSecure") { DesktopVpn.shutdown(); exitApplication() })
+                add(TrayEntry.Action("$labelMenuQuit $brandName") { DesktopVpn.shutdown(); exitApplication() })
             }
             val trayIconKey = when {
                 connected -> "connected"
@@ -429,9 +434,18 @@ fun main(args: Array<String>) {
 @Composable
 private fun ProvideAppLanguage(langTag: String, dark: Boolean, content: @Composable () -> Unit) {
     remember(langTag) {
-        java.util.Locale.setDefault(java.util.Locale.forLanguageTag(langTag)); langTag
+        val target = if (langTag.isBlank()) java.util.Locale.getDefault() else java.util.Locale.forLanguageTag(langTag)
+        java.util.Locale.setDefault(target)
+        target
     }
-    content()
+    val layoutDirection = if (langTag == "ar" || langTag == "fa") androidx.compose.ui.unit.LayoutDirection.Rtl else androidx.compose.ui.unit.LayoutDirection.Ltr
+    CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalLayoutDirection provides layoutDirection
+    ) {
+        androidx.compose.runtime.key(langTag) {
+            content()
+        }
+    }
 }
 
 private fun humanBps(bps: Long): String {

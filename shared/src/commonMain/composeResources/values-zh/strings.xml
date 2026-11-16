@@ -1,11 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Z VPN</string>
+    <string name="app_name">ZVPN</string>
     <string name="brand_tagline">私密。快速。属于你。</string>
-
     <string name="nav_home">主页</string>
     <string name="nav_servers">服务器</string>
-
     <string name="servers_count">%1$d 个服务器</string>
     <string name="servers_add">添加服务器</string>
     <string name="servers_add_clipboard">从剪贴板导入</string>
@@ -26,7 +24,6 @@
     <string name="action_save">保存</string>
     <string name="action_add">添加</string>
     <string name="locked_cannot_share">锁定配置无法再次分享</string>
-
     <string name="manual_protocol">协议</string>
     <string name="manual_remark">名称</string>
     <string name="manual_address">地址</string>
@@ -47,7 +44,6 @@
     <string name="manual_cipher_suites">加密套件 (unsafe 指纹)</string>
     <string name="manual_public_key">公钥 (pbk)</string>
     <string name="manual_short_id">Short ID (sid)</string>
-
     <string name="subs_title">订阅</string>
     <string name="subs_add">添加订阅</string>
     <string name="subs_add_and_fetch">添加并获取</string>
@@ -73,7 +69,6 @@
     <string name="subs_rename">重命名分组</string>
     <string name="subs_delete_confirm_title">删除订阅？</string>
     <string name="subs_delete_confirm_body">“%1$s”及其所有服务器都将被删除。</string>
-
     <string name="info_details">连接详情</string>
     <string name="info_ipv4">IPv4</string>
     <string name="info_ipv6">IPv6</string>
@@ -83,7 +78,6 @@
     <string name="info_no_ip">正在查询地址…</string>
     <string name="info_no_ipv6">不可用</string>
     <string name="info_unknown_location">未知位置</string>
-
     <string name="vault_pick_servers">选择要锁定的服务器</string>
     <string name="vault_form_name">显示名称</string>
     <string name="vault_name_numbered">多个服务器会自动编号</string>
@@ -91,19 +85,16 @@
     <string name="vault_toggle_password">显示或隐藏密码</string>
     <string name="nav_locked">保险库</string>
     <string name="nav_settings">设置</string>
-
     <string name="state_idle">未连接</string>
     <string name="state_connecting">正在连接…</string>
     <string name="state_connected">已连接</string>
     <string name="state_reconnecting">正在重连…</string>
     <string name="state_disconnecting">正在断开…</string>
     <string name="state_error">连接失败</string>
-
     <string name="action_connect">连接</string>
     <string name="action_disconnect">断开</string>
     <string name="action_cancel">取消</string>
     <string name="action_retry">重试</string>
-
     <string name="home_no_config_title">没有活动配置</string>
     <string name="home_no_config_body">添加配置或导入共享的保险库文件以开始使用。</string>
     <string name="home_select_config">选择配置</string>
@@ -111,10 +102,8 @@
     <string name="home_download">下载</string>
     <string name="home_duration">时长</string>
     <string name="home_ping">延迟</string>
-
     <string name="home_tap_to_change_vault">点击选择锁定配置</string>
     <string name="home_tap_to_change">点击更换服务器</string>
-
     <string name="configs_title">配置</string>
     <string name="configs_empty_title">还没有配置</string>
     <string name="configs_empty_body">粘贴分享链接、导入 JSON 或扫描二维码来添加服务器配置。</string>
@@ -125,7 +114,6 @@
     <string name="configs_set_active">设为活动</string>
     <string name="config_active">活动</string>
     <string name="config_ping">延迟</string>
-
     <string name="vault_title">保险库</string>
     <string name="vault_intro_title">锁定配置</string>
     <string name="vault_intro_body">以 .zsx 文件分享服务器。应用连接时不会显示配置，但 Z VPN 是开源的，所以这只是把配置藏起来，并不能让它保密。密码决定谁可以导入。</string>
@@ -133,7 +121,6 @@
     <string name="vault_import">导入 .zsx 文件</string>
     <string name="vault_empty_title">保险库为空</string>
     <string name="vault_empty_body">创建锁定配置以私密分享，或导入他人发给你的 .zsx 文件。</string>
-
     <string name="settings_title">设置</string>
     <string name="settings_appearance">外观</string>
     <string name="settings_theme">主题</string>
@@ -191,7 +178,6 @@
     <string name="settings_speed_notif_sub">显示实时上传和下载速率</string>
     <string name="settings_confirm_remove">删除前确认</string>
     <string name="settings_confirm_remove_sub">删除服务器前询问</string>
-
     <string name="action_edit">编辑</string>
     <string name="sort_by_results">按测试结果排序</string>
     <string name="del_duplicates">删除重复项</string>
@@ -216,7 +202,6 @@
     <string name="singbox_json_invalid">不是有效的 sing-box JSON</string>
     <string name="servers_usage">↓ %1$s · ↑ %2$s</string>
     <string name="saved">已保存</string>
-
     <string name="ping_test">测试延迟</string>
     <string name="ping_tcp">TCP 延迟</string>
     <string name="ping_real">真实延迟</string>
@@ -225,16 +210,13 @@
     <string name="ping_stop">停止测试</string>
     <string name="ping_progress_real">真实延迟… %1$d / %2$d</string>
     <string name="ping_progress_tcp">TCP 延迟… %1$d / %2$d</string>
-
     <string name="manual_username">用户名</string>
     <string name="manual_auth">认证字符串</string>
     <string name="manual_private_key">私钥</string>
     <string name="manual_peer_public_key">对端公钥</string>
     <string name="manual_local_address">本地地址</string>
-
     <string name="settings_about">关于</string>
     <string name="settings_version">版本</string>
-
     <string name="hold_to_connect">长按连接</string>
     <string name="hold_to_disconnect">长按断开</string>
     <string name="transport_unsupported">此传输方式 (%1$s) 已从 Xray 核心移除，无法使用</string>
@@ -249,7 +231,6 @@
     <string name="config_added">已添加配置</string>
     <string name="config_invalid">无法读取该配置</string>
     <string name="coming_soon">敬请期待</string>
-
     <string name="vault_create_title">创建锁定配置</string>
     <string name="vault_form_source">服务器配置</string>
     <string name="vault_form_name_en">名称 (英文)</string>
@@ -268,11 +249,9 @@
     <string name="zvx_imported">已导入锁定配置</string>
     <string name="zvx_invalid">不是有效的 .zsx 文件</string>
     <string name="zvx_legacy">此锁定配置由旧版 Z VPN 创建。请让分享者重新发送一份。</string>
-
     <string name="cd_app_logo">Z VPN 标志</string>
     <string name="cd_connection_status">连接状态</string>
     <string name="cd_settings">打开设置</string>
-
     <string name="manual_encryption">加密</string>
     <string name="manual_header_type">Header 类型</string>
     <string name="manual_mode">模式</string>
@@ -297,7 +276,6 @@
     <string name="mode_vpn_explained_body">创建系统隧道，路由所有应用的流量。这是常规选择。</string>
     <string name="mode_proxy_explained">仅代理</string>
     <string name="mode_proxy_explained_body">运行本地 SOCKS 代理（开启后还有 HTTP），不建立隧道。只有指向该端口的应用才会走代理。仅适用于 Xray 配置；其他引擎始终以 VPN 方式运行。</string>
-
     <string name="mode_system_proxy">系统代理</string>
     <string name="mode_system_proxy_body">在 GNOME、KDE、Windows 或 macOS 上设置系统代理。浏览器和大多数应用会遵循它，无需管理员权限。这是默认模式。</string>
     <string name="mode_socks">仅 SOCKS</string>
@@ -306,7 +284,6 @@
     <string name="mode_tun_body">通过虚拟网卡转发所有应用的流量，包括忽略系统代理的应用。每次连接都需要管理员权限。Tor 和 Psiphon 仍使用系统代理。</string>
     <string name="group_all">全部</string>
     <string name="group_manual">手动</string>
-
     <string name="about_version">版本 %1$s</string>
     <string name="about_built_on">基于 Xray 核心构建，并集成 Psiphon、Tor、Snowflake、obfs4、Conjure、DNSTT、VayDNS、MasterDNS、AmneziaWG、OpenConnect 与 IKEv2。</string>
     <string name="about_telegram">Telegram 频道</string>
@@ -315,7 +292,6 @@
     <string name="about_source_body">承载流量的核心基于采用 GPL-3.0、LGPL-3.0 和 MPL-2.0 许可的开源项目构建。我们已按这些许可的要求公开了修改后的源代码。</string>
     <string name="about_source_xray">Xray 核心 — 我们的修改</string>
     <string name="about_source_lib">Android 核心库 — 我们的修改</string>
-
     <string name="routing_title">路由</string>
     <string name="routing_subtitle">选择哪些流量经过隧道</string>
     <string name="routing_domain_strategy">域名策略</string>
@@ -386,7 +362,6 @@
     <string name="rule_delete_confirm_body">“%1$s”将从你的路由规则中移除。</string>
     <string name="routing_preset_duplicate">该规则已在列表中</string>
     <string name="routing_domain_strategy_hint">IPIfNonMatch 在没有域名规则命中时会解析域名并用其 IP 重新匹配——正是它让 geoip:ir 这类国家 IP 规则在日常浏览中生效。AsIs 从不解析，速度更快，但 IP 规则只对直接连 IP 的连接有效。</string>
-
     <string name="per_app_title">分应用代理</string>
     <string name="per_app_subtitle">选择哪些应用使用隧道</string>
     <string name="per_app_mode_off">关闭 (所有应用)</string>
@@ -406,7 +381,6 @@
     <string name="per_app_export_ok">应用列表已复制到剪贴板</string>
     <string name="per_app_unsupported">分应用路由是 Android 的功能。桌面端隧道覆盖整个系统，因此没有可选的应用列表。</string>
     <string name="per_app_reconnect_hint">重新连接后更改才会生效。</string>
-
     <string name="assets_title">资源文件</string>
     <string name="assets_subtitle">路由使用的 geoip.dat 和 geosite.dat</string>
     <string name="assets_download">下载最新版</string>
@@ -419,7 +393,6 @@
     <string name="assets_source">数据来源</string>
     <string name="assets_source_hint">各来源并不相同：伊朗类别仅 Chocolate4U 提供，俄罗斯类别仅 runetfreedom 提供。若规则引用了文件中没有的类别，内核将无法启动。</string>
     <string name="assets_bundled_note">数据文件随应用一同安装，因此路由开箱即用。下载可获取更新的版本。</string>
-
     <string name="option_none">无</string>
     <string name="title_ui_settings">界面</string>
     <string name="summary_ui_settings">主题、语言、列表布局</string>
@@ -437,7 +410,6 @@
     <string name="summary_advanced">延迟测试 URL、并发数、自动连接</string>
     <string name="title_mode_settings">模式</string>
     <string name="summary_mode_settings">VPN 或仅本地代理</string>
-
     <string name="title_pref_speed_enabled">启用速度显示</string>
     <string name="summary_pref_speed_enabled">在通知中显示当前速度</string>
     <string name="title_pref_confirm_remove">删除配置确认</string>
@@ -465,7 +437,6 @@
     <string name="title_pref_dynamic_color">启用动态取色</string>
     <string name="summary_pref_dynamic_color">从壁纸中取色。仅限 Android 12+</string>
     <string name="title_pref_ui_mode_night">主题</string>
-
     <string name="title_pref_ipv6_enabled">启用 IPv6</string>
     <string name="summary_pref_ipv6_enabled">为 VPN 接口添加 IPv6 地址和路由</string>
     <string name="title_pref_prefer_ipv6">优先 IPv6</string>
@@ -489,7 +460,6 @@
     <string name="tun_engine_sub">把安卓送进隧道的数据包变回代理连接的组件。zeptun 会预留热连接并限制自身内存；保留旧引擎是为了应对个别设备不兼容。</string>
     <string name="title_pref_hev_tunnel_rw_timeout">Hev TUN 读写超时</string>
     <string name="summary_pref_hev_tunnel_rw_timeout">单位秒，格式为 tcp,udp</string>
-
     <string name="title_pref_sniffing_enabled">启用嗅探</string>
     <string name="summary_pref_sniffing_enabled">从流量中检测目标域名</string>
     <string name="title_pref_route_only_enabled">启用 routeOnly</string>
@@ -512,32 +482,26 @@
     <string name="summary_pref_dns_hosts">格式：domain:address，用逗号分隔</string>
     <string name="title_core_loglevel">日志级别</string>
     <string name="title_outbound_domain_resolve_method">出站域名解析</string>
-
     <string name="title_pref_mux_enabled">启用 mux</string>
     <string name="summary_pref_mux_enabled">速度更快，但连接可能变得不稳定</string>
     <string name="title_pref_mux_concurrency">TCP 连接数</string>
     <string name="summary_pref_mux_concurrency">范围 -1 到 1024</string>
     <string name="title_pref_mux_xudp_concurrency">XUDP 连接数</string>
     <string name="title_pref_mux_xudp_quic">mux 隧道中的 QUIC 处理</string>
-
     <string name="title_pref_fragment_enabled">启用分片</string>
     <string name="title_pref_fragment_packets">分片数据包</string>
     <string name="title_pref_fragment_length">分片长度</string>
     <string name="summary_pref_fragment_range">格式：min-max</string>
     <string name="title_pref_fragment_interval">分片间隔</string>
     <string name="title_pref_fragment_maxsplit">分片最大拆分数</string>
-
     <string name="title_pref_is_booted">开机自动连接</string>
     <string name="summary_pref_is_booted">开机时连接到所选服务器。不一定总能成功</string>
     <string name="title_pref_delay_test_url">真实延迟测试 URL</string>
     <string name="title_pref_real_ping_concurrency">并发真实延迟测试数</string>
     <string name="title_pref_ip_api_url">连接信息 URL</string>
-
     <string name="title_mode">模式</string>
     <string name="title_mode_help">各模式的区别</string>
-
     <string name="title_pref_geo_files_source">Geo 文件来源</string>
-
     <string name="title_pref_auto_test_after_update">更新订阅后测试</string>
     <string name="title_pref_auto_remove_invalid">测试后删除无效配置</string>
     <string name="title_pref_auto_sort_after_test">测试后按结果排序</string>
@@ -756,7 +720,6 @@
     <string name="openconnect_token_secret">令牌密钥</string>
     <string name="openconnect_disable_dtls">禁用 DTLS</string>
     <string name="ikev2_add_title">添加 IKEv2/IPsec</string>
-
     <string name="proxychain_add_title">代理链</string>
     <string name="proxychain_desc">按顺序经过多台服务器。流量从第一跳进入，从最后一跳 (出口) 离开。</string>
     <string name="proxychain_selected">链路顺序 (最后一跳 = 出口)</string>
@@ -799,7 +762,6 @@
     <string name="action_ok">确定</string>
     <string name="real_delay_note_title">关于真实延迟</string>
     <string name="real_delay_note_body">真实延迟只测量运行在 Xray 内核上的配置\nTor 和 Psiphon 以及 DNS 隧道 SSH OpenConnect 和 IKEv2 各自使用独立的引擎 所以不会显示数值\n如果服务器旁边没有数值 并不代表这个服务器有问题</string>
-
     <string name="personalize_tiles_title">主页流量卡片</string>
     <string name="personalize_title">个性化</string>
     <string name="personalize_download">下载 — 图标和数字</string>
@@ -842,7 +804,6 @@
     <string name="personalize_reset">重置</string>
     <string name="personalize_default">主题默认</string>
     <string name="personalize_hex">Hex</string>
-
     <string name="vault_experimental_badge">实验性</string>
     <string name="vault_experimental_note">保险库仍处于早期阶段——格式可能会更改，并会逐步完善。</string>
     <string name="support_title">支持项目</string>
@@ -877,7 +838,6 @@
     <string name="speedtest_via_tunnel">经隧道</string>
     <string name="speedtest_via_default_route">经隧道（默认路由）</string>
     <string name="speedtest_via_direct">直接连接</string>
-
     <string name="summary_pref_hev_tunnel_always_on">始终开启 — hev 隧道是系统 TUN 与内核之间的桥梁，VPN 模式离不开它。</string>
     <string name="update_available_title">有可用更新</string>
     <string name="update_whats_new">更新内容</string>
@@ -950,14 +910,12 @@
     <string name="speedtest_bufferbloat">缓冲膨胀</string>
     <string name="speedtest_data_used">已用流量：%1$s MB</string>
     <string name="speedtest_data_note">每次测试最多消耗 %1$d MB</string>
-
     <string name="add_group_import">导入</string>
     <string name="add_group_tunnels">隧道</string>
     <string name="add_group_dns">DNS 隧道</string>
     <string name="add_group_vpn">VPN 协议</string>
     <string name="add_group_chains">链式代理</string>
     <string name="add_group_subscription">订阅</string>
-
     <string name="battery_opt_title">电池优化</string>
     <string name="battery_opt_on">Z VPN 的电池优化已开启，可能会在后台中断隧道。点击打开系统列表并选择“不优化”。</string>
     <string name="battery_opt_off">Z VPN 已豁免。隧道不会为省电而暂停。</string>
@@ -999,7 +957,6 @@
     <string name="openconnect_p12_loaded">已加载包</string>
     <string name="openconnect_p12_note">将使用该包而非 PEM 字段，其密码即密钥密码。</string>
     <string name="openconnect_load_file">从文件加载</string>
-
     <string name="cert_choose">选择</string>
     <string name="cert_import_file">从文件导入…</string>
     <string name="cert_clear">清除</string>
@@ -1010,7 +967,6 @@
     <string name="cert_error_not_bundle">该文件不是 PKCS#12 包（.p12 或 .pfx）。</string>
     <string name="cert_error_not_certificate">该文件不是证书。</string>
     <string name="cert_error_install_failed">此设备无法安装证书。</string>
-
     <string name="map_title">地图</string>
     <string name="map_subtitle">你从哪里连接，又从哪里出去</string>
     <string name="map_you">你在这里</string>
@@ -1028,7 +984,6 @@
     <string name="map_server">服务器</string>
     <string name="map_fab">打开地图</string>
     <string name="map_settings_sub">查看连接的起点和出口</string>
-
     <string name="privacy_title">条款与隐私政策</string>
     <string name="privacy_settings_sub">哪些留在设备上，哪些会发送出去</string>
     <string name="privacy_subtitle">简明准确的摘要 — 完整文本请见网页</string>
@@ -1114,7 +1069,6 @@
     <string name="nav_style_full">全宽</string>
     <string name="nav_style_underline">下划线</string>
     <string name="nav_style_minimal">极简</string>
-
     <string name="ikev2_secret_stored">已保存。留空即保持不变，输入新值则替换。</string>
     <string name="fault_heading_connect">无法连接</string>
     <string name="fault_heading_health">已连接，但流量无法通过</string>
@@ -1249,7 +1203,6 @@
     <string name="title_singbox_ntp">从服务器校时</string>
     <string name="summary_singbox_ntp">设备时钟偏移时 VMess 与 REALITY 会拒绝连接</string>
     <string name="title_singbox_ntp_server">时间服务器</string>
-
     <string name="onb_next">下一步</string>
     <string name="onb_back">上一步</string>
     <string name="onb_theme_title">浅色还是深色？</string>
@@ -1398,4 +1351,60 @@
     <string name="update_check_summary_github">在 GitHub 上查找新版本</string>
     <string name="rate_title_github">GitHub 上的 Z VPN</string>
     <string name="rate_summary_github">打开项目页面：点星、报告问题或查看代码</string>
+    <string name="servers_auto_correction_progress">正在自动优化服务器...</string>
+    <string name="servers_auto_correction_success">服务器优化成功</string>
+    <string name="add_free_hint">通过观看奖励广告赚取积分以解锁高级服务器</string>
+    <string name="add_free_badge">免费积分</string>
+    <string name="servers_auto_correction">自动修复服务器</string>
+    <string name="servers_auto_correction_dialog_msg">对所有配置的服务器运行自动诊断和修复？</string>
+    <string name="support_usdt_note">通过 TRC20 和 BEP20 网络支付 USDT</string>
+    <string name="servers_auto_correction_dialog_title">优化服务器</string>
+    <string name="privacy_encrypted_tunnel">零日志加密隧道</string>
+    <string name="my_ip_title">我的 IP 信息</string>
+    <string name="my_ip_subtitle">公网 IP 及地理位置详情</string>
+    <string name="my_ip_copied">IP 已复制到剪贴板</string>
+    <string name="my_ip_failover_note">通过备用遥测解析</string>
+    <string name="nav_browser">浏览器</string>
+    <string name="notif_no_points_title">VPN 已断开 — 积分不足</string>
+    <string name="notif_no_points_text">您的积分已用尽。请观看广告或订阅以继续。</string>
+    <string name="notif_no_points_big">积分已降为 0，VPN 隧道已停止。
+观看广告以获得积分并重新连接，或升级至高级版获得无限访问。</string>
+    <string name="notif_smart_grace_title">⚡ 积分不足 — 智能缓冲保护中</string>
+    <string name="notif_smart_grace_text">点击观看 1 个快速广告以保持 VPN 连接！</string>
+    <string name="notif_smart_grace_big">积分已为 0！智能缓冲将在 %1$d 秒内保持连接。
+立即点击观看奖励广告以继续连接。</string>
+    <string name="tray_status_connected">已连接</string>
+    <string name="tray_status_connecting">正在连接…</string>
+    <string name="tray_status_disconnecting">正在断开…</string>
+    <string name="tray_status_failed">连接失败</string>
+    <string name="tray_status_disconnected">未连接</string>
+    <string name="tray_notif_connected">已连接 · %1$s</string>
+    <string name="tray_notif_disconnected">已断开</string>
+    <string name="tray_notif_failed">无法连接</string>
+    <string name="tray_action_connect">连接</string>
+    <string name="tray_action_disconnect">断开连接</string>
+    <string name="tray_menu_server">服务器</string>
+    <string name="tray_menu_settings">设置</string>
+    <string name="tray_menu_quit">退出</string>
+    <string name="tray_brand">ZVPN</string>
+    <string name="action_sign_out">退出登录</string>
+    <string name="sign_out_confirm_msg">确定要退出 %1$s 吗？</string>
+    <string name="signed_out_success">已成功退出</string>
+    <string name="copy_ip_address">复制 IP 地址</string>
+    <string name="my_ip_info_title">我的 IP 信息</string>
+    <string name="my_ip_label_ip">IP 地址</string>
+    <string name="my_ip_label_country">国家/地区</string>
+    <string name="my_ip_label_city">城市</string>
+    <string name="my_ip_label_isp">网络运营商 / 机构</string>
+    <string name="my_ip_label_status">连接状态</string>
+    <string name="my_ip_status_protected">已保护 (VPN 连接中)</string>
+    <string name="my_ip_status_direct">直连 (未受保护)</string>
+    <string name="server_search_hint">搜索国家或服务器</string>
+    <string name="fastest_server_title">最快服务器</string>
+    <string name="filter_title">筛选</string>
+    <string name="filter_region">区域</string>
+    <string name="filter_protocol">协议</string>
+    <string name="filter_sort">排序</string>
+    <string name="filter_apply">应用</string>
+    <string name="filter_reset">重置筛选</string>
 </resources>

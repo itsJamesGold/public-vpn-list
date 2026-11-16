@@ -1,19 +1,200 @@
 {
-  "appName":      { "message": "ZVPN — VPN رایگان و امن" },
-  "appDesc":      { "message": "VPN حرفه‌ای با سیستم امتیاز، معرفی دوستان و سرورهای ویژه. برای همیشه رایگان." },
-  "connect":      { "message": "اتصال" },
-  "disconnect":   { "message": "قطع اتصال" },
-  "connecting":   { "message": "در حال اتصال…" },
-  "connected":    { "message": "متصل" },
-  "notConnected": { "message": "متصل نیست" },
-  "servers":      { "message": "سرورها" },
-  "earn":         { "message": "کسب امتیاز" },
-  "account":      { "message": "حساب" },
-  "settings":     { "message": "تنظیمات" },
-  "points":       { "message": "امتیاز" },
-  "streak":       { "message": "روزهای متوالی" },
-  "watchAd":      { "message": "مشاهده تبلیغ" },
-  "upgrade":      { "message": "ارتقاء" },
-  "activate":     { "message": "فعال‌سازی" },
-  "copy":         { "message": "کپی لینک" }
+  "appName": {
+    "message": "ZVPN — VPN رایگان و امن"
+  },
+  "appDesc": {
+    "message": "VPN حرفه‌ای با سیستم امتیاز، معرفی دوستان و سرورهای ویژه. برای همیشه رایگان."
+  },
+  "connect": {
+    "message": "اتصال"
+  },
+  "disconnect": {
+    "message": "قطع اتصال"
+  },
+  "connecting": {
+    "message": "در حال اتصال…"
+  },
+  "connected": {
+    "message": "متصل"
+  },
+  "notConnected": {
+    "message": "متصل نیست"
+  },
+  "servers": {
+    "message": "سرورها"
+  },
+  "earn": {
+    "message": "کسب امتیاز"
+  },
+  "account": {
+    "message": "حساب"
+  },
+  "settings": {
+    "message": "تنظیمات"
+  },
+  "points": {
+    "message": "امتیاز"
+  },
+  "streak": {
+    "message": "روزهای متوالی"
+  },
+  "watchAd": {
+    "message": "مشاهده تبلیغ"
+  },
+  "upgrade": {
+    "message": "ارتقاء"
+  },
+  "activate": {
+    "message": "فعال‌سازی"
+  },
+  "copy": {
+    "message": "کپی لینک"
+  },
+  "home": {
+    "message": "Home"
+  },
+  "disconnecting": {
+    "message": "Disconnecting…"
+  },
+  "protected": {
+    "message": "PROTECTED"
+  },
+  "unprotected": {
+    "message": "UNPROTECTED"
+  },
+  "trafficProtected": {
+    "message": "Your traffic is fully encrypted & safe"
+  },
+  "trafficUnprotected": {
+    "message": "Your traffic is exposed & unencrypted"
+  },
+  "selectServer": {
+    "message": "Select Server Location"
+  },
+  "fastestLocation": {
+    "message": "⚡ Fastest Location"
+  },
+  "fastestLocationSub": {
+    "message": "Auto-selects lowest ping & fastest route"
+  },
+  "allTiers": {
+    "message": "All Tiers"
+  },
+  "allLocations": {
+    "message": "All Countries & Locations"
+  },
+  "free": {
+    "message": "Free"
+  },
+  "premium": {
+    "message": "Premium"
+  },
+  "premiumPlus": {
+    "message": "Premium+"
+  },
+  "searchPlaceholder": {
+    "message": "🔍 Search country, city, or code…"
+  },
+  "noServersFound": {
+    "message": "No servers found"
+  },
+  "dayStreak": {
+    "message": "Day Streak"
+  },
+  "totalServers": {
+    "message": "Servers"
+  },
+  "totalCountries": {
+    "message": "Countries"
+  },
+  "duration": {
+    "message": "Session Duration"
+  },
+  "balance": {
+    "message": "Points Balance"
+  },
+  "balanceSub": {
+    "message": "Earn points by connecting, daily streaks, or ads"
+  },
+  "watchAdSub": {
+    "message": "+20 PTS per sponsored video"
+  },
+  "watch": {
+    "message": "Watch"
+  },
+  "dailyStreak": {
+    "message": "Daily Login"
+  },
+  "dailyStreakSub": {
+    "message": "+5–50 PTS daily login bonus"
+  },
+  "inviteFriends": {
+    "message": "Invite Friends"
+  },
+  "inviteFriendsSub": {
+    "message": "+100 PTS per active referral"
+  },
+  "copyLink": {
+    "message": "Copy Link"
+  },
+  "useVpn": {
+    "message": "Connect & Earn"
+  },
+  "useVpnSub": {
+    "message": "Earn 1–10 PTS per minute connected"
+  },
+  "goPremium": {
+    "message": "🚀 Upgrade to Premium"
+  },
+  "goPremiumSub": {
+    "message": "10x earning speed + ultra-fast 10Gbps servers"
+  },
+  "deviceAccount": {
+    "message": "Device Account ID"
+  },
+  "copyAccountId": {
+    "message": "Copy Account ID"
+  },
+  "licenseKey": {
+    "message": "🔑 License / Voucher Key"
+  },
+  "licensePlaceholder": {
+    "message": "ZVPN-XXXX-XXXX-XXXX"
+  },
+  "upgradePlan": {
+    "message": "💳 Upgrade Subscription"
+  },
+  "getApps": {
+    "message": "📱 Get ZVPN on Other Devices"
+  },
+  "android": {
+    "message": "Android APK"
+  },
+  "windows": {
+    "message": "Windows MSI"
+  },
+  "linux": {
+    "message": "Linux DEB"
+  },
+  "website": {
+    "message": "Official Website"
+  },
+  "copied": {
+    "message": "✓ Copied to clipboard!"
+  },
+  "connectedTo": {
+    "message": "✓ Connected to "
+  },
+  "switchedTo": {
+    "message": "⚡ Switched to "
+  },
+  "adRewardEarned": {
+    "message": "🎉 +20 PTS! Ad reward credited"
+  },
+  "adCooldown": {
+    "message": "⏳ Next ad in "
+  },
+  "saveSettings": {
+    "message": "Save Settings"
+  }
 }

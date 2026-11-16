@@ -307,10 +307,14 @@ private fun RootPage(
             var showSignOutConfirm by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
 
             if (showSignOutConfirm) {
+                val confirmTitle = stringResource(Res.string.action_sign_out)
+                val confirmMsg = stringResource(Res.string.sign_out_confirm_msg, session.email.ifBlank { session.displayName })
+                val cancelTxt = stringResource(Res.string.action_cancel)
+                val toastSuccess = stringResource(Res.string.signed_out_success)
                 androidx.compose.material3.AlertDialog(
                     onDismissRequest = { showSignOutConfirm = false },
-                    title = { androidx.compose.material3.Text("Sign Out") },
-                    text = { androidx.compose.material3.Text("Are you sure you want to sign out from ${session.email.ifBlank { session.displayName }}?") },
+                    title = { androidx.compose.material3.Text(confirmTitle) },
+                    text = { androidx.compose.material3.Text(confirmMsg) },
                     confirmButton = {
                         androidx.compose.material3.TextButton(
                             onClick = {
@@ -321,15 +325,15 @@ private fun RootPage(
                                 } else {
                                     com.zvpn.domain.auth.UserAuthManager.signOut()
                                 }
-                                platform.toast("Signed out successfully")
+                                platform.toast(toastSuccess)
                             }
                         ) {
-                            androidx.compose.material3.Text("Sign Out", color = androidx.compose.ui.graphics.Color(0xFFE53935))
+                            androidx.compose.material3.Text(confirmTitle, color = androidx.compose.ui.graphics.Color(0xFFE53935))
                         }
                     },
                     dismissButton = {
                         androidx.compose.material3.TextButton(onClick = { showSignOutConfirm = false }) {
-                            androidx.compose.material3.Text("Cancel")
+                            androidx.compose.material3.Text(cancelTxt)
                         }
                     }
                 )
@@ -2204,7 +2208,7 @@ private fun MyIpPage(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Icon(painterResource(Res.drawable.ic_content_paste), null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
-                            Text("Copy IP Address", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                            Text(stringResource(Res.string.copy_ip_address), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                         }
                     }
                 }

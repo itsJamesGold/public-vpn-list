@@ -1,3 +1,13 @@
+function getLocalizedCountryName(code, defaultName) {
+  try {
+    const lang = currentLang || 'en';
+    const dn = new Intl.DisplayNames([lang], { type: 'region' });
+    const loc = dn.of((code || '').toUpperCase());
+    if (loc && loc !== (code || '').toUpperCase()) return loc;
+  } catch (e) {}
+  return defaultName || code || 'Global Server';
+}
+
 // ZVPN Chrome Extension — Enterprise Popup Engine
 // Full localization (7 core languages), 16,400+ server directory, Hero UI, live session timer
 
@@ -129,7 +139,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 // ─── Apply Locale & RTL ───────────────────────────────────────────────────────
 async function applyLocale(lang) {
+  currentLang = lang;
   await loadLocaleDictionary(lang);
+  try {
+    await send({ type: 'SET_STATE', key: 'zvpn_lang', value: lang });
+  } catch (e) {}
 
   const isRTL = ['ar', 'fa', 'he', 'ur'].includes(lang);
   document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
@@ -146,6 +160,13 @@ async function applyLocale(lang) {
       }
     }
   });
+
+  if (typeof allCountries !== 'undefined' && allCountries.length > 0) {
+    renderCountryCatalog();
+  }
+  if (state.connected_server) {
+    updateActiveServerCard(state.connected_server);
+  }
 }
 
 // ─── State Refresh & UI Sync ─────────────────────────────────────────────────
@@ -393,7 +414,9 @@ function renderCountryCatalog() {
   const tier = $('tierFilter').value;
 
   let filtered = allCountries.filter(c => {
+    const locName = getLocalizedCountryName(c.code, c.name).toLowerCase();
     const matchQ = !q ||
+      locName.includes(q) ||
       c.name.toLowerCase().includes(q) ||
       c.code.toLowerCase().includes(q) ||
       (c.continent || '').toLowerCase().includes(q);
@@ -408,13 +431,13 @@ function renderCountryCatalog() {
   catalog.innerHTML = filtered.map(c => {
     const flag = c.flag || CC_FLAG(c.code);
     const countFormatted = c.count.toLocaleString();
-    const isExpanded = false;
+    const locName = getLocalizedCountryName(c.code, c.name);
 
-    return `<div class="country-card" data-code="${c.code}" data-name="${c.name}">
+    return `<div class="country-card" data-code="${c.code}" data-name="${locName}">
       <div class="country-header">
         <div class="country-flag">${flag}</div>
         <div class="country-details">
-          <div class="country-name">${c.name}</div>
+          <div class="country-name">${locName}</div>
           <div class="country-sub">${c.continent || 'Global'} · ${countFormatted} nodes</div>
         </div>
         <div class="country-badges">
@@ -426,7 +449,7 @@ function renderCountryCatalog() {
       <div class="country-servers-list" id="subservers-${c.code}">
         <div class="loading-catalog" style="padding:10px 0">
           <div class="catalog-spinner" style="width:16px;height:16px"></div>
-          <span style="font-size:10px">Loading servers for ${c.name}…</span>
+          <span style="font-size:10px">Loading servers for ${locName}…</span>
         </div>
       </div>
     </div>`;

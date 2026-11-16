@@ -1,10 +1,9 @@
-﻿<resources>
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
     <string name="app_name">Z VPN</string>
     <string name="brand_tagline">Private. Fast. Yours.</string>
-
     <string name="nav_home">Home</string>
     <string name="nav_servers">Servers</string>
-
     <string name="servers_count">%1$d servers</string>
     <string name="servers_add">Add server</string>
     <string name="servers_add_clipboard">Import from clipboard</string>
@@ -19,7 +18,6 @@
     <string name="action_delete">Delete</string>
     <string name="action_save">Save</string>
     <string name="locked_cannot_share">Locked configs can\'t be re-shared</string>
-
     <string name="manual_protocol">Protocol</string>
     <string name="manual_remark">Name</string>
     <string name="manual_address">Address</string>
@@ -39,7 +37,6 @@
     <string name="manual_fingerprint">Fingerprint</string>
     <string name="manual_public_key">Public key (pbk)</string>
     <string name="manual_short_id">Short ID (sid)</string>
-
     <string name="subs_title">Subscriptions</string>
     <string name="subs_add">Add subscription</string>
     <string name="subs_add_and_fetch">Add and fetch</string>
@@ -50,7 +47,6 @@
     <string name="subs_update_all">Update all</string>
     <string name="subs_updated">Updated: %1$d servers</string>
     <string name="subs_failed">Subscription update failed</string>
-
     <string name="info_details">Connection details</string>
     <string name="info_ipv4">IPv4</string>
     <string name="info_ipv6">IPv6</string>
@@ -60,7 +56,6 @@
     <string name="info_no_ip">Looking up address…</string>
     <string name="info_no_ipv6">Not available</string>
     <string name="info_unknown_location">Unknown location</string>
-
     <string name="vault_pick_servers">Pick servers to lock</string>
     <string name="vault_form_name">Display name</string>
     <string name="vault_name_numbered">Multiple servers are numbered automatically</string>
@@ -68,19 +63,16 @@
     <string name="vault_toggle_password">Show or hide password</string>
     <string name="nav_locked">Vault</string>
     <string name="nav_settings">Settings</string>
-
     <string name="state_idle">Not connected</string>
     <string name="state_connecting">Connecting…</string>
     <string name="state_connected">Connected</string>
     <string name="state_reconnecting">Reconnecting…</string>
     <string name="state_disconnecting">Disconnecting…</string>
     <string name="state_error">Connection failed</string>
-
     <string name="action_connect">Connect</string>
     <string name="action_disconnect">Disconnect</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_retry">Retry</string>
-
     <string name="home_no_config_title">No active config</string>
     <string name="home_no_config_body">Add a config or import a shared vault file to get started.</string>
     <string name="home_select_config">Select a config</string>
@@ -88,10 +80,8 @@
     <string name="home_download">Download</string>
     <string name="home_duration">Duration</string>
     <string name="home_ping">Ping</string>
-
     <string name="home_tap_to_change_vault">Tap to choose a locked config</string>
     <string name="home_tap_to_change">Tap to change server</string>
-
     <string name="configs_title">Configs</string>
     <string name="configs_empty_title">No configs yet</string>
     <string name="configs_empty_body">Add a server config by pasting a share link, importing JSON, or scanning a QR code.</string>
@@ -102,7 +92,6 @@
     <string name="configs_set_active">Set active</string>
     <string name="config_active">Active</string>
     <string name="config_ping">ping</string>
-
     <string name="vault_title">Vault</string>
     <string name="vault_intro_title">Locked configs</string>
     <string name="vault_intro_body">Share a server as an encrypted .zsx file. Recipients can connect but cannot read or edit the underlying config.</string>
@@ -110,7 +99,6 @@
     <string name="vault_import">Import .zsx file</string>
     <string name="vault_empty_title">Your vault is empty</string>
     <string name="vault_empty_body">Create a locked config to share privately, or import a .zsx someone sent you.</string>
-
     <string name="settings_title">Settings</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>
@@ -168,7 +156,6 @@
     <string name="settings_speed_notif_sub">Display live upload and download rates</string>
     <string name="settings_confirm_remove">Confirm before removing</string>
     <string name="settings_confirm_remove_sub">Ask before deleting a server</string>
-
     <string name="action_edit">Edit</string>
     <string name="sort_by_results">Sort by test results</string>
     <string name="del_duplicates">Delete duplicates</string>
@@ -185,22 +172,18 @@
     <string name="custom_json_invalid">Not a valid Xray JSON config</string>
     <string name="servers_usage">↓\u00A0%1$s · ↑\u00A0%2$s</string>
     <string name="saved">Saved</string>
-
     <string name="ping_test">Test latency</string>
     <string name="ping_tcp">TCP ping</string>
     <string name="ping_real">Real delay</string>
     <string name="ping_tcp_all">TCP ping all servers</string>
     <string name="ping_real_all">Real delay for all servers</string>
-
     <string name="manual_username">Username</string>
     <string name="manual_auth">Auth string</string>
     <string name="manual_private_key">Private key</string>
     <string name="manual_peer_public_key">Peer public key</string>
     <string name="manual_local_address">Local address</string>
-
     <string name="settings_about">About</string>
     <string name="settings_version">Version</string>
-
     <string name="hold_to_connect">Hold to connect</string>
     <string name="hold_to_disconnect">Hold to disconnect</string>
     <string name="transport_unsupported">This transport (%1$s) was removed from the Xray core and can\'t be used</string>
@@ -215,7 +198,6 @@
     <string name="config_added">Config added</string>
     <string name="config_invalid">Couldn\'t read that config</string>
     <string name="coming_soon">Coming soon</string>
-
     <string name="vault_create_title">Create locked config</string>
     <string name="vault_form_source">Server config</string>
     <string name="vault_form_name_en">Name (English)</string>
@@ -234,11 +216,9 @@
     <string name="zvx_imported">Locked config imported</string>
     <string name="zvx_invalid">Not a valid .zsx file</string>
     <string name="zvx_legacy">This locked config was made by an older version of Z VPN. Ask whoever shared it for a new copy.</string>
-
     <string name="cd_app_logo">Z VPN logo</string>
     <string name="cd_connection_status">Connection status</string>
     <string name="cd_settings">Open settings</string>
-
     <string name="manual_encryption">Encryption</string>
     <string name="manual_header_type">Header type</string>
     <string name="manual_mode">Mode</string>
@@ -258,15 +238,12 @@
     <string name="mode_vpn_explained_body">Creates a system tunnel so every app is routed. This is the normal choice.</string>
     <string name="mode_proxy_explained">Proxy only</string>
     <string name="mode_proxy_explained_body">Runs a local SOCKS and HTTP proxy without a tunnel. Only apps you point at the port are routed.</string>
-
     <string name="group_all">All</string>
     <string name="group_manual">Manual</string>
-
     <string name="about_version">Version %1$s</string>
     <string name="about_built_on">Built on the Xray core with a hardened tunnel stack.</string>
     <string name="about_telegram">Telegram channel</string>
     <string name="about_github">GitHub</string>
-
     <string name="routing_title">Routing</string>
     <string name="routing_subtitle">Choose which traffic goes through the tunnel</string>
     <string name="routing_domain_strategy">Domain strategy</string>
@@ -281,7 +258,6 @@
     <string name="routing_custom_direct">Direct domains and IPs</string>
     <string name="routing_custom_block">Blocked domains and IPs</string>
     <string name="routing_custom_hint">One rule per line. Supports domain:, geosite:, geoip: and CIDR.</string>
-
     <string name="per_app_title">Per-app proxy</string>
     <string name="per_app_subtitle">Pick which apps use the tunnel</string>
     <string name="per_app_mode_off">Off (all apps)</string>
@@ -290,7 +266,6 @@
     <string name="per_app_search">Search apps</string>
     <string name="per_app_show_system">Show system apps</string>
     <string name="per_app_selected">%1$d selected</string>
-
     <string name="assets_title">Asset files</string>
     <string name="assets_subtitle">geoip.dat and geosite.dat used by routing</string>
     <string name="assets_download">Download latest</string>
@@ -300,7 +275,6 @@
     <string name="assets_downloading">Downloading…</string>
     <string name="assets_done">Assets updated</string>
     <string name="assets_failed">Download failed</string>
-
     <string name="option_none">None</string>
     <string name="title_ui_settings">Interface</string>
     <string name="summary_ui_settings">Theme, language, list layout</string>
@@ -318,7 +292,6 @@
     <string name="summary_advanced">Delay test URLs, concurrency, auto connect</string>
     <string name="title_mode_settings">Mode</string>
     <string name="summary_mode_settings">VPN or local proxy only</string>
-
     <string name="title_pref_speed_enabled">Enable speed display</string>
     <string name="summary_pref_speed_enabled">Show current speeds in the notification</string>
     <string name="title_pref_confirm_remove">Delete config confirmation</string>
@@ -330,7 +303,6 @@
     <string name="title_pref_dynamic_color">Enable dynamic color</string>
     <string name="summary_pref_dynamic_color">Takes colours from the wallpaper. Android 12+ only</string>
     <string name="title_pref_ui_mode_night">Theme</string>
-
     <string name="title_pref_ipv6_enabled">Enable IPv6</string>
     <string name="summary_pref_ipv6_enabled">Add IPv6 address and routes to the VPN interface</string>
     <string name="title_pref_prefer_ipv6">Prefer IPv6</string>
@@ -350,7 +322,6 @@
     <string name="title_pref_hev_tunnel_loglevel">Hev TUN log level</string>
     <string name="title_pref_hev_tunnel_rw_timeout">Hev TUN read/write timeout</string>
     <string name="summary_pref_hev_tunnel_rw_timeout">Seconds, as tcp,udp</string>
-
     <string name="title_pref_sniffing_enabled">Enable sniffing</string>
     <string name="summary_pref_sniffing_enabled">Detect destination domains from traffic</string>
     <string name="title_pref_route_only_enabled">Enable routeOnly</string>
@@ -373,21 +344,18 @@
     <string name="summary_pref_dns_hosts">Format: domain:address, comma separated</string>
     <string name="title_core_loglevel">Log level</string>
     <string name="title_outbound_domain_resolve_method">Outbound domain resolution</string>
-
     <string name="title_pref_mux_enabled">Enable mux</string>
     <string name="summary_pref_mux_enabled">Faster, but connectivity can become unstable</string>
     <string name="title_pref_mux_concurrency">TCP connections</string>
     <string name="summary_pref_mux_concurrency">Range -1 to 1024</string>
     <string name="title_pref_mux_xudp_concurrency">XUDP connections</string>
     <string name="title_pref_mux_xudp_quic">QUIC handling in the mux tunnel</string>
-
     <string name="title_pref_fragment_enabled">Enable fragmenting</string>
     <string name="title_pref_fragment_packets">Fragment packets</string>
     <string name="title_pref_fragment_length">Fragment length</string>
     <string name="summary_pref_fragment_range">Format: min-max</string>
     <string name="title_pref_fragment_interval">Fragment interval</string>
     <string name="title_pref_fragment_maxsplit">Fragment max split</string>
-
     <string name="title_pref_observatory_least_ping_interval">leastPing interval</string>
     <string name="summary_pref_observatory_duration">Like 3m or 30s</string>
     <string name="title_pref_observatory_least_load_interval">leastLoad interval</string>
@@ -396,18 +364,14 @@
     <string name="title_pref_observatory_least_load_timeout">leastLoad timeout</string>
     <string name="toast_invalid_observatory_duration">Invalid duration. Use a value like 3m or 30s.</string>
     <string name="toast_invalid_observatory_sampling">Invalid sampling. Use a positive number.</string>
-
     <string name="title_pref_is_booted">Auto connect at startup</string>
     <string name="summary_pref_is_booted">Connects to the selected server on boot. May not always succeed</string>
     <string name="title_pref_delay_test_url">Real delay test URL</string>
     <string name="title_pref_real_ping_concurrency">Concurrent real-delay tests</string>
     <string name="title_pref_ip_api_url">Connection info URL</string>
-
     <string name="title_mode">Mode</string>
     <string name="title_mode_help">How the modes differ</string>
-
     <string name="title_pref_geo_files_source">Geo file source</string>
-
     <string name="title_pref_auto_test_after_update">Test after updating a subscription</string>
     <string name="title_pref_auto_remove_invalid">Delete invalid configs after testing</string>
     <string name="title_pref_auto_sort_after_test">Sort by result after testing</string>
@@ -596,12 +560,10 @@
     <string name="oc_auth_connect">Continue</string>
     <string name="oc_auth_cancel">Cancel</string>
     <string name="ikev2_requires_android11">IKEv2 requires Android 11 or newer</string>
-
     <string name="core_start_failed">Core failed to start</string>
     <string name="core_start_failed_reason">Core failed to start: %1$s</string>
     <string name="core_geo_code_missing">Routing data has no “%1$s” in %2$s. Pick a different geo source or update the files in Settings → Asset files.</string>
     <string name="core_geo_file_missing">Routing data file %1$s is missing. Download it in Settings → Asset files.</string>
-
     <string name="notif_stage_preparing">Preparing…</string>
     <string name="notif_stage_interface">Setting up interface…</string>
     <string name="notif_stage_engine">Starting core…</string>
@@ -614,7 +576,6 @@
     <string name="notif_kill_switch_body">The tunnel dropped. The kill switch is holding traffic until you disconnect.</string>
     <string name="widget_description">Connect or disconnect, with live status and session traffic.</string>
     <string name="widget_no_server">No server selected</string>
-
     <string name="widget_preview_server" translatable="false">Frankfurt · DE</string>
     <string name="widget_preview_down" translatable="false">1.24 GB</string>
     <string name="widget_preview_up" translatable="false">186 MB</string>
@@ -705,4 +666,32 @@
     <string name="fail_unknown" translatable="false">Connection failed</string>
     <string name="add_free_hint" translatable="false">Add free servers</string>
     <string name="add_free_badge" translatable="false">Free</string>
+    <string name="notif_no_points_title">VPN Disconnected — No Points</string>
+    <string name="notif_no_points_text">Your point balance ran out. Watch an ad or subscribe to continue.</string>
+    <string name="notif_no_points_big">Your point balance reached 0 and the VPN tunnel was stopped.
+Watch an ad to earn bonus points and reconnect, or upgrade to Premium for unlimited access.</string>
+    <string name="notif_smart_grace_title">⚡ Points Low — Smart Grace Shield Active</string>
+    <string name="notif_smart_grace_text">Tap to watch 1 quick ad and keep your VPN connected!</string>
+    <string name="notif_smart_grace_big">Points reached 0! Smart Grace Shield is keeping your connection alive for %1$d seconds.
+Tap now to watch a quick rewarded ad and continue without dropping.</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="sign_out_confirm_msg">Are you sure you want to sign out from %1$s?</string>
+    <string name="signed_out_success">Signed out successfully</string>
+    <string name="copy_ip_address">Copy IP Address</string>
+    <string name="my_ip_info_title">My IP Information</string>
+    <string name="my_ip_label_ip">IP Address</string>
+    <string name="my_ip_label_country">Country</string>
+    <string name="my_ip_label_city">City</string>
+    <string name="my_ip_label_isp">ISP / Organization</string>
+    <string name="my_ip_label_status">Connection Status</string>
+    <string name="my_ip_status_protected">Protected (VPN Active)</string>
+    <string name="my_ip_status_direct">Direct (Unprotected)</string>
+    <string name="server_search_hint">Search country or server</string>
+    <string name="fastest_server_title">Fastest Server</string>
+    <string name="filter_title">Filters</string>
+    <string name="filter_region">Region</string>
+    <string name="filter_protocol">Protocol</string>
+    <string name="filter_sort">Sort</string>
+    <string name="filter_apply">Apply</string>
+    <string name="filter_reset">Reset filters</string>
 </resources>

@@ -323,7 +323,7 @@ data class VpnProfile(
         ): VpnProfile {
             val cc = settings.country.takeIf { it.isNotBlank() }?.uppercase() ?: "US"
             val locale = java.util.Locale.Builder().setRegion(cc).build()
-            val cName = locale.getDisplayCountry(java.util.Locale.ENGLISH).ifBlank { "United States" }
+            val cName = locale.getDisplayCountry(java.util.Locale.getDefault()).ifBlank { "United States" }
             val flagEmoji = if (cc.length == 2) String(Character.toChars(Character.codePointAt(cc, 0) - 0x41 + 0x1F1E6)) + String(Character.toChars(Character.codePointAt(cc, 1) - 0x41 + 0x1F1E6)) else "🇺🇸"
 
             return VpnProfile(

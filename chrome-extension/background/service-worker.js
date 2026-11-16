@@ -1,3 +1,75 @@
+function getNotifStrings(lang) {
+  const S = {
+    ar: {
+      connTitle: 'ZVPN متصل ✓',
+      connMsg: (c, p) => `محمي عبر ${c} (${p})`,
+      discTitle: 'تم قطع اتصال ZVPN',
+      discMsg: 'تم إنهاء اتصالك الآمن بنجاح.',
+      streakTitle: (d) => `🔥 سلسلة اليوم ${d}!`,
+      streakMsg: (b) => `+${b} نقطة إضافية لاستمرارك اليوم!`
+    },
+    es: {
+      connTitle: 'ZVPN Conectado ✓',
+      connMsg: (c, p) => `Protegido mediante ${c} (${p})`,
+      discTitle: 'ZVPN Desconectado',
+      discMsg: 'Tu conexión segura ha sido cerrada.',
+      streakTitle: (d) => `🔥 ¡Racha del Día ${d}!`,
+      streakMsg: (b) => `¡+${b} puntos extra por mantenerte activo hoy!`
+    },
+    fr: {
+      connTitle: 'ZVPN Connecté ✓',
+      connMsg: (c, p) => `Protégé via ${c} (${p})`,
+      discTitle: 'ZVPN Déconnecté',
+      discMsg: 'Votre connexion sécurisée a été fermée.',
+      streakTitle: (d) => `🔥 Série du Jour ${d} !`,
+      streakMsg: (b) => `+${b} points bonus pour votre activité aujourd'hui !`
+    },
+    de: {
+      connTitle: 'ZVPN Verbunden ✓',
+      connMsg: (c, p) => `Geschützt über ${c} (${p})`,
+      discTitle: 'ZVPN Getrennt',
+      discMsg: 'Ihre sichere Verbindung wurde geschlossen.',
+      streakTitle: (d) => `🔥 Serie Tag ${d}!`,
+      streakMsg: (b) => `+${b} Bonuspunkte für deine Aktivität heute!`
+    },
+    ru: {
+      connTitle: 'ZVPN Подключено ✓',
+      connMsg: (c, p) => `Защищено через ${c} (${p})`,
+      discTitle: 'ZVPN Отключено',
+      discMsg: 'Ваше безопасное соединение закрыто.',
+      streakTitle: (d) => `🔥 Серия: День ${d}!`,
+      streakMsg: (b) => `+${b} бонусных баллов за активность сегодня!`
+    },
+    zh: {
+      connTitle: 'ZVPN 已连接 ✓',
+      connMsg: (c, p) => `已通过 ${c} (${p}) 保护`,
+      discTitle: 'ZVPN 已断开',
+      discMsg: '您的安全连接已关闭。',
+      streakTitle: (d) => `🔥 连续连接第 ${d} 天！`,
+      streakMsg: (b) => `今日保持活跃获得 +${b} 奖励积分！`
+    },
+    en: {
+      connTitle: 'ZVPN Connected ✓',
+      connMsg: (c, p) => `Protected via ${c} (${p})`,
+      discTitle: 'ZVPN Disconnected',
+      discMsg: 'Your connection has been disconnected.',
+      streakTitle: (d) => `🔥 Day ${d} Streak!`,
+      streakMsg: (b) => `+${b} bonus points for staying active today!`
+    }
+  };
+  const key = (lang || 'en').toLowerCase().split('-')[0];
+  return S[key] || S.en;
+}
+
+function getLocalizedCountry(code, name, lang) {
+  try {
+    const dn = new Intl.DisplayNames([lang || 'en'], { type: 'region' });
+    const loc = dn.of((code || '').toUpperCase());
+    if (loc && loc !== (code || '').toUpperCase()) return loc;
+  } catch (e) {}
+  return name || code || 'Global Server';
+}
+
 // ZVPN Chrome Extension — Enterprise Service Worker (MV3)
 // Real-time proxy routing, WebRTC anti-leak shield, points engine, multi-country server catalog
 
@@ -218,11 +290,14 @@ async function connect(server) {
   await updateBadge('connected');
 
   try {
+    const lang = await getState('zvpn_lang', 'en');
+    const strings = getNotifStrings(lang);
+    const cName = getLocalizedCountry(server.country_code || server.country, server.country || server.name, lang);
     chrome.notifications.create('zvpn_connected', {
       type: 'basic',
       iconUrl: 'icons/icon48.png',
-      title: 'ZVPN Connected ✓',
-      message: `Protected via ${server.country || 'Global Server'} (${server.protocol || 'SOCKS5'})`
+      title: strings.connTitle,
+      message: strings.connMsg(cName, server.protocol || 'SOCKS5')
     });
   } catch {}
 
@@ -242,11 +317,13 @@ async function disconnect() {
   await updateBadge('disconnected');
 
   try {
+    const lang = await getState('zvpn_lang', 'en');
+    const strings = getNotifStrings(lang);
     chrome.notifications.create('zvpn_disconnected', {
       type: 'basic',
       iconUrl: 'icons/icon48.png',
-      title: 'ZVPN Disconnected',
-      message: 'Your connection has been disconnected.'
+      title: strings.discTitle,
+      message: strings.discMsg
     });
   } catch {}
 
@@ -269,11 +346,13 @@ async function checkDailyStreak() {
   await apiPost('/api/v1/user/claim-streak', { streak_day: streak, bonus_points: bonus });
 
   try {
+    const lang = await getState('zvpn_lang', 'en');
+    const strings = getNotifStrings(lang);
     chrome.notifications.create('zvpn_streak', {
       type: 'basic',
       iconUrl: 'icons/icon48.png',
-      title: `🔥 Day ${streak} Streak!`,
-      message: `+${bonus} bonus points for staying active today!`
+      title: strings.streakTitle(streak),
+      message: strings.streakMsg(bonus)
     });
   } catch {}
 }

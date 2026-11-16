@@ -1,9 +1,8 @@
-﻿<resources>
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
     <string name="brand_tagline">خصوصی. سریع. مالِ خودت.</string>
-
     <string name="nav_home">خانه</string>
     <string name="nav_servers">سرورها</string>
-
     <string name="servers_count">%1$d سرور</string>
     <string name="servers_add">افزودن سرور</string>
     <string name="servers_add_clipboard">وارد کردن از کلیپ‌بورد</string>
@@ -23,7 +22,6 @@
     <string name="action_delete">حذف</string>
     <string name="action_save">ذخیره</string>
     <string name="locked_cannot_share">کانفیگ قفل‌شده را نمی‌توان بازنشر کرد</string>
-
     <string name="manual_protocol">پروتکل</string>
     <string name="manual_remark">نام</string>
     <string name="manual_address">آدرس</string>
@@ -43,7 +41,6 @@
     <string name="manual_fingerprint">اثر انگشت</string>
     <string name="manual_public_key">کلید عمومی (pbk)</string>
     <string name="manual_short_id">شناسه کوتاه (sid)</string>
-
     <string name="subs_title">سابسکریپشن‌ها</string>
     <string name="subs_add">افزودن سابسکریپشن</string>
     <string name="subs_add_and_fetch">افزودن و دریافت</string>
@@ -54,7 +51,6 @@
     <string name="subs_update_all">به‌روزرسانی همه</string>
     <string name="subs_updated">به‌روزرسانی شد: %1$d سرور</string>
     <string name="subs_failed">به‌روزرسانی سابسکریپشن ناموفق بود</string>
-
     <string name="info_details">جزئیات اتصال</string>
     <string name="info_ipv4">IPv4</string>
     <string name="info_ipv6">IPv6</string>
@@ -64,7 +60,6 @@
     <string name="info_no_ip">در حال دریافت نشانی…</string>
     <string name="info_no_ipv6">موجود نیست</string>
     <string name="info_unknown_location">موقعیت نامشخص</string>
-
     <string name="vault_pick_servers">سرورها را برای قفل کردن انتخاب کنید</string>
     <string name="vault_form_name">نام نمایشی</string>
     <string name="vault_name_numbered">اگر چند سرور انتخاب شود، خودکار شماره‌گذاری می‌شود</string>
@@ -72,19 +67,16 @@
     <string name="vault_toggle_password">نمایش یا پنهان کردن رمز</string>
     <string name="nav_locked">گاوصندوق</string>
     <string name="nav_settings">تنظیمات</string>
-
     <string name="state_idle">متصل نیستید</string>
     <string name="state_connecting">در حال اتصال…</string>
     <string name="state_connected">متصل شد</string>
     <string name="state_reconnecting">در حال اتصال مجدد…</string>
     <string name="state_disconnecting">در حال قطع…</string>
     <string name="state_error">اتصال ناموفق بود</string>
-
     <string name="action_connect">اتصال</string>
     <string name="action_disconnect">قطع اتصال</string>
     <string name="action_cancel">لغو</string>
     <string name="action_retry">تلاش دوباره</string>
-
     <string name="home_no_config_title">کانفیگ فعالی نیست</string>
     <string name="home_no_config_body">برای شروع یک کانفیگ اضافه کنید یا یک فایل گاوصندوق واردشده را باز کنید.</string>
     <string name="home_select_config">انتخاب کانفیگ</string>
@@ -92,10 +84,8 @@
     <string name="home_download">دانلود</string>
     <string name="home_duration">مدت</string>
     <string name="home_ping">پینگ</string>
-
     <string name="home_tap_to_change_vault">برای انتخاب کانفیگ قفل‌شده بزنید</string>
     <string name="home_tap_to_change">برای تغییر سرور بزنید</string>
-
     <string name="configs_title">کانفیگ‌ها</string>
     <string name="configs_empty_title">هنوز کانفیگی نیست</string>
     <string name="configs_empty_body">با چسباندن لینک اشتراک، وارد کردن JSON یا اسکن QR یک کانفیگ سرور اضافه کنید.</string>
@@ -106,7 +96,6 @@
     <string name="configs_set_active">فعال کن</string>
     <string name="config_active">فعال</string>
     <string name="config_ping">پینگ</string>
-
     <string name="vault_title">گاوصندوق</string>
     <string name="vault_intro_title">کانفیگ‌های قفل‌شده</string>
     <string name="vault_intro_body">یک سرور را به‌صورت فایل رمزنگاری‌شده‌ی ‎.zsx‎ به اشتراک بگذارید. گیرنده می‌تواند وصل شود اما نمی‌تواند کانفیگ را بخواند یا ویرایش کند.</string>
@@ -114,7 +103,6 @@
     <string name="vault_import">وارد کردن فایل ‎.zsx‎</string>
     <string name="vault_empty_title">گاوصندوق شما خالی است</string>
     <string name="vault_empty_body">یک کانفیگ قفل‌شده برای اشتراک خصوصی بسازید، یا یک ‎.zsx‎ که برایتان فرستاده شده وارد کنید.</string>
-
     <string name="settings_title">تنظیمات</string>
     <string name="settings_appearance">ظاهر</string>
     <string name="settings_theme">پوسته</string>
@@ -172,7 +160,6 @@
     <string name="settings_speed_notif_sub">نمایش زنده نرخ آپلود و دانلود</string>
     <string name="settings_confirm_remove">تأیید پیش از حذف</string>
     <string name="settings_confirm_remove_sub">پیش از حذف سرور بپرس</string>
-
     <string name="action_edit">ویرایش</string>
     <string name="sort_by_results">مرتب‌سازی بر پایه نتیجه تست</string>
     <string name="del_duplicates">حذف تکراری‌ها</string>
@@ -184,22 +171,18 @@
     <string name="nothing_to_export">چیزی برای خروجی نیست</string>
     <string name="edit_unsupported">این کانفیگ در فرم قابل ویرایش نیست</string>
     <string name="saved">ذخیره شد</string>
-
     <string name="ping_test">تست تأخیر</string>
     <string name="ping_tcp">پینگ TCP</string>
     <string name="ping_real">تأخیر واقعی</string>
     <string name="ping_tcp_all">پینگ TCP همه سرورها</string>
     <string name="ping_real_all">تأخیر واقعی همه سرورها</string>
-
     <string name="manual_username">نام کاربری</string>
     <string name="manual_auth">رشته احراز</string>
     <string name="manual_private_key">کلید خصوصی</string>
     <string name="manual_peer_public_key">کلید عمومی همتا</string>
     <string name="manual_local_address">آدرس محلی</string>
-
     <string name="settings_about">درباره</string>
     <string name="settings_version">نسخه</string>
-
     <string name="hold_to_connect">برای اتصال نگه دارید</string>
     <string name="hold_to_disconnect">برای قطع نگه دارید</string>
     <string name="transport_unsupported">این ترنسپورت (%1$s) از هسته Xray حذف شده و قابل استفاده نیست</string>
@@ -210,7 +193,6 @@
     <string name="config_added">کانفیگ اضافه شد</string>
     <string name="config_invalid">این کانفیگ خوانده نشد</string>
     <string name="coming_soon">به‌زودی</string>
-
     <string name="vault_create_title">ساخت کانفیگ قفل‌شده</string>
     <string name="vault_form_source">کانفیگ سرور</string>
     <string name="vault_form_name_en">نام (انگلیسی)</string>
@@ -229,19 +211,15 @@
     <string name="zvx_imported">کانفیگ قفل‌شده وارد شد</string>
     <string name="zvx_invalid">فایل ‎.zsx‎ معتبر نیست</string>
     <string name="zvx_legacy">این کانفیگ قفل‌شده با نسخهٔ قدیمی‌تر Z VPN ساخته شده است. از فرستنده بخواهید نسخهٔ تازه‌ای بفرستد.</string>
-
     <string name="cd_app_logo">نشان زدسکیور</string>
     <string name="cd_connection_status">وضعیت اتصال</string>
     <string name="cd_settings">باز کردن تنظیمات</string>
-
     <string name="group_all">همه</string>
     <string name="group_manual">دستی</string>
-
     <string name="about_version">نسخه %1$s</string>
     <string name="about_built_on">ساخته‌شده بر پایه هسته Xray با پشته تانل سخت‌سازی‌شده.</string>
     <string name="about_telegram">کانال تلگرام</string>
     <string name="about_github">گیت‌هاب</string>
-
     <string name="routing_title">مسیریابی</string>
     <string name="routing_subtitle">انتخاب کنید کدام ترافیک از تانل عبور کند</string>
     <string name="routing_domain_strategy">راهبرد دامنه</string>
@@ -256,7 +234,6 @@
     <string name="routing_custom_direct">دامنه‌ها و آی‌پی‌های مستقیم</string>
     <string name="routing_custom_block">دامنه‌ها و آی‌پی‌های مسدود</string>
     <string name="routing_custom_hint">هر قاعده در یک خط. پشتیبانی از domain: و geosite: و geoip: و CIDR.</string>
-
     <string name="per_app_title">پروکسی برای هر برنامه</string>
     <string name="per_app_subtitle">انتخاب کنید کدام برنامه‌ها از تانل استفاده کنند</string>
     <string name="per_app_mode_off">خاموش (همه برنامه‌ها)</string>
@@ -265,7 +242,6 @@
     <string name="per_app_search">جست‌وجوی برنامه‌ها</string>
     <string name="per_app_show_system">نمایش برنامه‌های سیستمی</string>
     <string name="per_app_selected">%1$d مورد انتخاب شد</string>
-
     <string name="assets_title">فایل‌های داده</string>
     <string name="assets_subtitle">فایل‌های geoip.dat و geosite.dat برای مسیریابی</string>
     <string name="assets_download">دریافت آخرین نسخه</string>
@@ -275,7 +251,6 @@
     <string name="assets_downloading">در حال دریافت…</string>
     <string name="assets_done">فایل‌ها به‌روز شد</string>
     <string name="assets_failed">دریافت ناموفق بود</string>
-
     <string name="manual_encryption">رمزنگاری</string>
     <string name="manual_header_type">نوع هدر</string>
     <string name="manual_mode">حالت</string>
@@ -291,13 +266,11 @@
     <string name="manual_bandwidth_down">دانلود Mbps (اختیاری)</string>
     <string name="manual_reserved">بایت‌های Reserved (اختیاری)</string>
     <string name="manual_mtu">MTU (اختیاری)</string>
-
     <string name="mode_vpn_explained">VPN</string>
     <string name="mode_vpn_explained_body">یک تونل سیستمی می‌سازد تا همهٔ برنامه‌ها از آن عبور کنند. انتخاب معمول همین است.</string>
     <string name="mode_proxy_explained">فقط پروکسی</string>
     <string name="mode_proxy_explained_body">یک پروکسی محلی SOCKS و HTTP بدون تونل اجرا می‌کند. فقط برنامه‌هایی که به این پورت وصلشان کنید عبور می‌کنند.</string>
     <string name="option_none">هیچ‌کدام</string>
-
     <string name="title_ui_settings">رابط کاربری</string>
     <string name="summary_ui_settings">تم، زبان، چیدمان فهرست</string>
     <string name="title_vpn_settings">VPN و تونل</string>
@@ -314,7 +287,6 @@
     <string name="summary_advanced">آدرس‌های تست تأخیر، همزمانی، اتصال خودکار</string>
     <string name="title_mode_settings">حالت</string>
     <string name="summary_mode_settings">VPN یا فقط پروکسی محلی</string>
-
     <string name="title_pref_speed_enabled">نمایش سرعت</string>
     <string name="summary_pref_speed_enabled">نمایش سرعت لحظه‌ای در نوتیفیکیشن</string>
     <string name="title_pref_confirm_remove">تأیید حذف کانفیگ</string>
@@ -398,7 +370,6 @@
     <string name="title_pref_auto_test_after_update">تست پس از به‌روزرسانی سابسکریپشن</string>
     <string name="title_pref_auto_remove_invalid">حذف کانفیگ‌های نامعتبر پس از تست</string>
     <string name="title_pref_auto_sort_after_test">مرتب‌سازی بر اساس نتیجه پس از تست</string>
-
     <string name="notif_channel_name">وضعیت اتصال</string>
     <string name="notif_channel_desc">هنگام اتصال، تونل، سرعت و مدت زمان را زنده نشان می‌دهد</string>
     <string name="notif_speeds">↓ %1$s   ↑ %2$s</string>
@@ -588,12 +559,10 @@
     <string name="oc_auth_connect">ادامه</string>
     <string name="oc_auth_cancel">لغو</string>
     <string name="ikev2_requires_android11">IKEv2 به اندروید ۱۱ یا بالاتر نیاز دارد</string>
-
     <string name="core_start_failed">هسته اجرا نشد</string>
     <string name="core_start_failed_reason">هسته اجرا نشد: %1$s</string>
     <string name="core_geo_code_missing">دادهٔ مسیریابی «%1$s» را در %2$s ندارد. از تنظیمات ← فایل‌های داده منبع دیگری انتخاب کنید یا فایل‌ها را به‌روز کنید.</string>
     <string name="core_geo_file_missing">فایل دادهٔ مسیریابی %1$s موجود نیست. از تنظیمات ← فایل‌های داده آن را دانلود کنید.</string>
-
     <string name="notif_stage_preparing">در حال آماده‌سازی…</string>
     <string name="notif_stage_interface">راه‌اندازی رابط شبکه…</string>
     <string name="notif_stage_engine">راه‌اندازی هسته…</string>
@@ -675,4 +644,54 @@
     <string name="auto_no_members">هیچ سروری در این گروه برای حالت خودکار قابل استفاده نیست</string>
     <string name="auto_group_all_short">همهٔ سرورها</string>
     <string name="auto_group_manual_short">دستی</string>
+    <string name="app_name">ZVPN</string>
+    <string name="widget_preview_server">Frankfurt · DE</string>
+    <string name="widget_preview_down">1.24 GB</string>
+    <string name="widget_preview_up">186 MB</string>
+    <string name="notif_channel_alerts_name">Connection alerts</string>
+    <string name="notif_channel_alerts_desc">Alerts when VPN connection fails or drops</string>
+    <string name="notif_public_title">VPN connected</string>
+    <string name="notif_public_text">Secure tunnel active</string>
+    <string name="speed_down_arrow">↓</string>
+    <string name="time_0s">0s</string>
+    <string name="time_unit_s">s</string>
+    <string name="time_unit_m">m</string>
+    <string name="time_unit_h">h</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="fail_no_network">No network connection</string>
+    <string name="fail_auth">Authentication failed</string>
+    <string name="fail_timeout">Connection timed out</string>
+    <string name="fail_unreachable">Server unreachable</string>
+    <string name="fail_permission">Permission revoked</string>
+    <string name="fail_unknown">Connection failed</string>
+    <string name="add_free_hint">با تماشای تبلیغات امتیاز کسب کنید تا سرورهای ویژه باز شوند</string>
+    <string name="add_free_badge">امتیاز رایگان</string>
+    <string name="notif_no_points_title">VPN قطع شد — بدون امتیاز</string>
+    <string name="notif_no_points_text">موجودی امتیاز شما تمام شد. برای ادامه یک تبلیغ ببینید یا اشتراک تهیه کنید.</string>
+    <string name="notif_no_points_big">موجودی امتیاز به ۰ رسید و تونل VPN متوقف شد.
+برای کسب امتیاز و اتصال مجدد تبلیغ ببینید یا به پریمیوم ارتقا دهید.</string>
+    <string name="notif_smart_grace_title">⚡ امتیاز کم است — سپر مهلت هوشمند فعال شد</string>
+    <string name="notif_smart_grace_text">برای دیدن ۱ تبلیغ کوتاه و حفظ اتصال VPN ضربه بزنید!</string>
+    <string name="notif_smart_grace_big">امتیاز به ۰ رسید! سپر مهلت هوشمند اتصال شما را برای %1$d ثانیه زنده نگه می‌دارد.
+اکنون برای تماشای تبلیغ ضربه بزنید.</string>
+    <string name="action_sign_out">خروج از حساب</string>
+    <string name="sign_out_confirm_msg">آیا مطمئن هستید که می‌خواهید از %1$s خارج شوید؟</string>
+    <string name="signed_out_success">با موفقیت خارج شدید</string>
+    <string name="copy_ip_address">کپی آدرس IP</string>
+    <string name="my_ip_info_title">اطلاعات IP من</string>
+    <string name="my_ip_label_ip">آدرس IP</string>
+    <string name="my_ip_label_country">کشور</string>
+    <string name="my_ip_label_city">شهر</string>
+    <string name="my_ip_label_isp">سرویس‌دهنده / سازمان</string>
+    <string name="my_ip_label_status">وضعیت اتصال</string>
+    <string name="my_ip_status_protected">محافظت‌شده (VPN فعال)</string>
+    <string name="my_ip_status_direct">مستقیم (بدون محافظت)</string>
+    <string name="server_search_hint">جستجوی کشور یا سرور</string>
+    <string name="fastest_server_title">سریع‌ترین سرور</string>
+    <string name="filter_title">فیلترها</string>
+    <string name="filter_region">منطقه</string>
+    <string name="filter_protocol">پروتکل</string>
+    <string name="filter_sort">مرتب‌سازی</string>
+    <string name="filter_apply">اعمال</string>
+    <string name="filter_reset">بازنشانی فیلترها</string>
 </resources>
