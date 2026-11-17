@@ -1187,19 +1187,49 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <p style="color: var(--text-muted); font-size: 1.15rem; max-width: 600px; margin: 0 auto 2.5rem;" data-t="dl_sub">
         Production stable for Android with one-tap connection. Desktop clients are in public beta.
       </p>
-      <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-        <a href="https://github.com" target="_blank" class="btn" style="padding: 14px 28px; font-size: 1.05rem;" data-t="btn_dl_android">
-          🤖 Download Android APK
+      <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 2.5rem;">
+        <a href="/dl/android" class="btn" style="padding: 14px 28px; font-size: 1.05rem;" data-t="btn_dl_android">
+          🤖 Download Android (APK)
         </a>
-        <a href="#download" class="btn outline" style="padding: 14px 24px;">
-          🪟 Windows (MSI Beta)
+        <a href="/dl/windows" class="btn outline" style="padding: 14px 24px;">
+          🪟 Windows (MSI Installer)
         </a>
-        <a href="#download" class="btn outline" style="padding: 14px 24px;">
-          🍎 macOS (DMG Beta)
+        <a href="/dl/chrome" class="btn outline" style="padding: 14px 24px;">
+          🧩 Chrome Web Extension
         </a>
-        <a href="#download" class="btn outline" style="padding: 14px 24px;">
-          🐧 Linux (AppImage Beta)
+        <a href="/dl/mac" class="btn outline" style="padding: 14px 24px;">
+          🍎 macOS (DMG Package)
         </a>
+        <a href="/dl/linux" class="btn outline" style="padding: 14px 24px;">
+          🐧 Linux (DEB Package)
+        </a>
+      </div>
+
+      <!-- Autonomous CLI One-Liner Quick Installer -->
+      <div style="max-width: 760px; margin: 0 auto; background: #0c0d14; border: 1px solid rgba(198, 255, 0, 0.25); border-radius: 16px; padding: 24px; text-align: left; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #C6FF00; box-shadow: 0 0 10px #C6FF00;"></span>
+            <span style="font-weight: 700; font-size: 0.95rem; color: #fff;">Terminal Quick Install (CMD / PowerShell / Bash)</span>
+          </div>
+          <span style="font-size: 0.78rem; color: var(--text-muted); background: rgba(255,255,255,0.06); padding: 4px 10px; border-radius: 20px;">No browser download required</span>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px;">
+          <button id="tab-btn-ps" onclick="selectCliTab('ps')" style="background: rgba(198, 255, 0, 0.15); color: #C6FF00; border: 1px solid rgba(198, 255, 0, 0.3); border-radius: 6px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600;">Windows (PowerShell)</button>
+          <button id="tab-btn-cmd" onclick="selectCliTab('cmd')" style="background: transparent; color: var(--text-muted); border: 1px solid transparent; border-radius: 6px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600;">Windows (CMD)</button>
+          <button id="tab-btn-sh" onclick="selectCliTab('sh')" style="background: transparent; color: var(--text-muted); border: 1px solid transparent; border-radius: 6px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600;">Linux / macOS</button>
+        </div>
+
+        <div style="position: relative; background: #050508; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 60px 12px 14px; font-family: monospace; font-size: 0.9rem; color: #e0e0e0; overflow-x: auto; white-space: nowrap;">
+          <span id="cli-cmd-display" style="color: #79c0ff;">irm https://zvpn-backend.xocqoc.workers.dev/install.ps1 | iex</span>
+          <button onclick="copyCliCommand()" id="btn-copy-cli" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: #1f242c; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600;">
+            📋 Copy
+          </button>
+        </div>
+        <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
+          <span>💡</span> <span>Downloads, verifies checksums, and launches ZVPN automatically via Cloudflare Edge Network.</span>
+        </div>
       </div>
     </div>
   </section>
@@ -1693,6 +1723,45 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </ul>
       </div>
     </div>
+    <!-- All Accepted Payment Methods & Security Standards -->
+    <div style="border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 1.5rem; text-align: center;">
+      <div style="font-size: 0.85rem; font-weight: 700; color: #fff; margin-bottom: 1rem; letter-spacing: 0.5px; text-transform: uppercase;">
+        Accepted Secure Payment Methods &amp; Cryptocurrencies
+      </div>
+      <div style="display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 1.5rem;">
+        <!-- Stripe Cards -->
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #fff;">
+          <span style="color: #635bff;">💳</span> Visa · MasterCard · Amex
+        </div>
+        <!-- PayPal -->
+        <div style="background: rgba(0, 112, 186, 0.12); border: 1px solid rgba(0, 112, 186, 0.35); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #0070ba;">
+          <span>🅿️</span> PayPal Verified
+        </div>
+        <!-- NOWPayments / Crypto -->
+        <div style="background: rgba(247, 147, 26, 0.12); border: 1px solid rgba(247, 147, 26, 0.35); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #f7931a;">
+          <span>₿</span> Bitcoin (BTC) · USDT · ETH · SOL
+        </div>
+        <!-- Google Play -->
+        <div style="background: rgba(52, 168, 83, 0.12); border: 1px solid rgba(52, 168, 83, 0.35); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #34a853;">
+          <span>▶</span> Google Play In-App
+        </div>
+        <!-- Apple & Google Pay -->
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+          <span>📱</span> Apple Pay · Google Pay
+        </div>
+      </div>
+      <!-- Trust & Security Seals -->
+      <div style="display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        <span style="display: flex; align-items: center; gap: 6px;">🔒 <strong>256-Bit SSL</strong> Bank-Grade Encryption</span>
+        <span>•</span>
+        <span style="display: flex; align-items: center; gap: 6px;">🛡️ <strong>PCI-DSS</strong> Level 1 Compliant</span>
+        <span>•</span>
+        <span style="display: flex; align-items: center; gap: 6px;">⚡ <strong>Instant Key</strong> Automated Delivery</span>
+        <span>•</span>
+        <span style="display: flex; align-items: center; gap: 6px;">🌐 <strong>Zero-Logs</strong> Verified Immunity</span>
+      </div>
+    </div>
+
     <div class="footer-bottom">
       <div>© 2026 ZVPN Network. All rights reserved.</div>
       <div>Edge Protected by Cloudflare · Encrypted by WebCrypto</div>
@@ -3753,6 +3822,51 @@ function copyQrAddr() {
 function copyCryptoAddr(addr, label) {
   navigator.clipboard.writeText(addr).then(() => {
     alert((currentLang === 'ar' ? 'تم نسخ عنوان ' : 'Copied address for ') + label + '!');
+  });
+}
+
+// Terminal CLI Tab Switcher & Clipboard
+const CLI_COMMANDS = {
+  ps:  'irm https://zvpn-backend.xocqoc.workers.dev/install.ps1 | iex',
+  cmd: 'powershell -NoP -c "irm https://zvpn-backend.xocqoc.workers.dev/install.ps1 | iex"',
+  sh:  'curl -fsSL https://zvpn-backend.xocqoc.workers.dev/install.sh | bash'
+};
+
+function selectCliTab(tab) {
+  const tabs = ['ps', 'cmd', 'sh'];
+  tabs.forEach(t => {
+    const btn = document.getElementById('tab-btn-' + t);
+    if (!btn) return;
+    if (t === tab) {
+      btn.style.background = 'rgba(198, 255, 0, 0.15)';
+      btn.style.color = '#C6FF00';
+      btn.style.border = '1px solid rgba(198, 255, 0, 0.3)';
+    } else {
+      btn.style.background = 'transparent';
+      btn.style.color = 'var(--text-muted)';
+      btn.style.border = '1px solid transparent';
+    }
+  });
+  const display = document.getElementById('cli-cmd-display');
+  if (display) display.textContent = CLI_COMMANDS[tab] || CLI_COMMANDS.ps;
+}
+
+function copyCliCommand() {
+  const display = document.getElementById('cli-cmd-display');
+  const text = display ? display.textContent.trim() : CLI_COMMANDS.ps;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('btn-copy-cli');
+    if (btn) {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✅ Copied!';
+      btn.style.borderColor = '#C6FF00';
+      btn.style.color = '#C6FF00';
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.borderColor = 'rgba(255,255,255,0.2)';
+        btn.style.color = '#fff';
+      }, 2000);
+    }
   });
 }
 

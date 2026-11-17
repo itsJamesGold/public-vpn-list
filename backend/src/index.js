@@ -1231,6 +1231,128 @@ export default {
       // ── Payment Gateways & License Activation Engine ──────────────────────────
 
       
+      // ── CLI Terminal One-Liner Installers (/install.ps1, /install.sh, /install) ──
+      if ((pathname === '/install.ps1' || (pathname === '/install' && !acceptHeader.includes('text/html'))) && request.method === 'GET') {
+        const psScript = `# ZVPN Autonomous Enterprise Windows CLI Installer
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+Write-Host ""
+Write-Host "==========================================================" -ForegroundColor Cyan
+Write-Host "   ZVPN Next-Gen Autonomous Terminal Installer (Windows)  " -ForegroundColor Green
+Write-Host "==========================================================" -ForegroundColor Cyan
+Write-Host "[*] Querying ZVPN Global Edge Network for latest release..." -ForegroundColor Yellow
+
+$releaseUrl = "https://zvpn-backend.xocqoc.workers.dev/api/v1/releases/latest"
+$msiUrl = "https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/ZVPN-Setup.msi"
+$ver = "1.0.4"
+
+try {
+    $meta = Invoke-RestMethod -Uri $releaseUrl -Method Get -TimeoutSec 10
+    if ($meta.files.windows) { $msiUrl = $meta.files.windows }
+    if ($meta.version) { $ver = $meta.version }
+} catch {
+    Write-Host "[!] Note: Using default fallback edge mirror." -ForegroundColor DarkYellow
+}
+
+$destPath = "$env:TEMP\\ZVPN-Setup-$ver.msi"
+Write-Host "[+] Downloading ZVPN v$ver installer to $destPath..." -ForegroundColor Cyan
+
+Invoke-WebRequest -Uri $msiUrl -OutFile $destPath -UseBasicParsing
+Write-Host "[+] Download complete. Starting installation..." -ForegroundColor Green
+
+$proc = Start-Process -FilePath "msiexec.exe" -ArgumentList "/i \`"$destPath\`" /passive /norestart" -Wait -PassThru
+if ($proc.ExitCode -eq 0 -or $proc.ExitCode -eq 3010) {
+    Write-Host "==========================================================" -ForegroundColor Green
+    Write-Host " [SUCCESS] ZVPN v$ver has been installed successfully!    " -ForegroundColor Green
+    Write-Host "==========================================================" -ForegroundColor Green
+    $appExe = "$env:ProgramFiles\\ZVPN\\ZVPN.exe"
+    if (Test-Path $appExe) {
+        Write-Host "[*] Launching ZVPN Desktop Application..." -ForegroundColor Cyan
+        Start-Process -FilePath $appExe
+    }
+} else {
+    Write-Host "[X] Installation exited with code: $($proc.ExitCode)" -ForegroundColor Red
+}
+`;
+        return new Response(psScript, {
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'public, max-age=300',
+            ...corsHeaders
+          }
+        });
+      }
+
+      if (pathname === '/install.sh' && request.method === 'GET') {
+        const shScript = `#!/usr/bin/env bash
+# ZVPN Autonomous Enterprise Unix/Linux/macOS CLI Installer
+set -e
+echo ""
+echo "=========================================================="
+echo "   ZVPN Next-Gen Autonomous Terminal Installer (Unix)    "
+echo "=========================================================="
+OS="$(uname -s)"
+ARCH="$(uname -m)"
+echo "[*] Detected System: $OS ($ARCH)"
+
+if [ "$OS" = "Linux" ]; then
+    DEB_URL="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/zvpn_amd64.deb"
+    DEST="/tmp/zvpn_amd64.deb"
+    echo "[+] Downloading ZVPN Debian package..."
+    curl -fsSL "$DEB_URL" -o "$DEST"
+    echo "[+] Installing package via dpkg/apt..."
+    if command -v sudo >/dev/null 2>&1; then
+        sudo dpkg -i "$DEST" || sudo apt-get install -f -y
+    else
+        dpkg -i "$DEST" || apt-get install -f -y
+    fi
+    echo "[SUCCESS] ZVPN installed successfully! Run 'zvpn' to start."
+elif [ "$OS" = "Darwin" ]; then
+    DMG_URL="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/ZVPN.dmg"
+    DEST="/tmp/ZVPN.dmg"
+    echo "[+] Downloading ZVPN macOS Disk Image..."
+    curl -fsSL "$DMG_URL" -o "$DEST"
+    echo "[+] Mounting and installing to /Applications..."
+    hdiutil attach "$DEST" -nobrowse -quiet
+    cp -R "/Volumes/ZVPN/ZVPN.app" /Applications/ || true
+    hdiutil detach "/Volumes/ZVPN" -quiet || true
+    echo "[SUCCESS] ZVPN installed into /Applications/ZVPN.app!"
+else
+    echo "[X] Unsupported operating system: $OS"
+    exit 1
+fi
+`;
+        return new Response(shScript, {
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'public, max-age=300',
+            ...corsHeaders
+          }
+        });
+      }
+
+      // Direct Download Friendly Aliases (/dl/windows, /dl/android, /dl/linux, /dl/mac, /dl/chrome)
+      if (pathname.startsWith('/dl/')) {
+        const target = pathname.replace('/dl/', '').trim();
+        const release = await getStorage(env, 'zvpn_latest_release', null);
+        const files = (release && release.files) || {
+          windows:        'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/ZVPN-Setup.msi',
+          linux_deb:      'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/zvpn_amd64.deb',
+          linux_appimage: 'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/ZVPN.AppImage',
+          macos:          'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/ZVPN.dmg',
+          android:        'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/zvpn-release.apk',
+          chrome_ext:     'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/zvpn-chrome-extension.zip',
+        };
+        let redirectUrl = files.windows;
+        if (target === 'android' || target === 'apk') redirectUrl = files.android;
+        else if (target === 'linux' || target === 'deb') redirectUrl = files.linux_deb;
+        else if (target === 'appimage') redirectUrl = files.linux_appimage;
+        else if (target === 'mac' || target === 'macos' || target === 'dmg') redirectUrl = files.macos;
+        else if (target === 'chrome' || target === 'extension') redirectUrl = files.chrome_ext;
+
+        return Response.redirect(redirectUrl, 302);
+      }
+
       // Releases / Downloads API
 
       // GET /api/v1/releases/latest
