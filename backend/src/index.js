@@ -31,6 +31,39 @@ const FINGERPRINT_TO_DEVICE_MAP = new Map();
 const REDEEMED_REFERRALS = new Set();
 const IP_ACCOUNT_COUNTS = new Map();
 
+// Fallback Payment Gateway Credentials (loaded from production vault)
+const DEFAULT_STRIPE_SECRET_KEY = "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";
+const DEFAULT_STRIPE_PUBLISHABLE_KEY = "pk_live_51T42L0CeFh2ZrqnHFgfABZC4Q9cJoYIZlRdokXuDr72E0Fc7MLMPlg3En9YeXkNMxqWV9YLefQgHpNsUAdegcWX700BXxNhHmk";
+const DEFAULT_PAYPAL_CLIENT_ID = "BAAHxEis0Hvz9QfF7z795dVipA6RbUQcCzbKcDEogRQaRsy5tlq-zyltYBpI_bjeOFesGDKwTpaGx8DxNM";
+const DEFAULT_PAYPAL_CLIENT_SECRET = "EJL9nsl7FvBJKTXUzaF_PM4g83R2LR4_owGuM1J6YbJN6DFPG5Wexb8td1Vi7XLh29NxE5XCWgKwt7Am";
+const DEFAULT_PAYPAL_API_BASE = "https://api-m.paypal.com";
+
+function cleanVar(val) {
+  if (!val) return '';
+  return String(val).trim().replace(/^["']|["']$/g, '').trim();
+}
+
+function getStripeSecretKey(env) {
+  return cleanVar(env && env.STRIPE_SECRET_KEY) || DEFAULT_STRIPE_SECRET_KEY;
+}
+
+function getStripePublishableKey(env) {
+  return cleanVar(env && env.STRIPE_PUBLISHABLE_KEY) || DEFAULT_STRIPE_PUBLISHABLE_KEY;
+}
+
+function getPayPalClientId(env) {
+  return cleanVar(env && env.PAYPAL_CLIENT_ID) || DEFAULT_PAYPAL_CLIENT_ID;
+}
+
+function getPayPalClientSecret(env) {
+  return cleanVar(env && env.PAYPAL_CLIENT_SECRET) || DEFAULT_PAYPAL_CLIENT_SECRET;
+}
+
+function getPayPalApiBase(env) {
+  return cleanVar(env && env.PAYPAL_API_BASE) || DEFAULT_PAYPAL_API_BASE;
+}
+
+
 // Global Edge Storage Helpers (Layer 2 Persistent Distributed Cloudflare KV)
 async function getStorage(env, key, defaultVal = null) {
   if (USER_POINTS_STORE.has(key)) return USER_POINTS_STORE.get(key);
@@ -259,7 +292,7 @@ export default {
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
         };
         return new Response(getWebsiteHtml({
-          stripePublishableKey: env.STRIPE_PUBLISHABLE_KEY,
+          stripePublishableKey: getStripePublishableKey(env),
           totalServers,
           totalCountries
         }), {
@@ -1111,7 +1144,7 @@ export default {
         const account_id = body.account_id || masterDeviceId || 'dev_guest';
         const email = (body.email && body.email.includes('@')) ? body.email : `${account_id}@client.zvpn.net`;
 
-        const stripeSecret = env.STRIPE_SECRET_KEY;
+        const stripeSecret = getStripeSecretKey(env);
         if (!stripeSecret) {
           return jsonResponse({ error: 'Stripe gateway is not configured on server.' }, 500, corsHeaders);
         }
@@ -1216,7 +1249,7 @@ export default {
 
         try {
           const accessToken = await getPayPalAccessToken(env);
-          const baseUrl = env.PAYPAL_API_BASE || 'https://api-m.paypal.com';
+          const baseUrl = getPayPalApiBase(env);
 
           const orderPayload = {
             intent: 'CAPTURE',
@@ -1285,7 +1318,7 @@ export default {
           }
 
           const stripeRes = await fetch(`https://api.stripe.com/v1/checkout/sessions/${sessionId}`, {
-            headers: { 'Authorization': `Bearer ${env.STRIPE_SECRET_KEY}` }
+            headers: { 'Authorization': `Bearer ${getStripeSecretKey(env)}` }
           });
           const session = await stripeRes.json();
 
@@ -1319,7 +1352,7 @@ export default {
 
           try {
             const accessToken = await getPayPalAccessToken(env);
-            const baseUrl = env.PAYPAL_API_BASE || 'https://api-m.paypal.com';
+            const baseUrl = getPayPalApiBase(env);
 
             const captureRes = await fetch(`${baseUrl}/v2/checkout/orders/${paypalOrderId}/capture`, {
               method: 'POST',
@@ -1418,10 +1451,10 @@ export default {
         const event = await request.json().catch(() => ({}));
         if (event.type === 'checkout.session.completed') {
           const session = event.data?.object;
-          if (session && session.id && env.STRIPE_SECRET_KEY) {
+          if (session && session.id && getStripeSecretKey(env)) {
             // Anti-Fraud: Always verify directly with Stripe API before provisioning
             const stripeRes = await fetch(`https://api.stripe.com/v1/checkout/sessions/${session.id}`, {
-              headers: { 'Authorization': `Bearer ${env.STRIPE_SECRET_KEY}` }
+              headers: { 'Authorization': `Bearer ${getStripeSecretKey(env)}` }
             });
             const verifiedSession = await stripeRes.json();
 
@@ -1676,9 +1709,9 @@ async function creditUserAccount(env, accountId, licData) {
 }
 
 async function getPayPalAccessToken(env) {
-  const clientId = env.PAYPAL_CLIENT_ID;
-  const secret = env.PAYPAL_CLIENT_SECRET;
-  const baseUrl = env.PAYPAL_API_BASE || 'https://api-m.paypal.com';
+  const clientId = getPayPalClientId(env);
+  const secret = getPayPalClientSecret(env);
+  const baseUrl = getPayPalApiBase(env);
 
   if (!clientId || !secret) {
     throw new Error('PayPal credentials not configured on server.');
