@@ -212,17 +212,6 @@ export default {
     const url = new URL(request.url);
     const pathname = url.pathname.toLowerCase();
 
-    // ── Canonical Domain Enforcement (Auto 301 Redirect to official z-vpn.site) ──
-    // Any visitor hitting *.workers.dev is permanently redirected to z-vpn.site
-    const hostname = url.hostname.toLowerCase();
-    if (hostname.includes('workers.dev')) {
-      const canonicalTarget = new URL(request.url);
-      canonicalTarget.hostname = 'z-vpn.site';
-      canonicalTarget.protocol = 'https:';
-      canonicalTarget.port = '';
-      return Response.redirect(canonicalTarget.toString(), 301);
-    }
-
     // CORS Headers
     const corsHeaders = {
       'Access-Control-Allow-Origin': '*',
@@ -446,28 +435,21 @@ export default {
         return res;
       }
 
-      // 3. Web Landing Page & Payment Portal (Browser requests to root)
+      // 3. Web Landing Page & Payment Portal (Fast Edge-Cached HTML)
       const acceptHeader = request.headers.get('accept') || '';
-      const isBrowserRequest = acceptHeader.includes('text/html');
-      const wantsJson = url.searchParams.get('format') === 'json' || acceptHeader.includes('application/json');
+      const wantsJson = url.searchParams.get('format') === 'json' || (acceptHeader.includes('application/json') && !acceptHeader.includes('text/html'));
+      const isRootPage = pathname === '/' || pathname === '/index.html';
 
-      if ((pathname === '/' || pathname === '/index.html') && isBrowserRequest && !wantsJson) {
-        let totalServers = 12613;
-        let totalCountries = 82;
-        try {
-          const obj = await env.SERVERS_BUCKET.get('servers.json');
-          if (obj) {
-            const data = await obj.json();
-            totalServers = data.total_servers || (data.servers ? data.servers.length : 12613);
-            if (data.servers && Array.isArray(data.servers)) {
-              const uniqueCountries = new Set(data.servers.map(s => s.country_code || s.country).filter(Boolean));
-              if (uniqueCountries.size > 0) totalCountries = uniqueCountries.size;
-            }
-          }
-        } catch (_) {}
+      if (isRootPage && !wantsJson) {
+        let totalServers = 16519;
+        let totalCountries = 104;
+        if (MEMORY_SERVERS_CACHE) {
+          totalServers = MEMORY_SERVERS_CACHE.total_servers || 16519;
+        }
 
         const securityHeaders = {
           'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
           'X-Frame-Options': 'DENY',
           'X-Content-Type-Options': 'nosniff',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -475,18 +457,19 @@ export default {
           'Content-Security-Policy': "default-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'none';",
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
         };
-        return new Response(getWebsiteHtml({
+        const html = getWebsiteHtml({
           stripePublishableKey: getStripePublishableKey(env),
           totalServers,
           totalCountries
-        }), {
-          headers: securityHeaders
         });
+        const htmlRes = new Response(html, { headers: securityHeaders });
+        ctx.waitUntil(cache.put(cacheKey, htmlRes.clone()));
+        return htmlRes;
       }
 
-      // 4. Enterprise High-Scale Flat Servers Endpoint (Default API: /, /servers, /api/v1/servers)
+      // 4. Enterprise High-Scale Flat Servers Endpoint (/servers, /api/v1/servers, or /?format=json)
       // Supports In-Memory Memoization, HTTP ETag & 304 Not Modified, Edge CDN Caching
-      if (pathname === '/' || pathname === '/servers' || pathname === '/api/v1/servers') {
+      if (pathname === '/servers' || pathname === '/api/v1/servers' || (isRootPage && wantsJson)) {
         const processed = await getProcessedServers(env);
         if (!processed || !processed.data) {
           return jsonResponse({ error: 'Servers dataset not found in R2 bucket.' }, 404, corsHeaders);
