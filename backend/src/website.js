@@ -560,6 +560,23 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; }
 .footer-links a:hover { color: #fff; }
 .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; }
+.pay-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(4px);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  cursor: default;
+  gap: 5px;
+}
+.pay-badge:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  border-color: rgba(198,255,0,0.3);
+}
 
 /* Responsive */
 @media (max-width: 1024px) {
@@ -1723,42 +1740,139 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </ul>
       </div>
     </div>
-    <!-- All Accepted Payment Methods & Security Standards -->
-    <div style="border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 1.5rem; text-align: center;">
-      <div style="font-size: 0.85rem; font-weight: 700; color: #fff; margin-bottom: 1rem; letter-spacing: 0.5px; text-transform: uppercase;">
+    <!-- All Accepted Payment Methods & Security Standards — Professional SVG Logos -->
+    <div style="border-top: 1px solid var(--border); padding-top: 2.5rem; margin-top: 2rem; text-align: center;">
+      <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 1.5rem; letter-spacing: 1.5px; text-transform: uppercase;">
         Accepted Secure Payment Methods &amp; Cryptocurrencies
       </div>
-      <div style="display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 1.5rem;">
-        <!-- Stripe Cards -->
-        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #fff;">
-          <span style="color: #635bff;">💳</span> Visa · MasterCard · Amex
+
+      <!-- Payment Badges Row -->
+      <div style="display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:1.5rem;">
+
+        <!-- VISA -->
+        <div class="pay-badge" title="Visa" style="background:#1A1F71; border-color:rgba(26,31,113,0.6);">
+          <svg viewBox="0 0 48 16" height="18" aria-label="Visa" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="13" font-family="Arial,sans-serif" font-size="14" font-weight="900" fill="#ffffff" letter-spacing="-0.5">VISA</text>
+          </svg>
         </div>
-        <!-- PayPal -->
-        <div style="background: rgba(0, 112, 186, 0.12); border: 1px solid rgba(0, 112, 186, 0.35); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #0070ba;">
-          <span>🅿️</span> PayPal Verified
+
+        <!-- MASTERCARD -->
+        <div class="pay-badge" title="Mastercard" style="background:#252525; border-color:rgba(255,255,255,0.15);">
+          <svg viewBox="0 0 48 30" height="22" xmlns="http://www.w3.org/2000/svg" aria-label="Mastercard">
+            <circle cx="17" cy="15" r="13" fill="#EB001B"/>
+            <circle cx="31" cy="15" r="13" fill="#F79E1B"/>
+            <path d="M24 5.3a13 13 0 0 1 0 19.4A13 13 0 0 1 24 5.3z" fill="#FF5F00"/>
+          </svg>
         </div>
-        <!-- NOWPayments / Crypto -->
-        <div style="background: rgba(247, 147, 26, 0.12); border: 1px solid rgba(247, 147, 26, 0.35); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #f7931a;">
-          <span>₿</span> Bitcoin (BTC) · USDT · ETH · SOL
+
+        <!-- AMEX -->
+        <div class="pay-badge" title="American Express" style="background:#007BC1; border-color:rgba(0,123,193,0.5);">
+          <svg viewBox="0 0 60 20" height="18" xmlns="http://www.w3.org/2000/svg" aria-label="American Express">
+            <text x="1" y="15" font-family="Arial,sans-serif" font-size="12" font-weight="900" fill="#ffffff" letter-spacing="0.5">AMEX</text>
+          </svg>
         </div>
-        <!-- Google Play -->
-        <div style="background: rgba(52, 168, 83, 0.12); border: 1px solid rgba(52, 168, 83, 0.35); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #34a853;">
-          <span>▶</span> Google Play In-App
+
+        <!-- PAYPAL -->
+        <div class="pay-badge" title="PayPal" style="background:#003087; border-color:rgba(0,48,135,0.5);">
+          <svg viewBox="0 0 80 24" height="22" xmlns="http://www.w3.org/2000/svg" aria-label="PayPal">
+            <text x="2" y="17" font-family="Arial,sans-serif" font-size="14" font-weight="900" fill="#009cde">Pay</text>
+            <text x="28" y="17" font-family="Arial,sans-serif" font-size="14" font-weight="900" fill="#ffffff">Pal</text>
+          </svg>
         </div>
-        <!-- Apple & Google Pay -->
-        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
-          <span>📱</span> Apple Pay · Google Pay
+
+        <!-- APPLE PAY -->
+        <div class="pay-badge" title="Apple Pay" style="background:#000000; border-color:rgba(255,255,255,0.18);">
+          <svg viewBox="0 0 70 24" height="22" xmlns="http://www.w3.org/2000/svg" aria-label="Apple Pay">
+            <text x="2" y="17" font-family="-apple-system,Arial,sans-serif" font-size="13" font-weight="600" fill="#ffffff"> Pay</text>
+          </svg>
         </div>
+
+        <!-- GOOGLE PAY -->
+        <div class="pay-badge" title="Google Pay" style="background:#ffffff; border-color:rgba(0,0,0,0.12);">
+          <svg viewBox="0 0 72 24" height="22" xmlns="http://www.w3.org/2000/svg" aria-label="Google Pay">
+            <text x="1" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="500">
+              <tspan fill="#4285F4">G</tspan><tspan fill="#EA4335">o</tspan><tspan fill="#FBBC04">o</tspan><tspan fill="#34A853">g</tspan><tspan fill="#4285F4">le</tspan>
+              <tspan fill="#5F6368" font-weight="700"> Pay</tspan>
+            </text>
+          </svg>
+        </div>
+
+        <!-- GOOGLE PLAY -->
+        <div class="pay-badge" title="Google Play In-App" style="background:#0d1117; border-color:rgba(52,168,83,0.4);">
+          <svg viewBox="0 0 24 24" height="20" xmlns="http://www.w3.org/2000/svg" aria-label="Google Play">
+            <defs>
+              <linearGradient id="gp1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#00C3FF"/><stop offset="100%" style="stop-color:#2AF598"/></linearGradient>
+              <linearGradient id="gp2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#FFD000"/><stop offset="100%" style="stop-color:#FF8C00"/></linearGradient>
+              <linearGradient id="gp3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#FF4B6E"/><stop offset="100%" style="stop-color:#C2185B"/></linearGradient>
+            </defs>
+            <path d="M3 1.5L14.5 12 3 22.5V1.5z" fill="url(#gp1)"/>
+            <path d="M3 1.5l11.5 10.5L20 8.5 3 1.5z" fill="url(#gp2)"/>
+            <path d="M3 22.5l11.5-10.5L20 15.5 3 22.5z" fill="url(#gp3)"/>
+            <path d="M20 8.5L14.5 12 20 15.5l3-3.5-3-3.5z" fill="#FF8C00"/>
+          </svg>
+          <span style="font-size:0.72rem; font-weight:700; color:#34a853; margin-left:4px;">In-App</span>
+        </div>
+
+        <!-- BITCOIN -->
+        <div class="pay-badge" title="Bitcoin (BTC)" style="background:#1a1000; border-color:rgba(247,147,26,0.4);">
+          <svg viewBox="0 0 24 24" height="20" xmlns="http://www.w3.org/2000/svg" aria-label="Bitcoin">
+            <path fill="#F7931A" d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.546zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.415-.614.32.015.02-.96-.24-.96-.24L4.03 15.65l1.75.44-.54 2.166 1.32.33.54-2.166c.36.1.705.19 1.05.273l-.54 2.154 1.32.33.54-2.165c2.21.42 3.88.252 4.58-1.747.57-1.635-.03-2.58-1.217-3.195.854-.193 1.5-.76 1.68-1.93h-.007zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.09z"/>
+          </svg>
+          <span style="font-size:0.72rem; font-weight:700; color:#F7931A; margin-left:3px;">BTC</span>
+        </div>
+
+        <!-- ETHEREUM -->
+        <div class="pay-badge" title="Ethereum (ETH)" style="background:#0d0f1a; border-color:rgba(98,126,234,0.4);">
+          <svg viewBox="0 0 24 24" height="20" xmlns="http://www.w3.org/2000/svg" aria-label="Ethereum">
+            <path fill="#627EEA" d="M12 1.75l-6.25 10.5L12 15.5l6.25-3.25L12 1.75z"/>
+            <path fill="#C0CBF6" d="M5.75 13.5L12 22.25l6.25-8.75L12 17.25 5.75 13.5z"/>
+          </svg>
+          <span style="font-size:0.72rem; font-weight:700; color:#627EEA; margin-left:3px;">ETH</span>
+        </div>
+
+        <!-- USDT -->
+        <div class="pay-badge" title="Tether (USDT)" style="background:#0a1a14; border-color:rgba(38,161,123,0.4);">
+          <svg viewBox="0 0 24 24" height="20" xmlns="http://www.w3.org/2000/svg" aria-label="Tether USDT">
+            <circle cx="12" cy="12" r="11" fill="#26A17B"/>
+            <path fill="#ffffff" d="M13.4 10.1V8.5h3.4V6.5H7.2v2h3.4v1.6C7.2 10.3 5 11 5 12s2.2 1.7 5.6 1.9V18h2.8v-4.1c3.4-.2 5.6-.9 5.6-1.9s-2.2-1.7-5.6-1.9zm0 3.1v.1c-.4.1-.9.1-1.4.1s-1 0-1.4-.1v-.1c-2.8-.1-4.9-.6-4.9-1.2s2.1-1.1 4.9-1.2v1.6h2.8V11c2.8.1 4.9.6 4.9 1.2s-2.1 1.1-4.9 1.2v-.2z"/>
+          </svg>
+          <span style="font-size:0.72rem; font-weight:700; color:#26A17B; margin-left:3px;">USDT</span>
+        </div>
+
+        <!-- SOLANA -->
+        <div class="pay-badge" title="Solana (SOL)" style="background:#0d0920; border-color:rgba(153,69,255,0.4);">
+          <svg viewBox="0 0 24 24" height="20" xmlns="http://www.w3.org/2000/svg" aria-label="Solana">
+            <defs>
+              <linearGradient id="sol1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#9945FF"/><stop offset="100%" style="stop-color:#14F195"/></linearGradient>
+            </defs>
+            <path fill="url(#sol1)" d="M4 16.5h13.5l2.5-3H6.5L4 16.5zM4 10.5h13.5l2.5-3H6.5L4 10.5zM6.5 7.5h13.5L17.5 4.5H4L6.5 7.5z"/>
+          </svg>
+          <span style="font-size:0.72rem; font-weight:700; color:#9945FF; margin-left:3px;">SOL</span>
+        </div>
+
       </div>
+
       <!-- Trust & Security Seals -->
-      <div style="display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-        <span style="display: flex; align-items: center; gap: 6px;">🔒 <strong>256-Bit SSL</strong> Bank-Grade Encryption</span>
-        <span>•</span>
-        <span style="display: flex; align-items: center; gap: 6px;">🛡️ <strong>PCI-DSS</strong> Level 1 Compliant</span>
-        <span>•</span>
-        <span style="display: flex; align-items: center; gap: 6px;">⚡ <strong>Instant Key</strong> Automated Delivery</span>
-        <span>•</span>
-        <span style="display: flex; align-items: center; gap: 6px;">🌐 <strong>Zero-Logs</strong> Verified Immunity</span>
+      <div style="display:flex; justify-content:center; align-items:center; gap:18px; flex-wrap:wrap; font-size:0.76rem; color:var(--text-muted); margin-bottom:1.5rem;">
+        <span style="display:flex; align-items:center; gap:5px;">
+          <svg viewBox="0 0 20 20" height="14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2L4 5v5c0 4 2.7 7.4 6 8.9C13.3 17.4 16 14 16 10V5L10 2z" fill="#C6FF00" fill-opacity="0.8"/></svg>
+          <strong style="color:#C6FF00;">256-Bit SSL</strong> Encrypted
+        </span>
+        <span style="color:var(--border);">|</span>
+        <span style="display:flex; align-items:center; gap:5px;">
+          <svg viewBox="0 0 20 20" height="14" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="8" fill="none" stroke="#C6FF00" stroke-width="1.5" stroke-opacity="0.7"/><path d="M6 10l3 3 5-5" stroke="#C6FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong style="color:#C6FF00;">PCI-DSS</strong> Level 1
+        </span>
+        <span style="color:var(--border);">|</span>
+        <span style="display:flex; align-items:center; gap:5px;">
+          <svg viewBox="0 0 20 20" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M10 2v16M2 10h16" stroke="#C6FF00" stroke-width="2" stroke-opacity="0.7" stroke-linecap="round"/></svg>
+          <strong style="color:#C6FF00;">Instant</strong> Key Delivery
+        </span>
+        <span style="color:var(--border);">|</span>
+        <span style="display:flex; align-items:center; gap:5px;">
+          <svg viewBox="0 0 20 20" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M5 10c0-2.8 2.2-5 5-5s5 2.2 5 5-2.2 5-5 5-5-2.2-5-5z" fill="none" stroke="#C6FF00" stroke-opacity="0.7" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="#C6FF00" fill-opacity="0.7"/></svg>
+          <strong style="color:#C6FF00;">Zero-Logs</strong> Verified
+        </span>
       </div>
     </div>
 
