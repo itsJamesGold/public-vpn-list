@@ -1,3 +1,83 @@
+// High-Performance In-Memory Edge Cache (Worker Isolate Level)
+let MEMORY_SERVERS_CACHE = null;
+let MEMORY_SERVERS_TIME = 0;
+const SERVERS_CACHE_TTL_MS = 3 * 60 * 1000; // 3 minutes
+
+let MEMORY_HIERARCHY_CACHE = null;
+let MEMORY_HIERARCHY_TIME = 0;
+
+async function getProcessedServers(env) {
+  const now = Date.now();
+  if (MEMORY_SERVERS_CACHE && (now - MEMORY_SERVERS_TIME < SERVERS_CACHE_TTL_MS)) {
+    return { data: MEMORY_SERVERS_CACHE, fromCache: true };
+  }
+
+  const object = await env.SERVERS_BUCKET.get('servers.json');
+  if (!object) return null;
+
+  let payload = await object.json();
+  let servers = payload.servers || [];
+
+  const RATIO_PREMIUM_PLUS = 0.65;
+  const RATIO_FREE = 0.10;
+
+  const NEXT_GEN_PROTOS = new Set(['hysteria2', 'hy2', 'tuic', 'juicity']);
+  const SECURE_PROTOS = new Set([
+    'vless', 'vmess', 'trojan', 'wireguard', 'amneziawg', 'wg', 'awg',
+    'ikev2', 'sstp', 'openconnect', 'shadowsocks', 'ss', 'ssr'
+  ]);
+
+  const scoredServers = servers.map(s => {
+    const proto = (s.protocol || '').toLowerCase().trim();
+    const speed = parseFloat(s.speed_mbps || 0);
+    const latency = parseInt(s.latency_ms || 150);
+    const rawUri = (s.raw_uri || '').toLowerCase();
+    const isReality = rawUri.includes('reality') || rawUri.includes('xtls');
+
+    let score = speed * 10;
+    if (latency > 0) score += Math.max(0, 300 - latency);
+    if (NEXT_GEN_PROTOS.has(proto) || isReality) score += 500;
+    else if (SECURE_PROTOS.has(proto)) score += 200;
+
+    return { server: s, score };
+  });
+
+  scoredServers.sort((a, b) => b.score - a.score);
+
+  const total = scoredServers.length;
+  const plusCount = Math.floor(total * RATIO_PREMIUM_PLUS);
+  const freeCount = Math.max(1, Math.floor(total * RATIO_FREE));
+  const freeStartIndex = total - freeCount;
+
+  const finalServers = scoredServers.map((item, idx) => {
+    let assignedTier = 'premium';
+    if (idx < plusCount) assignedTier = 'premium_plus';
+    else if (idx >= freeStartIndex) assignedTier = 'free';
+    else assignedTier = 'premium';
+
+    const pointsCost = assignedTier === 'premium_plus' ? 10 : (assignedTier === 'premium' ? 4 : 1);
+    return {
+      ...item.server,
+      tier: assignedTier,
+      points_cost_per_min: pointsCost,
+    };
+  });
+
+  const version = payload.version || new Date().toISOString();
+  const etag = `W/"zvpn-srv-${version.replace(/[^a-zA-Z0-9_-]/g, '')}"`;
+
+  MEMORY_SERVERS_CACHE = {
+    schema_version: payload.schema_version || 2,
+    version,
+    etag,
+    total_servers: finalServers.length,
+    servers: finalServers
+  };
+  MEMORY_SERVERS_TIME = now;
+
+  return { data: MEMORY_SERVERS_CACHE, fromCache: false };
+}
+
 /**
  * ZVPN Cloudflare Worker API Engine
  * High-performance edge endpoint reading VPN server profiles from R2 bucket.
@@ -168,10 +248,20 @@ export default {
     const cache = caches.default;
     const cacheKey = new Request(url.toString(), request);
 
-    if (request.method === 'GET' && pathname !== '/' && pathname !== '/servers' && pathname !== '/api/v1/servers' && !pathname.startsWith('/api/v1/user') && !pathname.startsWith('/api/v1/auth')) {
+    // High-Scale Edge CDN Caching for millions of users:
+    // Dynamic endpoints (auth, user points, checkout) bypass cache;
+    // Server lists, hierarchy, health, and static files are served directly from Edge CDN cache.
+    const isDynamic = pathname.startsWith('/api/v1/user') ||
+                      pathname.startsWith('/api/v1/auth') ||
+                      pathname.startsWith('/api/v1/checkout') ||
+                      pathname.startsWith('/api/v1/license');
+
+    if (request.method === 'GET' && !isDynamic) {
       const cachedResponse = await cache.match(cacheKey);
       if (cachedResponse) {
-        return cachedResponse;
+        const hitRes = new Response(cachedResponse.body, cachedResponse);
+        hitRes.headers.set('X-Edge-Cache', 'HIT');
+        return hitRes;
       }
     }
 
@@ -300,83 +390,33 @@ export default {
         });
       }
 
-      // 4. Flat Servers Endpoint (Default API: /, /servers, /api/v1/servers)
+      // 4. Enterprise High-Scale Flat Servers Endpoint (Default API: /, /servers, /api/v1/servers)
+      // Supports In-Memory Memoization, HTTP ETag & 304 Not Modified, Edge CDN Caching
       if (pathname === '/' || pathname === '/servers' || pathname === '/api/v1/servers') {
-        const object = await env.SERVERS_BUCKET.get('servers.json');
-        if (!object) {
+        const processed = await getProcessedServers(env);
+        if (!processed || !processed.data) {
           return jsonResponse({ error: 'Servers dataset not found in R2 bucket.' }, 404, corsHeaders);
         }
 
-        let payload = await object.json();
-        let servers = payload.servers || [];
+        const serverData = processed.data;
 
-        // ── Authoritative Proportional Tier Distribution Engine ───────────
-        // Mathematical Proportions (Scales dynamically with ANY total server count):
-        //   - Premium+ (⚡ Top Tier):   65% (highest speed, lowest latency, next-gen protocols)
-        //   - Premium  (🔷 Main Tier):  25% (solid speed & mainstream secure protocols)
-        //   - Free     (🆓 Limited):    10% (entry-level / slowest servers to encourage upgrade)
-        const RATIO_PREMIUM_PLUS = 0.65;
-        const RATIO_FREE = 0.10;
-        // The remaining ~25% goes to Premium
+        // ── HTTP 304 Not Modified Support ─────────────────────────────────
+        // Saves 99% bandwidth for millions of periodic syncs
+        const ifNoneMatch = request.headers.get('if-none-match');
+        const hasFilters = url.searchParams.toString().length > 0;
+        if (!hasFilters && ifNoneMatch && ifNoneMatch === serverData.etag) {
+          return new Response(null, {
+            status: 304,
+            headers: {
+              ...corsHeaders,
+              'ETag': serverData.etag,
+              'Cache-Control': 'public, max-age=120, s-maxage=300, stale-while-revalidate=600',
+              'X-Edge-Cache': 'REVALIDATED'
+            }
+          });
+        }
 
-        const NEXT_GEN_PROTOS = new Set(['hysteria2', 'hy2', 'tuic', 'juicity']);
-        const SECURE_PROTOS = new Set([
-          'vless', 'vmess', 'trojan', 'wireguard', 'amneziawg', 'wg', 'awg',
-          'ikev2', 'sstp', 'openconnect', 'shadowsocks', 'ss', 'ssr'
-        ]);
-
-        // Compute a unified Server Performance & Quality Score (Higher is better)
-        const scoredServers = servers.map(s => {
-          const proto = (s.protocol || '').toLowerCase().trim();
-          const speed = parseFloat(s.speed_mbps || 0);
-          const latency = parseInt(s.latency_ms || 150);
-          const rawUri = (s.raw_uri || '').toLowerCase();
-          const isReality = rawUri.includes('reality') || rawUri.includes('xtls');
-
-          // Score base = Speed in Mbps
-          let score = speed * 10;
-
-          // Latency penalty (lower latency = higher score)
-          if (latency > 0) {
-            score += Math.max(0, 300 - latency);
-          }
-
-          // Protocol tier weight bonus
-          if (NEXT_GEN_PROTOS.has(proto) || isReality) {
-            score += 500;
-          } else if (SECURE_PROTOS.has(proto)) {
-            score += 200;
-          }
-
-          return { server: s, score };
-        });
-
-        // Sort descending: Best servers first
-        scoredServers.sort((a, b) => b.score - a.score);
-
-        const total = scoredServers.length;
-        const plusCount = Math.floor(total * RATIO_PREMIUM_PLUS);
-        const freeCount = Math.max(1, Math.floor(total * RATIO_FREE));
-        const freeStartIndex = total - freeCount;
-
-        servers = scoredServers.map((item, idx) => {
-          let assignedTier = 'premium';
-          if (idx < plusCount) {
-            assignedTier = 'premium_plus';
-          } else if (idx >= freeStartIndex) {
-            assignedTier = 'free';
-          } else {
-            assignedTier = 'premium';
-          }
-
-          const pointsCost = assignedTier === 'premium_plus' ? 10 : (assignedTier === 'premium' ? 4 : 1);
-
-          return {
-            ...item.server,
-            tier: assignedTier,
-            points_cost_per_min: pointsCost,
-          };
-        });
+        let servers = serverData.servers;
 
         const continent = url.searchParams.get('continent');
         const country = url.searchParams.get('country');
@@ -409,14 +449,19 @@ export default {
         }
 
         const responsePayload = {
-          schema_version: payload.schema_version || 1,
-          version: payload.version || new Date().toISOString(),
+          schema_version: serverData.schema_version,
+          version: serverData.version,
           total_servers: servers.length,
           servers: servers
         };
 
         const res = jsonResponse(responsePayload, 200, corsHeaders);
-        res.headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+        res.headers.set('ETag', serverData.etag);
+        res.headers.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
+        res.headers.set('X-Edge-Cache', processed.fromCache ? 'MEMORY_HIT' : 'MEMORY_MISS');
+
+        // Store into Cloudflare Edge Cache asynchronously
+        ctx.waitUntil(cache.put(cacheKey, res.clone()));
         return res;
       }
 
