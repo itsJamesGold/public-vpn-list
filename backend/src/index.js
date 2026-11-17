@@ -212,6 +212,17 @@ export default {
     const url = new URL(request.url);
     const pathname = url.pathname.toLowerCase();
 
+    // ── Canonical Domain Enforcement (Auto 301 Redirect to official z-vpn.site) ──
+    // Any visitor hitting *.workers.dev is permanently redirected to z-vpn.site
+    const hostname = url.hostname.toLowerCase();
+    if (hostname.includes('workers.dev')) {
+      const canonicalTarget = new URL(request.url);
+      canonicalTarget.hostname = 'z-vpn.site';
+      canonicalTarget.protocol = 'https:';
+      canonicalTarget.port = '';
+      return Response.redirect(canonicalTarget.toString(), 301);
+    }
+
     // CORS Headers
     const corsHeaders = {
       'Access-Control-Allow-Origin': '*',
