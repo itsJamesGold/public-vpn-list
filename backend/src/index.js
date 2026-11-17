@@ -265,6 +265,30 @@ export default {
       }
     }
 
+
+    // ════════════════════════════════════════════════════════════════
+    // Enterprise IP Rate Limiter (Anti-DDoS / Anti-Scraping)
+    // Max 60 requests/minute per IP for public endpoints
+    // ════════════════════════════════════════════════════════════════
+    const isPublicEndpoint = pathname.startsWith('/api/v1/servers') ||
+                             pathname.startsWith('/api/v1/hierarchy') ||
+                             pathname === '/servers' || pathname === '/';
+    if (isPublicEndpoint && request.method === 'GET') {
+      const rl_key = 
+l__;
+      try {
+        const current = await env.CORRECTIONS_KV.get(rl_key);
+        const count_rl = current ? parseInt(current) : 0;
+        if (count_rl > 60) {
+          return new Response(JSON.stringify({ error: 'Rate limit exceeded. Please wait 1 minute.', retry_after: 60 }), {
+            status: 429,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': '60', 'X-RateLimit-Limit': '60', 'X-RateLimit-Remaining': '0' }
+          });
+        }
+        ctx.waitUntil(env.CORRECTIONS_KV.put(rl_key, String(count_rl + 1), { expirationTtl: 120 }));
+      } catch (_) { /* KV unavailable - allow request */ }
+    }
+
     try {
       // Extract Multi-Layer Anti-Tamper Headers
       const clientIP = request.headers.get('cf-connecting-ip') || '127.0.0.1';
@@ -282,31 +306,73 @@ export default {
         FINGERPRINT_TO_DEVICE_MAP.set(compositeFingerprint, masterDeviceId);
       }
 
-      // 1. Health & Status Check Endpoint
+      // 1. Health & Status Check Endpoint (uses Memory Cache — zero R2 reads if warm)
       if (pathname === '/health' || pathname === '/status') {
-        const obj = await env.SERVERS_BUCKET.get('servers.json');
-        let count = 0;
-        let version = 'unknown';
-        let countries = 82;
-        if (obj) {
-          try {
-            const data = await obj.json();
-            count = data.total_servers || (data.servers ? data.servers.length : 0);
-            version = data.version || '2.0';
-            if (data.servers && Array.isArray(data.servers)) {
-              const uniqueCountries = new Set(data.servers.map(s => s.country_code || s.country).filter(Boolean));
-              if (uniqueCountries.size > 0) countries = uniqueCountries.size;
-            }
-          } catch (e) {}
+        let count = 0, version = 'unknown', countries = 82, checksum = '';
+        // Try Memory Cache first
+        if (MEMORY_SERVERS_CACHE) {
+          count = MEMORY_SERVERS_CACHE.total_servers || 0;
+          version = MEMORY_SERVERS_CACHE.version || 'unknown';
+          checksum = MEMORY_SERVERS_CACHE.etag || '';
+          if (MEMORY_SERVERS_CACHE.servers && Array.isArray(MEMORY_SERVERS_CACHE.servers)) {
+            const uc = new Set(MEMORY_SERVERS_CACHE.servers.map(s => s.country_code || s.country).filter(Boolean));
+            if (uc.size > 0) countries = uc.size;
+          }
+        } else {
+          // Cold start: read from R2 once
+          const obj = await env.SERVERS_BUCKET.get('servers.json');
+          if (obj) {
+            try {
+              const data = await obj.json();
+              count = data.total_servers || (data.servers ? data.servers.length : 0);
+              version = data.version || '2.0';
+              checksum = data.version || '';
+              if (data.servers && Array.isArray(data.servers)) {
+                const uc = new Set(data.servers.map(s => s.country_code || s.country).filter(Boolean));
+                if (uc.size > 0) countries = uc.size;
+              }
+            } catch (e) {}
+          }
         }
         return jsonResponse({
           status: 'online',
-          service: 'ZVPN Cloudflare Edge Anti-Tamper & Firebase Auth Engine',
+          service: 'ZVPN Edge Engine v3',
           total_servers: count,
           total_countries: countries,
           version: version,
+          checksum: checksum,
+          cache_warm: !!MEMORY_SERVERS_CACHE,
           timestamp: new Date().toISOString()
         }, 200, corsHeaders);
+      }
+
+      // 1b. Metadata Endpoint (/api/v1/meta) — used by sync script to check if data changed
+      if (pathname === '/api/v1/meta' || pathname === '/meta') {
+        const cached = MEMORY_SERVERS_CACHE;
+        const meta = {
+          version: cached ? cached.version : null,
+          etag: cached ? cached.etag : null,
+          total_servers: cached ? cached.total_servers : null,
+          cache_warm: !!cached,
+          cache_age_seconds: cached ? Math.floor((Date.now() - MEMORY_SERVERS_TIME) / 1000) : null,
+          hierarchy_warm: !!MEMORY_HIERARCHY_CACHE,
+          timestamp: new Date().toISOString()
+        };
+        // If cache cold, try to get from KV
+        if (!cached) {
+          try {
+            const kvMeta = await env.CORRECTIONS_KV.get('srv_meta');
+            if (kvMeta) {
+              const parsed = JSON.parse(kvMeta);
+              meta.version = parsed.version;
+              meta.etag = parsed.etag;
+              meta.total_servers = parsed.total_servers;
+            }
+          } catch (_) {}
+        }
+        const res = jsonResponse(meta, 200, corsHeaders);
+        res.headers.set('Cache-Control', 'public, max-age=60, s-maxage=120');
+        return res;
       }
 
       // 2. Structured Hierarchy Endpoint (/hierarchy, /api/v1/hierarchy, /structured)
@@ -1137,9 +1203,28 @@ export default {
           }
         });
 
+        // Invalidate all in-memory caches immediately
+        MEMORY_SERVERS_CACHE = null;
+        MEMORY_SERVERS_TIME = 0;
+        MEMORY_HIERARCHY_CACHE = null;
+        MEMORY_HIERARCHY_TIME = 0;
+
+        // Update KV metadata so sync script can detect changes via /api/v1/meta
+        if (fileName === 'servers.json') {
+          try {
+            const parsed = JSON.parse(bodyText);
+            const version = parsed.version || new Date().toISOString();
+            const etag = 'W/"zvpn-srv-' + version.replace(/[^a-zA-Z0-9_-]/g, '') + '"';
+            const total = parsed.total_servers || (parsed.servers ? parsed.servers.length : 0);
+            const metaVal = JSON.stringify({ version, etag, total_servers: total, updated_at: new Date().toISOString() });
+            ctx.waitUntil(env.CORRECTIONS_KV.put('srv_meta', metaVal, { expirationTtl: 86400 }));
+          } catch (_) {}
+        }
+
         return jsonResponse({
           success: true,
-          message: `Successfully stored ${fileName} in Cloudflare R2 bucket.`,
+          message: 'Successfully stored ' + fileName + ' in R2. All caches invalidated.',
+          cache_invalidated: true,
           timestamp: new Date().toISOString()
         }, 200, corsHeaders);
       }

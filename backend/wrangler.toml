@@ -14,3 +14,7 @@ id = "2fa068f640bb4c369bde5d9923ab8def"
 
 [vars]
 ENVIRONMENT = "production"
+
+# ── Observability (free) ──────────────────────────────────────────────────────
+[observability]
+enabled = true

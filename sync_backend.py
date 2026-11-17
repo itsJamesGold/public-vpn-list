@@ -1255,11 +1255,54 @@ class EnterpriseMultiSourceSyncEngine:
         # Deploy to Cloudflare R2 / Worker
         self._deploy_to_cloudflare(["output/servers.json", "output/servers_structured.json"])
 
+    def _get_remote_checksum(self):
+        """Fetch current server version from Worker /api/v1/meta to skip upload if unchanged."""
+        worker_url = os.getenv("WORKER_URL", "https://zvpn-backend.xocqoc.workers.dev")
+        base = worker_url.rstrip("/").replace("/upload", "")
+        try:
+            resp = requests.get(f"{base}/api/v1/meta", timeout=10)
+            if resp.status_code == 200:
+                meta = resp.json()
+                return meta.get("version") or meta.get("etag") or ""
+        except Exception as e:
+            logger.warning(f"Could not fetch remote meta: {e}")
+        return None
+
+    def _local_checksum(self, path):
+        """Compute SHA256 of local file content."""
+        import hashlib
+        try:
+            with open(path, "rb") as f:
+                return hashlib.sha256(f.read()).hexdigest()
+        except Exception:
+            return None
+
     def _deploy_to_cloudflare(self, file_paths):
         account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID")
         access_key = os.getenv("R2_ACCESS_KEY_ID")
         secret_key = os.getenv("R2_SECRET_ACCESS_KEY")
         bucket_name = os.getenv("R2_BUCKET_NAME", "publicvpnlist-profiles")
+
+        # ── Smart Checksum Guard: skip R2 upload if data unchanged ───────────────
+        # Compare local servers.json version with remote Worker meta
+        servers_path = next((p for p in file_paths if "servers.json" in p and "structured" not in p), None)
+        skip_upload = False
+        if servers_path and os.path.exists(servers_path):
+            try:
+                with open(servers_path, "r", encoding="utf-8") as f:
+                    local_data = json.load(f)
+                local_version = local_data.get("version", "")
+                remote_version = self._get_remote_checksum()
+                if remote_version and local_version and local_version == remote_version:
+                    logger.info(f"[CHECKSUM MATCH] Local version '{local_version}' == Remote '{remote_version}'. Skipping R2 upload — data unchanged.")
+                    skip_upload = True
+                else:
+                    logger.info(f"[CHECKSUM DIFF] Local='{local_version}' vs Remote='{remote_version}'. Proceeding with upload.")
+            except Exception as e:
+                logger.warning(f"Checksum comparison failed: {e}. Proceeding with upload.")
+
+        if skip_upload:
+            return
 
         if access_key and secret_key and account_id:
             try:
@@ -1281,9 +1324,9 @@ class EnterpriseMultiSourceSyncEngine:
                             path,
                             bucket_name,
                             fn,
-                            ExtraArgs={"ContentType": "application/json", "CacheControl": "public, max-age=300, s-maxage=600"}
+                            ExtraArgs={"ContentType": "application/json", "CacheControl": "public, max-age=300, s-maxage=600, stale-while-revalidate=1200"}
                         )
-                        logger.info(f"Uploaded {fn} to Cloudflare R2.")
+                        logger.info(f"Uploaded {fn} to Cloudflare R2 (Class A write used).")
             except Exception as e:
                 logger.error(f"R2 upload error: {e}")
         else:
