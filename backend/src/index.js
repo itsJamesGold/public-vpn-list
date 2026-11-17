@@ -274,8 +274,8 @@ export default {
                              pathname.startsWith('/api/v1/hierarchy') ||
                              pathname === '/servers' || pathname === '/';
     if (isPublicEndpoint && request.method === 'GET') {
-      const rl_key = 
-l__;
+      const reqIp = request.headers.get('cf-connecting-ip') || '127.0.0.1';
+      const rl_key = `rl_${reqIp}_${Math.floor(Date.now() / 60000)}`;
       try {
         const current = await env.CORRECTIONS_KV.get(rl_key);
         const count_rl = current ? parseInt(current) : 0;
@@ -288,7 +288,6 @@ l__;
         ctx.waitUntil(env.CORRECTIONS_KV.put(rl_key, String(count_rl + 1), { expirationTtl: 120 }));
       } catch (_) { /* KV unavailable - allow request */ }
     }
-
     try {
       // Extract Multi-Layer Anti-Tamper Headers
       const clientIP = request.headers.get('cf-connecting-ip') || '127.0.0.1';
