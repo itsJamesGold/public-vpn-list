@@ -311,6 +311,20 @@ export default {
 
       // 2. Structured Hierarchy Endpoint (/hierarchy, /api/v1/hierarchy, /structured)
       if (pathname === '/hierarchy' || pathname === '/api/v1/hierarchy' || pathname === '/structured') {
+        const filterContinent = url.searchParams.get('continent');
+        const filterCountry = url.searchParams.get('country');
+        const isFiltered = filterContinent || filterCountry;
+
+        // Memory Cache (3 min TTL) — only for unfiltered full requests
+        const nowH = Date.now();
+        if (!isFiltered && MEMORY_HIERARCHY_CACHE && (nowH - MEMORY_HIERARCHY_TIME < SERVERS_CACHE_TTL_MS)) {
+          const res = jsonResponse(MEMORY_HIERARCHY_CACHE, 200, corsHeaders);
+          res.headers.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1200');
+          res.headers.set('X-Edge-Cache', 'MEMORY_HIT');
+          ctx.waitUntil(cache.put(cacheKey, res.clone()));
+          return res;
+        }
+
         const object = await env.SERVERS_BUCKET.get('servers_structured.json');
         if (!object) {
           return jsonResponse({ error: 'Structured servers dataset not found in R2 bucket.' }, 404, corsHeaders);
@@ -318,8 +332,11 @@ export default {
 
         let structuredData = await object.json();
 
-        const filterContinent = url.searchParams.get('continent');
-        const filterCountry = url.searchParams.get('country');
+        // Store full data in memory cache before filtering
+        if (!isFiltered) {
+          MEMORY_HIERARCHY_CACHE = structuredData;
+          MEMORY_HIERARCHY_TIME = nowH;
+        }
 
         if (filterContinent && structuredData.continents) {
           const filteredTree = {};
@@ -347,7 +364,8 @@ export default {
         }
 
         const res = jsonResponse(structuredData, 200, corsHeaders);
-        res.headers.set('Cache-Control', 'public, max-age=300, s-maxage=600');
+        res.headers.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1200');
+        res.headers.set('X-Edge-Cache', 'MEMORY_MISS');
         ctx.waitUntil(cache.put(cacheKey, res.clone()));
         return res;
       }
