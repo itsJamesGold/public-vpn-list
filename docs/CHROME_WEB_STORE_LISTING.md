@@ -10,7 +10,7 @@
 * **Version:** `1.0.4`
 * **Manifest Version:** `3` (Google Chrome Manifest v3 Compliant)
 * **Zip File Location:** `chrome-extension/zvpn-chrome-extension.zip`
-* **Direct Download URL:** `https://zvpn-backend.xocqoc.workers.dev/dl/chrome`
+* **Direct Download URL:** `https://z-vpn.site/dl/chrome`
 * **Primary Category:** `Productivity / Developer Tools`
 * **Secondary Category:** `Privacy & Security`
 * **Supported Locales:** English, Arabic, Russian, Persian, Chinese, French, Spanish (in `_locales/`)
@@ -54,5 +54,5 @@ ZVPN for Chrome is the ultimate browser-based privacy shield and unblock proxy. 
 * [x] **Manifest V3 Specification:** `manifest.json` fully compliant with Service Workers.
 * [x] **Store Icon 128x128:** `icons/icon-128.png` included.
 * [x] **Promo Tiles (440x280 & 920x680):** High-resolution SVG/PNG logo & branding ready.
-* [x] **Privacy Policy URL:** `https://zvpn-backend.xocqoc.workers.dev/`
+* [x] **Privacy Policy URL:** `https://z-vpn.site/`
 * [x] **ZIP Archive:** `chrome-extension/zvpn-chrome-extension.zip`

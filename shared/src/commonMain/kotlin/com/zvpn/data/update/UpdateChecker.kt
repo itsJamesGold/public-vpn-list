@@ -17,7 +17,7 @@ enum class Distribution { PlayStore, Backend }
 
 object ProjectRepo {
     const val URL = "https://gitlab.com/zvpn-studio/zvpn"
-    const val RELEASES_URL = "https://zvpn-backend.xocqoc.workers.dev/#downloads"
+    const val RELEASES_URL = "https://z-vpn.site/#downloads"
 }
 
 data class UpdateInfo(
@@ -49,7 +49,7 @@ object UpdateChecker {
 
     private suspend fun fetchFromBackend(socksPort: Int?): UpdateInfo? = runCatching {
         val json = httpGetViaSocks(
-            url = "https://zvpn-backend.xocqoc.workers.dev/api/v1/releases/latest",
+            url = "https://z-vpn.site/api/v1/releases/latest",
             socksPort = socksPort,
             connectTimeoutMs = 10_000,
             readTimeoutMs = 12_000,

@@ -49,7 +49,7 @@ object LicenseManager {
     private const val KEY_ACTIVE_LICENSE_TIER   = "zvpn_active_license_tier"
     private const val KEY_ACTIVE_LICENSE_EXPIRY = "zvpn_active_license_expiry"
 
-    private const val API_BASE = "https://zvpn-backend.xocqoc.workers.dev"
+    private const val API_BASE = "https://z-vpn.site"
 
     private var store: KeyValueStore? = null
     private val json = Json { ignoreUnknownKeys = true }

@@ -1242,7 +1242,7 @@ Write-Host "   ZVPN Next-Gen Autonomous Terminal Installer (Windows)  " -Foregro
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "[*] Querying ZVPN Global Edge Network for latest release..." -ForegroundColor Yellow
 
-$releaseUrl = "https://zvpn-backend.xocqoc.workers.dev/api/v1/releases/latest"
+$releaseUrl = "https://z-vpn.site/api/v1/releases/latest"
 $msiUrl = "https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/ZVPN-Setup.msi"
 $ver = "1.0.4"
 

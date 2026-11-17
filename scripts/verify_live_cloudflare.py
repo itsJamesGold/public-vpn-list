@@ -3,7 +3,7 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-url = 'https://zvpn-backend.xocqoc.workers.dev/servers'
+url = 'https://z-vpn.site/servers'
 res = requests.get(url, timeout=20)
 print('HTTP Status:', res.status_code)
 data = res.json()

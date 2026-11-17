@@ -75,7 +75,7 @@ class FirebaseAuthManager(private val context: Context) {
 
     suspend fun syncWithCloudflareEdge(user: FirebaseUser, idToken: String): Result<Pair<Int, Boolean>> = withContext(Dispatchers.IO) {
         runCatching {
-            val url = URL("https://zvpn-backend.xocqoc.workers.dev/api/v1/auth/firebase-login")
+            val url = URL("https://z-vpn.site/api/v1/auth/firebase-login")
             val conn = url.openConnection() as HttpURLConnection
             conn.requestMethod = "POST"
             conn.doOutput = true
@@ -142,7 +142,7 @@ class FirebaseAuthManager(private val context: Context) {
     suspend fun verifySessionValidity(): Boolean = withContext(Dispatchers.IO) {
         val user = auth.currentUser ?: return@withContext true
         try {
-            val url = URL("https://zvpn-backend.xocqoc.workers.dev/api/v1/user/points")
+            val url = URL("https://z-vpn.site/api/v1/user/points")
             val conn = url.openConnection() as HttpURLConnection
             conn.requestMethod = "GET"
             conn.connectTimeout = 8000

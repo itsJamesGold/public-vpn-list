@@ -12,7 +12,7 @@ function getLocalizedCountryName(code, defaultName) {
 // Full localization (7 core languages), 16,400+ server directory, Hero UI, live session timer
 
 const SW = chrome.runtime;
-const BACKEND = 'https://zvpn-backend.xocqoc.workers.dev';
+const BACKEND = 'https://z-vpn.site';
 
 // ─── Utilities ───────────────────────────────────────────────────────────────
 function $(id) { return document.getElementById(id); }

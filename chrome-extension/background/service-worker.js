@@ -73,7 +73,7 @@ function getLocalizedCountry(code, name, lang) {
 // ZVPN Chrome Extension — Enterprise Service Worker (MV3)
 // Real-time proxy routing, WebRTC anti-leak shield, points engine, multi-country server catalog
 
-const BACKEND = 'https://zvpn-backend.xocqoc.workers.dev';
+const BACKEND = 'https://z-vpn.site';
 const CONNECT_ALARM = 'zvpn_session_tick';
 const STREAK_ALARM  = 'zvpn_daily_streak';
 const POINTS_SYNC_ALARM = 'zvpn_points_sync';
@@ -458,8 +458,8 @@ async function handleMessage(msg) {
       const result = await apiPost(`/api/v1/checkout/${msg.gateway}`, {
         plan: msg.plan,
         currency: msg.currency || 'USD',
-        success_url: 'https://zvpn-backend.xocqoc.workers.dev/#payment-success',
-        cancel_url: 'https://zvpn-backend.xocqoc.workers.dev/#payment-cancel'
+        success_url: 'https://z-vpn.site/#payment-success',
+        cancel_url: 'https://z-vpn.site/#payment-cancel'
       });
       return result || { success: false };
     }

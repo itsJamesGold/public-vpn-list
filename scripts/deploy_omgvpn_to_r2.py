@@ -92,7 +92,7 @@ verb 3
 
 def main():
     print("=== Step 1: Fetching current live catalog from Cloudflare Worker ===")
-    res = requests.get("https://zvpn-backend.xocqoc.workers.dev/servers", timeout=20)
+    res = requests.get("https://z-vpn.site/servers", timeout=20)
     if res.status_code != 200:
         print(f"Failed to fetch servers: HTTP {res.status_code}")
         return
@@ -339,7 +339,7 @@ def main():
 
     print("\n=== Step 4: Live Verification from Cloudflare Worker ===")
     time.sleep(2)
-    verify_res = requests.get("https://zvpn-backend.xocqoc.workers.dev/servers", timeout=20)
+    verify_res = requests.get("https://z-vpn.site/servers", timeout=20)
     verify_data = verify_res.json()
     verified_servers = verify_data.get("servers", [])
     print(f"Worker Live Total Servers: {len(verified_servers)}")

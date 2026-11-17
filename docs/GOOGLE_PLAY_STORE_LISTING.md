@@ -12,8 +12,8 @@
 * **Target Audience:** Age 13+
 * **Contains Ads:** Yes (Rewarded Videos, Banners, Interstitials)
 * **In-App Purchases (IAP):** Yes ($0.99 - $89.99)
-* **Privacy Policy URL:** `https://zvpn-backend.xocqoc.workers.dev/` (Zero-Logs Policy)
-* **Support Email:** `support@zvpn.net`
+* **Privacy Policy URL:** `https://z-vpn.site/` (Zero-Logs Policy)
+* **Support Email:** `support@z-vpn.site`
 
 ---
 

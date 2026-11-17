@@ -1171,7 +1171,7 @@ class EnterpriseMultiSourceSyncEngine:
             if len(baseline_servers) < MIN_SERVERS_TARGET:
                 try:
                     logger.info("Fetching existing fleet from live backend as baseline...")
-                    r_live = self.session.get("https://zvpn-backend.xocqoc.workers.dev/", headers={"Accept": "application/json"}, timeout=20)
+                    r_live = self.session.get("https://z-vpn.site/", headers={"Accept": "application/json"}, timeout=20)
                     if r_live.status_code == 200:
                         live_data = r_live.json()
                         baseline_servers = live_data.get("servers", [])
@@ -1257,7 +1257,7 @@ class EnterpriseMultiSourceSyncEngine:
 
     def _get_remote_checksum(self):
         """Fetch current server version from Worker /api/v1/meta to skip upload if unchanged."""
-        worker_url = os.getenv("WORKER_URL", "https://zvpn-backend.xocqoc.workers.dev")
+        worker_url = os.getenv("WORKER_URL", "https://z-vpn.site")
         base = worker_url.rstrip("/").replace("/upload", "")
         try:
             resp = requests.get(f"{base}/api/v1/meta", timeout=10)

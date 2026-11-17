@@ -407,13 +407,13 @@ fun main(args: Array<String>) {
                                     if (authSession.email.isNotBlank()) append("&email=").append(authSession.email)
                                     append("#pricing")
                                 }
-                                DesktopPlatform.openUri("https://zvpn-backend.xocqoc.workers.dev/?$query")
+                                DesktopPlatform.openUri("https://z-vpn.site/?$query")
                             },
                             onUpgrade = {
-                                DesktopPlatform.openUri("https://zvpn-backend.xocqoc.workers.dev/#pricing")
+                                DesktopPlatform.openUri("https://z-vpn.site/#pricing")
                             },
                             onSignInWithGoogle = {
-                                DesktopPlatform.openUri("https://zvpn-backend.xocqoc.workers.dev/#account")
+                                DesktopPlatform.openUri("https://z-vpn.site/#account")
                             },
                         )
                         val passwordRequest by AdminPassword.request.collectAsState()

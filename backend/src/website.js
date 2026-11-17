@@ -1222,7 +1222,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </div>
 
         <div style="position: relative; background: #050508; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 60px 12px 14px; font-family: monospace; font-size: 0.9rem; color: #e0e0e0; overflow-x: auto; white-space: nowrap;">
-          <span id="cli-cmd-display" style="color: #79c0ff;">irm https://zvpn-backend.xocqoc.workers.dev/install.ps1 | iex</span>
+          <span id="cli-cmd-display" style="color: #79c0ff;">irm https://z-vpn.site/install.ps1 | iex</span>
           <button onclick="copyCliCommand()" id="btn-copy-cli" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: #1f242c; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600;">
             📋 Copy
           </button>
@@ -3827,9 +3827,9 @@ function copyCryptoAddr(addr, label) {
 
 // Terminal CLI Tab Switcher & Clipboard
 const CLI_COMMANDS = {
-  ps:  'irm https://zvpn-backend.xocqoc.workers.dev/install.ps1 | iex',
-  cmd: 'powershell -NoP -c "irm https://zvpn-backend.xocqoc.workers.dev/install.ps1 | iex"',
-  sh:  'curl -fsSL https://zvpn-backend.xocqoc.workers.dev/install.sh | bash'
+  ps:  'irm https://z-vpn.site/install.ps1 | iex',
+  cmd: 'powershell -NoP -c "irm https://z-vpn.site/install.ps1 | iex"',
+  sh:  'curl -fsSL https://z-vpn.site/install.sh | bash'
 };
 
 function selectCliTab(tab) {

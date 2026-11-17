@@ -209,7 +209,7 @@ fun MainScaffold(
                                 com.zvpn.domain.billing.BillingConfig.PRODUCT_PACK_3000_PTS -> "pts_3000"
                                 else -> "yearly"
                             }
-                            platform.openUri("https://zvpn-backend.xocqoc.workers.dev/?plan=$webPlan#pricing")
+                            platform.openUri("https://z-vpn.site/?plan=$webPlan#pricing")
                         }
                     },
                     onDismiss = { showPaywallSheet = false },

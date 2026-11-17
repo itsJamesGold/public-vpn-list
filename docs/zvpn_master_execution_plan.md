@@ -55,12 +55,12 @@
 
 ### المرحلة 3: أوامر التثبيت المباشرة عبر الطرفية (CLI Terminal Installers)
 - [x] **أمر Windows PowerShell المباشر:**
-  - [x] `irm https://zvpn-backend.xocqoc.workers.dev/install.ps1 | iex`
+  - [x] `irm https://z-vpn.site/install.ps1 | iex`
   - [x] يقوم بالاستعلام عن أحدث نسخة، تحميل الـ MSI، التثبيت الصامت، وتشغيل التطبيق تلقائياً.
 - [x] **أمر Windows CMD الكلاسيكي:**
-  - [x] `powershell -NoP -c "irm https://zvpn-backend.xocqoc.workers.dev/install.ps1 | iex"`
+  - [x] `powershell -NoP -c "irm https://z-vpn.site/install.ps1 | iex"`
 - [x] **أمر Linux & macOS Terminal المباشر:**
-  - [x] `curl -fsSL https://zvpn-backend.xocqoc.workers.dev/install.sh | bash`
+  - [x] `curl -fsSL https://z-vpn.site/install.sh | bash`
   - [x] يتعرف تلقائياً على نظام التشغيل (Linux DEB عبر dpkg/apt أو macOS DMG عبر hdiutil).
 - [x] **مسارات التنزيل المباشرة بروابط مختصرة:**
   - [x] `/dl/windows` -> أحدث مثبت MSI للويندوز.

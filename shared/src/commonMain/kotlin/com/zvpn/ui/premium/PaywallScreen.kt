@@ -541,7 +541,7 @@ fun PaywallScreen(
                 // Buy on Web Button (PayPal, Stripe, Crypto)
                 OutlinedButton(
                     onClick = {
-                        platform.openUri("https://zvpn-backend.xocqoc.workers.dev/#pricing")
+                        platform.openUri("https://z-vpn.site/#pricing")
                     },
                     modifier = Modifier.weight(1f).height(48.dp),
                     shape = RoundedCornerShape(14.dp),

@@ -1421,7 +1421,7 @@ class ConfigRepository(private val store: KeyValueStore) {
             }
 
             if (corrections.isNotEmpty()) {
-                val reportUrl = "https://zvpn-backend.xocqoc.workers.dev/api/v1/report-server-corrections"
+                val reportUrl = "https://z-vpn.site/api/v1/report-server-corrections"
                 val deviceId = runCatching { com.zvpn.platform.DeviceIdentity.id.ifBlank { "anonymous" } }.getOrDefault("anonymous")
                 val chunks = corrections.chunked(1000)
                 chunks.forEachIndexed { idx, chunk ->

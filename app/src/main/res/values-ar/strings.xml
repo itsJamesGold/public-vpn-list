@@ -17,7 +17,7 @@
     <string name="action_share">مشاركة</string>
     <string name="action_delete">حذف</string>
     <string name="action_save">حفظ</string>
-    <string name="locked_cannot_share">Locked configs can't be re-shared</string>
+    <string name="locked_cannot_share">Locked configs can\'t be re-shared</string>
     <string name="manual_protocol">Protocol</string>
     <string name="manual_remark">Name</string>
     <string name="manual_address">Address</string>
@@ -165,7 +165,7 @@
     <string name="export_all">Export all</string>
     <string name="removed_count">Removed %1$d</string>
     <string name="nothing_to_export">Nothing to export</string>
-    <string name="edit_unsupported">This config can't be edited in the form</string>
+    <string name="edit_unsupported">This config can\'t be edited in the form</string>
     <string name="servers_custom_config">Custom config</string>
     <string name="custom_json_title">Custom config</string>
     <string name="custom_json_hint">Paste an Xray JSON config</string>
@@ -186,7 +186,7 @@
     <string name="settings_version">Version</string>
     <string name="hold_to_connect">Hold to connect</string>
     <string name="hold_to_disconnect">Hold to disconnect</string>
-    <string name="transport_unsupported">This transport (%1$s) was removed from the Xray core and can't be used</string>
+    <string name="transport_unsupported">This transport (%1$s) was removed from the Xray core and can\'t be used</string>
     <string name="notif_channel_name">Connection status</string>
     <string name="notif_channel_desc">Shows the live tunnel, speeds and duration while connected</string>
     <string name="notif_speeds">↓ %1$s   ↑ %2$s</string>
@@ -196,7 +196,7 @@
     <string name="vpn_permission_denied">VPN permission denied</string>
     <string name="paste_empty">Clipboard is empty</string>
     <string name="config_added">Config added</string>
-    <string name="config_invalid">Couldn't read that config</string>
+    <string name="config_invalid">Couldn\'t read that config</string>
     <string name="coming_soon">Coming soon</string>
     <string name="vault_create_title">Create locked config</string>
     <string name="vault_form_source">Server config</string>
@@ -496,15 +496,15 @@
     <string name="tor_max_dirtiness">Max circuit dirtiness (s)</string>
     <string name="tor_dormant_timeout">Dormant client timeout (min)</string>
     <string name="tor_distinct_subnets">Enforce distinct subnets</string>
-    <string name="tor_distinct_subnets_sum">Don't put two relays whose IPs are in the same /16 on one circuit.</string>
+    <string name="tor_distinct_subnets_sum">Don\'t put two relays whose IPs are in the same /16 on one circuit.</string>
     <string name="tor_track_host">Track host exits</string>
     <string name="tor_track_host_sum">Reuse the same exit node for recent hosts (may avoid endless captchas).</string>
     <string name="tor_client_ipv4">Client use IPv4</string>
     <string name="tor_client_ipv6">Client use IPv6</string>
     <string name="tor_isolate_addr_t">Isolate by destination address</string>
-    <string name="tor_isolate_addr_t_sum">Don't share circuits with streams targeting a different destination address.</string>
+    <string name="tor_isolate_addr_t_sum">Don\'t share circuits with streams targeting a different destination address.</string>
     <string name="tor_isolate_port_t">Isolate by destination port</string>
-    <string name="tor_isolate_port_t_sum">Don't share circuits with streams targeting a different destination port.</string>
+    <string name="tor_isolate_port_t_sum">Don\'t share circuits with streams targeting a different destination port.</string>
     <string name="dns_override">Global resolver override</string>
     <string name="dns_override_sum">Force a fixed resolver list across all DNS-tunnel profiles.</string>
     <string name="dns_resolver_ips">Resolver IPs</string>
@@ -536,7 +536,7 @@
     <string name="kill_switch_sum">Block all traffic if the VPN drops instead of leaking.</string>
     <string name="tor_bridges_title">Bridges</string>
     <string name="tor_bridges_browse_sum">Browse, ping and select bridges</string>
-    <string name="tor_bridges_hint">Pick which bridges to use, or leave all selected. Ping shows the reachability of each bridge's first hop — a direct relay, or the fronting/broker endpoint for Snowflake and meek.</string>
+    <string name="tor_bridges_hint">Pick which bridges to use, or leave all selected. Ping shows the reachability of each bridge\'s first hop — a direct relay, or the fronting/broker endpoint for Snowflake and meek.</string>
     <string name="tor_bridges_ping_all">Ping all</string>
     <string name="tor_bridges_ping">Ping</string>
     <string name="tor_bridges_unreachable">Unreachable</string>
@@ -549,7 +549,7 @@
     <string name="snispoof_needs_root">SNI spoof needs a rooted device (root access was denied).</string>
     <string name="tor_advanced_group">Advanced (anti-censorship)</string>
     <string name="tor_fake_sni">Fake SNI</string>
-    <string name="tor_fake_sni_sum">Make Tor's TLS imitate the hosts below (uTLS)</string>
+    <string name="tor_fake_sni_sum">Make Tor\'s TLS imitate the hosts below (uTLS)</string>
     <string name="tor_fake_sni_hosts">Fake SNI hosts</string>
     <string name="tor_isolate_addr">Isolate by destination address</string>
     <string name="tor_isolate_addr_sum">Use a separate circuit per destination host</string>

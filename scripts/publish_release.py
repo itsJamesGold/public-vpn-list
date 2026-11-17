@@ -10,7 +10,7 @@ Usage:
 
 Environment Variables:
     ZVPN_ADMIN_TOKEN   The admin token stored in Cloudflare (required)
-    ZVPN_BACKEND_URL   Backend URL (default: https://zvpn-backend.xocqoc.workers.dev)
+    ZVPN_BACKEND_URL   Backend URL (default: https://z-vpn.site)
 """
 
 import argparse
@@ -21,7 +21,7 @@ import urllib.request
 import urllib.error
 from datetime import date
 
-BACKEND_URL = os.getenv('ZVPN_BACKEND_URL', 'https://zvpn-backend.xocqoc.workers.dev')
+BACKEND_URL = os.getenv('ZVPN_BACKEND_URL', 'https://z-vpn.site')
 ADMIN_TOKEN = os.getenv('ZVPN_ADMIN_TOKEN', '')
 
 

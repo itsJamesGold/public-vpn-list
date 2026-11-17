@@ -44,7 +44,7 @@
 
   "host_permissions": [
     "<all_urls>",
-    "https://zvpn-backend.xocqoc.workers.dev/*"
+    "https://z-vpn.site/*"
   ],
 
   "content_security_policy": {
