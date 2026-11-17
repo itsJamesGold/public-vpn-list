@@ -701,37 +701,80 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
 /* Downloads Section */
 .downloads-section { padding: 6rem 0; border-top: 1px solid var(--border); background: #07070a; }
-.downloads-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
-@media (max-width: 900px) { .downloads-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 540px) { .downloads-grid { grid-template-columns: 1fr; } }
+.downloads-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+@media (max-width: 1000px) { .downloads-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px)  { .downloads-grid { grid-template-columns: 1fr; } }
+
 .dl-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 2rem 1.5rem;
-  display: flex; flex-direction: column; align-items: center; gap: 1rem;
-  transition: border-color 0.2s, transform 0.2s;
+  border-radius: 20px;
+  padding: 2rem 1.5rem 1.75rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
   text-align: center;
+  position: relative;
+  overflow: hidden;
 }
-.dl-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-.dl-icon { font-size: 2.8rem; }
-.dl-platform { font-size: 1.15rem; font-weight: 800; color: var(--text); }
-.dl-formats { font-size: 0.82rem; color: var(--text-muted); }
-.dl-version { font-size: 0.78rem; color: var(--accent); font-family: var(--font-mono); font-weight: 600; }
+.dl-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dl-accent, rgba(198,255,0,0.3)), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.dl-card:hover { border-color: var(--dl-accent, var(--accent)); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+.dl-card:hover::before { opacity: 1; }
+
+.dl-os-icon {
+  width: 68px; height: 68px;
+  background: var(--dl-icon-bg, rgba(255,255,255,0.05));
+  border: 1px solid var(--dl-icon-border, rgba(255,255,255,0.1));
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.dl-card:hover .dl-os-icon { transform: scale(1.08); box-shadow: 0 8px 30px var(--dl-icon-glow, rgba(0,0,0,0.4)); }
+
+.dl-platform { font-size: 1.1rem; font-weight: 800; color: var(--text); letter-spacing: -0.2px; }
+.dl-formats  { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+.dl-version  { font-size: 0.75rem; color: var(--accent); font-family: var(--font-mono); font-weight: 600;
+  background: rgba(198,255,0,0.08); padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(198,255,0,0.2); }
+.dl-soon-badge { font-size: 0.75rem; color: var(--text-muted); font-style: italic;
+  background: rgba(255,255,255,0.05); padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); }
+
+.dl-btns { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 4px; }
 .dl-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--accent); color: #000; font-weight: 700; font-size: 0.9rem;
-  padding: 10px 22px; border-radius: 999px; border: none; cursor: pointer;
-  transition: opacity 0.2s, transform 0.15s; text-decoration: none; width: 100%;
-  justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--accent); color: #000; font-weight: 700; font-size: 0.85rem;
+  padding: 10px 20px; border-radius: 12px; border: none; cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  text-decoration: none; width: 100%;
 }
-.dl-btn:hover { opacity: 0.88; transform: scale(1.03); }
-.dl-btn.secondary {
-  background: transparent; color: var(--accent); border: 1.5px solid var(--accent);
-  margin-top: 4px;
+.dl-btn svg { flex-shrink: 0; }
+.dl-btn:hover { opacity: 0.9; transform: scale(1.02); box-shadow: 0 4px 20px rgba(198,255,0,0.3); }
+.dl-btn.ghost {
+  background: transparent; color: var(--text); border: 1px solid var(--border);
+  font-weight: 600;
 }
-.dl-btn.secondary:hover { background: rgba(198,255,0,0.08); }
-.dl-android-badges { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.dl-btn.ghost:hover { border-color: rgba(198,255,0,0.4); color: var(--accent); background: rgba(198,255,0,0.05); box-shadow: none; }
+.dl-btn.store-gplay {
+  background: #1a1a2e; border: 1px solid rgba(52,168,83,0.4); color: #fff;
+}
+.dl-btn.store-gplay:hover { border-color: #34a853; background: #1f2937; }
+.dl-btn.store-astore {
+  background: #1a1a2e; border: 1px solid rgba(255,255,255,0.15); color: #fff;
+}
+.dl-btn.store-astore:hover { border-color: rgba(255,255,255,0.4); background: #1f2937; }
+.dl-btn.store-chrome {
+  background: #1a1a2e; border: 1px solid rgba(66,133,244,0.4); color: #fff;
+}
+.dl-btn.store-chrome:hover { border-color: #4285F4; background: #1f2937; }
 </style>
 </head>
 <body>
@@ -1563,82 +1606,176 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
       <div class="downloads-grid">
 
-        <!-- Windows -->
-        <div class="dl-card">
-          <div class="dl-icon">🪟</div>
+        <!-- ═══ Windows ═══ -->
+        <div class="dl-card" style="--dl-accent:rgba(0,120,212,0.6); --dl-icon-bg:rgba(0,120,212,0.08); --dl-icon-border:rgba(0,120,212,0.25); --dl-icon-glow:rgba(0,120,212,0.3);">
+          <div class="dl-os-icon">
+            <!-- Windows logo SVG -->
+            <svg width="36" height="36" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg" aria-label="Windows">
+              <path d="M0 12.4L36 7v29H0z" fill="#0078D4"/>
+              <path d="M40 6.5L88 0v36H40z" fill="#0078D4"/>
+              <path d="M0 46.5h36v29L0 70z" fill="#0078D4"/>
+              <path d="M40 46.5h48v35L40 88z" fill="#0078D4"/>
+            </svg>
+          </div>
           <div class="dl-platform">Windows</div>
           <div class="dl-formats">Windows 10 / 11 — 64-bit</div>
           <div class="dl-version" id="dl-ver-win">v1.0.4</div>
-          <a id="dl-link-win" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-Setup.msi" class="dl-btn" download>
-            ⬇ Download .MSI Installer
-          </a>
-        </div>
-
-        <!-- Linux -->
-        <div class="dl-card">
-          <div class="dl-icon">🐧</div>
-          <div class="dl-platform">Linux</div>
-          <div class="dl-formats">Ubuntu / Debian · Fedora · Universal</div>
-          <div class="dl-version" id="dl-ver-linux">v1.0.4</div>
-          <a id="dl-link-deb" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn_1.0.4_amd64.deb" class="dl-btn" download>
-            ⬇ Download .DEB (Ubuntu/Debian)
-          </a>
-          <a id="dl-link-appimage" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-1.0.4-linux-x86_64.tar.gz" class="dl-btn secondary" download>
-            ⬇ Download Portable (.tar.gz)
-          </a>
-        </div>
-
-        <!-- macOS -->
-        <div class="dl-card">
-          <div class="dl-icon">🍎</div>
-          <div class="dl-platform">macOS</div>
-          <div class="dl-formats">macOS 12 Monterey and later</div>
-          <div class="dl-version" id="dl-ver-mac">v1.0.4</div>
-          <a id="dl-link-mac" href="javascript:void(0);" onclick="alert('ZVPN for macOS is undergoing final store packaging. It will be available for direct download shortly!'); return false;" class="dl-btn secondary" style="opacity:0.85;">
-            ⏳ Coming Soon (macOS)
-          </a>
-        </div>
-
-        <!-- Android APK -->
-        <div class="dl-card">
-          <div class="dl-icon">🤖</div>
-          <div class="dl-platform">Android</div>
-          <div class="dl-formats">Android 8.0+ · ARM64 / x86_64</div>
-          <div class="dl-version" id="dl-ver-apk">v1.0.4</div>
-          <div class="dl-android-badges">
-            <a id="dl-link-apk" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn-arm64-v8a.apk.zip" class="dl-btn" download>
-              ⬇ Download APK (Sideload)
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.zvpn" target="_blank" rel="noopener" class="dl-btn secondary">
-              ▶ Google Play Store
+          <div class="dl-btns">
+            <a id="dl-link-win" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-Setup.msi" class="dl-btn" download>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
+              Download .MSI Installer
             </a>
           </div>
         </div>
 
-        <!-- iOS -->
-        <div class="dl-card">
-          <div class="dl-icon">📱</div>
-          <div class="dl-platform">iOS / iPadOS</div>
-          <div class="dl-formats">iPhone · iPad · iOS 15+</div>
-          <div class="dl-version" style="color:var(--text-muted)">In App Store Review</div>
-          <a id="dl-link-ios" href="javascript:void(0);" onclick="alert('ZVPN iOS is undergoing Apple App Store review and will be released directly on the App Store upon approval.'); return false;" class="dl-btn secondary">
-            ⏳ Coming Soon (App Store)
-          </a>
+        <!-- ═══ Linux ═══ -->
+        <div class="dl-card" style="--dl-accent:rgba(255,165,0,0.6); --dl-icon-bg:rgba(255,165,0,0.07); --dl-icon-border:rgba(255,165,0,0.22); --dl-icon-glow:rgba(255,165,0,0.25);">
+          <div class="dl-os-icon">
+            <!-- Tux penguin silhouette SVG -->
+            <svg width="36" height="36" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="Linux">
+              <ellipse cx="24" cy="12" rx="10" ry="11" fill="#f5a623"/>
+              <ellipse cx="20" cy="10" rx="2.5" ry="3" fill="#fff"/>
+              <ellipse cx="28" cy="10" rx="2.5" ry="3" fill="#fff"/>
+              <circle cx="20" cy="10" r="1.4" fill="#111"/>
+              <circle cx="28" cy="10" r="1.4" fill="#111"/>
+              <ellipse cx="24" cy="14.5" rx="3.5" ry="2" fill="#f7c97e"/>
+              <ellipse cx="24" cy="30" rx="13" ry="15" fill="#f5a623"/>
+              <ellipse cx="24" cy="31" rx="8" ry="11" fill="#fff"/>
+              <rect x="16" y="42" width="5" height="5" rx="2" fill="#f5a623"/>
+              <rect x="27" y="42" width="5" height="5" rx="2" fill="#f5a623"/>
+            </svg>
+          </div>
+          <div class="dl-platform">Linux</div>
+          <div class="dl-formats">Ubuntu · Debian · Fedora · Universal</div>
+          <div class="dl-version" id="dl-ver-linux">v1.0.4</div>
+          <div class="dl-btns">
+            <a id="dl-link-deb" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn_1.0.4_amd64.deb" class="dl-btn" download>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
+              Download .DEB
+            </a>
+            <a id="dl-link-appimage" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-1.0.4-linux-x86_64.tar.gz" class="dl-btn ghost" download>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
+              Portable (.tar.gz)
+            </a>
+          </div>
         </div>
 
-        <!-- Chrome Extension -->
-        <div class="dl-card" style="border-color:rgba(198,255,0,0.3);background:rgba(198,255,0,0.03)">
-          <div class="dl-icon">&#x1F9E9;</div>
+        <!-- ═══ macOS ═══ -->
+        <div class="dl-card" style="--dl-accent:rgba(200,200,210,0.4); --dl-icon-bg:rgba(200,200,210,0.07); --dl-icon-border:rgba(200,200,210,0.18); --dl-icon-glow:rgba(200,200,210,0.2);">
+          <div class="dl-os-icon">
+            <!-- Apple logo SVG -->
+            <svg width="32" height="38" viewBox="0 0 814 1000" xmlns="http://www.w3.org/2000/svg" aria-label="macOS">
+              <path fill="#c8c8d2" d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76.5 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-127.5c-43-82-77.5-209.4-77.5-330.6 0-194.3 126.4-297.5 250.8-297.5 66.1 0 121.2 43.4 162.7 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/>
+            </svg>
+          </div>
+          <div class="dl-platform">macOS</div>
+          <div class="dl-formats">macOS 12 Monterey and later</div>
+          <div class="dl-soon-badge">🔜 Coming Soon</div>
+          <div class="dl-btns">
+            <a id="dl-link-mac" href="javascript:void(0);" onclick="alert('ZVPN for macOS is undergoing final packaging. Available very soon!')" class="dl-btn ghost" style="opacity:0.65; cursor:not-allowed;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Notify Me When Ready
+            </a>
+          </div>
+        </div>
+
+        <!-- ═══ Android ═══ -->
+        <div class="dl-card" style="--dl-accent:rgba(61,220,132,0.6); --dl-icon-bg:rgba(61,220,132,0.08); --dl-icon-border:rgba(61,220,132,0.25); --dl-icon-glow:rgba(61,220,132,0.3);">
+          <div class="dl-os-icon">
+            <!-- Android robot SVG -->
+            <svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="Android">
+              <path fill="#3DDC84" d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/>
+            </svg>
+          </div>
+          <div class="dl-platform">Android</div>
+          <div class="dl-formats">Android 8.0+ · ARM64 / x86_64</div>
+          <div class="dl-version" id="dl-ver-apk">v1.0.4</div>
+          <div class="dl-btns">
+            <a id="dl-link-apk" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn-arm64-v8a.apk.zip" class="dl-btn" download>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
+              Download APK (Sideload)
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.zvpn" target="_blank" rel="noopener" class="dl-btn store-gplay">
+              <!-- Google Play icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gp-a" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00C3FF"/><stop offset="100%" stop-color="#2AF598"/></linearGradient>
+                  <linearGradient id="gp-b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFD000"/><stop offset="100%" stop-color="#FF8C00"/></linearGradient>
+                  <linearGradient id="gp-c" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FF4B6E"/><stop offset="100%" stop-color="#C2185B"/></linearGradient>
+                </defs>
+                <path d="M3 1.5L14.5 12 3 22.5V1.5z" fill="url(#gp-a)"/>
+                <path d="M3 1.5l11.5 10.5L20 8.5 3 1.5z" fill="url(#gp-b)"/>
+                <path d="M3 22.5l11.5-10.5L20 15.5 3 22.5z" fill="url(#gp-c)"/>
+                <path d="M20 8.5L14.5 12 20 15.5l3-3.5-3-3.5z" fill="#FF8C00"/>
+              </svg>
+              Google Play Store
+            </a>
+          </div>
+        </div>
+
+        <!-- ═══ iOS / iPadOS ═══ -->
+        <div class="dl-card" style="--dl-accent:rgba(200,200,210,0.4); --dl-icon-bg:rgba(200,200,210,0.07); --dl-icon-border:rgba(200,200,210,0.18); --dl-icon-glow:rgba(200,200,210,0.2);">
+          <div class="dl-os-icon">
+            <!-- iPhone frame SVG -->
+            <svg width="30" height="38" viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg" aria-label="iOS">
+              <rect x="2" y="2" width="56" height="86" rx="12" ry="12" fill="none" stroke="#c8c8d2" stroke-width="4"/>
+              <rect x="20" y="6" width="20" height="4" rx="2" fill="#c8c8d2"/>
+              <rect x="10" y="77" width="40" height="6" rx="3" fill="#c8c8d2" opacity="0.4"/>
+              <text x="30" y="52" text-anchor="middle" font-family="-apple-system,Arial" font-size="20" font-weight="700" fill="#c8c8d2">iOS</text>
+            </svg>
+          </div>
+          <div class="dl-platform">iOS / iPadOS</div>
+          <div class="dl-formats">iPhone · iPad · iOS 15+</div>
+          <div class="dl-soon-badge">📋 App Store Review</div>
+          <div class="dl-btns">
+            <a id="dl-link-ios" href="javascript:void(0);" onclick="alert('ZVPN iOS is undergoing Apple App Store review. Coming very soon!')" class="dl-btn store-astore" style="opacity:0.65; cursor:not-allowed;">
+              <!-- Apple logo mini -->
+              <svg width="15" height="15" viewBox="0 0 814 1000" xmlns="http://www.w3.org/2000/svg" fill="#fff">
+                <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76.5 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-127.5c-43-82-77.5-209.4-77.5-330.6 0-194.3 126.4-297.5 250.8-297.5 66.1 0 121.2 43.4 162.7 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/>
+              </svg>
+              App Store — Coming Soon
+            </a>
+          </div>
+        </div>
+
+        <!-- ═══ Chrome Extension ═══ -->
+        <div class="dl-card" style="--dl-accent:rgba(66,133,244,0.6); --dl-icon-bg:rgba(66,133,244,0.08); --dl-icon-border:rgba(66,133,244,0.25); --dl-icon-glow:rgba(66,133,244,0.3);">
+          <div class="dl-os-icon">
+            <!-- Chrome logo SVG -->
+            <svg width="38" height="38" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="Chrome Extension">
+              <circle cx="24" cy="24" r="12" fill="#fff"/>
+              <circle cx="24" cy="24" r="7" fill="#4285F4"/>
+              <!-- Red segment -->
+              <path d="M12.5 15.5A14 14 0 0 1 24 10h12.1a14 14 0 0 0-23.6 5.5z" fill="#EA4335"/>
+              <!-- Green segment -->
+              <path d="M35.5 15.5A14 14 0 0 1 38 24a14 14 0 0 1-2.6 8l-6-10.4A7 7 0 0 0 24 17z" fill="#34A853"/>
+              <!-- Yellow segment -->
+              <path d="M12.5 32.5A14 14 0 0 1 10 24a14 14 0 0 1 2.5-8.5L18.6 25.9A7 7 0 0 0 24 31z" fill="#FBBC04"/>
+              <!-- Blue arc for bottom -->
+              <path d="M24 31a7 7 0 0 0 5.4-11.1l6.1-10.4A14 14 0 0 1 12.5 32.5z" fill="#4285F4" opacity="0.2"/>
+              <circle cx="24" cy="24" r="5" fill="#4285F4"/>
+              <circle cx="24" cy="24" r="2.5" fill="#fff"/>
+            </svg>
+          </div>
           <div class="dl-platform">Chrome Extension</div>
           <div class="dl-formats">Chrome · Edge · Brave — MV3</div>
-          <div class="dl-version" style="color:var(--accent)" id="dl-ver-ext">v1.0.4</div>
-          <a id="dl-link-ext" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn-chrome-extension.zip" class="dl-btn" download>&#x2B07; Download Extension (.zip)</a>
-          <a href="https://chrome.google.com/webstore" target="_blank" rel="noopener" class="dl-btn secondary" style="margin-top:0.4rem">&#x1F3EA; Chrome Web Store</a>
+          <div class="dl-version" id="dl-ver-ext">v1.0.4</div>
+          <div class="dl-btns">
+            <a id="dl-link-ext" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn-chrome-extension.zip" class="dl-btn" download>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
+              Download Extension (.zip)
+            </a>
+            <a href="https://chrome.google.com/webstore" target="_blank" rel="noopener" class="dl-btn store-chrome">
+              <!-- Chrome Web Store puzzle icon -->
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4285F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              Chrome Web Store
+            </a>
+          </div>
         </div>
 
       </div><!-- .downloads-grid -->
 
-      <p style="text-align:center;margin-top:2rem;color:var(--text-muted);font-size:0.85rem;">
+      <p style="text-align:center;margin-top:2.5rem;color:var(--text-muted);font-size:0.84rem;line-height:1.8;">
         All desktop builds are self-contained. No root required for Linux AppImage.<br>
         Open-source core powered by <strong>Sing-Box</strong> &amp; <strong>Xray</strong>.
       </p>
