@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ZVPN World-Class Web Landing Page & Payment Portal
  * Ultra High-End Dark UI, 3D Canvas Globe, Live AES-256 WebCrypto Demo,
  * Integrated Stripe, PayPal & NOWPayments Crypto Checkout Modal,
@@ -806,12 +806,12 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <div id="nav-user-profile" style="display: none;" class="user-pill-btn" onclick="openAccountModal()">
             <img id="nav-avatar" src="" alt="User" class="user-pill-avatar" />
             <span id="nav-username" class="user-pill-name">User</span>
-            <span id="nav-points" class="user-pill-pts">⚡ 0 PTS</span>
+            <span id="nav-points" class="user-pill-pts"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> 0 PTS</span>
           </div>
         </div>
         <div class="lang-dropdown-wrapper" id="lang-dropdown">
           <button class="lang-btn" id="lang-btn" onclick="toggleLangDropdown(event)" aria-label="Select Language">
-            <span class="lang-icon">🌐</span>
+            <span class="lang-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1"/><path d="M3 12h18" stroke="currentColor" stroke-width="1"/><path d="M3.5 8h17M3.5 16h17" stroke="currentColor" stroke-width="0.7" opacity="0.6"/></svg></span>
             <span id="lang-current-label">English</span>
             <span class="lang-arrow">▾</span>
           </button>
@@ -928,93 +928,93 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
       <!-- Protocol Capability Pills Bar -->
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 3rem;">
-        <span class="proto-pill"><span>⚡</span> VLESS Reality</span>
-        <span class="proto-pill"><span>🚀</span> Hysteria 2</span>
-        <span class="proto-pill"><span>⚡</span> TUIC</span>
-        <span class="proto-pill"><span>🛡️</span> WireGuard</span>
-        <span class="proto-pill"><span>🛡️</span> AmneziaWG</span>
-        <span class="proto-pill"><span>🧅</span> Tor Onion</span>
-        <span class="proto-pill"><span>🔮</span> VMess</span>
-        <span class="proto-pill"><span>🔮</span> Trojan gRPC</span>
-        <span class="proto-pill"><span>🥷</span> Shadowsocks-2022</span>
-        <span class="proto-pill"><span>🌐</span> Psiphon</span>
-        <span class="proto-pill"><span>🌐</span> DNS Tunnel (DNSTT)</span>
-        <span class="proto-pill"><span>🏢</span> OpenConnect</span>
-        <span class="proto-pill"><span>🔒</span> OpenVPN</span>
-        <span class="proto-pill"><span>🔒</span> IKEv2 / IPsec</span>
-        <span class="proto-pill"><span>🔄</span> SOCKS5 / HTTP</span>
-        <span class="proto-pill"><span>💻</span> SSH Tunnel</span>
-        <span class="proto-pill"><span>🎭</span> SNI Spoofing</span>
-        <span class="proto-pill"><span>⛓️</span> Multi-Hop Chains</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> VLESS Reality</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2C9 5 6 10 6 14l3 3h6l3-3c0-4-3-9-6-12z" fill="#C6FF00"/><path d="M9 17v2a3 3 0 006 0v-2" fill="#8ba600"/><circle cx="12" cy="10" r="2" fill="#0a0a0a"/></svg> Hysteria 2</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> TUIC</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2L4 5v5c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V5l-8-3z" fill="none" stroke="#C6FF00" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#C6FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> WireGuard</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2L4 5v5c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V5l-8-3z" fill="none" stroke="#C6FF00" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#C6FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> AmneziaWG</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><ellipse cx="12" cy="14" rx="8" ry="8" fill="none" stroke="#C6FF00" stroke-width="1.5" opacity="0.4"/><ellipse cx="12" cy="14" rx="5.5" ry="5.5" fill="none" stroke="#C6FF00" stroke-width="1.5" opacity="0.65"/><ellipse cx="12" cy="14" rx="3" ry="3" fill="none" stroke="#C6FF00" stroke-width="1.5" opacity="0.9"/><circle cx="12" cy="14" r="1" fill="#C6FF00"/></svg> Tor Onion</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2l8 6-8 14-8-14 8-6z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h16M12 2v20" stroke="#C6FF00" stroke-width="1" opacity="0.5"/></svg> VMess</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2l8 6-8 14-8-14 8-6z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h16M12 2v20" stroke="#C6FF00" stroke-width="1" opacity="0.5"/></svg> Trojan gRPC</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="10" r="7" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M5 10h14" stroke="#C6FF00" stroke-width="2"/><circle cx="9" cy="10" r="1.5" fill="#C6FF00"/><circle cx="15" cy="10" r="1.5" fill="#C6FF00"/></svg> Shadowsocks-2022</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="9" fill="none" stroke="#C6FF00" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="#C6FF00" stroke-width="1" opacity="0.6"/><path d="M3 12h18M3 8h18M3 16h18" stroke="#C6FF00" stroke-width="0.8" opacity="0.4"/></svg> Psiphon</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="9" fill="none" stroke="#C6FF00" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="#C6FF00" stroke-width="1" opacity="0.6"/><path d="M3 12h18M3 8h18M3 16h18" stroke="#C6FF00" stroke-width="0.8" opacity="0.4"/></svg> DNS Tunnel (DNSTT)</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="4" y="6" width="16" height="16" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><rect x="8" y="2" width="8" height="6" rx="1" fill="none" stroke="#C6FF00" stroke-width="1.5"/><rect x="8" y="10" width="3" height="3" fill="#C6FF00" opacity="0.6"/><rect x="13" y="10" width="3" height="3" fill="#C6FF00" opacity="0.6"/><rect x="10" y="17" width="4" height="5" fill="#C6FF00" opacity="0.4"/></svg> OpenConnect</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="6" y="11" width="12" height="10" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="12" cy="16" r="1.5" fill="#C6FF00"/></svg> OpenVPN</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="6" y="11" width="12" height="10" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="12" cy="16" r="1.5" fill="#C6FF00"/></svg> IKEv2 / IPsec</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M17 2l4 4-4 4M7 22l-4-4 4-4" stroke="#C6FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6H9a4 4 0 000 8h6a4 4 0 010 8H3" stroke="#C6FF00" stroke-width="1.5" fill="none"/></svg> SOCKS5 / HTTP</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M6 9l3 3-3 3M12 16h6" stroke="#C6FF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> SSH Tunnel</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 4c-4 0-8 3-9 5 1 2 5 5 9 5s8-3 9-5c-1-2-5-5-9-5z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="9" cy="9" r="2" fill="#C6FF00" opacity="0.8"/><circle cx="15" cy="9" r="2" fill="#C6FF00" opacity="0.8"/><path d="M8 14c2 2 6 2 8 0" stroke="#C6FF00" stroke-width="1.2" fill="none"/></svg> SNI Spoofing</span>
+        <span class="proto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg> Multi-Hop Chains</span>
       </div>
 
       <div class="proto-grid">
         <!-- 1. VLESS Reality & Vision -->
         <div class="proto-card">
-          <div class="proto-icon">⚡</div>
+          <div class="proto-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg></div>
           <h3 data-t="proto_vless_title">VLESS XTLS Reality &amp; Vision</h3>
           <p data-t="proto_vless_desc">Camouflages VPN traffic as legitimate TLS 1.3 handshakes to major global targets without CDN latency. Immune to state-level Deep Packet Inspection.</p>
         </div>
 
         <!-- 2. Hysteria 2 & TUIC -->
         <div class="proto-card">
-          <div class="proto-icon">🚀</div>
+          <div class="proto-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2C9 5 6 10 6 14l3 3h6l3-3c0-4-3-9-6-12z" fill="#C6FF00"/><path d="M9 17v2a3 3 0 006 0v-2" fill="#8ba600"/><circle cx="12" cy="10" r="2" fill="#0a0a0a"/></svg></div>
           <h3 data-t="proto_hy2_title">Hysteria 2 &amp; TUIC (Brutal QUIC)</h3>
           <p data-t="proto_hy2_desc">UDP-based custom congestion control. Eliminates ISP throttling and sustains 4K streams on up to 30% packet loss.</p>
         </div>
 
         <!-- 3. Tor Onion Multi-Hop -->
         <div class="proto-card">
-          <div class="proto-icon">🧅</div>
+          <div class="proto-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><ellipse cx="12" cy="14" rx="8" ry="8" fill="none" stroke="#C6FF00" stroke-width="1.5" opacity="0.4"/><ellipse cx="12" cy="14" rx="5.5" ry="5.5" fill="none" stroke="#C6FF00" stroke-width="1.5" opacity="0.65"/><ellipse cx="12" cy="14" rx="3" ry="3" fill="none" stroke="#C6FF00" stroke-width="1.5" opacity="0.9"/><circle cx="12" cy="14" r="1" fill="#C6FF00"/></svg></div>
           <h3 data-t="proto_tor_title">Tor Onion Multi-Hop Circuit</h3>
           <p data-t="proto_tor_desc">Routes encrypted traffic through three decentralized volunteer nodes. Unlocks .onion hidden services with ultimate identity shielding.</p>
         </div>
 
         <!-- 4. WireGuard & AmneziaWG -->
         <div class="proto-card">
-          <div class="proto-icon">🛡️</div>
+          <div class="proto-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2L4 5v5c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V5l-8-3z" fill="none" stroke="#C6FF00" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#C6FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3 data-t="proto_wg_title">WireGuard &amp; AmneziaWG</h3>
           <p data-t="proto_wg_desc">State-of-the-art ChaCha20-Poly1305 cryptography running at kernel speeds. Modified header padding prevents pattern recognition.</p>
         </div>
 
         <!-- 5. VMess & Trojan gRPC -->
         <div class="proto-card">
-          <div class="proto-icon">🔮</div>
+          <div class="proto-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2l8 6-8 14-8-14 8-6z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h16M12 2v20" stroke="#C6FF00" stroke-width="1" opacity="0.5"/></svg></div>
           <h3 data-t="proto_vmess_title">VMess &amp; Trojan (gRPC / WebSocket)</h3>
           <p data-t="proto_vmess_desc">Multiplexed encrypted tunnels disguised behind WebSocket and gRPC CDN pipes with automated multi-fallback routing.</p>
         </div>
 
         <!-- 6. Shadowsocks & SS-2022 -->
         <div class="proto-card">
-          <div class="proto-icon">🥷</div>
+          <div class="proto-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="10" r="7" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M5 10h14" stroke="#C6FF00" stroke-width="2"/><circle cx="9" cy="10" r="1.5" fill="#C6FF00"/><circle cx="15" cy="10" r="1.5" fill="#C6FF00"/></svg></div>
           <h3 data-t="proto_ss_title">Shadowsocks &amp; Shadowsocks-2022</h3>
           <p data-t="proto_ss_desc">Ultra-fast AEAD cryptographic proxy optimized for extreme throughput and negligible CPU overhead, fully compliant with the modern SS-2022 specification.</p>
         </div>
 
         <!-- 7. Psiphon & DNS Tunnel -->
         <div class="proto-card">
-          <div class="proto-icon">🌐</div>
+          <div class="proto-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="9" fill="none" stroke="#C6FF00" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="#C6FF00" stroke-width="1" opacity="0.6"/><path d="M3 12h18M3 8h18M3 16h18" stroke="#C6FF00" stroke-width="0.8" opacity="0.4"/></svg></div>
           <h3 data-t="proto_psiphon_title">Psiphon &amp; DNS Tunnel (DNSTT)</h3>
           <p data-t="proto_psiphon_desc">Emergency anti-censorship protocols routing data over port 53 DNS queries when firewalls cut off all standard VPN ports.</p>
         </div>
 
         <!-- 8. OpenConnect & AnyConnect -->
         <div class="proto-card">
-          <div class="proto-icon">🏢</div>
+          <div class="proto-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="4" y="6" width="16" height="16" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><rect x="8" y="2" width="8" height="6" rx="1" fill="none" stroke="#C6FF00" stroke-width="1.5"/><rect x="8" y="10" width="3" height="3" fill="#C6FF00" opacity="0.6"/><rect x="13" y="10" width="3" height="3" fill="#C6FF00" opacity="0.6"/><rect x="10" y="17" width="4" height="5" fill="#C6FF00" opacity="0.4"/></svg></div>
           <h3 data-t="proto_openconnect_title">OpenConnect &amp; Cisco AnyConnect</h3>
           <p data-t="proto_openconnect_desc">Enterprise SSL VPN protocol with full hardware token authentication, custom client certs, and institutional firewall traversal.</p>
         </div>
 
         <!-- 9. OpenVPN & IKEv2 / IPsec -->
         <div class="proto-card">
-          <div class="proto-icon">🔒</div>
+          <div class="proto-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="6" y="11" width="12" height="10" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="12" cy="16" r="1.5" fill="#C6FF00"/></svg></div>
           <h3 data-t="proto_openvpn_title">OpenVPN (.ovpn) &amp; IKEv2 / IPsec</h3>
           <p data-t="proto_openvpn_desc">Battle-tested OpenVPN over TCP/UDP and hardware-accelerated IKEv2/IPsec for instantaneous handover on mobile and cellular networks.</p>
         </div>
 
         <!-- 10. Proxy Chains & Cross-Chains -->
         <div class="proto-card">
-          <div class="proto-icon">⛓️</div>
+          <div class="proto-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div>
           <h3 data-t="proto_chain_title">Proxy Chains &amp; Multi-Hop Routing</h3>
           <p data-t="proto_chain_desc">Cascade connection hops across multiple protocols and countries consecutively (e.g. WireGuard to Tor to VLESS exit).</p>
         </div>
@@ -1034,19 +1034,19 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </p>
           <ul class="gaming-features">
             <li>
-              <span class="icon">✦</span>
+              <span class="icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#C6FF00"/></svg></span>
               <span data-t="game_f1"><b>UDP Direct Fast-Path:</b> Bypasses userspace overhead for instantaneous hit registration in FPS games.</span>
             </li>
             <li>
-              <span class="icon">✦</span>
+              <span class="icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#C6FF00"/></svg></span>
               <span data-t="game_f2"><b>Dynamic MTU Auto-Tuning:</b> Prevents packet fragmentation on mobile 5G/LTE and Wi-Fi networks.</span>
             </li>
             <li>
-              <span class="icon">✦</span>
+              <span class="icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#C6FF00"/></svg></span>
               <span data-t="game_f3"><b>Anti-Bufferbloat Jitter Minimizer:</b> Smooths out packet variance to eliminate game micro-stutters.</span>
             </li>
             <li>
-              <span class="icon">✦</span>
+              <span class="icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#C6FF00"/></svg></span>
               <span data-t="game_f4"><b>Full Support For 18+ Titles:</b> Valorant, PUBG, CS2, Warzone, Fortnite, FreeFire, Roblox, LoL, Apex, FIFA, and more.</span>
             </li>
           </ul>
@@ -1091,19 +1091,19 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
       <div class="economy-grid">
         <div class="economy-card">
-          <div style="font-size: 2.2rem;">🎁</div>
+          <div style="font-size: 2.2rem;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="10" width="18" height="12" rx="2" fill="none" stroke="#C6FF00" stroke-width="2"/><path d="M12 10v12M3 14h18" stroke="#C6FF00" stroke-width="1.5"/><path d="M12 10C12 10 8 4 6 4s-2 2 0 3 6 3 6 3z" fill="#C6FF00" opacity="0.3" stroke="#C6FF00" stroke-width="1.5"/><path d="M12 10c0 0 4-6 6-6s2 2 0 3-6 3-6 3z" fill="#C6FF00" opacity="0.3" stroke="#C6FF00" stroke-width="1.5"/></svg></div>
           <div class="pts-badge">+15 Pts</div>
           <h3 data-t="eco_ad_title">Watch Reward Videos</h3>
           <p data-t="eco_ad_desc">Watch short sponsor clips inside the app. Each completed video grants instant points to power your VPN sessions.</p>
         </div>
         <div class="economy-card">
-          <div style="font-size: 2.2rem;">🔥</div>
+          <div style="font-size: 2.2rem;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 23c-4.4 0-8-3.6-8-8 0-3.5 2.6-6.5 4-8 .5 2 2 3 2 3s.5-3 3-6c1.5 2 2.5 3.5 3 6 1-1.5 2-3 2-3s4 4.5 4 8c0 4.4-3.6 8-8 8z" fill="none" stroke="#C6FF00" stroke-width="2"/><path d="M12 23c-2 0-4-2-4-5 0-2 1.5-3.5 2-4.5.5 1 1 1.5 1 1.5s.5-1.5 1.5-3c.5 1 1 2 1 3 .5-.5 1-1.5 1-1.5s1.5 2.5 1.5 4.5c0 3-2 5-4 5z" fill="#C6FF00" opacity="0.3"/></svg></div>
           <div class="pts-badge">+50 Pts</div>
           <h3 data-t="eco_streak_title">Daily Login Streaks</h3>
           <p data-t="eco_streak_desc">Open the app daily to compound your streak. Earn increasing rewards up to 50 points every single day.</p>
         </div>
         <div class="economy-card">
-          <div style="font-size: 2.2rem;">🤝</div>
+          <div style="font-size: 2.2rem;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 14l4-4 4 2 4-4 4 2 4-4" stroke="#C6FF00" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v8M18 6v12" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/><circle cx="6" cy="10" r="2" fill="#C6FF00" opacity="0.8"/><circle cx="10" cy="12" r="1.5" fill="#C6FF00" opacity="0.6"/><circle cx="14" cy="10" r="1.5" fill="#C6FF00" opacity="0.6"/><circle cx="18" cy="6" r="2" fill="#C6FF00" opacity="0.8"/></svg></div>
           <div class="pts-badge">+50 Pts</div>
           <h3 data-t="eco_ref_title">Viral Invite Referrals</h3>
           <p data-t="eco_ref_desc">Share your personal referral code with friends. Both of you receive 50 bonus points immediately upon activation.</p>
@@ -1130,10 +1130,10 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <div class="price-amount">$2.99<small>/wk</small></div>
             <div class="price-period" data-t="plan_w_sub">Billed every 7 days</div>
             <ul class="price-features">
-              <li><span>✓</span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
-              <li><span>✓</span> <span data-t="feat_unlimited">Unlimited High-Speed Data</span></li>
-              <li><span>✓</span> <span data-t="feat_gaming">Esports Low-Latency Gaming Mode</span></li>
-              <li><span>✓</span> <span data-t="feat_vless">18+ Protocols: VLESS, Hy2, WireGuard</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_unlimited">Unlimited High-Speed Data</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_gaming">Esports Low-Latency Gaming Mode</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_vless">18+ Protocols: VLESS, Hy2, WireGuard</span></li>
             </ul>
           </div>
           <button class="btn outline" onclick="openCheckout('weekly', 'Weekly Pro', 2.99)" data-t="btn_choose">Choose Weekly</button>
@@ -1147,10 +1147,10 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <div class="price-amount">$7.99<small>/mo</small></div>
             <div class="price-period" data-t="plan_m_sub">Was <s style="opacity:0.6;">$9.99</s> — Save 20%</div>
             <ul class="price-features">
-              <li><span>✓</span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
-              <li><span>✓</span> <span data-t="feat_devices">Unlimited Simultaneous Devices</span></li>
-              <li><span>✓</span> <span data-t="feat_tor">Tor Multi-Hop &amp; 18+ Protocol Cloaking</span></li>
-              <li><span>✓</span> <span data-t="feat_support">24/7 Priority Support</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_devices">Unlimited Simultaneous Devices</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_tor">Tor Multi-Hop &amp; 18+ Protocol Cloaking</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_support">24/7 Priority Support</span></li>
             </ul>
           </div>
           <button class="btn outline" onclick="openCheckout('monthly', 'Monthly VIP', 7.99)" data-t="btn_choose">Choose Monthly</button>
@@ -1165,11 +1165,11 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <div class="price-amount">$39.99<small>/yr</small></div>
             <div class="price-period" data-t="plan_y_sub">Equivalent to just $3.33/month</div>
             <ul class="price-features">
-              <li><span>✓</span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
-              <li><span>✓</span> <span data-t="feat_gaming_vip">VIP Low-Latency Gaming Clusters</span></li>
-              <li><span>✓</span> <span data-t="feat_tor_full">Full 18+ Suite: VLESS, Hy2, TUIC, Tor, WG</span></li>
-              <li><span>✓</span> <span data-t="feat_adblock">Proxy Chains &amp; In-App Browser AdBlock</span></li>
-              <li><span>✓</span> <span data-t="feat_guarantee">30-Day Money-Back Guarantee</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_gaming_vip">VIP Low-Latency Gaming Clusters</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_tor_full">Full 18+ Suite: VLESS, Hy2, TUIC, Tor, WG</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_adblock">Proxy Chains &amp; In-App Browser AdBlock</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_guarantee">30-Day Money-Back Guarantee</span></li>
             </ul>
           </div>
           <button class="btn" onclick="openCheckout('yearly', 'Yearly Ultimate', 39.99)" data-t="btn_get_yearly">Get Yearly Ultimate</button>
@@ -1183,10 +1183,10 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <div class="price-amount">$59.99<small>/yr</small></div>
             <div class="price-period" data-t="plan_yp_sub">Includes 5 Dedicated License Keys</div>
             <ul class="price-features">
-              <li><span>✓</span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
-              <li><span>✓</span> <span data-t="feat_family">5 Independent Sub-Licenses</span></li>
-              <li><span>✓</span> <span data-t="feat_amnezia">AmneziaWG + Full 18+ Protocols for All 5 Users</span></li>
-              <li><span>✓</span> <span data-t="feat_audit">Zero-Logs Cryptographic Guarantee</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_family">5 Independent Sub-Licenses</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_amnezia">AmneziaWG + Full 18+ Protocols for All 5 Users</span></li>
+              <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_audit">Zero-Logs Cryptographic Guarantee</span></li>
             </ul>
           </div>
           <button class="btn outline" onclick="openCheckout('yearly_plus', 'Yearly Plus Family', 59.99)" data-t="btn_choose">Choose Yearly Plus</button>
@@ -1249,19 +1249,19 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       </p>
       <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 2.5rem;">
         <a href="/dl/android" class="btn" style="padding: 14px 28px; font-size: 1.05rem;" data-t="btn_dl_android">
-          🤖 Download Android (APK)
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#3DDC84" d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg> Download Android (APK)
         </a>
         <a href="/dl/windows" class="btn outline" style="padding: 14px 24px;">
-          🪟 Windows (MSI Installer)
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#0078D4" d="M3 5l7-1v7H3zM11 4l9-2v9h-9zM3 13h7v7l-7-1zM11 13h9v9l-9-2z"/></svg> Windows (MSI Installer)
         </a>
         <a href="/dl/chrome" class="btn outline" style="padding: 14px 24px;">
-          🧩 Chrome Web Extension
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="4" fill="#4285F4"/><circle cx="12" cy="12" r="2" fill="#fff"/><path d="M12 8a10 10 0 018 4" stroke="#EA4335" stroke-width="3" fill="none"/><path d="M8 16a10 10 0 01-2-10" stroke="#34A853" stroke-width="3" fill="none"/><path d="M16 16a10 10 0 01-10 0" stroke="#FBBC04" stroke-width="3" fill="none"/></svg> Chrome Web Extension
         </a>
         <a href="/dl/mac" class="btn outline" style="padding: 14px 24px;">
-          🍎 macOS (DMG Package)
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#c8c8d2" d="M18.7 10.6c-.1.1-2.5 1.4-2.5 4.4 0 3.4 3 4.6 3.1 4.6-.1 0-.4 1.6-1.6 3.3-1 1.4-2 2.8-3.6 2.8s-2-1-3.8-1c-1.7 0-2.4.9-3.8.9s-2.4-.9-3.6-2.9c-1-1.9-1.8-4.8-1.8-7.6 0-4.5 2.9-6.9 5.8-6.9 1.5 0 2.8 1 3.7 1 .9 0 2.3-1.1 4.1-1.1.7 0 3 .1 4.6 2.3zm-5.4-4.2c.7-.9 1.2-2 1.2-3.2 0-.2 0-.3-.1-.5-1.2 0-2.6.8-3.4 1.7-.6.7-1.3 1.9-1.3 3.1 0 .2 0 .3.1.4h.3c1 0 2.4-.7 3.1-1.6z"/></svg> macOS (DMG Package)
         </a>
         <a href="/dl/linux" class="btn outline" style="padding: 14px 24px;">
-          🐧 Linux (DEB Package)
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="8" r="6" fill="#f5a623" opacity="0.9"/><circle cx="10" cy="7" r="1.3" fill="#111"/><circle cx="14" cy="7" r="1.3" fill="#111"/><ellipse cx="12" cy="10" rx="2.5" ry="1.2" fill="#fff" opacity="0.8"/><ellipse cx="12" cy="17" rx="7" ry="6" fill="#f5a623"/><ellipse cx="12" cy="17" rx="4.5" ry="5" fill="#fff" opacity="0.7"/></svg> Linux (DEB Package)
         </a>
       </div>
 
@@ -1284,11 +1284,11 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <div style="position: relative; background: #050508; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 60px 12px 14px; font-family: monospace; font-size: 0.9rem; color: #e0e0e0; overflow-x: auto; white-space: nowrap;">
           <span id="cli-cmd-display" style="color: #79c0ff;">irm https://z-vpn.site/install.ps1 | iex</span>
           <button onclick="copyCliCommand()" id="btn-copy-cli" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: #1f242c; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600;">
-            📋 Copy
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="8" y="2" width="12" height="14" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h2v12h10v2H6a2 2 0 01-2-2V8z" fill="#C6FF00" opacity="0.3"/></svg> Copy
           </button>
         </div>
         <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
-          <span>💡</span> <span>Downloads, verifies checksums, and launches ZVPN automatically via Cloudflare Edge Network.</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M9 21h6M12 2a7 7 0 00-4 12.7V17a1 1 0 001 1h6a1 1 0 001-1v-2.3A7 7 0 0012 2z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M10 21h4" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round"/></svg></span> <span>Downloads, verifies checksums, and launches ZVPN automatically via Cloudflare Edge Network.</span>
         </div>
       </div>
     </div>
@@ -1298,7 +1298,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   <section class="donate-section" id="donate" style="padding: 5rem 0; border-top: 1px solid var(--border);">
     <div class="container">
       <div class="section-head" style="text-align: center; margin-bottom: 3.5rem;">
-        <div class="badge cyan" data-t="donate_badge">💖 COMMUNITY FUND</div>
+        <div class="badge cyan" data-t="donate_badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 21C12 21 3 13 3 8c0-3 2.5-5 5-5 1.7 0 3.4 1 4 2.6C12.6 4 14.3 3 16 3c2.5 0 5 2 5 5 0 5-9 13-9 13z" fill="#ff6b9d"/></svg> COMMUNITY FUND</div>
         <h2 style="font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; margin: 12px 0;" data-t="donate_title">Support &amp; Fund ZVPN Infrastructure</h2>
         <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 680px; margin: 0 auto;" data-t="donate_sub">
           Help fund our high-speed server bandwidth, VLESS Reality cloaking nodes, and zero-logs open privacy network. You can support our project directly via any of these cryptocurrency addresses:
@@ -1317,7 +1317,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
           <div class="donate-addr-box" id="addr-usdt">0xd625b3681dcf424a906b11cf6c0aa957ee3a16d4</div>
           <div class="donate-actions">
-            <button class="btn-sm" style="flex: 1; padding: 9px;" onclick="copyCryptoAddr('0xd625b3681dcf424a906b11cf6c0aa957ee3a16d4', 'USDT (BEP-20)')" data-t="btn_copy_addr">📋 Copy Address</button>
+            <button class="btn-sm" style="flex: 1; padding: 9px;" onclick="copyCryptoAddr('0xd625b3681dcf424a906b11cf6c0aa957ee3a16d4', 'USDT (BEP-20)')" data-t="btn_copy_addr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="8" y="2" width="12" height="14" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h2v12h10v2H6a2 2 0 01-2-2V8z" fill="#C6FF00" opacity="0.3"/></svg> Copy Address</button>
             <button class="btn-sm outline" style="padding: 9px 14px;" onclick="showQrModal('0xd625b3681dcf424a906b11cf6c0aa957ee3a16d4', 'Tether USDT (BEP-20)')" data-t="btn_show_qr">QR</button>
           </div>
         </div>
@@ -1333,7 +1333,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
           <div class="donate-addr-box" id="addr-eth">0xd625b3681dcf424a906b11cf6c0aa957ee3a16d4</div>
           <div class="donate-actions">
-            <button class="btn-sm" style="flex: 1; padding: 9px;" onclick="copyCryptoAddr('0xd625b3681dcf424a906b11cf6c0aa957ee3a16d4', 'ETH (BEP-20)')" data-t="btn_copy_addr">📋 Copy Address</button>
+            <button class="btn-sm" style="flex: 1; padding: 9px;" onclick="copyCryptoAddr('0xd625b3681dcf424a906b11cf6c0aa957ee3a16d4', 'ETH (BEP-20)')" data-t="btn_copy_addr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="8" y="2" width="12" height="14" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h2v12h10v2H6a2 2 0 01-2-2V8z" fill="#C6FF00" opacity="0.3"/></svg> Copy Address</button>
             <button class="btn-sm outline" style="padding: 9px 14px;" onclick="showQrModal('0xd625b3681dcf424a906b11cf6c0aa957ee3a16d4', 'Ethereum ETH (BEP-20)')" data-t="btn_show_qr">QR</button>
           </div>
         </div>
@@ -1349,7 +1349,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
           <div class="donate-addr-box" id="addr-trx">TPTAUsVeAaiQCLjLkGnj4iQkLmDVgkwNF6</div>
           <div class="donate-actions">
-            <button class="btn-sm" style="flex: 1; padding: 9px;" onclick="copyCryptoAddr('TPTAUsVeAaiQCLjLkGnj4iQkLmDVgkwNF6', 'Tron TRX (TRC-20)')" data-t="btn_copy_addr">📋 Copy Address</button>
+            <button class="btn-sm" style="flex: 1; padding: 9px;" onclick="copyCryptoAddr('TPTAUsVeAaiQCLjLkGnj4iQkLmDVgkwNF6', 'Tron TRX (TRC-20)')" data-t="btn_copy_addr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="8" y="2" width="12" height="14" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h2v12h10v2H6a2 2 0 01-2-2V8z" fill="#C6FF00" opacity="0.3"/></svg> Copy Address</button>
             <button class="btn-sm outline" style="padding: 9px 14px;" onclick="showQrModal('TPTAUsVeAaiQCLjLkGnj4iQkLmDVgkwNF6', 'Tron TRX (TRC-20)')" data-t="btn_show_qr">QR</button>
           </div>
         </div>
@@ -1365,7 +1365,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
           <div class="donate-addr-box" id="addr-sol">9sviCGuGfRMAPxSGUWQpakHZd9fhXyBY1Mk7Tzwmqsjr</div>
           <div class="donate-actions">
-            <button class="btn-sm" style="flex: 1; padding: 9px;" onclick="copyCryptoAddr('9sviCGuGfRMAPxSGUWQpakHZd9fhXyBY1Mk7Tzwmqsjr', 'Solana (SOL)')" data-t="btn_copy_addr">📋 Copy Address</button>
+            <button class="btn-sm" style="flex: 1; padding: 9px;" onclick="copyCryptoAddr('9sviCGuGfRMAPxSGUWQpakHZd9fhXyBY1Mk7Tzwmqsjr', 'Solana (SOL)')" data-t="btn_copy_addr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="8" y="2" width="12" height="14" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h2v12h10v2H6a2 2 0 01-2-2V8z" fill="#C6FF00" opacity="0.3"/></svg> Copy Address</button>
             <button class="btn-sm outline" style="padding: 9px 14px;" onclick="showQrModal('9sviCGuGfRMAPxSGUWQpakHZd9fhXyBY1Mk7Tzwmqsjr', 'Solana (SOL)')" data-t="btn_show_qr">QR</button>
           </div>
         </div>
@@ -1381,7 +1381,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
           <div class="donate-addr-box" id="addr-btc">bc1qyqw0pkg0fwttcddymdw2j283vn6pjy5h3yc3xc</div>
           <div class="donate-actions">
-            <button class="btn-sm" style="flex: 1; padding: 9px;" onclick="copyCryptoAddr('bc1qyqw0pkg0fwttcddymdw2j283vn6pjy5h3yc3xc', 'Bitcoin (BTC)')" data-t="btn_copy_addr">📋 Copy Address</button>
+            <button class="btn-sm" style="flex: 1; padding: 9px;" onclick="copyCryptoAddr('bc1qyqw0pkg0fwttcddymdw2j283vn6pjy5h3yc3xc', 'Bitcoin (BTC)')" data-t="btn_copy_addr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="8" y="2" width="12" height="14" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h2v12h10v2H6a2 2 0 01-2-2V8z" fill="#C6FF00" opacity="0.3"/></svg> Copy Address</button>
             <button class="btn-sm outline" style="padding: 9px 14px;" onclick="showQrModal('bc1qyqw0pkg0fwttcddymdw2j283vn6pjy5h3yc3xc', 'Bitcoin (BTC)')" data-t="btn_show_qr">QR</button>
           </div>
         </div>
@@ -1411,7 +1411,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     </div>
     <div class="donate-addr-box" id="qr-addr-display" style="font-size: 0.78rem; margin-bottom: 1.2rem;"></div>
     <button class="btn" style="width: 100%; padding: 12px;" onclick="copyQrAddr()">
-      📋 Copy Address
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="8" y="2" width="12" height="14" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h2v12h10v2H6a2 2 0 01-2-2V8z" fill="#C6FF00" opacity="0.3"/></svg> Copy Address
     </button>
   </div>
 </div>
@@ -1426,7 +1426,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
     <div class="modal-methods">
       <div class="method-choice active" id="method-stripe" onclick="selectPaymentMethod('stripe')">
-        <div class="method-icon">💳</div>
+        <div class="method-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M2 10h20" stroke="#C6FF00" stroke-width="1.5"/><rect x="5" y="14" width="6" height="2" rx="1" fill="#C6FF00" opacity="0.5"/></svg></div>
         <div class="method-title">Bank Card / Pay</div>
         <div class="method-sub">Stripe Gateway</div>
       </div>
@@ -1436,7 +1436,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <div class="method-sub">Official Checkout</div>
       </div>
       <div class="method-choice" id="method-crypto" onclick="selectPaymentMethod('crypto')">
-        <div class="method-icon">💎</div>
+        <div class="method-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M6 3h12l4 7-10 12L2 10l4-7z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M2 10h20M12 22L6 10 9 3M12 22l6-12-3-7M12 3v19" stroke="#C6FF00" stroke-width="0.8" opacity="0.5"/></svg></div>
         <div class="method-title">USDT / Crypto</div>
         <div class="method-sub">NOWPayments (Instant)</div>
       </div>
@@ -1461,7 +1461,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       Proceed to Secure Payment
     </button>
     <p style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 10px;" data-t="modal_security_notice">
-      🔒 256-bit SSL encrypted checkout. No sensitive card data touches our servers.
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="6" y="11" width="12" height="10" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="12" cy="16" r="1.5" fill="#C6FF00"/></svg> 256-bit SSL encrypted checkout. No sensitive card data touches our servers.
     </p>
   </div>
 </div>
@@ -1490,7 +1490,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div id="login-alt-error" style="display: none; color: var(--danger); font-size: 0.8rem; margin-top: 6px; text-align: start;"></div>
 
     <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 1.2rem;" data-t="login_guarantee">
-      🔒 100% Encrypted &amp; Zero-Knowledge. We never request or store sensitive passwords.
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="6" y="11" width="12" height="10" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="12" cy="16" r="1.5" fill="#C6FF00"/></svg> 100% Encrypted &amp; Zero-Knowledge. We never request or store sensitive passwords.
     </p>
   </div>
 </div>
@@ -1511,7 +1511,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <div id="acc-email" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 3px;">user@example.com</div>
         <div style="margin-top: 6px; font-family: var(--font-mono); font-size: 0.8rem; color: #a0a0b8; display: flex; align-items: center; gap: 8px;">
           <span>ID:</span> <b id="acc-id" style="color: #fff;">user_...</b>
-          <button class="btn-sm outline" onclick="copyAccountId()" style="padding: 2px 8px; font-size: 0.7rem;">📋 Copy</button>
+          <button class="btn-sm outline" onclick="copyAccountId()" style="padding: 2px 8px; font-size: 0.7rem;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="8" y="2" width="12" height="14" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h2v12h10v2H6a2 2 0 01-2-2V8z" fill="#C6FF00" opacity="0.3"/></svg> Copy</button>
         </div>
       </div>
     </div>
@@ -1525,7 +1525,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       </div>
       <div class="acc-stat-box">
         <div class="stat-lbl" data-t="acc_streak_lbl">Daily Streak</div>
-        <div class="stat-val" id="acc-streak" style="color: #ff9f43;">🔥 Day 1</div>
+        <div class="stat-val" id="acc-streak" style="color: #ff9f43;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 23c-4.4 0-8-3.6-8-8 0-3.5 2.6-6.5 4-8 .5 2 2 3 2 3s.5-3 3-6c1.5 2 2.5 3.5 3 6 1-1.5 2-3 2-3s4 4.5 4 8c0 4.4-3.6 8-8 8z" fill="#ff9f43" opacity="0.9"/></svg> Day 1</div>
         <button class="btn-sm" id="acc-claim-streak-btn" onclick="claimDailyStreakWeb()" style="margin-top: 4px;" data-t="btn_claim_streak">Claim Bonus</button>
       </div>
       <div class="acc-stat-box">
@@ -1550,7 +1550,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <!-- My License Keys List -->
     <div style="margin-top: 1.4rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-        <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700;" data-t="acc_my_keys_title">🔑 My License Keys (for Desktop &amp; Android)</h4>
+        <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700;" data-t="acc_my_keys_title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.8 7.8 5.5 5.5 0 017.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> My License Keys (for Desktop &amp; Android)</h4>
         <button class="btn-sm outline" onclick="refreshAccountData()" style="padding: 3px 8px; font-size: 0.72rem;">↻ Refresh</button>
       </div>
       <div id="acc-licenses-container" style="max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
@@ -1670,7 +1670,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
           <div class="dl-platform">macOS</div>
           <div class="dl-formats">macOS 12 Monterey and later</div>
-          <div class="dl-soon-badge">🔜 Coming Soon</div>
+          <div class="dl-soon-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="10" fill="none" stroke="#C6FF00" stroke-width="1.5" opacity="0.6"/><path d="M12 6v6l4 2" stroke="#C6FF00" stroke-width="1.8" stroke-linecap="round"/></svg> Coming Soon</div>
           <div class="dl-btns">
             <a id="dl-link-mac" href="javascript:void(0);" onclick="alert('ZVPN for macOS is undergoing final packaging. Available very soon!')" class="dl-btn ghost" style="opacity:0.65; cursor:not-allowed;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -1726,7 +1726,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
           <div class="dl-platform">iOS / iPadOS</div>
           <div class="dl-formats">iPhone · iPad · iOS 15+</div>
-          <div class="dl-soon-badge">📋 App Store Review</div>
+          <div class="dl-soon-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M15 2H9v0a3 3 0 013 3v13a3 3 0 01-6 0V7M9 2h0a3 3 0 00-3 3v13a5 5 0 0010 0V5a3 3 0 00-3-3z" fill="none" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round"/></svg> App Store Review</div>
           <div class="dl-btns">
             <a id="dl-link-ios" href="javascript:void(0);" onclick="alert('ZVPN iOS is undergoing Apple App Store review. Coming very soon!')" class="dl-btn store-astore" style="opacity:0.65; cursor:not-allowed;">
               <!-- Apple logo mini -->
@@ -1864,8 +1864,8 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <li><a href="#economy">Free Points System</a></li>
           <li><a href="#activate">License Verification</a></li>
           <li><a href="#pricing">VIP Subscriptions</a></li>
-          <li><a href="#downloads">&#11015; Download App</a></li>
-          <li><a href="#donate" data-t="nav_donate">💖 Support &amp; Donate</a></li>
+          <li><a href="#downloads"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> Download App</a></li>
+          <li><a href="#donate" data-t="nav_donate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 21C12 21 3 13 3 8c0-3 2.5-5 5-5 1.7 0 3.4 1 4 2.6C12.6 4 14.3 3 16 3c2.5 0 5 2 5 5 0 5-9 13-9 13z" fill="#ff6b9d"/></svg> Support &amp; Donate</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -2132,23 +2132,23 @@ const I18N = {
     "dl_badge": "Multi-Platform",
     "dl_title": "Download ZVPN Client",
     "dl_sub": "Production stable for Android with one-tap connection. Desktop clients are in public beta.",
-    "btn_dl_android": "🤖 Download Android APK",
+    "btn_dl_android": "Download Android APK",
     "modal_sub": "Select your preferred payment gateway to receive your license key instantly.",
     "form_email_lbl": "Email Address (to receive license receipt):",
     "form_account_lbl": "ZVPN Account ID or Device ID (Optional):",
     "summary_total": "Total Due:",
-    "modal_security_notice": "🔒 256-bit SSL encrypted checkout. No sensitive card data touches our servers.",
+    "modal_security_notice": "<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="6" y="11" width="12" height="10" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="12" cy="16" r="1.5" fill="#C6FF00"/></svg> 256-bit SSL encrypted checkout. No sensitive card data touches our servers.",
     "nav_signin": "Sign In",
     "login_title": "Sign in with Google",
     "login_sub": "Sign in to sync points across Android and PC, view active licenses, claim daily login bonuses, and manage your subscriptions.",
-    "login_guarantee": "🔒 100% Encrypted & Zero-Knowledge. We never request or store sensitive passwords.",
+    "login_guarantee": "100% Encrypted & Zero-Knowledge. We never request or store sensitive passwords.",
     "acc_id_lbl": "Account ID:",
     "acc_pts_lbl": "Point Balance",
     "acc_pts_note": "Never Expiring",
     "acc_streak_lbl": "Daily Streak",
     "acc_tier_lbl": "Active Tier",
     "acc_ref_lbl": "Your Referral Code (+50 Pts each):",
-    "acc_my_keys_title": "🔑 My License Keys (for Desktop & Android)",
+    "acc_my_keys_title": "My License Keys (for Desktop & Android)",
     "acc_redeem_title": "Have a License Key? Bind to this Account:",
     "btn_claim_streak": "Claim Bonus",
     "btn_signout": "Sign Out",
@@ -2157,10 +2157,10 @@ const I18N = {
     "btn_redeem": "Redeem",
     "login_or_alt": "OR ACCESS VIA ACCOUNT / KEY",
     "btn_access": "Open",
-    "donate_badge": "💖 COMMUNITY FUND",
+    "donate_badge": "<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 21C12 21 3 13 3 8c0-3 2.5-5 5-5 1.7 0 3.4 1 4 2.6C12.6 4 14.3 3 16 3c2.5 0 5 2 5 5 0 5-9 13-9 13z" fill="#ff6b9d"/></svg> COMMUNITY FUND",
     "donate_title": "Support &amp; Fund ZVPN Infrastructure",
     "donate_sub": "Help fund our high-speed server bandwidth, VLESS Reality cloaking nodes, and zero-logs open privacy network. You can support our project directly via any of these cryptocurrency addresses:",
-    "btn_copy_addr": "📋 Copy Address",
+    "btn_copy_addr": "<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="8" y="2" width="12" height="14" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h2v12h10v2H6a2 2 0 01-2-2V8z" fill="#C6FF00" opacity="0.3"/></svg> Copy Address",
     "btn_show_qr": "QR Code",
     "donate_footer_note": "All crypto donations directly fund server uplinks and censorship-proof tunneling infrastructure. Thank you for your support!",
     "legal_title": "ZVPN Strict Privacy Policy & Terms"
@@ -2172,7 +2172,7 @@ const I18N = {
     "nav_pricing": "الأسعار",
     "nav_downloads": "التحميل",
     "nav_activate": "تفعيل الترخيص",
-    "nav_donate": "💖 دعم وتبرع",
+    "nav_donate": "دعم وتبرع",
     "btn_get_zvpn": "ابدأ الآن",
     "hero_badge": "أكثر من ${serversFormatted} خادم نشط",
     "hero_title": "حصانة رقمية مطلقة. <br><span class='highlight'>بدون سجلات إطلاقاً.</span>",
@@ -2274,23 +2274,23 @@ const I18N = {
     "dl_badge": "متعدد المنصات",
     "dl_title": "تحميل تطبيق ZVPN",
     "dl_sub": "الإصدار الرسمي المستقر متاح الآن للأندرويد بنقرة واحدة. تطبيقات الكمبيوتر في مرحلة تجريبية عامة.",
-    "btn_dl_android": "🤖 تحميل ملف أندرويد (APK)",
+    "btn_dl_android": "تحميل ملف أندرويد (APK)",
     "modal_sub": "اختر وسيلة الدفع المفضلة لديك لاستلام مفتاح الترخيص الفوري الآن.",
     "form_email_lbl": "البريد الإلكتروني (لاستلام إيصال وبيانات الترخيص):",
     "form_account_lbl": "معرف الحساب أو الجهاز في تطبيق ZVPN (اختياري):",
     "summary_total": "الإجمالي المستحق:",
-    "modal_security_notice": "🔒 اتصال مشفر 256-bit SSL آمن بالكامل. لا نقوم بتخزين أي بيانات بنكية.",
+    "modal_security_notice": "اتصال مشفر 256-bit SSL آمن بالكامل. لا نقوم بتخزين أي بيانات بنكية.",
     "nav_signin": "تسجيل الدخول",
     "login_title": "تسجيل الدخول باستخدام جوجل",
     "login_sub": "سجل دخولك لمزامنة نقاطك بين الأندرويد والكمبيوتر، وعرض مفاتيح اشتراكاتك، والحصول على مكافآت الدخول اليومي.",
-    "login_guarantee": "🔒 تشفير كامل 100% بدون أي سجلات. لا نطلب ولا نخزن أي كلمات مرور حساسة.",
+    "login_guarantee": "تشفير كامل 100% بدون أي سجلات. لا نطلب ولا نخزن أي كلمات مرور حساسة.",
     "acc_id_lbl": "معرف الحساب:",
     "acc_pts_lbl": "رصيد النقاط",
     "acc_pts_note": "صلاحية دائمة لا تنتهي",
     "acc_streak_lbl": "تسجيل الدخول المتتالي",
     "acc_tier_lbl": "الباقة النشطة",
     "acc_ref_lbl": "كود الإحالة الخاص بك (+50 نقطة لكل صديق):",
-    "acc_my_keys_title": "🔑 مفاتيح التفعيل الخاصة بي (للأندرويد والكمبيوتر)",
+    "acc_my_keys_title": "مفاتيح التفعيل الخاصة بي (للأندرويد والكمبيوتر)",
     "acc_redeem_title": "لديك مفتاح ترخيص؟ اربطه بهذا الحساب:",
     "btn_claim_streak": "استلام المكافأة",
     "btn_signout": "تسجيل الخروج",
@@ -2299,10 +2299,10 @@ const I18N = {
     "btn_redeem": "تفعيل الكود",
     "login_or_alt": "أو الدخول السريع عبر معرف الحساب أو كود الترخيص",
     "btn_access": "دخول",
-    "donate_badge": "💖 صندوق دعم المجتمع",
+    "donate_badge": "صندوق دعم المجتمع",
     "donate_title": "ساهم في دعم خوادم وتطوير شبكة ZVPN",
     "donate_sub": "ساعدنا في تمويل البنية التحتية، وسرعات الخوادم العالية، وخوادم VLESS Reality الخفية، وحماية الخصوصية للجميع بدون سجلات. يمكنك إرسال الدعم مباشرة إلى أي من عناوين العملات الرقمية التالية:",
-    "btn_copy_addr": "📋 نسخ العنوان",
+    "btn_copy_addr": "نسخ العنوان",
     "btn_show_qr": "رمز الباركود (QR)",
     "donate_footer_note": "جميع التبرعات بالعملات الرقمية تذهب مباشرة لتغطية تكاليف الخوادم وتطوير شبكة التخفي ضد الرقابة. شكراً لدعمكم المستمر!",
     "legal_title": "سياسة الخصوصية الصارمة والشروط لـ ZVPN"
@@ -3537,7 +3537,7 @@ function updateUserNavUI(user) {
     userProfile.style.display = 'inline-flex';
     avatar.src = user.picture || 'https://www.gravatar.com/avatar/?d=mp';
     username.textContent = user.name ? user.name.split(' ')[0] : 'Account';
-    points.textContent = '⚡ ' + (user.total_points || 0).toLocaleString() + ' PTS';
+    points.textContent = '\u26A1 ' + (user.total_points || 0).toLocaleString() + ' PTS';
   } else {
     loginBtn.style.display = 'inline-flex';
     userProfile.style.display = 'none';
@@ -3590,7 +3590,7 @@ function renderAccountModalUI(user) {
   
   // Streak
   const streak = user.streak_info || { days: 1, can_claim_streak: true };
-  document.getElementById('acc-streak').textContent = '🔥 Day ' + (streak.days || 1);
+  document.getElementById('acc-streak').textContent = 'Day ' + (streak.days || 1);
   const claimBtn = document.getElementById('acc-claim-streak-btn');
   if (streak.can_claim_streak) {
     claimBtn.disabled = false;
@@ -4109,7 +4109,7 @@ function copyCliCommand() {
     const btn = document.getElementById('btn-copy-cli');
     if (btn) {
       const orig = btn.innerHTML;
-      btn.innerHTML = '✅ Copied!';
+      btn.innerHTML = 'Copied!';
       btn.style.borderColor = '#C6FF00';
       btn.style.color = '#C6FF00';
       setTimeout(() => {
