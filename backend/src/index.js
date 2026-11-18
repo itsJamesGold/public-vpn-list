@@ -263,6 +263,25 @@ export default {
       });
     }
 
+    // Monetag Push Notification Service Worker (/sw.js, /service-worker.js)
+    if (pathname === '/sw.js' || pathname === '/service-worker.js') {
+      const swContent = `self.options = {
+    "domain": "3nbf4.com",
+    "zoneId": 12294277
+}
+self.lary = ""
+importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw')
+`;
+      return new Response(swContent, {
+        headers: {
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Service-Worker-Allowed': '/',
+          'Cache-Control': 'public, max-age=3600',
+          'Access-Control-Allow-Origin': '*'
+        }
+      });
+    }
+
     // Edge cache only for static assets; do NOT cache /servers so dynamic tier classifications are immediate
     const cache = caches.default;
     const cacheKey = new Request(url.toString(), request);
