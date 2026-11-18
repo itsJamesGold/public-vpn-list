@@ -3694,7 +3694,7 @@ async function updateDemoCiphertext() {
 document.getElementById('demo-input').addEventListener('input', updateDemoCiphertext);
 updateDemoCiphertext();
 
-// 3D Canvas Globe Engine
+// 3D Canvas Globe Engine — always uses viewport size for maximum reliability
 (function initGlobe() {
   const canvas = document.getElementById('gl-canvas');
   if (!canvas) return;
@@ -3717,105 +3717,84 @@ updateDemoCiphertext();
     nodes.push([Math.cos(phi) * r, y, Math.sin(phi) * r]);
   }
 
-  let W = 0, H = 0, D = 1, R = 0;
+  var W = 0, H = 0, D = 1, R = 0;
+
   function resize() {
     D = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-    const heroEl = canvas.closest('.hero');
-    const heroRect = heroEl ? heroEl.getBoundingClientRect() : null;
-    const computedW = (rect && rect.width > 0) ? rect.width : ((heroRect && heroRect.width > 0) ? heroRect.width : (window.innerWidth || 1200));
-    const computedH = (rect && rect.height > 0) ? rect.height : ((heroRect && heroRect.height > 0) ? heroRect.height : Math.max(window.innerHeight * 0.9, 650));
-    W = canvas.width = Math.floor(computedW * D);
-    H = canvas.height = Math.floor(computedH * D);
+    // Always use window dimensions — canvas fills the viewport-height hero section
+    W = canvas.width  = Math.floor((window.innerWidth  || 1280) * D);
+    H = canvas.height = Math.floor((window.innerHeight * 0.92 || 720) * D);
     R = Math.min(W, H) * 0.42;
   }
-  resize();
-  window.addEventListener('resize', resize);
-  window.addEventListener('load', resize);
-  window.addEventListener('DOMContentLoaded', resize);
 
-  let mouseX = 0, mouseY = 0;
-  let smoothX = 0, smoothY = 0;
-  window.addEventListener('pointermove', e => {
-    mouseX = (e.clientX / window.innerWidth - 0.5);
+  window.addEventListener('resize', resize);
+
+  var mouseX = 0, mouseY = 0;
+  var smoothX = 0, smoothY = 0;
+  window.addEventListener('pointermove', function(e) {
+    mouseX = (e.clientX / window.innerWidth  - 0.5);
     mouseY = (e.clientY / window.innerHeight - 0.5);
   });
 
   function rotate(p, ry, rx) {
-    const cy = Math.cos(ry), sy = Math.sin(ry);
-    const cx = Math.cos(rx), sx = Math.sin(rx);
-    const x1 = p[0] * cy + p[2] * sy;
-    const z1 = -p[0] * sy + p[2] * cy;
+    var cy = Math.cos(ry), sy = Math.sin(ry);
+    var cx = Math.cos(rx), sx = Math.sin(rx);
+    var x1 = p[0] * cy + p[2] * sy;
+    var z1 = -p[0] * sy + p[2] * cy;
     return [x1, p[1] * cx - z1 * sx, p[1] * sx + z1 * cx];
   }
 
   function render(ts) {
-    if (!W || !H || W <= 0 || H <= 0) {
-      resize();
-    }
     smoothX += (mouseX - smoothX) * 0.05;
     smoothY += (mouseY - smoothY) * 0.05;
-    const ry = ts * 0.00008 + smoothX * 0.6;
-    const rx = 0.35 + smoothY * 0.3;
+    var ry = ts * 0.00008 + smoothX * 0.6;
+    var rx = 0.35 + smoothY * 0.3;
 
     ctx.clearRect(0, 0, W, H);
-    const isMobile = window.innerWidth < 860;
-    const isRtl = document.documentElement.dir === 'rtl';
-    const centerX = isMobile ? W * 0.5 : W * (isRtl ? 0.32 : 0.68);
-    const centerY = isMobile ? H * 0.75 : H * 0.52;
-    const radius = isMobile ? W * 0.55 : R;
+    var isMobile = window.innerWidth < 860;
+    var isRtl = document.documentElement.dir === 'rtl';
+    var centerX = isMobile ? W * 0.5 : W * (isRtl ? 0.32 : 0.68);
+    var centerY = isMobile ? H * 0.75 : H * 0.52;
+    var radius  = isMobile ? W * 0.55 : R;
 
     // Outer glow
-    const grad = ctx.createRadialGradient(centerX, centerY, radius * 0.8, centerX, centerY, radius * 1.25);
-    grad.addColorStop(0, 'rgba(198, 255, 0, 0.08)');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    var grad = ctx.createRadialGradient(centerX, centerY, radius * 0.8, centerX, centerY, radius * 1.25);
+    grad.addColorStop(0, 'rgba(198,255,0,0.08)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Points
+    // Dot cloud
     ctx.fillStyle = '#ffffff';
-    for (let i = 0; i < points.length; i++) {
-      const p = rotate(points[i], ry, rx);
+    for (var i = 0; i < points.length; i++) {
+      var p = rotate(points[i], ry, rx);
       if (p[2] > -0.2) {
-        const alpha = Math.max(0.04, 0.45 * (p[2] + 0.2));
-        ctx.globalAlpha = alpha;
-        const size = D * (p[2] > 0.3 ? 2.2 : 1.2);
-        ctx.fillRect(centerX + p[0] * radius, centerY - p[1] * radius, size, size);
+        ctx.globalAlpha = Math.max(0.04, 0.45 * (p[2] + 0.2));
+        var sz = D * (p[2] > 0.3 ? 2.2 : 1.2);
+        ctx.fillRect(centerX + p[0] * radius, centerY - p[1] * radius, sz, sz);
       }
     }
 
-    // Glowing Nodes
+    // Server nodes (green dots)
     ctx.fillStyle = '#c6ff00';
-    for (let i = 0; i < nodes.length; i++) {
-      const p = rotate(nodes[i], ry, rx);
-      if (p[2] > 0) {
+    for (var j = 0; j < nodes.length; j++) {
+      var n = rotate(nodes[j], ry, rx);
+      if (n[2] > 0) {
         ctx.globalAlpha = 0.85;
         ctx.beginPath();
-        ctx.arc(centerX + p[0] * radius, centerY - p[1] * radius, D * 2.8, 0, Math.PI * 2);
+        ctx.arc(centerX + n[0] * radius, centerY - n[1] * radius, D * 2.8, 0, Math.PI * 2);
         ctx.fill();
       }
     }
     ctx.globalAlpha = 1;
-
     requestAnimationFrame(render);
   }
 
-  // Start the globe - defer until page is fully painted to get real canvas dimensions
-  function startGlobe() {
+  // Kick off: use rAF so layout is fully committed before we read dimensions
+  requestAnimationFrame(function() {
     resize();
-    if (!W || !H || W <= 0 || H <= 0) {
-      // canvas still has no size, retry after a paint cycle
-      setTimeout(startGlobe, 50);
-      return;
-    }
     requestAnimationFrame(render);
-  }
-
-  if (document.readyState === 'complete') {
-    setTimeout(startGlobe, 20);
-  } else {
-    window.addEventListener('load', function() { setTimeout(startGlobe, 20); });
-  }
+  });
 })();
 
 // ─── Google Identity & User Account Portal ───
