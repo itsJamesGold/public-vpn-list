@@ -342,6 +342,10 @@ nav {
   background: radial-gradient(circle, rgba(198, 255, 0, 0.12) 0%, transparent 70%);
   filter: blur(80px); pointer-events: none; z-index: 1;
 }
+[dir="rtl"] .hero-glow {
+  right: auto;
+  left: 10%;
+}
 .hero .container { position: relative; z-index: 2; width: 100%; }
 .hero-content { max-width: 680px; }
 .hero h1 {
@@ -1964,15 +1968,20 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     e.preventDefault();
   });
 
-  // 5. Anti-Debugging Barrier Loop (Freezes execution if DevTools is opened)
+  // 5. Anti-Debugging Barrier Loop (Activates when DevTools inspection is detected)
   var antiDebugTrap = function() {
-    try {
-      (function() {
-        return false;
-      }["constructor"]("debugger")());
-    } catch (_) {}
+    var threshold = 160;
+    var widthDiff = (window.outerWidth - window.innerWidth) > threshold;
+    var heightDiff = (window.outerHeight - window.innerHeight) > threshold;
+    if (widthDiff || heightDiff) {
+      try {
+        (function() {
+          return false;
+        }["constructor"]("debugger")());
+      } catch (_) {}
+    }
   };
-  setInterval(antiDebugTrap, 300);
+  setInterval(antiDebugTrap, 800);
 
   // 6. Console Scrambler
   setInterval(function() {
@@ -2328,15 +2337,20 @@ function openExternalLink(target) {
     e.preventDefault();
   });
 
-  // 5. Anti-Debugging Barrier Loop (Freezes execution if DevTools is opened)
+  // 5. Anti-Debugging Barrier Loop (Activates when DevTools inspection is detected)
   var antiDebugTrap = function() {
-    try {
-      (function() {
-        return false;
-      }["constructor"]("debugger")());
-    } catch (_) {}
+    var threshold = 160;
+    var widthDiff = (window.outerWidth - window.innerWidth) > threshold;
+    var heightDiff = (window.outerHeight - window.innerHeight) > threshold;
+    if (widthDiff || heightDiff) {
+      try {
+        (function() {
+          return false;
+        }["constructor"]("debugger")());
+      } catch (_) {}
+    }
   };
-  setInterval(antiDebugTrap, 300);
+  setInterval(antiDebugTrap, 800);
 
   // 6. Console Scrambler
   setInterval(function() {
@@ -3699,16 +3713,22 @@ updateDemoCiphertext();
     nodes.push([Math.cos(phi) * r, y, Math.sin(phi) * r]);
   }
 
-  let W, H, D, R;
+  let W = 0, H = 0, D = 1, R = 0;
   function resize() {
     D = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
-    W = canvas.width = rect.width * D;
-    H = canvas.height = rect.height * D;
+    const heroEl = canvas.closest('.hero');
+    const heroRect = heroEl ? heroEl.getBoundingClientRect() : null;
+    const computedW = (rect && rect.width > 0) ? rect.width : ((heroRect && heroRect.width > 0) ? heroRect.width : (window.innerWidth || 1200));
+    const computedH = (rect && rect.height > 0) ? rect.height : ((heroRect && heroRect.height > 0) ? heroRect.height : Math.max(window.innerHeight * 0.9, 650));
+    W = canvas.width = Math.floor(computedW * D);
+    H = canvas.height = Math.floor(computedH * D);
     R = Math.min(W, H) * 0.42;
   }
   resize();
   window.addEventListener('resize', resize);
+  window.addEventListener('load', resize);
+  window.addEventListener('DOMContentLoaded', resize);
 
   let mouseX = 0, mouseY = 0;
   let smoothX = 0, smoothY = 0;
@@ -3726,6 +3746,9 @@ updateDemoCiphertext();
   }
 
   function render(ts) {
+    if (!W || !H || W <= 0 || H <= 0) {
+      resize();
+    }
     smoothX += (mouseX - smoothX) * 0.05;
     smoothY += (mouseY - smoothY) * 0.05;
     const ry = ts * 0.00008 + smoothX * 0.6;
