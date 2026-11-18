@@ -266,11 +266,11 @@ export default {
     // Monetag Push Notification Service Worker (/sw.js, /service-worker.js)
     if (pathname === '/sw.js' || pathname === '/service-worker.js') {
       const swContent = `self.options = {
-    "domain": "3nbf4.com",
-    "zoneId": 12294277
+    "domain": "5gvci.com",
+    "zoneId": 12294368
 }
 self.lary = ""
-importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw')
+importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
 `;
       return new Response(swContent, {
         headers: {

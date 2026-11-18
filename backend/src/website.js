@@ -28,6 +28,7 @@ export function getWebsiteHtml(config = {}) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://quge5.com/88/tag.min.js" data-zone="312177" async data-cfasync="false"></script>
 <style>
 /* Anti-Copy, Anti-Theft & UI Protection */
 html, body {
