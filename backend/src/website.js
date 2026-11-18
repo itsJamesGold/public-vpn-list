@@ -1093,7 +1093,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <ul class="nav-links">
         <li><a href="#protocols" data-t="nav_protocols">Protocols</a></li>
         <li><a href="#gaming" data-t="nav_gaming">Gaming</a></li>
-        <li><a href="#server-configs" data-t="nav_configs">Server Configs</a></li>
+        <li><a href="/servers" data-t="nav_configs">Server Hub (16k+)</a></li>
         <li><a href="#economy" data-t="nav_economy">Free Points</a></li>
         <li><a href="#pricing" data-t="nav_pricing">Pricing</a></li>
         <li><a href="#downloads" data-t="nav_downloads">Downloads</a></li>
@@ -1758,6 +1758,12 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <p style="color: var(--text-muted); font-size: 1.15rem; max-width: 680px; margin: 0 auto;" data-t="hub_sub">
           Download standalone profiles to use in official OpenVPN, WireGuard, and VLESS clients. Unlock any server instantly using 5 reward points or watch a quick sponsor ad.
         </p>
+        <div style="margin-top: 1.5rem;">
+          <a href="/servers" class="btn" style="padding: 11px 24px; font-size: 0.95rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+            <span>🌐 Open Dedicated Server Hub (16,000+ Nodes)</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
       </div>
 
       <!-- Filter Categories -->
@@ -2756,7 +2762,7 @@ const I18N = {
   "en": {
     "nav_protocols": "Protocols",
     "nav_gaming": "Gaming",
-    "nav_configs": "Server Configs",
+    "nav_configs": "Server Hub (16k+)",
     "nav_economy": "Free Points",
     "nav_pricing": "Pricing",
     "nav_downloads": "Downloads",
@@ -2903,7 +2909,7 @@ const I18N = {
   "ar": {
     "nav_protocols": "البروتوكولات",
     "nav_gaming": "الألعاب",
-    "nav_configs": "ملفات السيرفرات",
+    "nav_configs": "منصة السيرفرات (16 ألف+)",
     "nav_economy": "نقاط مجانية",
     "nav_pricing": "الأسعار",
     "nav_downloads": "التحميل",

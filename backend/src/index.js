@@ -87,6 +87,7 @@ async function getProcessedServers(env) {
  */
 
 import { getWebsiteHtml } from './website.js';
+import { getServersPageHtml } from './servers_page.js';
 import { md5, generateLicenseKey, toBase64, hmacSha512, sortObject } from './crypto_utils.js';
 import { ZVPN_LOGO_SVG } from './logo.js';
 
@@ -473,10 +474,39 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
         return res;
       }
 
-      // 3. Web Landing Page & Payment Portal (Fast Edge-Cached HTML)
+      // 3. Web Landing Page & Dedicated Server Hub (Fast Edge-Cached HTML)
       const acceptHeader = request.headers.get('accept') || '';
       const wantsJson = url.searchParams.get('format') === 'json' || (acceptHeader.includes('application/json') && !acceptHeader.includes('text/html'));
       const isRootPage = pathname === '/' || pathname === '/index.html';
+      const isServersPage = pathname === '/servers' || pathname === '/servers-hub' || pathname === '/configs' || pathname === '/nodes';
+      const isHtmlRequest = acceptHeader.includes('text/html') || (!wantsJson && !url.searchParams.has('limit'));
+
+      // Dedicated Standalone Server Hub Page (16,000+ Nodes)
+      if (isServersPage && isHtmlRequest) {
+        let totalServers = 16086;
+        let totalCountries = 104;
+        if (MEMORY_SERVERS_CACHE) {
+          totalServers = MEMORY_SERVERS_CACHE.total_servers || 16086;
+        }
+
+        const securityHeaders = {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
+          'X-Frame-Options': 'DENY',
+          'X-Content-Type-Options': 'nosniff',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+          'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',
+          'Content-Security-Policy': "default-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'none';",
+          'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
+        };
+        const html = getServersPageHtml({
+          totalServers,
+          totalCountries
+        });
+        const htmlRes = new Response(html, { headers: securityHeaders });
+        ctx.waitUntil(cache.put(cacheKey, htmlRes.clone()));
+        return htmlRes;
+      }
 
       if (isRootPage && !wantsJson) {
         let totalServers = 16519;
@@ -580,6 +610,109 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
         return res;
       }
 
+            // ── 4.0 Enterprise Multi-Protocol Server Catalog (/api/v1/servers/catalog) ──
+      if (pathname === '/api/v1/servers/catalog' && request.method === 'GET') {
+        const processed = await getProcessedServers(env);
+        if (!processed || !processed.data || !processed.data.servers) {
+          return jsonResponse({ success: false, servers: [] }, 200, corsHeaders);
+        }
+
+        const allServers = processed.data.servers;
+        const page = Math.max(1, parseInt(url.searchParams.get('page') || '1'));
+        const limit = Math.min(100, Math.max(10, parseInt(url.searchParams.get('limit') || '40')));
+        const protocol = (url.searchParams.get('protocol') || 'all').toLowerCase();
+        const country = (url.searchParams.get('country') || 'all').toUpperCase();
+        const sort = (url.searchParams.get('sort') || 'ping').toLowerCase();
+        const search = (url.searchParams.get('search') || '').trim().toLowerCase();
+
+        // Summary counts
+        const protoCounts = { all: allServers.length, openvpn: 0, vless: 0, shadowsocks: 0, vmess: 0, trojan: 0, gaming: 0 };
+        for (const s of allServers) {
+          const p = (s.protocol || '').toLowerCase();
+          if (p === 'openvpn') protoCounts.openvpn++;
+          else if (p === 'vless') protoCounts.vless++;
+          else if (p === 'shadowsocks' || p === 'ss') protoCounts.shadowsocks++;
+          else if (p === 'vmess') protoCounts.vmess++;
+          else if (p === 'trojan') protoCounts.trojan++;
+          if (s.latency_ms && s.latency_ms < 60) protoCounts.gaming++;
+        }
+
+        // Filtering
+        let filtered = allServers;
+        if (protocol !== 'all') {
+          if (protocol === 'gaming') {
+            filtered = filtered.filter(s => s.latency_ms && s.latency_ms <= 60);
+          } else if (protocol === 'shadowsocks') {
+            filtered = filtered.filter(s => {
+              const p = (s.protocol || '').toLowerCase();
+              return p === 'shadowsocks' || p === 'ss' || p === 'ssr';
+            });
+          } else {
+            filtered = filtered.filter(s => (s.protocol || '').toLowerCase() === protocol);
+          }
+        }
+
+        if (country !== 'ALL') {
+          filtered = filtered.filter(s => (s.country_code || '').toUpperCase() === country);
+        }
+
+        if (search) {
+          filtered = filtered.filter(s => {
+            const name = (s.name || s.display_name || '').toLowerCase();
+            const cName = (s.country || s.country_name || '').toLowerCase();
+            const cCode = (s.country_code || '').toLowerCase();
+            const host = (s.host || s.id || '').toLowerCase();
+            return name.includes(search) || cName.includes(search) || cCode.includes(search) || host.includes(search);
+          });
+        }
+
+        // Sorting
+        if (sort === 'speed') {
+          filtered.sort((a, b) => (b.speed_mbps || 0) - (a.speed_mbps || 0));
+        } else if (sort === 'country') {
+          filtered.sort((a, b) => (a.country || '').localeCompare(b.country || ''));
+        } else {
+          // Default: ping (lowest latency first, then highest speed)
+          filtered.sort((a, b) => {
+            const pA = a.latency_ms || 999;
+            const pB = b.latency_ms || 999;
+            if (pA !== pB) return pA - pB;
+            return (b.speed_mbps || 0) - (a.speed_mbps || 0);
+          });
+        }
+
+        const totalFiltered = filtered.length;
+        const totalPages = Math.ceil(totalFiltered / limit);
+        const startIndex = (page - 1) * limit;
+        const pageServers = filtered.slice(startIndex, startIndex + limit).map(s => ({
+          id: s.id,
+          name: s.display_name || s.name,
+          country: s.country_name || s.country || 'Global Node',
+          country_code: (s.country_code || 'XX').toUpperCase(),
+          flag: s.flag || '🌐',
+          protocol: (s.protocol || 'openvpn').toLowerCase(),
+          speed_mbps: Math.round(s.speed_mbps || 100),
+          latency_ms: s.latency_ms || 28,
+          tier: s.tier || 'free',
+          has_config: !!s.config_data,
+          has_uri: !!s.raw_uri
+        }));
+
+        return jsonResponse({
+          success: true,
+          total_all: allServers.length,
+          filtered_total: totalFiltered,
+          page,
+          limit,
+          total_pages: totalPages,
+          summary: { protocols: protoCounts },
+          servers: pageServers
+        }, 200, {
+          ...corsHeaders,
+          'Cache-Control': 'public, max-age=60, s-maxage=120'
+        });
+      }
+
       // ── 4.1 Featured Server Configs for Website Hub (/api/v1/servers/featured-configs) ──
       if (pathname === '/api/v1/servers/featured-configs' && request.method === 'GET') {
         const processed = await getProcessedServers(env);
@@ -671,21 +804,26 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
         const processed = await getProcessedServers(env);
         const server = processed?.data?.servers?.find(s => s.id === serverId);
 
-        if (!server || !server.config_data) {
+        if (!server || (!server.config_data && !server.raw_uri)) {
           return jsonResponse({ error: 'Server configuration not found or unavailable.' }, 404, corsHeaders);
         }
 
         const safeCode = (server.country_code || 'zvpn').toLowerCase();
         const proto = (server.protocol || 'openvpn').toLowerCase();
-        const ext = proto === 'openvpn' ? 'ovpn' : (proto === 'wireguard' ? 'conf' : 'txt');
+        let ext = 'ovpn';
+        if (proto === 'wireguard' || proto === 'wg') ext = 'conf';
+        else if (proto === 'vless' || proto === 'vmess' || proto === 'shadowsocks' || proto === 'trojan' || proto === 'hysteria2') ext = 'txt';
+
         const filename = `zvpn-${safeCode}-${server.id.slice(0, 16)}.${ext}`;
+        const finalConfig = server.config_data || server.raw_uri || '';
 
         return jsonResponse({
           success: true,
           server_id: server.id,
           filename: filename,
           protocol: proto,
-          config_data: server.config_data,
+          config_data: finalConfig,
+          raw_uri: server.raw_uri || null,
           remaining_points: remainingPoints,
           message: unlockMethod === 'ad' ? 'Ad verified! Granted +10 bonus points & server unlocked!' : 'Configuration unlocked successfully!'
         }, 200, corsHeaders);
