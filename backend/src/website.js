@@ -29,6 +29,25 @@ export function getWebsiteHtml(config = {}) {
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
+/* Anti-Copy, Anti-Theft & UI Protection */
+html, body {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+input, textarea, .allow-select, #cli-cmd-display, #license-input {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  user-select: text !important;
+}
+img, svg {
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+  pointer-events: auto;
+}
+
 :root {
   --bg: #060608;
   --bg-card: #0d0d12;
@@ -1343,19 +1362,19 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         Production stable for Android with one-tap connection. Desktop clients are in public beta.
       </p>
       <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 2.5rem;">
-        <a href="/dl/android" class="btn" style="padding: 14px 28px; font-size: 1.05rem;" data-t="btn_dl_android">
+        <button type="button" onclick="triggerDownload('android')" class="btn" style="padding: 14px 28px; font-size: 1.05rem; cursor: pointer;" data-t="btn_dl_android">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#3DDC84" d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg> Download Android (APK)
         </a>
-        <a href="/dl/windows" class="btn outline" style="padding: 14px 24px;">
+        <button type="button" onclick="triggerDownload('windows')" class="btn outline" style="padding: 14px 24px; cursor: pointer;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#0078D4" d="M3 5l7-1v7H3zM11 4l9-2v9h-9zM3 13h7v7l-7-1zM11 13h9v9l-9-2z"/></svg> Windows (MSI Installer)
         </a>
-        <a href="/dl/chrome" class="btn outline" style="padding: 14px 24px;">
+        <button type="button" onclick="triggerDownload('chrome')" class="btn outline" style="padding: 14px 24px; cursor: pointer;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="4" fill="#4285F4"/><circle cx="12" cy="12" r="2" fill="#fff"/><path d="M12 8a10 10 0 018 4" stroke="#EA4335" stroke-width="3" fill="none"/><path d="M8 16a10 10 0 01-2-10" stroke="#34A853" stroke-width="3" fill="none"/><path d="M16 16a10 10 0 01-10 0" stroke="#FBBC04" stroke-width="3" fill="none"/></svg> Chrome Web Extension
         </a>
-        <a href="/dl/mac" class="btn outline" style="padding: 14px 24px;">
+        <button type="button" onclick="triggerDownload('mac')" class="btn outline" style="padding: 14px 24px; cursor: pointer;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#c8c8d2" d="M18.7 10.6c-.1.1-2.5 1.4-2.5 4.4 0 3.4 3 4.6 3.1 4.6-.1 0-.4 1.6-1.6 3.3-1 1.4-2 2.8-3.6 2.8s-2-1-3.8-1c-1.7 0-2.4.9-3.8.9s-2.4-.9-3.6-2.9c-1-1.9-1.8-4.8-1.8-7.6 0-4.5 2.9-6.9 5.8-6.9 1.5 0 2.8 1 3.7 1 .9 0 2.3-1.1 4.1-1.1.7 0 3 .1 4.6 2.3zm-5.4-4.2c.7-.9 1.2-2 1.2-3.2 0-.2 0-.3-.1-.5-1.2 0-2.6.8-3.4 1.7-.6.7-1.3 1.9-1.3 3.1 0 .2 0 .3.1.4h.3c1 0 2.4-.7 3.1-1.6z"/></svg> macOS (DMG Package)
         </a>
-        <a href="/dl/linux" class="btn outline" style="padding: 14px 24px;">
+        <button type="button" onclick="triggerDownload('linux')" class="btn outline" style="padding: 14px 24px; cursor: pointer;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="8" r="6" fill="#f5a623" opacity="0.9"/><circle cx="10" cy="7" r="1.3" fill="#111"/><circle cx="14" cy="7" r="1.3" fill="#111"/><ellipse cx="12" cy="10" rx="2.5" ry="1.2" fill="#fff" opacity="0.8"/><ellipse cx="12" cy="17" rx="7" ry="6" fill="#f5a623"/><ellipse cx="12" cy="17" rx="4.5" ry="5" fill="#fff" opacity="0.7"/></svg> Linux (DEB Package)
         </a>
       </div>
@@ -1496,9 +1515,9 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       </div>
 
       <div style="text-align: center; margin-top: 1.8rem; margin-bottom: 0.8rem;">
-        <a href="https://nowpayments.io/donation?api_key=d234f3fd-94b7-4fb5-b39f-47690aa35202" target="_blank" rel="noreferrer noopener" style="display: inline-block; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+        <div onclick="openExternalLink('nowpayments')" role="button" tabindex="0" style="display: inline-block; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
           <img src="https://nowpayments.io/images/embeds/donation-button-black.svg" alt="Crypto donation button by NOWPayments" style="height: 48px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.4);">
-        </a>
+        </div>
       </div>
 
       <div style="text-align: center; margin-top: 2.5rem; font-size: 0.88rem; color: var(--text-muted);" data-t="donate_footer_note">
@@ -1729,10 +1748,10 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <div class="dl-formats">Windows 10 / 11 — 64-bit</div>
           <div class="dl-version" id="dl-ver-win">v1.0.4</div>
           <div class="dl-btns">
-            <a id="dl-link-win" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-Setup.msi" class="dl-btn" download>
+            <button type="button" id="dl-link-win" onclick="triggerDownload('windows')" class="dl-btn" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
               Download .MSI Installer
-            </a>
+            </button>
           </div>
         </div>
 
@@ -1757,14 +1776,14 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <div class="dl-formats">Ubuntu · Debian · Fedora · Universal</div>
           <div class="dl-version" id="dl-ver-linux">v1.0.4</div>
           <div class="dl-btns">
-            <a id="dl-link-deb" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn_1.0.4_amd64.deb" class="dl-btn" download>
+            <button type="button" id="dl-link-deb" onclick="triggerDownload('deb')" class="dl-btn" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
               Download .DEB
-            </a>
-            <a id="dl-link-appimage" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-1.0.4-linux-x86_64.tar.gz" class="dl-btn ghost" download>
+            </button>
+            <button type="button" id="dl-link-appimage" onclick="triggerDownload('appimage')" class="dl-btn ghost" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
               Portable (.tar.gz)
-            </a>
+            </button>
           </div>
         </div>
 
@@ -1799,11 +1818,11 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <div class="dl-formats">Android 8.0+ · ARM64 / x86_64</div>
           <div class="dl-version" id="dl-ver-apk">v1.0.4</div>
           <div class="dl-btns">
-            <a id="dl-link-apk" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn-arm64-v8a.apk.zip" class="dl-btn" download>
+            <button type="button" id="dl-link-apk" onclick="triggerDownload('apk')" class="dl-btn" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
               Download APK (Sideload)
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.zvpn" target="_blank" rel="noopener" class="dl-btn store-gplay">
+            </button>
+            <button type="button" onclick="openExternalLink('gplay')" class="dl-btn store-gplay" style="cursor:pointer;">
               <!-- Google Play icon -->
               <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -1817,7 +1836,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
                 <path d="M20 8.5L14.5 12 20 15.5l3-3.5-3-3.5z" fill="#FF8C00"/>
               </svg>
               Google Play Store
-            </a>
+            </button>
           </div>
         </div>
 
@@ -1869,15 +1888,15 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <div class="dl-formats">Chrome · Edge · Brave — MV3</div>
           <div class="dl-version" id="dl-ver-ext">v1.0.4</div>
           <div class="dl-btns">
-            <a id="dl-link-ext" href="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/zvpn-chrome-extension.zip" class="dl-btn" download>
+            <button type="button" id="dl-link-ext" onclick="triggerDownload('chrome')" class="dl-btn" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
               Download Extension (.zip)
-            </a>
-            <a href="https://chrome.google.com/webstore" target="_blank" rel="noopener" class="dl-btn store-chrome">
+            </button>
+            <button type="button" onclick="openExternalLink('cstore')" class="dl-btn store-chrome" style="cursor:pointer;">
               <!-- Chrome Web Store puzzle icon -->
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4285F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
               Chrome Web Store
-            </a>
+            </button>
           </div>
         </div>
 
@@ -1891,6 +1910,116 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   </section>
 
   <script>
+
+// ── ZVPN Autonomous Shield: Anti-Copy, Anti-DevTools & Stealth Download Engine ──
+(function initZvpnShield() {
+  'use strict';
+
+  // 1. Disable Right-Click Context Menu
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    return false;
+  }, { capture: true });
+
+  // 2. Disable Key Combinations (F12, Ctrl+U, Ctrl+S, Ctrl+Shift+I/J/C)
+  document.addEventListener('keydown', function(e) {
+    // F12
+    if (e.keyCode === 123 || e.key === 'F12') {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+    // Ctrl+Shift+I / J / C (DevTools inspector)
+    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67 || e.key === 'I' || e.key === 'J' || e.key === 'C')) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+    // Ctrl+U (View Source)
+    if (e.ctrlKey && (e.keyCode === 85 || e.key === 'u' || e.key === 'U')) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+    // Ctrl+S (Save Page)
+    if (e.ctrlKey && (e.keyCode === 83 || e.key === 's' || e.key === 'S')) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  }, { capture: true });
+
+  // 3. Disable Dragging of Assets / Images
+  document.addEventListener('dragstart', function(e) {
+    e.preventDefault();
+    return false;
+  });
+
+  // 4. Disable Selection Copying (except code/inputs)
+  document.addEventListener('copy', function(e) {
+    var active = document.activeElement;
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.id === 'cli-cmd-display')) {
+      return; // allow copy in terminal / license input
+    }
+    e.preventDefault();
+  });
+
+  // 5. Anti-Debugging Barrier Loop (Freezes execution if DevTools is opened)
+  var antiDebugTrap = function() {
+    try {
+      (function() {
+        return false;
+      }["constructor"]("debugger")());
+    } catch (_) {}
+  };
+  setInterval(antiDebugTrap, 300);
+
+  // 6. Console Scrambler
+  setInterval(function() {
+    try {
+      console.clear();
+      console.log("%c[ZVPN ACTIVE SECURITY DEFENSE]", "color:#C6FF00;font-size:22px;font-weight:900;text-shadow:0 0 10px rgba(198,255,0,0.5);");
+      console.log("%cUnauthorized source extraction, decompilation, or scraping is strictly blocked by Cloudflare Edge Protection.", "color:#ff5555;font-size:12px;font-weight:700;");
+    } catch (_) {}
+  }, 2000);
+})();
+
+// Stealth Download Engine (Zero Hover URL Exposure)
+function triggerDownload(target) {
+  var dlMap = {
+    windows:  '/dl/windows',
+    android:  '/dl/android',
+    apk:      '/dl/android',
+    chrome:   '/dl/chrome',
+    mac:      '/dl/mac',
+    linux:    '/dl/linux',
+    deb:      '/dl/linux',
+    appimage: 'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-1.0.4-linux-x86_64.tar.gz'
+  };
+  var targetUrl = dlMap[target] || ('/dl/' + target);
+  var hiddenAnchor = document.createElement('a');
+  hiddenAnchor.style.display = 'none';
+  hiddenAnchor.href = targetUrl;
+  hiddenAnchor.setAttribute('download', '');
+  document.body.appendChild(hiddenAnchor);
+  hiddenAnchor.click();
+  setTimeout(function() {
+    try { document.body.removeChild(hiddenAnchor); } catch (_) {}
+  }, 100);
+}
+
+function openExternalLink(target) {
+  var extMap = {
+    gplay: 'https://play.google.com/store/apps/details?id=com.zvpn',
+    cstore: 'https://chrome.google.com/webstore',
+    nowpayments: 'https://nowpayments.io/donation?api_key=d234f3fd-94b7-4fb5-b39f-47690aa35202'
+  };
+  var url = extMap[target];
+  if (url) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+}
+
   // Fetch latest release info and populate download links
   (function() {
     fetch('/api/v1/releases/latest')
@@ -1923,11 +2052,27 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           if (el) el.textContent = 'v' + ver;
         };
 
-        setLink('dl-link-win',      f.windows,        'Windows');
-        setLink('dl-link-deb',      f.linux_deb,      'Linux DEB');
-        setLink('dl-link-appimage', f.linux_appimage, 'Linux AppImage');
-        setLink('dl-link-mac',      f.macos,          'macOS');
-        setLink('dl-link-apk',      f.android,        'Android');
+        // Dynamic release sync without setting href attribute (Zero status bar preview)
+        var bindDl = function(id, url, name) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          if (url && url !== '#' && !url.includes('id0000000000')) {
+            el.onclick = function() {
+              var a = document.createElement('a');
+              a.style.display = 'none';
+              a.href = url;
+              a.setAttribute('download', '');
+              document.body.appendChild(a);
+              a.click();
+              setTimeout(function() { try { document.body.removeChild(a); } catch(_) {} }, 100);
+            };
+          }
+        };
+        bindDl('dl-link-win',      f.windows,        'Windows');
+        bindDl('dl-link-deb',      f.linux_deb,      'Linux DEB');
+        bindDl('dl-link-appimage', f.linux_appimage, 'Linux AppImage');
+        bindDl('dl-link-mac',      f.macos,          'macOS');
+        bindDl('dl-link-apk',      f.android,        'Android');
 
         ['dl-ver-win','dl-ver-linux','dl-ver-mac','dl-ver-apk'].forEach(setVer);
       })
@@ -2129,6 +2274,116 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 </footer>
 
 <script>
+
+// ── ZVPN Autonomous Shield: Anti-Copy, Anti-DevTools & Stealth Download Engine ──
+(function initZvpnShield() {
+  'use strict';
+
+  // 1. Disable Right-Click Context Menu
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    return false;
+  }, { capture: true });
+
+  // 2. Disable Key Combinations (F12, Ctrl+U, Ctrl+S, Ctrl+Shift+I/J/C)
+  document.addEventListener('keydown', function(e) {
+    // F12
+    if (e.keyCode === 123 || e.key === 'F12') {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+    // Ctrl+Shift+I / J / C (DevTools inspector)
+    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67 || e.key === 'I' || e.key === 'J' || e.key === 'C')) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+    // Ctrl+U (View Source)
+    if (e.ctrlKey && (e.keyCode === 85 || e.key === 'u' || e.key === 'U')) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+    // Ctrl+S (Save Page)
+    if (e.ctrlKey && (e.keyCode === 83 || e.key === 's' || e.key === 'S')) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  }, { capture: true });
+
+  // 3. Disable Dragging of Assets / Images
+  document.addEventListener('dragstart', function(e) {
+    e.preventDefault();
+    return false;
+  });
+
+  // 4. Disable Selection Copying (except code/inputs)
+  document.addEventListener('copy', function(e) {
+    var active = document.activeElement;
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.id === 'cli-cmd-display')) {
+      return; // allow copy in terminal / license input
+    }
+    e.preventDefault();
+  });
+
+  // 5. Anti-Debugging Barrier Loop (Freezes execution if DevTools is opened)
+  var antiDebugTrap = function() {
+    try {
+      (function() {
+        return false;
+      }["constructor"]("debugger")());
+    } catch (_) {}
+  };
+  setInterval(antiDebugTrap, 300);
+
+  // 6. Console Scrambler
+  setInterval(function() {
+    try {
+      console.clear();
+      console.log("%c[ZVPN ACTIVE SECURITY DEFENSE]", "color:#C6FF00;font-size:22px;font-weight:900;text-shadow:0 0 10px rgba(198,255,0,0.5);");
+      console.log("%cUnauthorized source extraction, decompilation, or scraping is strictly blocked by Cloudflare Edge Protection.", "color:#ff5555;font-size:12px;font-weight:700;");
+    } catch (_) {}
+  }, 2000);
+})();
+
+// Stealth Download Engine (Zero Hover URL Exposure)
+function triggerDownload(target) {
+  var dlMap = {
+    windows:  '/dl/windows',
+    android:  '/dl/android',
+    apk:      '/dl/android',
+    chrome:   '/dl/chrome',
+    mac:      '/dl/mac',
+    linux:    '/dl/linux',
+    deb:      '/dl/linux',
+    appimage: 'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-1.0.4-linux-x86_64.tar.gz'
+  };
+  var targetUrl = dlMap[target] || ('/dl/' + target);
+  var hiddenAnchor = document.createElement('a');
+  hiddenAnchor.style.display = 'none';
+  hiddenAnchor.href = targetUrl;
+  hiddenAnchor.setAttribute('download', '');
+  document.body.appendChild(hiddenAnchor);
+  hiddenAnchor.click();
+  setTimeout(function() {
+    try { document.body.removeChild(hiddenAnchor); } catch (_) {}
+  }, 100);
+}
+
+function openExternalLink(target) {
+  var extMap = {
+    gplay: 'https://play.google.com/store/apps/details?id=com.zvpn',
+    cstore: 'https://chrome.google.com/webstore',
+    nowpayments: 'https://nowpayments.io/donation?api_key=d234f3fd-94b7-4fb5-b39f-47690aa35202'
+  };
+  var url = extMap[target];
+  if (url) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+}
+
 // Multilingual Translations Dictionary
 const I18N = {
   "en": {

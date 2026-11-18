@@ -212,6 +212,25 @@ export default {
     const url = new URL(request.url);
     const pathname = url.pathname.toLowerCase();
 
+    // ── Anti-Scraping / Offline Site Mirror Bot Defense ──
+    const userAgent = (request.headers.get('user-agent') || '').toLowerCase();
+    const SCRAPER_BOTS = [
+      'httrack', 'teleport', 'sitesucker', 'webcopy', 'offline explorer',
+      'superbot', 'webzip', 'blackwidow', 'webcopier', 'grabnet', 'pagegrabber',
+      'disco', 'webstripper', 'sitecheck', 'htmlparser', 'python-requests',
+      'go-http-client', 'scrapy', 'aiohttp', 'wget', 'offline', 'copier'
+    ];
+    if (SCRAPER_BOTS.some(bot => userAgent.includes(bot))) {
+      return new Response('Access Denied: Automated site downloaders and mirror scraping tools are blocked by ZVPN Anti-Theft Defense System.', {
+        status: 403,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet'
+        }
+      });
+    }
+
+
     // CORS Headers
     const corsHeaders = {
       'Access-Control-Allow-Origin': '*',
