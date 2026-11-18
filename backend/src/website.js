@@ -2326,6 +2326,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 </footer>
 
 <script>
+var currentUser = null;
 
 // ── ZVPN Autonomous Shield: Anti-Copy, Anti-DevTools & Stealth Download Engine ──
 (function initZvpnShield() {
@@ -3683,7 +3684,7 @@ function applyLanguage(lang) {
   if (heroTitle && dict.hero_title) {
     heroTitle.innerHTML = dict.hero_title;
   }
-  if (currentUser && typeof renderAccountModalUI === 'function') {
+  if (typeof currentUser !== 'undefined' && currentUser && typeof renderAccountModalUI === 'function') {
     renderAccountModalUI(currentUser);
   }
 }
@@ -3756,8 +3757,12 @@ async function updateDemoCiphertext() {
     ctEl.textContent = "Encryption error: " + err.message;
   }
 }
-
-document.getElementById('demo-input').addEventListener('input', updateDemoCiphertext);
+window.updateDemoCiphertext = updateDemoCiphertext;
+var demoInputEl = document.getElementById('demo-input');
+if (demoInputEl) {
+  demoInputEl.addEventListener('input', updateDemoCiphertext);
+  demoInputEl.addEventListener('keyup', updateDemoCiphertext);
+}
 updateDemoCiphertext();
 
 // ─── Google Identity & User Account Portal ───
@@ -4475,7 +4480,7 @@ syncLiveServerStats();
 // ── ZVPN Custom Cursor Trail ──────────────────────────────────────────────────
 (function initCursorTrail() {
   var trail = document.getElementById('zvpn-cursor-trail');
-  if (!trail || window.matchMedia('(pointer: coarse)').matches) return;
+  if (!trail || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
   var tx = 0, ty = 0, cx = 0, cy = 0;
   document.addEventListener('pointermove', function(e) { tx = e.clientX; ty = e.clientY; trail.style.opacity = '1'; });
   document.addEventListener('pointerdown', function() {
