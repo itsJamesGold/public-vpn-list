@@ -4475,6 +4475,9 @@ function copyCliCommand() {
   });
 }
 
+window.selectCliTab = selectCliTab;
+window.copyCliCommand = copyCliCommand;
+
 syncLiveServerStats();
 
 // ── ZVPN Custom Cursor Trail ──────────────────────────────────────────────────

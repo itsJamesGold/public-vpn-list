@@ -1245,7 +1245,7 @@ export default {
 
       
       // ── CLI Terminal One-Liner Installers (/install.ps1, /install.sh, /install) ──
-      if ((pathname === '/install.ps1' || (pathname === '/install' && !acceptHeader.includes('text/html'))) && request.method === 'GET') {
+      if ((pathname === '/install.ps1' || (pathname === '/install' && !acceptHeader.includes('text/html'))) && (request.method === 'GET' || request.method === 'HEAD')) {
         const psScript = `# ZVPN Autonomous Enterprise Windows CLI Installer
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -1287,7 +1287,7 @@ if ($proc.ExitCode -eq 0 -or $proc.ExitCode -eq 3010) {
     Write-Host "[X] Installation exited with code: $($proc.ExitCode)" -ForegroundColor Red
 }
 `;
-        return new Response(psScript, {
+        return new Response(request.method === 'HEAD' ? null : psScript, {
           headers: {
             'Content-Type': 'text/plain; charset=utf-8',
             'Cache-Control': 'public, max-age=300',
@@ -1296,7 +1296,7 @@ if ($proc.ExitCode -eq 0 -or $proc.ExitCode -eq 3010) {
         });
       }
 
-      if (pathname === '/install.sh' && request.method === 'GET') {
+      if (pathname === '/install.sh' && (request.method === 'GET' || request.method === 'HEAD')) {
         const shScript = `#!/usr/bin/env bash
 # ZVPN Autonomous Enterprise Unix/Linux/macOS CLI Installer
 set -e
@@ -1321,21 +1321,15 @@ if [ "$OS" = "Linux" ]; then
     fi
     echo "[SUCCESS] ZVPN installed successfully! Run 'zvpn' to start."
 elif [ "$OS" = "Darwin" ]; then
-    DMG_URL="https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/latest/ZVPN.dmg"
-    DEST="/tmp/ZVPN.dmg"
-    echo "[+] Downloading ZVPN macOS Disk Image..."
-    curl -fsSL "$DMG_URL" -o "$DEST"
-    echo "[+] Mounting and installing to /Applications..."
-    hdiutil attach "$DEST" -nobrowse -quiet
-    cp -R "/Volumes/ZVPN/ZVPN.app" /Applications/ || true
-    hdiutil detach "/Volumes/ZVPN" -quiet || true
-    echo "[SUCCESS] ZVPN installed into /Applications/ZVPN.app!"
+    echo "[!] ZVPN for macOS is undergoing final packaging and Apple App Store review. Coming very soon!"
+    echo "[*] Check https://z-vpn.site/#downloads for the upcoming macOS DMG release."
+    exit 0
 else
     echo "[X] Unsupported operating system: $OS"
     exit 1
 fi
 `;
-        return new Response(shScript, {
+        return new Response(request.method === 'HEAD' ? null : shScript, {
           headers: {
             'Content-Type': 'text/plain; charset=utf-8',
             'Cache-Control': 'public, max-age=300',
@@ -1360,7 +1354,15 @@ fi
         if (target === 'android' || target === 'apk') redirectUrl = files.android;
         else if (target === 'linux' || target === 'deb') redirectUrl = files.linux_deb;
         else if (target === 'appimage') redirectUrl = files.linux_appimage;
-        else if (target === 'mac' || target === 'macos' || target === 'dmg') redirectUrl = files.macos;
+        else if (target === 'mac' || target === 'macos' || target === 'dmg') {
+          if (!files.macos) {
+            return new Response('ZVPN for macOS is currently in final packaging and undergoing Apple App Store review. Stay tuned at https://z-vpn.site/#downloads', {
+              status: 200,
+              headers: { 'Content-Type': 'text/plain; charset=utf-8', ...corsHeaders }
+            });
+          }
+          redirectUrl = files.macos;
+        }
         else if (target === 'chrome' || target === 'extension') redirectUrl = files.chrome_ext;
 
         return Response.redirect(redirectUrl, 302);
