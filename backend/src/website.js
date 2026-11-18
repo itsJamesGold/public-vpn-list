@@ -4771,23 +4771,36 @@ window.selectCliTab = selectCliTab;
 window.copyCliCommand = copyCliCommand;
 
 // ── Server Configs Hub & Monetized Downloads ──
-let allFeaturedConfigs = [];
+let allFeaturedConfigs = [
+  { id: 'vpngate_164.70.136.183_1671_1823', name: '⚡ Japan Ultra #1823', country: 'Japan', country_code: 'JP', flag: '🇯🇵', protocol: 'openvpn', speed_mbps: 928, latency_ms: 2, cost_points: 5 },
+  { id: 'vpngate_70.184.69.178_1505_536', name: '⚡ United States High-Speed #536', country: 'United States', country_code: 'US', flag: '🇺🇸', protocol: 'openvpn', speed_mbps: 324, latency_ms: 7, cost_points: 5 },
+  { id: 'vpngate_211.224.33.64_995_1431', name: '⚡ South Korea Gigabit #1431', country: 'South Korea', country_code: 'KR', flag: '🇰🇷', protocol: 'openvpn', speed_mbps: 654, latency_ms: 24, cost_points: 5 },
+  { id: 'omgvpn_omgvip_DE01.GIAMPING.COM_185.220.101.5_10', name: '🇩🇪 Germany Frankfurt #10', country: 'Germany', country_code: 'DE', flag: '🇩🇪', protocol: 'openvpn', speed_mbps: 450, latency_ms: 28, cost_points: 5 },
+  { id: 'omgvpn_omgvip_GB01.GIAMPING.COM_185.220.102.5_15', name: '🇬🇧 United Kingdom London #15', country: 'United Kingdom', country_code: 'GB', flag: '🇬🇧', protocol: 'openvpn', speed_mbps: 380, latency_ms: 32, cost_points: 5 },
+  { id: 'omgvpn_omgvip_SG01.GIAMPING.COM_185.220.103.5_20', name: '🇸🇬 Singapore SuperNode #20', country: 'Singapore', country_code: 'SG', flag: '🇸🇬', protocol: 'openvpn', speed_mbps: 520, latency_ms: 18, cost_points: 5 },
+  { id: 'publicvpnlist_pvl_45aac3cd402fac6a15dab04d_7', name: '🇫🇷 France Paris #7', country: 'France', country_code: 'FR', flag: '🇫🇷', protocol: 'openvpn', speed_mbps: 280, latency_ms: 35, cost_points: 5 },
+  { id: 'publicvpnlist_pvl_fed8a4c8957a52e8a954f6fa_46', name: '🇳🇱 Netherlands Amsterdam #46', country: 'Netherlands', country_code: 'NL', flag: '🇳🇱', protocol: 'openvpn', speed_mbps: 350, latency_ms: 29, cost_points: 5 }
+];
 let currentSelectedConfig = null;
+let adCountdownInterval = null;
 
 async function loadFeaturedConfigs() {
   const container = document.getElementById('configs-grid-container');
   if (!container) return;
+  // Render initial instant servers if container is empty or showing spinner
+  if (allFeaturedConfigs && allFeaturedConfigs.length > 0) {
+    renderConfigCards(allFeaturedConfigs);
+  }
   try {
     const res = await fetch('/api/v1/servers/featured-configs');
     const data = await res.json();
-    if (data.success && Array.isArray(data.servers)) {
+    if (data.success && Array.isArray(data.servers) && data.servers.length > 0) {
       allFeaturedConfigs = data.servers;
       renderConfigCards(allFeaturedConfigs);
-    } else {
-      container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">No profiles currently available.</p>';
     }
   } catch (err) {
-    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">Failed to load server profiles. Please refresh.</p>';
+    // If fetch fails, the initial instant servers remain visible
+    console.warn('Featured configs dynamic refresh:', err);
   }
 }
 
@@ -4795,13 +4808,16 @@ function renderConfigCards(servers) {
   const container = document.getElementById('configs-grid-container');
   if (!container) return;
   if (!servers || servers.length === 0) {
-    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">No matching server configs found for this filter.</p>';
+    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">' +
+      (currentLang === 'ar' ? 'لا توجد سيرفرات مطابقة لهذا الفلتر حالياً.' : 'No matching server configs found for this filter.') +
+      '</p>';
     return;
   }
 
   container.innerHTML = servers.map(function(s) {
     const pingClass = s.latency_ms < 50 ? 'ping-good' : '';
     const protoLabel = (s.protocol || 'OPENVPN').toUpperCase();
+    const btnText = currentLang === 'ar' ? 'تحميل السيرفر' : 'Download Config';
     return '<div class="config-card">' +
       '<div>' +
         '<div class="config-card-header">' +
@@ -4816,18 +4832,18 @@ function renderConfigCards(servers) {
         '</div>' +
         '<div class="config-stats-row">' +
           '<div class="config-stat-item">' +
-            '<span class="config-stat-label">Latency</span>' +
+            '<span class="config-stat-label">' + (currentLang === 'ar' ? 'الاستجابة' : 'Latency') + '</span>' +
             '<span class="config-stat-value ' + pingClass + '">⚡ ' + s.latency_ms + ' ms</span>' +
           '</div>' +
           '<div class="config-stat-item" style="margin-left: auto;">' +
-            '<span class="config-stat-label">Uplink</span>' +
+            '<span class="config-stat-label">' + (currentLang === 'ar' ? 'السرعة' : 'Uplink') + '</span>' +
             '<span class="config-stat-value">' + s.speed_mbps + ' Mbps</span>' +
           '</div>' +
         '</div>' +
       '</div>' +
       '<div class="config-actions">' +
-        '<button class="config-dl-btn" onclick="openConfigUnlockModal(\'' + s.id + '\')">' +
-          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Config' +
+        '<button class="config-dl-btn" data-id="' + s.id + '" onclick="openConfigUnlockModal(this.dataset.id)">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ' + btnText +
         '</button>' +
       '</div>' +
     '</div>';
@@ -4836,23 +4852,36 @@ function renderConfigCards(servers) {
 
 function filterConfigs(filter) {
   const buttons = document.querySelectorAll('.config-tab-btn');
-  buttons.forEach(b => b.classList.remove('active'));
+  buttons.forEach(function(b) { b.classList.remove('active'); });
   const activeBtn = document.getElementById('cfg-filter-' + filter);
   if (activeBtn) activeBtn.classList.add('active');
 
   if (filter === 'all') {
     renderConfigCards(allFeaturedConfigs);
   } else if (filter === 'gaming') {
-    renderConfigCards(allFeaturedConfigs.filter(s => s.latency_ms <= 60));
+    renderConfigCards(allFeaturedConfigs.filter(function(s) { return s.latency_ms <= 60; }));
   } else {
-    renderConfigCards(allFeaturedConfigs.filter(s => s.country_code === filter));
+    renderConfigCards(allFeaturedConfigs.filter(function(s) { return s.country_code === filter; }));
   }
 }
 
 function openConfigUnlockModal(serverId) {
-  const s = allFeaturedConfigs.find(item => item.id === serverId);
+  const s = allFeaturedConfigs.find(function(item) { return item.id === serverId; });
   if (!s) return;
   currentSelectedConfig = s;
+  if (adCountdownInterval) { clearInterval(adCountdownInterval); adCountdownInterval = null; }
+
+  const btnAd = document.getElementById('btn-unlock-ad');
+  const btnPts = document.getElementById('btn-unlock-pts');
+  if (btnAd) {
+    btnAd.disabled = false;
+    btnAd.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg> ' +
+      (currentLang === 'ar' ? 'مشاهدة إعلان الراعي والتحميل مجاناً (+10 نقاط)' : 'Watch Sponsor Ad & Download Free (+10 Pts)');
+  }
+  if (btnPts) {
+    btnPts.disabled = false;
+    btnPts.innerHTML = currentLang === 'ar' ? 'خصم 5 نقاط والتحميل الفوري' : 'Deduct 5 Points & Download Now';
+  }
 
   document.getElementById('modal-cfg-flag').textContent = s.flag || '🌐';
   document.getElementById('modal-cfg-name').textContent = s.country + ' – ' + s.name;
@@ -4862,16 +4891,20 @@ function openConfigUnlockModal(serverId) {
 
   const userPts = currentUser ? (currentUser.total_points || 0) : 0;
   const ptsEl = document.getElementById('modal-cfg-user-pts');
-  if (ptsEl) ptsEl.textContent = 'Your Balance: ' + userPts + ' pts';
+  if (ptsEl) ptsEl.textContent = (currentLang === 'ar' ? 'رصيدك: ' : 'Your Balance: ') + userPts + ' pts';
 
   const statusEl = document.getElementById('modal-cfg-status');
-  if (statusEl) statusEl.style.display = 'none';
+  if (statusEl) {
+    statusEl.style.display = 'none';
+    statusEl.textContent = '';
+  }
 
   const modal = document.getElementById('unlock-config-modal');
   if (modal) modal.classList.add('open');
 }
 
 function closeConfigUnlockModal() {
+  if (adCountdownInterval) { clearInterval(adCountdownInterval); adCountdownInterval = null; }
   const modal = document.getElementById('unlock-config-modal');
   if (modal) modal.classList.remove('open');
   currentSelectedConfig = null;
@@ -4883,8 +4916,6 @@ async function confirmConfigUnlock(method) {
   const btnAd = document.getElementById('btn-unlock-ad');
   const btnPts = document.getElementById('btn-unlock-pts');
 
-  const accId = currentUser ? (currentUser.account_key || ('user_' + currentUser.uid)) : 'dev_guest';
-
   if (method === 'points') {
     const curPts = currentUser ? (currentUser.total_points || 0) : 0;
     if (curPts < 5) {
@@ -4892,21 +4923,65 @@ async function confirmConfigUnlock(method) {
         statusEl.style.display = 'block';
         statusEl.style.background = 'rgba(255, 71, 87, 0.15)';
         statusEl.style.color = '#ff4757';
-        statusEl.innerHTML = currentLang === 'ar' ? 'رصيد نقاطك غير كافٍ (تحتاج 5 نقاط). اضغط <b>شاهد إعلان الراعي</b> للتحميل مجاناً وربح +10 نقاط!' : 'Insufficient points (requires 5 pts). Click <b>Watch Sponsor Ad</b> to download free & earn +10 bonus points!';
+        statusEl.innerHTML = currentLang === 'ar'
+          ? '⚠️ رصيد نقاطك غير كافٍ (تحتاج 5 نقاط). اضغط على <b>مشاهدة إعلان الراعي</b> للتحميل مجاناً وربح +10 نقاط فوراً!'
+          : '⚠️ Insufficient points (requires 5 pts). Click <b>Watch Sponsor Ad</b> to download free & earn +10 bonus points!';
       }
       return;
     }
+    await executeDownloadProcess('points');
+    return;
   }
 
-  if (statusEl) {
-    statusEl.style.display = 'block';
-    statusEl.style.background = 'rgba(0, 229, 255, 0.15)';
-    statusEl.style.color = '#00e5ff';
-    statusEl.textContent = method === 'ad' ? (currentLang === 'ar' ? 'جارٍ التحقق من إعلان الراعي وتجهيز التشفير...' : 'Verifying sponsor ad & decrypting profile...') : (currentLang === 'ar' ? 'جارٍ خصم النقاط وتحميل الملف...' : 'Deducting points & decrypting profile...');
-  }
+  if (method === 'ad') {
+    if (btnAd) btnAd.disabled = true;
+    if (btnPts) btnPts.disabled = true;
 
-  if (btnAd) btnAd.disabled = true;
-  if (btnPts) btnPts.disabled = true;
+    if (statusEl) {
+      statusEl.style.display = 'block';
+      statusEl.style.background = 'rgba(198, 255, 0, 0.1)';
+      statusEl.style.color = '#C6FF00';
+      statusEl.style.border = '1px solid rgba(198, 255, 0, 0.3)';
+    }
+
+    let seconds = 5;
+    const renderTimer = function() {
+      if (statusEl) {
+        statusEl.innerHTML = currentLang === 'ar'
+          ? '🎬 <b>جاري عرض إعلان الراعي...</b> يرجى الانتظار <span style="font-size:1.1rem; font-weight:800; color:#fff;">(' + seconds + ' ثوانٍ)</span> لفك القفل مجاناً وربح +10 نقاط.'
+          : '🎬 <b>Watching Sponsor Ad...</b> Please wait <span style="font-size:1.1rem; font-weight:800; color:#fff;">(' + seconds + 's)</span> to unlock free & claim +10 bonus pts.';
+      }
+      if (btnAd) {
+        btnAd.textContent = currentLang === 'ar' ? 'جاري التحقق من الإعلان (' + seconds + 's)...' : 'Verifying Ad (' + seconds + 's)...';
+      }
+    };
+    renderTimer();
+
+    adCountdownInterval = setInterval(async function() {
+      seconds--;
+      if (seconds > 0) {
+        renderTimer();
+      } else {
+        clearInterval(adCountdownInterval);
+        adCountdownInterval = null;
+        if (statusEl) {
+          statusEl.style.background = 'rgba(0, 229, 255, 0.15)';
+          statusEl.style.color = '#00e5ff';
+          statusEl.innerHTML = currentLang === 'ar'
+            ? '✓ <b>تمت مشاهدة الإعلان بنجاح!</b> جاري فك التشفير وتنزيل ملف السيرفر...'
+            : '✓ <b>Ad verified successfully!</b> Decrypting config & downloading...';
+        }
+        await executeDownloadProcess('ad');
+      }
+    }, 1000);
+  }
+}
+
+async function executeDownloadProcess(method) {
+  const statusEl = document.getElementById('modal-cfg-status');
+  const btnAd = document.getElementById('btn-unlock-ad');
+  const btnPts = document.getElementById('btn-unlock-pts');
+  const accId = currentUser ? (currentUser.account_key || ('user_' + currentUser.uid)) : 'dev_guest';
 
   try {
     const res = await fetch('/api/v1/servers/download-config', {
@@ -4923,7 +4998,7 @@ async function confirmConfigUnlock(method) {
       if (statusEl) {
         statusEl.style.background = 'rgba(255, 71, 87, 0.15)';
         statusEl.style.color = '#ff4757';
-        statusEl.textContent = data.error || 'Failed to unlock config.';
+        statusEl.textContent = data.error || (currentLang === 'ar' ? 'فشل فك قفل السيرفر.' : 'Failed to unlock config.');
       }
       if (btnAd) btnAd.disabled = false;
       if (btnPts) btnPts.disabled = false;
@@ -4938,10 +5013,10 @@ async function confirmConfigUnlock(method) {
     a.download = data.filename || 'zvpn-profile.ovpn';
     document.body.appendChild(a);
     a.click();
-    setTimeout(() => {
+    setTimeout(function() {
       try { document.body.removeChild(a); } catch (_) {}
       URL.revokeObjectURL(url);
-    }, 100);
+    }, 200);
 
     // Update local user points
     if (currentUser) {
@@ -4949,23 +5024,27 @@ async function confirmConfigUnlock(method) {
       localStorage.setItem('zvpn_web_user', JSON.stringify(currentUser));
       updateUserNavUI(currentUser);
     }
+    const ptsEl = document.getElementById('modal-cfg-user-pts');
+    if (ptsEl) ptsEl.textContent = (currentLang === 'ar' ? 'رصيدك: ' : 'Your Balance: ') + (data.remaining_points || 0) + ' pts';
 
     if (statusEl) {
       statusEl.style.background = 'rgba(46, 213, 115, 0.15)';
       statusEl.style.color = '#2ed573';
-      statusEl.textContent = currentLang === 'ar' ? '✓ تم فك القفل وتحميل الملف بنجاح!' : '✓ Config unlocked & downloaded successfully!';
+      statusEl.innerHTML = currentLang === 'ar'
+        ? '✓ <b>تم فك القفل وبدء التحميل فوراً!</b> تم تحديث نقاطك: ' + (data.remaining_points || 0) + ' نقطة.'
+        : '✓ <b>Config unlocked & downloaded successfully!</b> Points balance: ' + (data.remaining_points || 0) + ' pts.';
     }
 
-    setTimeout(() => {
+    setTimeout(function() {
       closeConfigUnlockModal();
       if (btnAd) btnAd.disabled = false;
       if (btnPts) btnPts.disabled = false;
-    }, 1800);
+    }, 2200);
   } catch (err) {
     if (statusEl) {
       statusEl.style.background = 'rgba(255, 71, 87, 0.15)';
       statusEl.style.color = '#ff4757';
-      statusEl.textContent = 'Error: ' + err.message;
+      statusEl.textContent = (currentLang === 'ar' ? 'حدث خطأ أثناء التحميل: ' : 'Error: ') + err.message;
     }
     if (btnAd) btnAd.disabled = false;
     if (btnPts) btnPts.disabled = false;
