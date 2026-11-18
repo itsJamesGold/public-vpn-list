@@ -335,7 +335,11 @@ nav {
   overflow: hidden; padding: 5rem 0 3rem;
 }
 #gl-canvas {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  width: 100% !important; height: 100% !important;
+  display: block;
+  z-index: 1; pointer-events: none;
+  opacity: 1;
 }
 .hero-glow {
   position: absolute; top: 15%; right: 10%; width: 450px; height: 450px;
@@ -3795,7 +3799,23 @@ updateDemoCiphertext();
 
     requestAnimationFrame(render);
   }
-  requestAnimationFrame(render);
+
+  // Start the globe - defer until page is fully painted to get real canvas dimensions
+  function startGlobe() {
+    resize();
+    if (!W || !H || W <= 0 || H <= 0) {
+      // canvas still has no size, retry after a paint cycle
+      setTimeout(startGlobe, 50);
+      return;
+    }
+    requestAnimationFrame(render);
+  }
+
+  if (document.readyState === 'complete') {
+    setTimeout(startGlobe, 20);
+  } else {
+    window.addEventListener('load', function() { setTimeout(startGlobe, 20); });
+  }
 })();
 
 // ─── Google Identity & User Account Portal ───
