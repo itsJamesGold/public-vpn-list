@@ -1370,10 +1370,23 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <span style="font-size: 0.78rem; color: var(--text-muted); background: rgba(255,255,255,0.06); padding: 4px 10px; border-radius: 20px;">No browser download required</span>
         </div>
 
-        <div style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px;">
-          <button id="tab-btn-ps" onclick="selectCliTab('ps')" style="background: rgba(198, 255, 0, 0.15); color: #C6FF00; border: 1px solid rgba(198, 255, 0, 0.3); border-radius: 6px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600;">Windows (PowerShell)</button>
-          <button id="tab-btn-cmd" onclick="selectCliTab('cmd')" style="background: transparent; color: var(--text-muted); border: 1px solid transparent; border-radius: 6px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600;">Windows (CMD)</button>
-          <button id="tab-btn-sh" onclick="selectCliTab('sh')" style="background: transparent; color: var(--text-muted); border: 1px solid transparent; border-radius: 6px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600;">Linux / macOS</button>
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; flex-wrap: wrap;">
+          <button id="tab-btn-ps" onclick="selectCliTab('ps')" style="background: rgba(198, 255, 0, 0.15); color: #C6FF00; border: 1px solid rgba(198, 255, 0, 0.3); border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+            <svg width="12" height="12" viewBox="0 0 88 88" fill="#0078D4"><path d="M0 12.4L36 7v29H0zM40 6.5L88 0v36H40zM0 46.5h36v29L0 70zM40 46.5h48v35L40 88z"/></svg>
+            Windows (PowerShell)
+          </button>
+          <button id="tab-btn-cmd" onclick="selectCliTab('cmd')" style="background: transparent; color: var(--text-muted); border: 1px solid transparent; border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3M12 16h6"/></svg>
+            Windows (CMD)
+          </button>
+          <button id="tab-btn-linux" onclick="selectCliTab('linux')" style="background: transparent; color: var(--text-muted); border: 1px solid transparent; border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+            <svg width="12" height="12" viewBox="0 0 48 48" fill="#f5a623"><circle cx="24" cy="12" r="10"/><circle cx="24" cy="30" r="14"/></svg>
+            Linux (Ubuntu / Debian)
+          </button>
+          <button id="tab-btn-mac" onclick="selectCliTab('mac')" style="background: transparent; color: var(--text-muted); border: 1px solid transparent; border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+            <svg width="10" height="12" viewBox="0 0 814 1000" fill="#c8c8d2"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76.5 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-127.5c-43-82-77.5-209.4-77.5-330.6 0-194.3 126.4-297.5 250.8-297.5 66.1 0 121.2 43.4 162.7 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/></svg>
+            macOS (Terminal)
+          </button>
         </div>
 
         <div style="position: relative; background: #050508; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 60px 12px 14px; font-family: monospace; font-size: 0.9rem; color: #e0e0e0; overflow-x: auto; white-space: nowrap;">
@@ -4173,13 +4186,14 @@ function copyCryptoAddr(addr, label) {
 
 // Terminal CLI Tab Switcher & Clipboard
 const CLI_COMMANDS = {
-  ps:  'irm https://z-vpn.site/install.ps1 | iex',
-  cmd: 'powershell -NoP -c "irm https://z-vpn.site/install.ps1 | iex"',
-  sh:  'curl -fsSL https://z-vpn.site/install.sh | bash'
+  ps:    'irm https://z-vpn.site/install.ps1 | iex',
+  cmd:   'powershell -NoP -c "irm https://z-vpn.site/install.ps1 | iex"',
+  linux: 'curl -fsSL https://z-vpn.site/install.sh | bash',
+  mac:   'curl -fsSL https://z-vpn.site/install.sh | bash'
 };
 
 function selectCliTab(tab) {
-  const tabs = ['ps', 'cmd', 'sh'];
+  const tabs = ['ps', 'cmd', 'linux', 'mac'];
   tabs.forEach(t => {
     const btn = document.getElementById('tab-btn-' + t);
     if (!btn) return;
