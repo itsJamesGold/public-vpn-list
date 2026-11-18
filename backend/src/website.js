@@ -69,7 +69,25 @@ img, svg {
   --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* Custom ZVPN Cybernetic Cursors */
+*, *::before, *::after {
+  box-sizing: border-box; margin: 0; padding: 0;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 3 L3 22 L8 17 L12 24 L15 22 L11 15 L18 15 Z' fill='%23C6FF00' stroke='%23050508' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='6.5' cy='7.5' r='1.5' fill='%23ffffff'/%3E%3C/svg%3E") 3 3, auto;
+}
+
+a, button, input, select, textarea, [role="button"], .btn, .lang-opt, .cli-tab-btn, .dl-card, .plan-card, .faq-item, .method-opt, .qr-close, .logo {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 3 L3 22 L8 17 L12 24 L15 22 L11 15 L18 15 Z' fill='%2300E5FF' stroke='%23050508' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='6.5' cy='7.5' r='1.5' fill='%23C6FF00'/%3E%3C/svg%3E") 3 3, pointer !important;
+}
+
+#zvpn-cursor-trail {
+  position: fixed; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid rgba(198, 255, 0, 0.5); box-shadow: 0 0 12px rgba(198, 255, 0, 0.25);
+  pointer-events: none; z-index: 999999; transform: translate(-50%, -50%);
+  transition: width 0.2s cubic-bezier(0.2,0,0.2,1), height 0.2s cubic-bezier(0.2,0,0.2,1), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  will-change: transform;
+}
+@media (pointer: coarse) { #zvpn-cursor-trail { display: none !important; } }
+
 html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
@@ -896,6 +914,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 </style>
 </head>
 <body>
+<div id="zvpn-cursor-trail"></div>
 
 <header>
   <div class="container">
@@ -962,18 +981,46 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       var ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      var N = 3600, pts = [], nds = [];
+      // 1. High-Density Fibonacci Surface Particles (4,200 points)
+      var N = 4200, pts = [];
       for (var i = 0; i < N; i++) {
         var y0 = 1 - 2 * (i + 0.5) / N;
-        var r0 = Math.sqrt(1 - y0 * y0);
-        var phi0 = i * 2.39996;
+        var r0 = Math.sqrt(Math.max(0, 1 - y0 * y0));
+        var phi0 = i * 2.3999632;
         pts.push([Math.cos(phi0) * r0, y0, Math.sin(phi0) * r0]);
       }
-      for (var k = 0; k < 55; k++) {
+
+      // 2. Global Server Nodes (60 high-priority nodes with radar phases)
+      var nds = [];
+      for (var k = 0; k < 60; k++) {
         var yn = Math.random() * 1.6 - 0.8;
-        var rn = Math.sqrt(1 - yn * yn);
+        var rn = Math.sqrt(Math.max(0, 1 - yn * yn));
         var pn = Math.random() * Math.PI * 2;
-        nds.push([Math.cos(pn) * rn, yn, Math.sin(pn) * rn]);
+        nds.push({
+          p: [Math.cos(pn) * rn, yn, Math.sin(pn) * rn],
+          col: (k % 3 === 0) ? '#00e5ff' : '#c6ff00',
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      // 3. Encrypted Data Transmission Arcs (Connecting server hubs)
+      var arcs = [];
+      for (var a = 0; a < 14; a++) {
+        var idx1 = Math.floor(Math.random() * nds.length);
+        var idx2 = (idx1 + 1 + Math.floor(Math.random() * 10)) % nds.length;
+        arcs.push({ from: idx1, to: idx2, speed: 0.0012 + Math.random() * 0.001 });
+      }
+
+      // 4. Orbital Cyber Satellite Ring (Tilted at 22 degrees)
+      var ringPts = [];
+      var numRing = 180;
+      for (var r = 0; r < numRing; r++) {
+        var ang = (r / numRing) * Math.PI * 2;
+        var radR = 1.35;
+        var rx0 = Math.cos(ang) * radR;
+        var ry0 = Math.sin(ang) * radR * Math.sin(0.38);
+        var rz0 = Math.sin(ang) * radR * Math.cos(0.38);
+        ringPts.push([rx0, ry0, rz0, (r % 20 === 0)]);
       }
 
       var W = 0, H = 0, DEV = 1, R = 0;
@@ -1010,8 +1057,8 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         if (!W || !H || W <= 0 || H <= 0) resize();
         sx += (mx - sx) * 0.05;
         sy += (my - sy) * 0.05;
-        var ry = ts * 0.00008 + sx * 0.6;
-        var rx = 0.35 + sy * 0.3;
+        var ry = ts * 0.00009 + sx * 0.65;
+        var rx = 0.32 + sy * 0.28;
 
         ctx.clearRect(0, 0, W, H);
         var mob = window.innerWidth < 860;
@@ -1020,25 +1067,107 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         var cy2 = mob ? H * 0.75 : H * 0.52;
         var rad = mob ? W * 0.55 : R;
 
-        // Points (3,600 surface dots)
-        ctx.fillStyle = '#ffffff';
+        // A. Subtle Atmospheric Planet Glow on Canvas
+        var atmGrad = ctx.createRadialGradient(cx2, cy2, rad * 0.85, cx2, cy2, rad * 1.35);
+        atmGrad.addColorStop(0, 'rgba(198, 255, 0, 0.09)');
+        atmGrad.addColorStop(0.7, 'rgba(0, 229, 255, 0.04)');
+        atmGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = atmGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // B. Orbital Satellite Ring
+        for (var r = 0; r < ringPts.length; r++) {
+          var rp = rot(ringPts[r], ry, rx);
+          var isFront = rp[2] > -0.15;
+          ctx.globalAlpha = isFront ? 0.45 : 0.12;
+          ctx.fillStyle = ringPts[r][3] ? '#00e5ff' : 'rgba(198, 255, 0, 0.6)';
+          var rsz = ringPts[r][3] ? DEV * 2.8 : DEV * 1.2;
+          ctx.fillRect(cx2 + rp[0] * rad, cy2 - rp[1] * rad, rsz, rsz);
+        }
+
+        // C. 3D Surface Fibonacci Points (Layered depth & perspective)
         for (var i = 0; i < pts.length; i++) {
           var p = rot(pts[i], ry, rx);
           if (p[2] > -0.2) {
-            ctx.globalAlpha = Math.max(0.06, 0.55 * (p[2] + 0.2));
-            var sz = DEV * (p[2] > 0.3 ? 2.4 : 1.4);
+            var zDepth = p[2] + 0.2;
+            var alpha = Math.max(0.08, 0.75 * Math.pow(zDepth, 1.4));
+            ctx.globalAlpha = Math.min(alpha, 0.95);
+
+            if (p[2] > 0.4) {
+              ctx.fillStyle = '#ffffff';
+            } else if (p[2] > 0.1) {
+              ctx.fillStyle = '#e2faff';
+            } else {
+              ctx.fillStyle = '#a0e7f5';
+            }
+            var sz = DEV * (p[2] > 0.4 ? 2.5 : (p[2] > 0.1 ? 1.8 : 1.2));
             ctx.fillRect(cx2 + p[0] * rad, cy2 - p[1] * rad, sz, sz);
           }
         }
 
-        // Glowing Server Nodes (55 VPN server nodes)
-        ctx.fillStyle = '#c6ff00';
-        for (var j = 0; j < nds.length; j++) {
-          var n = rot(nds[j], ry, rx);
-          if (n[2] > 0) {
-            ctx.globalAlpha = 0.92;
+        // D. Encrypted Connection Arcs between Server Nodes
+        for (var a = 0; a < arcs.length; a++) {
+          var nA = nds[arcs[a].from];
+          var nB = nds[arcs[a].to];
+          var pA = rot(nA.p, ry, rx);
+          var pB = rot(nB.p, ry, rx);
+
+          if (pA[2] > -0.15 && pB[2] > -0.15) {
+            var midX = (nA.p[0] + nB.p[0]) * 0.62;
+            var midY = (nA.p[1] + nB.p[1]) * 0.62;
+            var midZ = (nA.p[2] + nB.p[2]) * 0.62;
+            var lenM = Math.sqrt(midX*midX + midY*midY + midZ*midZ) || 1;
+            var arcElevation = 1.18;
+            var pMid = rot([midX/lenM * arcElevation, midY/lenM * arcElevation, midZ/lenM * arcElevation], ry, rx);
+
+            var xA = cx2 + pA[0] * rad, yA = cy2 - pA[1] * rad;
+            var xM = cx2 + pMid[0] * rad, yM = cy2 - pMid[1] * rad;
+            var xB = cx2 + pB[0] * rad, yB = cy2 - pB[1] * rad;
+
             ctx.beginPath();
-            ctx.arc(cx2 + n[0] * rad, cy2 - n[1] * rad, DEV * 3.2, 0, Math.PI * 2);
+            ctx.moveTo(xA, yA);
+            ctx.quadraticCurveTo(xM, yM, xB, yB);
+            ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+            ctx.lineWidth = DEV * 1.1;
+            ctx.stroke();
+
+            var arcT = ((ts * arcs[a].speed) % 1);
+            var pktX = (1 - arcT) * (1 - arcT) * xA + 2 * (1 - arcT) * arcT * xM + arcT * arcT * xB;
+            var pktY = (1 - arcT) * (1 - arcT) * yA + 2 * (1 - arcT) * arcT * yM + arcT * arcT * yB;
+            ctx.globalAlpha = 0.95;
+            ctx.fillStyle = '#C6FF00';
+            ctx.beginPath();
+            ctx.arc(pktX, pktY, DEV * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // E. 60 Server Nodes with Pulsing Radar Waves
+        for (var j = 0; j < nds.length; j++) {
+          var n = rot(nds[j].p, ry, rx);
+          if (n[2] > 0) {
+            var sX = cx2 + n[0] * rad;
+            var sY = cy2 - n[1] * rad;
+
+            var pulseProgress = ((ts * 0.0018 + nds[j].phase) % 1);
+            var pulseR = DEV * (3.5 + pulseProgress * 14);
+            var pulseAlpha = Math.max(0, 0.7 * (1 - pulseProgress));
+            ctx.globalAlpha = pulseAlpha;
+            ctx.strokeStyle = nds[j].col;
+            ctx.lineWidth = DEV * 1.2;
+            ctx.beginPath();
+            ctx.arc(sX, sY, pulseR, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.globalAlpha = 0.95;
+            ctx.fillStyle = nds[j].col;
+            ctx.beginPath();
+            ctx.arc(sX, sY, DEV * 3.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(sX, sY, DEV * 1.4, 0, Math.PI * 2);
             ctx.fill();
           }
         }
@@ -1113,7 +1242,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       </div>
 
       <div class="demo-card">
-        <input type="text" id="demo-input" class="demo-input" value="Classified Financial & Privacy Transmission #9421" placeholder="Type secret message..." autocomplete="off">
+        <input type="text" id="demo-input" class="demo-input" oninput="window.updateDemoCiphertext &amp;&amp; window.updateDemoCiphertext()" onkeyup="window.updateDemoCiphertext &amp;&amp; window.updateDemoCiphertext()" value="Classified Financial &amp; Privacy Transmission #9421" placeholder="Type secret message..." autocomplete="off">
         <div class="demo-panes">
           <div class="demo-pane">
             <h4 data-t="demo_raw_lbl">Plaintext (Exposed to ISP / Snoopers)</h4>
@@ -2251,29 +2380,14 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     e.preventDefault();
   });
 
-  // 5. Anti-Debugging Barrier Loop (Activates when DevTools inspection is detected)
-  var antiDebugTrap = function() {
-    var threshold = 160;
-    var widthDiff = (window.outerWidth - window.innerWidth) > threshold;
-    var heightDiff = (window.outerHeight - window.innerHeight) > threshold;
-    if (widthDiff || heightDiff) {
-      try {
-        (function() {
-          return false;
-        }["constructor"]("debugger")());
-      } catch (_) {}
-    }
-  };
-  setInterval(antiDebugTrap, 800);
-
-  // 6. Console Scrambler
+  // 5. Console Scrambler
   setInterval(function() {
     try {
       console.clear();
       console.log("%c[ZVPN ACTIVE SECURITY DEFENSE]", "color:#C6FF00;font-size:22px;font-weight:900;text-shadow:0 0 10px rgba(198,255,0,0.5);");
       console.log("%cUnauthorized source extraction, decompilation, or scraping is strictly blocked by Cloudflare Edge Protection.", "color:#ff5555;font-size:12px;font-weight:700;");
     } catch (_) {}
-  }, 2000);
+  }, 3000);
 })();
 
 // Stealth Download Engine (Zero Hover URL Exposure)
@@ -4357,6 +4471,27 @@ function copyCliCommand() {
 }
 
 syncLiveServerStats();
+
+// ── ZVPN Custom Cursor Trail ──────────────────────────────────────────────────
+(function initCursorTrail() {
+  var trail = document.getElementById('zvpn-cursor-trail');
+  if (!trail || window.matchMedia('(pointer: coarse)').matches) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0;
+  document.addEventListener('pointermove', function(e) { tx = e.clientX; ty = e.clientY; trail.style.opacity = '1'; });
+  document.addEventListener('pointerdown', function() {
+    trail.style.width = '20px'; trail.style.height = '20px';
+    trail.style.borderColor = 'rgba(0,229,255,0.9)';
+  });
+  document.addEventListener('pointerup', function() {
+    trail.style.width = '34px'; trail.style.height = '34px';
+    trail.style.borderColor = 'rgba(198,255,0,0.5)';
+  });
+  (function animate() {
+    cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+    trail.style.transform = 'translate(' + (cx - 17) + 'px,' + (cy - 17) + 'px)';
+    requestAnimationFrame(animate);
+  })();
+})();
 </script>
 </body>
 </html>`;
