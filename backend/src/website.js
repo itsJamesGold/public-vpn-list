@@ -912,6 +912,170 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   background: #1a1a2e; border: 1px solid rgba(66,133,244,0.4); color: #fff;
 }
 .dl-btn.store-chrome:hover { border-color: #4285F4; background: #1f2937; }
+
+/* ── Server Configs Hub & Monetized Downloads ── */
+.server-hub-section {
+  padding: 6rem 0;
+  border-top: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.05) 0%, transparent 60%), #060609;
+  position: relative;
+}
+.config-filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 2rem 0 2.5rem;
+}
+.config-tab-btn {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.config-tab-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+.config-tab-btn.active {
+  background: rgba(198, 255, 0, 0.12);
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(198, 255, 0, 0.25);
+}
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.config-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.config-card:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 229, 255, 0.12);
+}
+.config-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.config-country-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.config-flag {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.config-country-title {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #fff;
+}
+.config-country-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.config-proto-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(0, 229, 255, 0.1);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+}
+.config-stats-row {
+  display: flex;
+  gap: 16px;
+  margin: 14px 0 18px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.config-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+.config-stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.config-stat-value {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+}
+.config-stat-value.ping-good { color: #2ed573; }
+.config-actions {
+  display: flex;
+  gap: 8px;
+}
+.config-dl-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.config-dl-btn:hover {
+  opacity: 0.92;
+  box-shadow: 0 0 18px var(--accent-glow);
+  transform: scale(1.02);
+}
+.unlock-modal-card {
+  max-width: 520px;
+  width: 95%;
+  background: #0b0c13;
+  border: 1px solid rgba(198, 255, 0, 0.35);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 30px rgba(198, 255, 0, 0.15);
+  border-radius: 20px;
+  padding: 28px;
+  position: relative;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  .config-grid { grid-template-columns: 1fr; }
+  .unlock-modal-card { padding: 20px; }
+}
 </style>
 </head>
 <body>
@@ -929,6 +1093,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <ul class="nav-links">
         <li><a href="#protocols" data-t="nav_protocols">Protocols</a></li>
         <li><a href="#gaming" data-t="nav_gaming">Gaming</a></li>
+        <li><a href="#server-configs" data-t="nav_configs">Server Configs</a></li>
         <li><a href="#economy" data-t="nav_economy">Free Points</a></li>
         <li><a href="#pricing" data-t="nav_pricing">Pricing</a></li>
         <li><a href="#downloads" data-t="nav_downloads">Downloads</a></li>
@@ -1580,6 +1745,59 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     </div>
   </section>
 
+  <!-- ════ Server Configs Hub & Monetized Downloads ════ -->
+  <section class="server-hub-section" id="server-configs">
+    <div class="container">
+      <div class="section-head" style="text-align: center; margin-bottom: 2rem;">
+        <div class="badge" style="background: rgba(0, 229, 255, 0.12); border-color: var(--accent-cyan); color: var(--accent-cyan);" data-t="hub_badge">
+          ⚡ DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)
+        </div>
+        <h2 style="font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; margin: 12px 0;" data-t="hub_title">
+          Download High-Speed Server Configs
+        </h2>
+        <p style="color: var(--text-muted); font-size: 1.15rem; max-width: 680px; margin: 0 auto;" data-t="hub_sub">
+          Download standalone profiles to use in official OpenVPN, WireGuard, and VLESS clients. Unlock any server instantly using 5 reward points or watch a quick sponsor ad.
+        </p>
+      </div>
+
+      <!-- Filter Categories -->
+      <div class="config-filter-tabs">
+        <button class="config-tab-btn active" onclick="filterConfigs('all')" id="cfg-filter-all">
+          <span>🌐 All Servers</span>
+        </button>
+        <button class="config-tab-btn" onclick="filterConfigs('gaming')" id="cfg-filter-gaming">
+          <span>⚡ Low Ping Gaming (&lt;50ms)</span>
+        </button>
+        <button class="config-tab-btn" onclick="filterConfigs('US')" id="cfg-filter-US">
+          <span>🇺🇸 United States</span>
+        </button>
+        <button class="config-tab-btn" onclick="filterConfigs('DE')" id="cfg-filter-DE">
+          <span>🇩🇪 Germany</span>
+        </button>
+        <button class="config-tab-btn" onclick="filterConfigs('JP')" id="cfg-filter-JP">
+          <span>🇯🇵 Japan</span>
+        </button>
+        <button class="config-tab-btn" onclick="filterConfigs('GB')" id="cfg-filter-GB">
+          <span>🇬🇧 United Kingdom</span>
+        </button>
+        <button class="config-tab-btn" onclick="filterConfigs('SG')" id="cfg-filter-SG">
+          <span>🇸🇬 Singapore</span>
+        </button>
+        <button class="config-tab-btn" onclick="filterConfigs('FR')" id="cfg-filter-FR">
+          <span>🇫🇷 France</span>
+        </button>
+      </div>
+
+      <!-- Live Configs Grid -->
+      <div id="configs-grid-container" class="config-grid">
+        <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
+          <div style="display: inline-block; width: 32px; height: 32px; border: 3px solid rgba(198, 255, 0, 0.2); border-top-color: #C6FF00; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+          <p style="margin-top: 14px; font-weight: 600;">Loading high-speed server profiles from Cloudflare Edge...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Download Section -->
   <section class="download-section" id="download" style="padding: 6rem 0; border-top: 1px solid var(--border);">
     <div class="container" style="text-align: center;">
@@ -1817,6 +2035,69 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <p style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 10px;" data-t="modal_security_notice">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="6" y="11" width="12" height="10" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="12" cy="16" r="1.5" fill="#C6FF00"/></svg> 256-bit SSL encrypted checkout. No sensitive card data touches our servers.
     </p>
+  </div>
+</div>
+
+<!-- Server Config Unlock Modal -->
+<div class="modal-backdrop" id="unlock-config-modal">
+  <div class="unlock-modal-card">
+    <button class="modal-close" onclick="closeConfigUnlockModal()">&times;</button>
+    
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 16px;">
+      <span id="modal-cfg-flag" style="font-size: 2.4rem; line-height: 1;">🌐</span>
+      <div>
+        <h3 id="modal-cfg-name" style="font-size: 1.2rem; font-weight: 800; color: #fff; margin: 0 0 4px;">Server Profile</h3>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <span id="modal-cfg-proto" class="config-proto-badge">OPENVPN</span>
+          <span id="modal-cfg-ping" style="font-size: 0.78rem; color: #2ed573; font-weight: 700; font-family: var(--font-mono);">⚡ 20 ms</span>
+          <span id="modal-cfg-speed" style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);">980 Mbps</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;" data-t="modal_cfg_desc">
+      Choose how you want to unlock this high-speed encrypted configuration file:
+    </p>
+
+    <!-- Option 1: Watch Sponsor Ad (Highest Revenue for Publisher) -->
+    <div style="background: rgba(198, 255, 0, 0.05); border: 1px solid rgba(198, 255, 0, 0.3); border-radius: 14px; padding: 16px; margin-bottom: 14px; position: relative;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span style="font-weight: 800; font-size: 0.92rem; color: #C6FF00; display: flex; align-items: center; gap: 6px;">
+          🎬 Free Unlock via Sponsor Ad
+        </span>
+        <span style="font-size: 0.7rem; background: #C6FF00; color: #000; font-weight: 800; padding: 2px 8px; border-radius: 999px;">
+          +10 BONUS POINTS
+        </span>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
+        Watch a short sponsor ad to immediately unlock and download this server config and receive +10 bonus points.
+      </p>
+      <button id="btn-unlock-ad" onclick="confirmConfigUnlock('ad')" class="btn" style="width: 100%; justify-content: center; padding: 12px; font-weight: 800; font-size: 0.88rem; cursor: pointer;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Watch Sponsor Ad &amp; Download Free
+      </button>
+    </div>
+
+    <!-- Option 2: Unlock with Points -->
+    <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 16px; margin-bottom: 14px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span style="font-weight: 700; font-size: 0.9rem; color: #fff;">
+          ⚡ Instant Points Unlock
+        </span>
+        <span id="modal-cfg-user-pts" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 700;">
+          Your Balance: 0 pts
+        </span>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
+        Deduct 5 points from your ZVPN account balance to download without waiting.
+      </p>
+      <button id="btn-unlock-pts" onclick="confirmConfigUnlock('points')" class="btn outline" style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer;">
+        Deduct 5 Points &amp; Download Now
+      </button>
+    </div>
+
+    <!-- Status Feedback Notification -->
+    <div id="modal-cfg-status" style="display: none; padding: 10px; border-radius: 8px; font-size: 0.85rem; text-align: center; margin-top: 10px;"></div>
   </div>
 </div>
 
@@ -2475,11 +2756,16 @@ const I18N = {
   "en": {
     "nav_protocols": "Protocols",
     "nav_gaming": "Gaming",
+    "nav_configs": "Server Configs",
     "nav_economy": "Free Points",
     "nav_pricing": "Pricing",
     "nav_downloads": "Downloads",
     "nav_activate": "Activate Key",
     "nav_donate": "Support",
+    "hub_badge": "⚡ DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)",
+    "hub_title": "Download High-Speed Server Configs",
+    "hub_sub": "Download standalone profiles for OpenVPN, WireGuard, and VLESS clients. Unlock instantly using 5 reward points or watch a quick sponsor ad.",
+    "modal_cfg_desc": "Choose how you want to unlock this high-speed encrypted configuration file:",
     "btn_get_zvpn": "Get ZVPN",
     "hero_badge": "${serversFormatted}+ Edge Nodes Active",
     "hero_title": "Total Digital Immunity. <br><span class='highlight'>Zero Logs. Guaranteed.</span>",
@@ -2617,11 +2903,16 @@ const I18N = {
   "ar": {
     "nav_protocols": "البروتوكولات",
     "nav_gaming": "الألعاب",
+    "nav_configs": "ملفات السيرفرات",
     "nav_economy": "نقاط مجانية",
     "nav_pricing": "الأسعار",
     "nav_downloads": "التحميل",
     "nav_activate": "تفعيل الترخيص",
     "nav_donate": "دعم وتبرع",
+    "hub_badge": "⚡ تحميل ملفات السيرفرات المباشرة (.OVPN / WIREGUARD)",
+    "hub_title": "تحميل ملفات تكوين وإعدادات السيرفرات فائقة السرعة",
+    "hub_sub": "حمّل ملفات وإعدادات جاهزة لبرامج OpenVPN و WireGuard و VLESS. فك القفل فوراً برصيد 5 نقاط أو بمشاهدة إعلان راعي سريع.",
+    "modal_cfg_desc": "اختر طريقة فك قفل وتحميل ملف التكوين المشفر فائق السرعة:",
     "btn_get_zvpn": "ابدأ الآن",
     "hero_badge": "أكثر من ${serversFormatted} خادم نشط",
     "hero_title": "حصانة رقمية مطلقة. <br><span class='highlight'>بدون سجلات إطلاقاً.</span>",
@@ -4479,7 +4770,216 @@ function copyCliCommand() {
 window.selectCliTab = selectCliTab;
 window.copyCliCommand = copyCliCommand;
 
+// ── Server Configs Hub & Monetized Downloads ──
+let allFeaturedConfigs = [];
+let currentSelectedConfig = null;
+
+async function loadFeaturedConfigs() {
+  const container = document.getElementById('configs-grid-container');
+  if (!container) return;
+  try {
+    const res = await fetch('/api/v1/servers/featured-configs');
+    const data = await res.json();
+    if (data.success && Array.isArray(data.servers)) {
+      allFeaturedConfigs = data.servers;
+      renderConfigCards(allFeaturedConfigs);
+    } else {
+      container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">No profiles currently available.</p>';
+    }
+  } catch (err) {
+    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">Failed to load server profiles. Please refresh.</p>';
+  }
+}
+
+function renderConfigCards(servers) {
+  const container = document.getElementById('configs-grid-container');
+  if (!container) return;
+  if (!servers || servers.length === 0) {
+    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">No matching server configs found for this filter.</p>';
+    return;
+  }
+
+  container.innerHTML = servers.map(function(s) {
+    const pingClass = s.latency_ms < 50 ? 'ping-good' : '';
+    const protoLabel = (s.protocol || 'OPENVPN').toUpperCase();
+    return '<div class="config-card">' +
+      '<div>' +
+        '<div class="config-card-header">' +
+          '<div class="config-country-box">' +
+            '<span class="config-flag">' + (s.flag || '🌐') + '</span>' +
+            '<div>' +
+              '<div class="config-country-title">' + s.country + '</div>' +
+              '<div class="config-country-sub">' + s.name + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<span class="config-proto-badge">' + protoLabel + '</span>' +
+        '</div>' +
+        '<div class="config-stats-row">' +
+          '<div class="config-stat-item">' +
+            '<span class="config-stat-label">Latency</span>' +
+            '<span class="config-stat-value ' + pingClass + '">⚡ ' + s.latency_ms + ' ms</span>' +
+          '</div>' +
+          '<div class="config-stat-item" style="margin-left: auto;">' +
+            '<span class="config-stat-label">Uplink</span>' +
+            '<span class="config-stat-value">' + s.speed_mbps + ' Mbps</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="config-actions">' +
+        '<button class="config-dl-btn" onclick="openConfigUnlockModal(\'' + s.id + '\')">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Config' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function filterConfigs(filter) {
+  const buttons = document.querySelectorAll('.config-tab-btn');
+  buttons.forEach(b => b.classList.remove('active'));
+  const activeBtn = document.getElementById('cfg-filter-' + filter);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  if (filter === 'all') {
+    renderConfigCards(allFeaturedConfigs);
+  } else if (filter === 'gaming') {
+    renderConfigCards(allFeaturedConfigs.filter(s => s.latency_ms <= 60));
+  } else {
+    renderConfigCards(allFeaturedConfigs.filter(s => s.country_code === filter));
+  }
+}
+
+function openConfigUnlockModal(serverId) {
+  const s = allFeaturedConfigs.find(item => item.id === serverId);
+  if (!s) return;
+  currentSelectedConfig = s;
+
+  document.getElementById('modal-cfg-flag').textContent = s.flag || '🌐';
+  document.getElementById('modal-cfg-name').textContent = s.country + ' – ' + s.name;
+  document.getElementById('modal-cfg-proto').textContent = (s.protocol || 'OPENVPN').toUpperCase();
+  document.getElementById('modal-cfg-ping').textContent = '⚡ ' + s.latency_ms + ' ms';
+  document.getElementById('modal-cfg-speed').textContent = s.speed_mbps + ' Mbps';
+
+  const userPts = currentUser ? (currentUser.total_points || 0) : 0;
+  const ptsEl = document.getElementById('modal-cfg-user-pts');
+  if (ptsEl) ptsEl.textContent = 'Your Balance: ' + userPts + ' pts';
+
+  const statusEl = document.getElementById('modal-cfg-status');
+  if (statusEl) statusEl.style.display = 'none';
+
+  const modal = document.getElementById('unlock-config-modal');
+  if (modal) modal.classList.add('open');
+}
+
+function closeConfigUnlockModal() {
+  const modal = document.getElementById('unlock-config-modal');
+  if (modal) modal.classList.remove('open');
+  currentSelectedConfig = null;
+}
+
+async function confirmConfigUnlock(method) {
+  if (!currentSelectedConfig) return;
+  const statusEl = document.getElementById('modal-cfg-status');
+  const btnAd = document.getElementById('btn-unlock-ad');
+  const btnPts = document.getElementById('btn-unlock-pts');
+
+  const accId = currentUser ? (currentUser.account_key || ('user_' + currentUser.uid)) : 'dev_guest';
+
+  if (method === 'points') {
+    const curPts = currentUser ? (currentUser.total_points || 0) : 0;
+    if (curPts < 5) {
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.style.background = 'rgba(255, 71, 87, 0.15)';
+        statusEl.style.color = '#ff4757';
+        statusEl.innerHTML = currentLang === 'ar' ? 'رصيد نقاطك غير كافٍ (تحتاج 5 نقاط). اضغط <b>شاهد إعلان الراعي</b> للتحميل مجاناً وربح +10 نقاط!' : 'Insufficient points (requires 5 pts). Click <b>Watch Sponsor Ad</b> to download free & earn +10 bonus points!';
+      }
+      return;
+    }
+  }
+
+  if (statusEl) {
+    statusEl.style.display = 'block';
+    statusEl.style.background = 'rgba(0, 229, 255, 0.15)';
+    statusEl.style.color = '#00e5ff';
+    statusEl.textContent = method === 'ad' ? (currentLang === 'ar' ? 'جارٍ التحقق من إعلان الراعي وتجهيز التشفير...' : 'Verifying sponsor ad & decrypting profile...') : (currentLang === 'ar' ? 'جارٍ خصم النقاط وتحميل الملف...' : 'Deducting points & decrypting profile...');
+  }
+
+  if (btnAd) btnAd.disabled = true;
+  if (btnPts) btnPts.disabled = true;
+
+  try {
+    const res = await fetch('/api/v1/servers/download-config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        server_id: currentSelectedConfig.id,
+        unlock_method: method,
+        account_id: accId
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      if (statusEl) {
+        statusEl.style.background = 'rgba(255, 71, 87, 0.15)';
+        statusEl.style.color = '#ff4757';
+        statusEl.textContent = data.error || 'Failed to unlock config.';
+      }
+      if (btnAd) btnAd.disabled = false;
+      if (btnPts) btnPts.disabled = false;
+      return;
+    }
+
+    // Trigger Instant File Download in Browser
+    const blob = new Blob([data.config_data], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = data.filename || 'zvpn-profile.ovpn';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      try { document.body.removeChild(a); } catch (_) {}
+      URL.revokeObjectURL(url);
+    }, 100);
+
+    // Update local user points
+    if (currentUser) {
+      currentUser.total_points = data.remaining_points;
+      localStorage.setItem('zvpn_web_user', JSON.stringify(currentUser));
+      updateUserNavUI(currentUser);
+    }
+
+    if (statusEl) {
+      statusEl.style.background = 'rgba(46, 213, 115, 0.15)';
+      statusEl.style.color = '#2ed573';
+      statusEl.textContent = currentLang === 'ar' ? '✓ تم فك القفل وتحميل الملف بنجاح!' : '✓ Config unlocked & downloaded successfully!';
+    }
+
+    setTimeout(() => {
+      closeConfigUnlockModal();
+      if (btnAd) btnAd.disabled = false;
+      if (btnPts) btnPts.disabled = false;
+    }, 1800);
+  } catch (err) {
+    if (statusEl) {
+      statusEl.style.background = 'rgba(255, 71, 87, 0.15)';
+      statusEl.style.color = '#ff4757';
+      statusEl.textContent = 'Error: ' + err.message;
+    }
+    if (btnAd) btnAd.disabled = false;
+    if (btnPts) btnPts.disabled = false;
+  }
+}
+
+window.loadFeaturedConfigs = loadFeaturedConfigs;
+window.filterConfigs = filterConfigs;
+window.openConfigUnlockModal = openConfigUnlockModal;
+window.closeConfigUnlockModal = closeConfigUnlockModal;
+window.confirmConfigUnlock = confirmConfigUnlock;
+
 syncLiveServerStats();
+loadFeaturedConfigs();
 
 // ── ZVPN Custom Cursor Trail ──────────────────────────────────────────────────
 (function initCursorTrail() {

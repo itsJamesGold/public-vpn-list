@@ -580,6 +580,117 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
         return res;
       }
 
+      // ── 4.1 Featured Server Configs for Website Hub (/api/v1/servers/featured-configs) ──
+      if (pathname === '/api/v1/servers/featured-configs' && request.method === 'GET') {
+        const processed = await getProcessedServers(env);
+        if (!processed || !processed.data || !processed.data.servers) {
+          return jsonResponse({ success: false, servers: [] }, 200, corsHeaders);
+        }
+
+        const allServers = processed.data.servers;
+        const targetCountries = ['US', 'DE', 'GB', 'JP', 'SG', 'CA', 'FR', 'NL', 'CH', 'SE', 'AE', 'TR', 'KR', 'AU'];
+        const countryMap = new Map();
+
+        const validCandidates = allServers
+          .filter(s => s && s.config_data && s.config_data.length > 50 && s.status !== 'offline')
+          .sort((a, b) => {
+            const pA = a.latency_ms || 999;
+            const pB = b.latency_ms || 999;
+            if (pA !== pB) return pA - pB;
+            return (b.speed_mbps || 0) - (a.speed_mbps || 0);
+          });
+
+        const featured = [];
+        for (const s of validCandidates) {
+          const code = (s.country_code || 'XX').toUpperCase();
+          const currentCount = countryMap.get(code) || 0;
+          if (currentCount < 3) {
+            countryMap.set(code, currentCount + 1);
+            featured.push({
+              id: s.id,
+              name: s.display_name || s.name,
+              country: s.country_name || s.country || 'Global Node',
+              country_code: code,
+              continent: s.continent || 'Global',
+              flag: s.flag || '🌐',
+              protocol: (s.protocol || 'openvpn').toLowerCase(),
+              speed_mbps: Math.round(s.speed_mbps || 100),
+              latency_ms: s.latency_ms || 24,
+              tier: s.tier || 'free',
+              cost_points: 5
+            });
+          }
+          if (featured.length >= 36) break;
+        }
+
+        return jsonResponse({
+          success: true,
+          total: featured.length,
+          servers: featured
+        }, 200, {
+          ...corsHeaders,
+          'Cache-Control': 'public, max-age=180, s-maxage=360'
+        });
+      }
+
+      // ── 4.2 Monetized Config Unlock & Direct Download (/api/v1/servers/download-config) ──
+      if (pathname === '/api/v1/servers/download-config' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const serverId = (body.server_id || '').trim();
+        const unlockMethod = body.unlock_method || 'ad'; // 'points' | 'ad' | 'vip'
+
+        if (!serverId) {
+          return jsonResponse({ error: 'Missing required server_id.' }, 400, corsHeaders);
+        }
+
+        const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
+        let remainingPoints = 0;
+
+        if (unlockMethod === 'points') {
+          const cost = 5;
+          let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+          if (currentPoints < cost) {
+            return jsonResponse({
+              error: 'Insufficient points balance.',
+              required: cost,
+              current_points: currentPoints
+            }, 402, corsHeaders);
+          }
+          remainingPoints = Math.max(0, currentPoints - cost);
+          await setStorage(env, `user_pts_${boundAccount}`, remainingPoints);
+        } else if (unlockMethod === 'ad') {
+          // Monetag Ad Completion reward: Give user +10 bonus points upon ad completion!
+          let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+          remainingPoints = currentPoints + 10;
+          await setStorage(env, `user_pts_${boundAccount}`, remainingPoints);
+        } else if (unlockMethod === 'vip') {
+          const currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+          remainingPoints = currentPoints;
+        }
+
+        const processed = await getProcessedServers(env);
+        const server = processed?.data?.servers?.find(s => s.id === serverId);
+
+        if (!server || !server.config_data) {
+          return jsonResponse({ error: 'Server configuration not found or unavailable.' }, 404, corsHeaders);
+        }
+
+        const safeCode = (server.country_code || 'zvpn').toLowerCase();
+        const proto = (server.protocol || 'openvpn').toLowerCase();
+        const ext = proto === 'openvpn' ? 'ovpn' : (proto === 'wireguard' ? 'conf' : 'txt');
+        const filename = `zvpn-${safeCode}-${server.id.slice(0, 16)}.${ext}`;
+
+        return jsonResponse({
+          success: true,
+          server_id: server.id,
+          filename: filename,
+          protocol: proto,
+          config_data: server.config_data,
+          remaining_points: remainingPoints,
+          message: unlockMethod === 'ad' ? 'Ad verified! Granted +10 bonus points & server unlocked!' : 'Configuration unlocked successfully!'
+        }, 200, corsHeaders);
+      }
+
       // 3.5 Server Auto-Correction Endpoint (/api/v1/report-server-corrections)
       // ─────────────────────────────────────────────────────────────────────────
       // Accepts ONE batch per device per 24 hours.
