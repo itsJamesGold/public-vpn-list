@@ -334,21 +334,17 @@ nav {
   position: relative; min-height: 90vh; display: flex; align-items: center;
   overflow: hidden; padding: 5rem 0 3rem;
 }
-#gl-canvas {
-  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-  width: 100% !important; height: 100% !important;
-  display: block;
-  z-index: 1; pointer-events: none;
-  opacity: 1;
-}
 .hero-glow {
   position: absolute; top: 15%; right: 10%; width: 450px; height: 450px;
   background: radial-gradient(circle, rgba(198, 255, 0, 0.12) 0%, transparent 70%);
-  filter: blur(80px); pointer-events: none; z-index: 1;
+  filter: blur(80px); pointer-events: none; z-index: 0;
 }
 [dir="rtl"] .hero-glow {
   right: auto;
   left: 10%;
+}
+#gl-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
 }
 .hero .container { position: relative; z-index: 2; width: 100%; }
 .hero-content { max-width: 680px; }
@@ -957,8 +953,101 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 <main id="top">
   <!-- Hero -->
   <section class="hero">
-    <canvas id="gl-canvas"></canvas>
     <div class="hero-glow"></div>
+    <canvas id="gl-canvas"></canvas>
+    <script>
+    (function initHeroGlobe() {
+      var canvas = document.getElementById('gl-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      var N = 3600, pts = [], nds = [];
+      for (var i = 0; i < N; i++) {
+        var y0 = 1 - 2 * (i + 0.5) / N;
+        var r0 = Math.sqrt(1 - y0 * y0);
+        var phi0 = i * 2.39996;
+        pts.push([Math.cos(phi0) * r0, y0, Math.sin(phi0) * r0]);
+      }
+      for (var k = 0; k < 55; k++) {
+        var yn = Math.random() * 1.6 - 0.8;
+        var rn = Math.sqrt(1 - yn * yn);
+        var pn = Math.random() * Math.PI * 2;
+        nds.push([Math.cos(pn) * rn, yn, Math.sin(pn) * rn]);
+      }
+
+      var W = 0, H = 0, DEV = 1, R = 0;
+      function resize() {
+        DEV = Math.min(window.devicePixelRatio || 1, 2);
+        var rect = canvas.getBoundingClientRect();
+        var heroEl = canvas.closest('.hero');
+        var heroRect = heroEl ? heroEl.getBoundingClientRect() : null;
+        var w = (rect && rect.width > 0) ? rect.width : ((heroRect && heroRect.width > 0) ? heroRect.width : (window.innerWidth || 1200));
+        var h = (rect && rect.height > 0) ? rect.height : ((heroRect && heroRect.height > 0) ? heroRect.height : Math.max(window.innerHeight * 0.9, 650));
+        W = canvas.width = Math.floor(w * DEV);
+        H = canvas.height = Math.floor(h * DEV);
+        R = Math.min(W, H) * 0.42;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('load', resize);
+
+      var mx = 0, my = 0, sx = 0, sy = 0;
+      window.addEventListener('pointermove', function(e) {
+        mx = (e.clientX / window.innerWidth - 0.5);
+        my = (e.clientY / window.innerHeight - 0.5);
+      });
+
+      function rot(p, ry, rx) {
+        var cy = Math.cos(ry), sy2 = Math.sin(ry);
+        var cx = Math.cos(rx), sx2 = Math.sin(rx);
+        var x1 = p[0] * cy + p[2] * sy2;
+        var z1 = -p[0] * sy2 + p[2] * cy;
+        return [x1, p[1] * cx - z1 * sx2, p[1] * sx2 + z1 * cx];
+      }
+
+      function frame(ts) {
+        if (!W || !H || W <= 0 || H <= 0) resize();
+        sx += (mx - sx) * 0.05;
+        sy += (my - sy) * 0.05;
+        var ry = ts * 0.00008 + sx * 0.6;
+        var rx = 0.35 + sy * 0.3;
+
+        ctx.clearRect(0, 0, W, H);
+        var mob = window.innerWidth < 860;
+        var rtl = document.documentElement.dir === 'rtl';
+        var cx2 = mob ? W * 0.5 : W * (rtl ? 0.32 : 0.68);
+        var cy2 = mob ? H * 0.75 : H * 0.52;
+        var rad = mob ? W * 0.55 : R;
+
+        // Points (3,600 surface dots)
+        ctx.fillStyle = '#ffffff';
+        for (var i = 0; i < pts.length; i++) {
+          var p = rot(pts[i], ry, rx);
+          if (p[2] > -0.2) {
+            ctx.globalAlpha = Math.max(0.06, 0.55 * (p[2] + 0.2));
+            var sz = DEV * (p[2] > 0.3 ? 2.4 : 1.4);
+            ctx.fillRect(cx2 + p[0] * rad, cy2 - p[1] * rad, sz, sz);
+          }
+        }
+
+        // Glowing Server Nodes (55 VPN server nodes)
+        ctx.fillStyle = '#c6ff00';
+        for (var j = 0; j < nds.length; j++) {
+          var n = rot(nds[j], ry, rx);
+          if (n[2] > 0) {
+            ctx.globalAlpha = 0.92;
+            ctx.beginPath();
+            ctx.arc(cx2 + n[0] * rad, cy2 - n[1] * rad, DEV * 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+    </script>
     <div class="container">
       <div class="hero-content">
         <div class="badge"><span class="dot"></span> <span id="hero-badge-text" data-t="hero_badge">${serversFormatted}+ Edge Nodes Active</span></div>
@@ -1917,185 +2006,6 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     </div>
   </section>
 
-  <script>
-
-// ── ZVPN Autonomous Shield: Anti-Copy, Anti-DevTools & Stealth Download Engine ──
-(function initZvpnShield() {
-  'use strict';
-
-  // 1. Disable Right-Click Context Menu
-  document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();
-    return false;
-  }, { capture: true });
-
-  // 2. Disable Key Combinations (F12, Ctrl+U, Ctrl+S, Ctrl+Shift+I/J/C)
-  document.addEventListener('keydown', function(e) {
-    // F12
-    if (e.keyCode === 123 || e.key === 'F12') {
-      e.preventDefault();
-      e.stopPropagation();
-      return false;
-    }
-    // Ctrl+Shift+I / J / C (DevTools inspector)
-    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67 || e.key === 'I' || e.key === 'J' || e.key === 'C')) {
-      e.preventDefault();
-      e.stopPropagation();
-      return false;
-    }
-    // Ctrl+U (View Source)
-    if (e.ctrlKey && (e.keyCode === 85 || e.key === 'u' || e.key === 'U')) {
-      e.preventDefault();
-      e.stopPropagation();
-      return false;
-    }
-    // Ctrl+S (Save Page)
-    if (e.ctrlKey && (e.keyCode === 83 || e.key === 's' || e.key === 'S')) {
-      e.preventDefault();
-      e.stopPropagation();
-      return false;
-    }
-  }, { capture: true });
-
-  // 3. Disable Dragging of Assets / Images
-  document.addEventListener('dragstart', function(e) {
-    e.preventDefault();
-    return false;
-  });
-
-  // 4. Disable Selection Copying (except code/inputs)
-  document.addEventListener('copy', function(e) {
-    var active = document.activeElement;
-    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.id === 'cli-cmd-display')) {
-      return; // allow copy in terminal / license input
-    }
-    e.preventDefault();
-  });
-
-  // 5. Anti-Debugging Barrier Loop (Activates when DevTools inspection is detected)
-  var antiDebugTrap = function() {
-    var threshold = 160;
-    var widthDiff = (window.outerWidth - window.innerWidth) > threshold;
-    var heightDiff = (window.outerHeight - window.innerHeight) > threshold;
-    if (widthDiff || heightDiff) {
-      try {
-        (function() {
-          return false;
-        }["constructor"]("debugger")());
-      } catch (_) {}
-    }
-  };
-  setInterval(antiDebugTrap, 800);
-
-  // 6. Console Scrambler
-  setInterval(function() {
-    try {
-      console.clear();
-      console.log("%c[ZVPN ACTIVE SECURITY DEFENSE]", "color:#C6FF00;font-size:22px;font-weight:900;text-shadow:0 0 10px rgba(198,255,0,0.5);");
-      console.log("%cUnauthorized source extraction, decompilation, or scraping is strictly blocked by Cloudflare Edge Protection.", "color:#ff5555;font-size:12px;font-weight:700;");
-    } catch (_) {}
-  }, 2000);
-})();
-
-// Stealth Download Engine (Zero Hover URL Exposure)
-function triggerDownload(target) {
-  var dlMap = {
-    windows:  '/dl/windows',
-    android:  '/dl/android',
-    apk:      '/dl/android',
-    chrome:   '/dl/chrome',
-    mac:      '/dl/mac',
-    linux:    '/dl/linux',
-    deb:      '/dl/linux',
-    appimage: 'https://gitlab.com/api/v4/projects/88705469/packages/generic/zvpn/1.0.4/ZVPN-1.0.4-linux-x86_64.tar.gz'
-  };
-  var targetUrl = dlMap[target] || ('/dl/' + target);
-  var hiddenAnchor = document.createElement('a');
-  hiddenAnchor.style.display = 'none';
-  hiddenAnchor.href = targetUrl;
-  hiddenAnchor.setAttribute('download', '');
-  document.body.appendChild(hiddenAnchor);
-  hiddenAnchor.click();
-  setTimeout(function() {
-    try { document.body.removeChild(hiddenAnchor); } catch (_) {}
-  }, 100);
-}
-
-function openExternalLink(target) {
-  var extMap = {
-    gplay: 'https://play.google.com/store/apps/details?id=com.zvpn',
-    cstore: 'https://chrome.google.com/webstore',
-    nowpayments: 'https://nowpayments.io/donation?api_key=d234f3fd-94b7-4fb5-b39f-47690aa35202'
-  };
-  var url = extMap[target];
-  if (url) {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }
-}
-
-  // Fetch latest release info and populate download links
-  (function() {
-    fetch('/api/v1/releases/latest')
-      .then(r => r.json())
-      .then(data => {
-        const ver = data.version || '1.0.4';
-        const f   = data.files || {};
-
-        document.getElementById('dl-version-badge').textContent = 'v' + ver;
-
-        const setLink = (id, url, name) => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          if (url && url !== '#' && !url.includes('id0000000000')) {
-            el.href = url;
-            el.style.opacity = '1';
-            el.onclick = null;
-          } else {
-            el.href = 'javascript:void(0);';
-            el.style.opacity = '0.85';
-            el.innerHTML = '⏳ Coming Soon (' + (name || 'Finalizing') + ')';
-            el.onclick = (e) => {
-              e.preventDefault();
-              alert('ZVPN for ' + (name || 'this platform') + ' is currently undergoing final store packaging and verification. It will be available for direct download shortly!');
-            };
-          }
-        };
-        const setVer = (id) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = 'v' + ver;
-        };
-
-        // Dynamic release sync without setting href attribute (Zero status bar preview)
-        var bindDl = function(id, url, name) {
-          var el = document.getElementById(id);
-          if (!el) return;
-          if (url && url !== '#' && !url.includes('id0000000000')) {
-            el.onclick = function() {
-              var a = document.createElement('a');
-              a.style.display = 'none';
-              a.href = url;
-              a.setAttribute('download', '');
-              document.body.appendChild(a);
-              a.click();
-              setTimeout(function() { try { document.body.removeChild(a); } catch(_) {} }, 100);
-            };
-          }
-        };
-        bindDl('dl-link-win',      f.windows,        'Windows');
-        bindDl('dl-link-deb',      f.linux_deb,      'Linux DEB');
-        bindDl('dl-link-appimage', f.linux_appimage, 'Linux AppImage');
-        bindDl('dl-link-mac',      f.macos,          'macOS');
-        bindDl('dl-link-apk',      f.android,        'Android');
-
-        ['dl-ver-win','dl-ver-linux','dl-ver-mac','dl-ver-apk'].forEach(setVer);
-      })
-      .catch(() => {
-        document.getElementById('dl-version-badge').textContent = 'v1.0.4';
-      });
-  })();
-  </script>
-
-
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -2401,6 +2311,48 @@ function openExternalLink(target) {
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 }
+
+// Fetch latest release info and populate download links
+(function syncReleases() {
+  fetch('/api/v1/releases/latest')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      var ver = data.version || '1.0.4';
+      var f   = data.files || {};
+
+      var badge = document.getElementById('dl-version-badge');
+      if (badge) badge.textContent = 'v' + ver;
+
+      var bindDl = function(id, url) {
+        var el = document.getElementById(id);
+        if (!el || !url || url === '#') return;
+        el.onclick = function() {
+          var a = document.createElement('a');
+          a.style.display = 'none';
+          a.href = url;
+          a.setAttribute('download', '');
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function() { try { document.body.removeChild(a); } catch(_) {} }, 100);
+        };
+      };
+      bindDl('dl-link-win',      f.windows);
+      bindDl('dl-link-deb',      f.linux_deb);
+      bindDl('dl-link-appimage', f.linux_appimage);
+      bindDl('dl-link-mac',      f.macos);
+      bindDl('dl-link-apk',      f.android);
+
+      var setVer = function(id) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = 'v' + ver;
+      };
+      ['dl-ver-win','dl-ver-linux','dl-ver-mac','dl-ver-apk'].forEach(setVer);
+    })
+    .catch(function() {
+      var badge = document.getElementById('dl-version-badge');
+      if (badge) badge.textContent = 'v1.0.4';
+    });
+})();
 
 // Multilingual Translations Dictionary
 const I18N = {
@@ -3693,109 +3645,6 @@ async function updateDemoCiphertext() {
 
 document.getElementById('demo-input').addEventListener('input', updateDemoCiphertext);
 updateDemoCiphertext();
-
-// 3D Canvas Globe Engine — always uses viewport size for maximum reliability
-(function initGlobe() {
-  const canvas = document.getElementById('gl-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const N = 3600;
-  const points = [];
-  const nodes = [];
-
-  for (let i = 0; i < N; i++) {
-    const y = 1 - 2 * (i + 0.5) / N;
-    const r = Math.sqrt(1 - y * y);
-    const phi = i * 2.39996;
-    points.push([Math.cos(phi) * r, y, Math.sin(phi) * r]);
-  }
-
-  for (let i = 0; i < 55; i++) {
-    const y = Math.random() * 1.6 - 0.8;
-    const r = Math.sqrt(1 - y * y);
-    const phi = Math.random() * Math.PI * 2;
-    nodes.push([Math.cos(phi) * r, y, Math.sin(phi) * r]);
-  }
-
-  var W = 0, H = 0, D = 1, R = 0;
-
-  function resize() {
-    D = Math.min(window.devicePixelRatio || 1, 2);
-    // Always use window dimensions — canvas fills the viewport-height hero section
-    W = canvas.width  = Math.floor((window.innerWidth  || 1280) * D);
-    H = canvas.height = Math.floor((window.innerHeight * 0.92 || 720) * D);
-    R = Math.min(W, H) * 0.42;
-  }
-
-  window.addEventListener('resize', resize);
-
-  var mouseX = 0, mouseY = 0;
-  var smoothX = 0, smoothY = 0;
-  window.addEventListener('pointermove', function(e) {
-    mouseX = (e.clientX / window.innerWidth  - 0.5);
-    mouseY = (e.clientY / window.innerHeight - 0.5);
-  });
-
-  function rotate(p, ry, rx) {
-    var cy = Math.cos(ry), sy = Math.sin(ry);
-    var cx = Math.cos(rx), sx = Math.sin(rx);
-    var x1 = p[0] * cy + p[2] * sy;
-    var z1 = -p[0] * sy + p[2] * cy;
-    return [x1, p[1] * cx - z1 * sx, p[1] * sx + z1 * cx];
-  }
-
-  function render(ts) {
-    smoothX += (mouseX - smoothX) * 0.05;
-    smoothY += (mouseY - smoothY) * 0.05;
-    var ry = ts * 0.00008 + smoothX * 0.6;
-    var rx = 0.35 + smoothY * 0.3;
-
-    ctx.clearRect(0, 0, W, H);
-    var isMobile = window.innerWidth < 860;
-    var isRtl = document.documentElement.dir === 'rtl';
-    var centerX = isMobile ? W * 0.5 : W * (isRtl ? 0.32 : 0.68);
-    var centerY = isMobile ? H * 0.75 : H * 0.52;
-    var radius  = isMobile ? W * 0.55 : R;
-
-    // Outer glow
-    var grad = ctx.createRadialGradient(centerX, centerY, radius * 0.8, centerX, centerY, radius * 1.25);
-    grad.addColorStop(0, 'rgba(198,255,0,0.08)');
-    grad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    // Dot cloud
-    ctx.fillStyle = '#ffffff';
-    for (var i = 0; i < points.length; i++) {
-      var p = rotate(points[i], ry, rx);
-      if (p[2] > -0.2) {
-        ctx.globalAlpha = Math.max(0.04, 0.45 * (p[2] + 0.2));
-        var sz = D * (p[2] > 0.3 ? 2.2 : 1.2);
-        ctx.fillRect(centerX + p[0] * radius, centerY - p[1] * radius, sz, sz);
-      }
-    }
-
-    // Server nodes (green dots)
-    ctx.fillStyle = '#c6ff00';
-    for (var j = 0; j < nodes.length; j++) {
-      var n = rotate(nodes[j], ry, rx);
-      if (n[2] > 0) {
-        ctx.globalAlpha = 0.85;
-        ctx.beginPath();
-        ctx.arc(centerX + n[0] * radius, centerY - n[1] * radius, D * 2.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(render);
-  }
-
-  // Kick off: use rAF so layout is fully committed before we read dimensions
-  requestAnimationFrame(function() {
-    resize();
-    requestAnimationFrame(render);
-  });
-})();
 
 // ─── Google Identity & User Account Portal ───
 const GOOGLE_CLIENT_ID = '618576060813-lce4v7sepii5e6ohua4ct4hflkg1mju7.apps.googleusercontent.com';
