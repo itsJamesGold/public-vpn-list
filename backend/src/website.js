@@ -392,7 +392,102 @@ nav {
   background: linear-gradient(90deg, var(--accent), transparent); opacity: 0; transition: opacity 0.3s;
 }
 .proto-card:hover::before { opacity: 1; }
-.proto-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+
+/* Icon Dimension & Sizing Standardization */
+.proto-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(198, 255, 0, 0.08);
+  border: 1px solid rgba(198, 255, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  transition: all 0.3s ease;
+}
+.proto-card:hover .proto-icon {
+  background: rgba(198, 255, 0, 0.16);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-2px);
+}
+.proto-icon svg {
+  width: 28px !important;
+  height: 28px !important;
+  display: block;
+}
+.proto-pill svg {
+  width: 14px !important;
+  height: 14px !important;
+  vertical-align: -2px;
+  flex-shrink: 0;
+}
+.eco-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgba(198, 255, 0, 0.08);
+  border: 1px solid rgba(198, 255, 0, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+  transition: all 0.3s ease;
+}
+.economy-card:hover .eco-icon-box {
+  background: rgba(198, 255, 0, 0.16);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-2px);
+}
+.eco-icon-box svg {
+  width: 32px !important;
+  height: 32px !important;
+  display: block;
+}
+.gaming-features li span.icon svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: inline-block;
+  vertical-align: -2px;
+}
+.download-section .btn svg,
+.download-section .btn.outline svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: inline-block;
+  vertical-align: -3px;
+  margin-inline-end: 8px;
+  flex-shrink: 0;
+}
+#btn-copy-cli svg {
+  width: 14px !important;
+  height: 14px !important;
+  vertical-align: -2px;
+  margin-inline-end: 4px;
+}
+.lang-btn .lang-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+  vertical-align: -2px;
+}
+.lang-opt .lang-flag svg {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50%;
+  display: inline-block;
+  vertical-align: -3px;
+  margin-inline-end: 6px;
+}
+.radar-name svg {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50%;
+  vertical-align: -3px;
+  flex-shrink: 0;
+}
+
 .proto-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
 .proto-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
 
@@ -816,14 +911,14 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <span class="lang-arrow">▾</span>
           </button>
           <div class="lang-dropdown-menu" id="lang-menu">
-            <div class="lang-opt" onclick="selectLanguage('en')"><span class="lang-flag">🇬🇧</span> English</div>
-            <div class="lang-opt" onclick="selectLanguage('ar')"><span class="lang-flag">🇸🇦</span> العربية</div>
-            <div class="lang-opt" onclick="selectLanguage('es')"><span class="lang-flag">🇪🇸</span> Español</div>
-            <div class="lang-opt" onclick="selectLanguage('fr')"><span class="lang-flag">🇫🇷</span> Français</div>
-            <div class="lang-opt" onclick="selectLanguage('de')"><span class="lang-flag">🇩🇪</span> Deutsch</div>
-            <div class="lang-opt" onclick="selectLanguage('ru')"><span class="lang-flag">🇷🇺</span> Русский</div>
-            <div class="lang-opt" onclick="selectLanguage('zh')"><span class="lang-flag">🇨🇳</span> 简体中文</div>
-            <div class="lang-opt" onclick="selectLanguage('fa')"><span class="lang-flag">🇮🇷</span> فارسی</div>
+            <div class="lang-opt" onclick="selectLanguage('en')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-gb"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-gb)"><rect width="32" height="32" fill="#012169"/><path d="M0 0l32 32M32 0L0 32" stroke="#fff" stroke-width="5.5"/><path d="M0 0l32 32M32 0L0 32" stroke="#C8102E" stroke-width="3.5"/><path d="M16 0v32M0 16h32" stroke="#fff" stroke-width="9"/><path d="M16 0v32M0 16h32" stroke="#C8102E" stroke-width="5.5"/></g></svg></span> English</div>
+            <div class="lang-opt" onclick="selectLanguage('ar')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-sa"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-sa)"><rect width="32" height="32" fill="#006C35"/><path d="M7 16h18M11 13h10M14 19h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2" fill="#fff"/></g></svg></span> العربية</div>
+            <div class="lang-opt" onclick="selectLanguage('es')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-es"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-es)"><rect width="32" height="8" fill="#AA151B"/><rect y="8" width="32" height="16" fill="#F1BF00"/><rect y="24" width="32" height="8" fill="#AA151B"/><circle cx="10" cy="16" r="3" fill="#AA151B"/></g></svg></span> Español</div>
+            <div class="lang-opt" onclick="selectLanguage('fr')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-fr"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-fr)"><rect width="11" height="32" fill="#002395"/><rect x="11" width="10" height="32" fill="#fff"/><rect x="21" width="11" height="32" fill="#ED2939"/></g></svg></span> Français</div>
+            <div class="lang-opt" onclick="selectLanguage('de')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-de"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-de)"><rect width="32" height="11" fill="#000"/><rect y="11" width="32" height="10" fill="#DD0000"/><rect y="21" width="32" height="11" fill="#FFCE00"/></g></svg></span> Deutsch</div>
+            <div class="lang-opt" onclick="selectLanguage('ru')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-ru"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-ru)"><rect width="32" height="11" fill="#fff"/><rect y="11" width="32" height="10" fill="#0039A6"/><rect y="21" width="32" height="11" fill="#D52B1E"/></g></svg></span> Русский</div>
+            <div class="lang-opt" onclick="selectLanguage('zh')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-cn"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-cn)"><rect width="32" height="32" fill="#DE2910"/><polygon points="9,6 10,9 13,9 10.5,11 11.5,14 9,12 6.5,14 7.5,11 5,9 8,9" fill="#FFDE00"/></g></svg></span> 简体中文</div>
+            <div class="lang-opt" onclick="selectLanguage('fa')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-ir"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-ir)"><rect width="32" height="11" fill="#239F40"/><rect y="11" width="32" height="10" fill="#fff"/><rect y="21" width="32" height="11" fill="#DA0000"/><circle cx="16" cy="16" r="2.5" fill="#DA0000"/></g></svg></span> فارسی</div>
           </div>
         </div>
         <a href="#pricing" class="btn" data-t="btn_get_zvpn">Get Z VPN</a>
@@ -1059,19 +1154,19 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
           <div class="radar-list">
             <div class="radar-item">
-              <div class="radar-name"><span>🇩🇪</span> Frankfurt EU Central</div>
+              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-de"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-de)"><rect width="32" height="11" fill="#000"/><rect y="11" width="32" height="10" fill="#DD0000"/><rect y="21" width="32" height="11" fill="#FFCE00"/></g></svg> Frankfurt EU Central</div>
               <div class="radar-ping">18 ms</div>
             </div>
             <div class="radar-item">
-              <div class="radar-name"><span>🇦🇪</span> Dubai MENA Gaming Hub</div>
+              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-ae"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-ae)"><rect width="32" height="11" fill="#00732f"/><rect y="11" width="32" height="10" fill="#fff"/><rect y="21" width="32" height="11" fill="#000"/><rect width="9" height="32" fill="#ff0000"/></g></svg> Dubai MENA Gaming Hub</div>
               <div class="radar-ping">12 ms</div>
             </div>
             <div class="radar-item">
-              <div class="radar-name"><span>🇸🇬</span> Singapore SEA Cluster</div>
+              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-sg"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-sg)"><rect width="32" height="16" fill="#ED2939"/><rect y="16" width="32" height="16" fill="#fff"/><circle cx="9" cy="8" r="4.5" fill="#fff"/><circle cx="10.5" cy="8" r="4" fill="#ED2939"/></g></svg> Singapore SEA Cluster</div>
               <div class="radar-ping">24 ms</div>
             </div>
             <div class="radar-item">
-              <div class="radar-name"><span>🇺🇸</span> US East (Virginia)</div>
+              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-us"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-us)"><rect width="32" height="32" fill="#B22234"/><rect y="4.5" width="32" height="4.5" fill="#fff"/><rect y="13.5" width="32" height="4.5" fill="#fff"/><rect y="22.5" width="32" height="4.5" fill="#fff"/><rect width="14" height="16" fill="#3C3B6E"/><circle cx="7" cy="8" r="3" fill="#fff"/></g></svg> US East (Virginia)</div>
               <div class="radar-ping">29 ms</div>
             </div>
           </div>
@@ -1091,19 +1186,19 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
       <div class="economy-grid">
         <div class="economy-card">
-          <div style="font-size: 2.2rem;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="10" width="18" height="12" rx="2" fill="none" stroke="#C6FF00" stroke-width="2"/><path d="M12 10v12M3 14h18" stroke="#C6FF00" stroke-width="1.5"/><path d="M12 10C12 10 8 4 6 4s-2 2 0 3 6 3 6 3z" fill="#C6FF00" opacity="0.3" stroke="#C6FF00" stroke-width="1.5"/><path d="M12 10c0 0 4-6 6-6s2 2 0 3-6 3-6 3z" fill="#C6FF00" opacity="0.3" stroke="#C6FF00" stroke-width="1.5"/></svg></div>
+          <div class="eco-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="10" width="18" height="12" rx="2" fill="none" stroke="#C6FF00" stroke-width="2"/><path d="M12 10v12M3 14h18" stroke="#C6FF00" stroke-width="1.5"/><path d="M12 10C12 10 8 4 6 4s-2 2 0 3 6 3 6 3z" fill="#C6FF00" opacity="0.3" stroke="#C6FF00" stroke-width="1.5"/><path d="M12 10c0 0 4-6 6-6s2 2 0 3-6 3-6 3z" fill="#C6FF00" opacity="0.3" stroke="#C6FF00" stroke-width="1.5"/></svg></div>
           <div class="pts-badge">+15 Pts</div>
           <h3 data-t="eco_ad_title">Watch Reward Videos</h3>
           <p data-t="eco_ad_desc">Watch short sponsor clips inside the app. Each completed video grants instant points to power your VPN sessions.</p>
         </div>
         <div class="economy-card">
-          <div style="font-size: 2.2rem;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 23c-4.4 0-8-3.6-8-8 0-3.5 2.6-6.5 4-8 .5 2 2 3 2 3s.5-3 3-6c1.5 2 2.5 3.5 3 6 1-1.5 2-3 2-3s4 4.5 4 8c0 4.4-3.6 8-8 8z" fill="none" stroke="#C6FF00" stroke-width="2"/><path d="M12 23c-2 0-4-2-4-5 0-2 1.5-3.5 2-4.5.5 1 1 1.5 1 1.5s.5-1.5 1.5-3c.5 1 1 2 1 3 .5-.5 1-1.5 1-1.5s1.5 2.5 1.5 4.5c0 3-2 5-4 5z" fill="#C6FF00" opacity="0.3"/></svg></div>
+          <div class="eco-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 23c-4.4 0-8-3.6-8-8 0-3.5 2.6-6.5 4-8 .5 2 2 3 2 3s.5-3 3-6c1.5 2 2.5 3.5 3 6 1-1.5 2-3 2-3s4 4.5 4 8c0 4.4-3.6 8-8 8z" fill="none" stroke="#C6FF00" stroke-width="2"/><path d="M12 23c-2 0-4-2-4-5 0-2 1.5-3.5 2-4.5.5 1 1 1.5 1 1.5s.5-1.5 1.5-3c.5 1 1 2 1 3 .5-.5 1-1.5 1-1.5s1.5 2.5 1.5 4.5c0 3-2 5-4 5z" fill="#C6FF00" opacity="0.3"/></svg></div>
           <div class="pts-badge">+50 Pts</div>
           <h3 data-t="eco_streak_title">Daily Login Streaks</h3>
           <p data-t="eco_streak_desc">Open the app daily to compound your streak. Earn increasing rewards up to 50 points every single day.</p>
         </div>
         <div class="economy-card">
-          <div style="font-size: 2.2rem;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 14l4-4 4 2 4-4 4 2 4-4" stroke="#C6FF00" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v8M18 6v12" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/><circle cx="6" cy="10" r="2" fill="#C6FF00" opacity="0.8"/><circle cx="10" cy="12" r="1.5" fill="#C6FF00" opacity="0.6"/><circle cx="14" cy="10" r="1.5" fill="#C6FF00" opacity="0.6"/><circle cx="18" cy="6" r="2" fill="#C6FF00" opacity="0.8"/></svg></div>
+          <div class="eco-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 14l4-4 4 2 4-4 4 2 4-4" stroke="#C6FF00" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v8M18 6v12" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/><circle cx="6" cy="10" r="2" fill="#C6FF00" opacity="0.8"/><circle cx="10" cy="12" r="1.5" fill="#C6FF00" opacity="0.6"/><circle cx="14" cy="10" r="1.5" fill="#C6FF00" opacity="0.6"/><circle cx="18" cy="6" r="2" fill="#C6FF00" opacity="0.8"/></svg></div>
           <div class="pts-badge">+50 Pts</div>
           <h3 data-t="eco_ref_title">Viral Invite Referrals</h3>
           <p data-t="eco_ref_desc">Share your personal referral code with friends. Both of you receive 50 bonus points immediately upon activation.</p>
@@ -2137,7 +2232,7 @@ const I18N = {
     "form_email_lbl": "Email Address (to receive license receipt):",
     "form_account_lbl": "ZVPN Account ID or Device ID (Optional):",
     "summary_total": "Total Due:",
-    "modal_security_notice": "<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="6" y="11" width="12" height="10" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="12" cy="16" r="1.5" fill="#C6FF00"/></svg> 256-bit SSL encrypted checkout. No sensitive card data touches our servers.",
+    "modal_security_notice": "256-bit SSL encrypted checkout. No sensitive card data touches our servers.",
     "nav_signin": "Sign In",
     "login_title": "Sign in with Google",
     "login_sub": "Sign in to sync points across Android and PC, view active licenses, claim daily login bonuses, and manage your subscriptions.",
@@ -2157,10 +2252,10 @@ const I18N = {
     "btn_redeem": "Redeem",
     "login_or_alt": "OR ACCESS VIA ACCOUNT / KEY",
     "btn_access": "Open",
-    "donate_badge": "<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 21C12 21 3 13 3 8c0-3 2.5-5 5-5 1.7 0 3.4 1 4 2.6C12.6 4 14.3 3 16 3c2.5 0 5 2 5 5 0 5-9 13-9 13z" fill="#ff6b9d"/></svg> COMMUNITY FUND",
+    "donate_badge": "COMMUNITY FUND",
     "donate_title": "Support &amp; Fund ZVPN Infrastructure",
     "donate_sub": "Help fund our high-speed server bandwidth, VLESS Reality cloaking nodes, and zero-logs open privacy network. You can support our project directly via any of these cryptocurrency addresses:",
-    "btn_copy_addr": "<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="8" y="2" width="12" height="14" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M4 8h2v12h10v2H6a2 2 0 01-2-2V8z" fill="#C6FF00" opacity="0.3"/></svg> Copy Address",
+    "btn_copy_addr": "Copy Address",
     "btn_show_qr": "QR Code",
     "donate_footer_note": "All crypto donations directly fund server uplinks and censorship-proof tunneling infrastructure. Thank you for your support!",
     "legal_title": "ZVPN Strict Privacy Policy & Terms"
