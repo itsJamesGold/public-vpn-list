@@ -28,6 +28,7 @@ export function getWebsiteHtml(config = {}) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://quge5.com/88/tag.min.js" data-zone="312177" async data-cfasync="false"></script>
 <style>
 /* Anti-Copy, Anti-Theft & UI Protection */
@@ -1985,7 +1986,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div class="badge" id="qr-coin-badge" style="margin-bottom: 10px;">CRYPTO DONATION</div>
     <h3 id="qr-coin-title" style="font-size: 1.3rem; font-weight: 800; margin-bottom: 1rem;">Wallet QR Code</h3>
     <div style="background: #ffffff; padding: 16px; border-radius: 14px; display: inline-block; box-shadow: 0 4px 20px rgba(0,0,0,0.5); margin-bottom: 1.2rem;">
-      <img id="qr-img" src="" alt="QR Code" style="width: 200px; height: 200px; display: block;">
+      <div id="qr-img" style="width:200px;height:200px;display:inline-block;"></div>
     </div>
     <div class="donate-addr-box" id="qr-addr-display" style="font-size: 0.78rem; margin-bottom: 1.2rem;"></div>
     <button class="btn" style="width: 100%; padding: 12px;" onclick="copyQrAddr()">
@@ -4702,11 +4703,31 @@ function showQrModal(addr, label) {
   const badge = document.getElementById('qr-coin-badge');
   const img = document.getElementById('qr-img');
   const display = document.getElementById('qr-addr-display');
-  
+
   if (title) title.textContent = label;
   if (badge) badge.textContent = label;
   if (display) display.textContent = addr;
-  if (img) img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(addr);
+
+  // Clear previous QR and generate locally
+  if (img) {
+    img.innerHTML = '';
+    try {
+      new QRCode(img, {
+        text: addr,
+        width: 200,
+        height: 200,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } catch(e) {
+      // Fallback to external API if library not loaded
+      var qrImg = document.createElement('img');
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(addr);
+      qrImg.style.cssText = 'width:200px;height:200px;display:block;';
+      img.appendChild(qrImg);
+    }
+  }
   if (modal) modal.classList.add('open');
 }
 

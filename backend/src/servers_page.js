@@ -1,9 +1,9 @@
 /**
  * ZVPN Global Server Infrastructure & Direct Config Hub
  * Enterprise-Grade Standalone Page for 16,000+ High-Speed Encrypted Server Nodes.
- * Multi-Protocol Separation: OpenVPN, VLESS, Shadowsocks, VMess, Trojan, Gaming.
- * Real AdBlock / DNS Blocker Enforcement, Monetag MultiTag Ad Triggering,
- * Dual View Modes (Grid & Datacenter Table), QR Code Generator, and Full Bilingual Arabic/English Support.
+ * Multi-Protocol Separation: OpenVPN, VLESS, Shadowsocks, VMess, Trojan.
+ * 7 Languages, Interactive SVG Map View, Dropdown Language Selector,
+ * Copy Protection, Professional Footer, Real AdBlock Detection.
  */
 
 import { ZVPN_LOGO_PATH, ZVPN_FAVICON_DATA_URI } from './logo.js';
@@ -21,14 +21,14 @@ export function getServersPageHtml(config = {}) {
   <title>ZVPN Server Hub – 16,000+ Global Server Nodes | OpenVPN, VLESS, Shadowsocks, VMess, Trojan</title>
   <meta name="description" content="Explore, test, and download standalone server profiles for OpenVPN, VLESS, Shadowsocks, VMess, and Trojan across 104 countries. 100% free with sponsor unlock or reward points.">
   <link rel="icon" type="image/x-icon" href="${ZVPN_FAVICON_DATA_URI}">
-  
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <!-- Monetag Multitag Script -->
-  <script src="https://quge5.com/88/tag.min.js" data-zone="312177" async data-cfasync="false"></script>
+  <script src="https://quge5.com/88/tag.min.js" data-zone="312177" async data-cfasync="false"><\/script>
 
   <style>
     :root {
@@ -52,6 +52,18 @@ export function getServersPageHtml(config = {}) {
       --font-ar: 'Cairo', var(--font-sans);
     }
 
+    /* ── Copy Protection ── */
+    html, body {
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+    input, textarea, .allow-select, .code-box {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+    }
+
     [dir="rtl"] { font-family: var(--font-ar); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -62,7 +74,7 @@ export function getServersPageHtml(config = {}) {
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
-      background-image: 
+      background-image:
         radial-gradient(circle at 10% 5%, rgba(198, 255, 0, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 90% 25%, rgba(0, 229, 255, 0.05) 0%, transparent 50%),
         radial-gradient(circle at 50% 85%, rgba(157, 78, 221, 0.05) 0%, transparent 60%);
@@ -86,7 +98,7 @@ export function getServersPageHtml(config = {}) {
 
     .container { max-width: 1480px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* Header */
+    /* ── Header ── */
     header {
       position: sticky; top: 0; z-index: 100;
       background: rgba(5, 6, 8, 0.9);
@@ -100,6 +112,7 @@ export function getServersPageHtml(config = {}) {
     .logo {
       display: inline-flex; align-items: center; gap: 10px;
       font-size: 1.35rem; font-weight: 900; letter-spacing: -0.02em; color: #fff;
+      flex-shrink: 0;
     }
     .logo-mark { width: 32px; height: 32px; filter: drop-shadow(0 0 10px var(--accent-glow)); }
     .nav-badge {
@@ -109,8 +122,9 @@ export function getServersPageHtml(config = {}) {
     }
 
     .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
-    .nav-links a { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; transition: color 0.2s; display: flex; align-items: center; gap: 6px; }
     .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links svg { flex-shrink: 0; }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .btn {
@@ -123,14 +137,39 @@ export function getServersPageHtml(config = {}) {
     .btn:hover { box-shadow: 0 0 20px var(--accent-glow); transform: translateY(-1px); }
     .btn.outline { background: rgba(255, 255, 255, 0.04); color: #fff; border: 1px solid var(--border); }
     .btn.outline:hover { border-color: var(--accent); background: rgba(198, 255, 0, 0.08); color: var(--accent); }
+
+    /* ── Language Dropdown ── */
+    .lang-dropdown-wrap {
+      position: relative;
+    }
     .lang-btn {
-      padding: 6px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 9px; font-size: 0.82rem; font-weight: 800;
       background: rgba(255, 255, 255, 0.05); color: #fff; border: 1px solid var(--border);
-      cursor: pointer; transition: all 0.2s ease;
+      cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
     }
     .lang-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .lang-btn svg { transition: transform 0.2s; }
+    .lang-btn.open svg { transform: rotate(180deg); }
+    #lang-menu {
+      display: none; position: absolute; top: calc(100% + 8px); right: 0;
+      background: #0d1017; border: 1px solid var(--border-accent); border-radius: 12px;
+      min-width: 180px; overflow: hidden; z-index: 9999;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.7);
+      animation: slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [dir="rtl"] #lang-menu { right: auto; left: 0; }
+    #lang-menu.open { display: block; }
+    .lang-option {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 16px; cursor: pointer; font-size: 0.88rem; font-weight: 700;
+      color: var(--text-muted); transition: all 0.15s;
+    }
+    .lang-option:hover { background: rgba(198, 255, 0, 0.07); color: #fff; }
+    .lang-option.active { color: var(--accent); background: rgba(198, 255, 0, 0.06); }
+    .lang-option .flag { font-size: 1.1rem; }
 
-    /* Continents Heatmap Ticker */
+    /* ── Continents Bar ── */
     .continents-bar {
       display: flex; gap: 10px; overflow-x: auto; padding: 12px 0 16px; margin-bottom: 1.5rem;
       scrollbar-width: none; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -150,7 +189,7 @@ export function getServersPageHtml(config = {}) {
       padding: 1px 6px; border-radius: 999px;
     }
 
-    /* Hero */
+    /* ── Hero ── */
     .hub-hero { padding: 2.5rem 0 1.5rem; text-align: center; }
     .hub-badge {
       display: inline-flex; align-items: center; gap: 8px;
@@ -171,7 +210,7 @@ export function getServersPageHtml(config = {}) {
       font-size: 1.12rem; color: var(--text-muted); max-width: 820px; margin: 0 auto 2.5rem;
     }
 
-    /* Protocol Navigation Tabs */
+    /* ── Protocol Tabs ── */
     .protocol-nav {
       display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 1.5rem;
       scrollbar-width: thin; scrollbar-color: var(--border) transparent;
@@ -182,47 +221,32 @@ export function getServersPageHtml(config = {}) {
       color: var(--text-muted); font-size: 0.92rem; font-weight: 700; white-space: nowrap;
       cursor: pointer; transition: all 0.25s ease;
     }
-    .proto-tab:hover {
-      background: rgba(255, 255, 255, 0.07); color: #fff; border-color: rgba(255, 255, 255, 0.2);
-    }
-    .proto-tab.active {
-      background: rgba(198, 255, 0, 0.1); border-color: var(--accent); color: var(--accent);
-      box-shadow: 0 0 16px rgba(198, 255, 0, 0.18);
-    }
+    .proto-tab:hover { background: rgba(255, 255, 255, 0.07); color: #fff; border-color: rgba(255, 255, 255, 0.2); }
+    .proto-tab.active { background: rgba(198, 255, 0, 0.1); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 16px rgba(198, 255, 0, 0.18); }
     .proto-tab.active.purple { background: rgba(157, 78, 221, 0.14); border-color: var(--accent-purple); color: #c77dff; }
     .proto-tab.active.cyan { background: rgba(0, 229, 255, 0.14); border-color: var(--accent-cyan); color: var(--accent-cyan); }
     .proto-tab.active.green { background: rgba(0, 245, 212, 0.14); border-color: var(--accent-green); color: var(--accent-green); }
     .proto-tab.active.blue { background: rgba(58, 134, 255, 0.14); border-color: var(--accent-blue); color: var(--accent-blue); }
     .proto-tab.active.crimson { background: rgba(255, 0, 110, 0.14); border-color: var(--accent-crimson); color: var(--accent-crimson); }
-    .proto-count {
-      font-size: 0.74rem; font-family: var(--font-mono); padding: 2px 8px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08); color: inherit;
-    }
+    .proto-count { font-size: 0.74rem; font-family: var(--font-mono); padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: inherit; }
 
-    /* Category Quick Presets */
-    .category-pills {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 1.8rem;
-    }
+    /* ── Category Pills ── */
+    .category-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 1.8rem; }
     .cat-btn {
       padding: 7px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border); color: var(--text-muted); font-size: 0.82rem;
       font-weight: 700; white-space: nowrap; cursor: pointer; transition: all 0.2s;
     }
-    .cat-btn:hover, .cat-btn.active {
-      border-color: var(--accent); background: rgba(198, 255, 0, 0.08); color: #fff;
-    }
+    .cat-btn:hover, .cat-btn.active { border-color: var(--accent); background: rgba(198, 255, 0, 0.08); color: #fff; }
 
-    /* Toolbar: Search, Country Dropdown, Sorter, View Switcher */
+    /* ── Filter Bar ── */
     .filter-bar {
       display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between;
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 16px 20px; margin-bottom: 2rem;
     }
     .search-input-box { flex: 1 1 320px; position: relative; }
-    .search-input-box svg {
-      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-      color: var(--text-muted); pointer-events: none;
-    }
+    .search-input-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
     [dir="rtl"] .search-input-box svg { left: auto; right: 14px; }
     .search-input {
       width: 100%; height: 44px; padding: 0 16px 0 42px; border-radius: 10px;
@@ -240,17 +264,20 @@ export function getServersPageHtml(config = {}) {
     }
     .filter-select option { background: #0c0e14; color: #fff; }
 
+    /* ── View Mode Toggle ── */
     .view-mode-toggle {
       display: inline-flex; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
       border-radius: 10px; overflow: hidden;
     }
     .view-btn {
-      padding: 10px 14px; color: var(--text-muted); font-size: 0.9rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+      padding: 10px 13px; color: var(--text-muted); font-size: 0.82rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.2s;
+      font-weight: 700; white-space: nowrap;
     }
+    .view-btn svg { width: 15px; height: 15px; }
     .view-btn.active { background: var(--accent); color: #000; }
 
-    /* Server Cards Grid */
+    /* ── Server Cards Grid ── */
     .servers-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 18px; margin-bottom: 2.5rem;
@@ -261,69 +288,40 @@ export function getServersPageHtml(config = {}) {
       backdrop-filter: blur(14px); transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative; overflow: hidden;
     }
-    .server-card:hover {
-      border-color: var(--border-accent); transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-    }
+    .server-card:hover { border-color: var(--border-accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
     .server-card::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
       background: transparent; transition: background 0.3s;
     }
-    .server-card:hover::before {
-      background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
-    }
+    .server-card:hover::before { background: linear-gradient(90deg, var(--accent), var(--accent-cyan)); }
 
-    .card-top {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px;
-    }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .country-identity { display: flex; align-items: center; gap: 12px; }
     .country-flag { font-size: 2.2rem; line-height: 1; flex-shrink: 0; }
     .country-name { font-size: 1.05rem; font-weight: 800; color: #fff; line-height: 1.25; }
-    .server-id-sub {
-      font-size: 0.74rem; font-family: var(--font-mono); color: var(--text-muted);
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px;
-    }
+    .server-id-sub { font-size: 0.74rem; font-family: var(--font-mono); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
 
-    /* Badges */
-    .badge-proto {
-      font-size: 0.7rem; font-weight: 900; font-family: var(--font-mono); padding: 3px 8px;
-      border-radius: 6px; letter-spacing: 0.05em; text-transform: uppercase;
-    }
+    .badge-proto { font-size: 0.7rem; font-weight: 900; font-family: var(--font-mono); padding: 3px 8px; border-radius: 6px; letter-spacing: 0.05em; text-transform: uppercase; }
     .badge-proto.openvpn { background: rgba(0, 229, 255, 0.12); color: var(--accent-cyan); border: 1px solid rgba(0, 229, 255, 0.3); }
     .badge-proto.vless { background: rgba(157, 78, 221, 0.15); color: #c77dff; border: 1px solid rgba(157, 78, 221, 0.4); }
     .badge-proto.shadowsocks { background: rgba(0, 245, 212, 0.12); color: var(--accent-green); border: 1px solid rgba(0, 245, 212, 0.3); }
     .badge-proto.vmess { background: rgba(58, 134, 255, 0.12); color: var(--accent-blue); border: 1px solid rgba(58, 134, 255, 0.3); }
     .badge-proto.trojan { background: rgba(255, 0, 110, 0.12); color: var(--accent-crimson); border: 1px solid rgba(255, 0, 110, 0.3); }
 
-    /* Load Bar */
     .load-box { margin-bottom: 14px; }
-    .load-header {
-      display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted);
-      font-weight: 600; margin-bottom: 4px;
-    }
-    .load-bar-wrap {
-      width: 100%; height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden;
-    }
-    .load-bar-fill {
-      height: 100%; border-radius: 999px; transition: width 0.3s ease;
-      background: linear-gradient(90deg, #2ed573, var(--accent));
-    }
+    .load-header { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+    .load-bar-wrap { width: 100%; height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .load-bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; background: linear-gradient(90deg, #2ed573, var(--accent)); }
     .load-bar-fill.heavy { background: linear-gradient(90deg, #ffa502, #ff4757); }
 
-    .card-metrics {
-      display: flex; gap: 12px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.04);
-      border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
-    }
+    .card-metrics { display: flex; gap: 12px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
     .metric-col { display: flex; flex-direction: column; gap: 2px; }
     .metric-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
     .metric-val { font-size: 0.9rem; font-weight: 800; font-family: var(--font-mono); color: #fff; }
     .metric-val.green { color: #2ed573; }
 
     .feature-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-    .ftag {
-      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;
-      background: rgba(255, 255, 255, 0.04); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.06);
-    }
+    .ftag { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.04); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.06); }
     .ftag.cyan { color: var(--accent-cyan); border-color: rgba(0, 229, 255, 0.2); }
     .ftag.lime { color: var(--accent); border-color: rgba(198, 255, 0, 0.2); }
 
@@ -337,24 +335,47 @@ export function getServersPageHtml(config = {}) {
     .action-btn.purple { background: rgba(157, 78, 221, 0.12); border-color: var(--accent-purple); color: #c77dff; }
     .action-btn.purple:hover { background: var(--accent-purple); color: #fff; }
 
-    /* Datacenter Table Mode */
+    /* ── Table View ── */
     .table-container {
       width: 100%; overflow-x: auto; background: var(--bg-surface); border: 1px solid var(--border);
       border-radius: 16px; margin-bottom: 2.5rem; display: none;
     }
-    .dc-table {
-      width: 100%; border-collapse: collapse; text-align: start; font-size: 0.88rem;
-    }
-    .dc-table th {
-      padding: 14px 16px; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid var(--border);
-      color: var(--text-muted); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
-    }
-    .dc-table td {
-      padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); vertical-align: middle;
-    }
+    .dc-table { width: 100%; border-collapse: collapse; text-align: start; font-size: 0.88rem; }
+    .dc-table th { padding: 14px 16px; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .dc-table td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); vertical-align: middle; }
     .dc-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
 
-    /* Pagination */
+    /* ── Map View ── */
+    .map-container {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 16px; margin-bottom: 2.5rem; overflow: hidden; position: relative;
+    }
+    .map-container.active { display: block; }
+    #world-svg-map {
+      width: 100%; height: auto; min-height: 420px; display: block;
+      background: radial-gradient(ellipse at center, #0a1220 0%, #050608 100%);
+    }
+    .map-dot {
+      cursor: pointer; transition: r 0.2s, opacity 0.2s;
+    }
+    .map-dot:hover { opacity: 1 !important; }
+    .map-tooltip {
+      position: absolute; background: rgba(13, 16, 23, 0.97); border: 1px solid var(--border-accent);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.82rem; pointer-events: none;
+      z-index: 999; min-width: 160px; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      display: none;
+    }
+    .map-tooltip .tt-country { font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .map-tooltip .tt-count { font-family: var(--font-mono); color: var(--accent); font-size: 0.78rem; }
+    .map-tooltip .tt-proto { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .map-legend {
+      display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 20px;
+      border-top: 1px solid var(--border); background: rgba(5,6,8,0.6);
+    }
+    .map-legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
+    .map-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Pagination ── */
     .pagination-bar {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
       gap: 16px; padding: 20px 0 4rem; border-top: 1px solid var(--border);
@@ -371,7 +392,7 @@ export function getServersPageHtml(config = {}) {
     .pg-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
     .pg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* Modals */
+    /* ── Modals ── */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(14px);
       z-index: 99999; display: none; align-items: center; justify-content: center; padding: 1.5rem;
@@ -390,15 +411,8 @@ export function getServersPageHtml(config = {}) {
     [dir="rtl"] .modal-close { right: auto; left: 18px; }
     .modal-close:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
 
-    /* Ad Progress Bar */
-    .ad-progress-wrap {
-      width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 999px;
-      margin: 10px 0 6px; overflow: hidden;
-    }
-    .ad-progress-bar {
-      height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent));
-      transition: width 1s linear;
-    }
+    .ad-progress-wrap { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; margin: 10px 0 6px; overflow: hidden; }
+    .ad-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent)); transition: width 1s linear; }
 
     .code-box {
       background: #050608; border: 1px solid var(--border); border-radius: 10px;
@@ -406,16 +420,58 @@ export function getServersPageHtml(config = {}) {
       color: #a0aec0; word-break: break-all; max-height: 120px; overflow-y: auto;
     }
 
-    /* AdBlock Warning Modal */
     .adblock-card {
       background: #140d12; border: 1px solid #ff4757; border-radius: 20px;
       max-width: 520px; width: 100%; padding: 30px; text-align: center;
       box-shadow: 0 0 50px rgba(255, 71, 87, 0.3); animation: slideUp 0.25s;
     }
 
+    /* ── Professional Footer ── */
+    .pro-footer {
+      border-top: 1px solid rgba(198, 255, 0, 0.18);
+      background: linear-gradient(to bottom, rgba(5,6,8,0.0), rgba(5,6,8,1));
+      padding: 3.5rem 0 1.5rem; margin-top: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .pro-footer::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(198,255,0,0.5), rgba(0,229,255,0.4), transparent);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand .logo { margin-bottom: 14px; display: inline-flex; }
+    .footer-brand p { color: var(--text-muted); font-size: 0.87rem; line-height: 1.65; max-width: 300px; }
+    .footer-col h4 { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul li a { color: var(--text-muted); font-size: 0.87rem; font-weight: 600; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-contact-box { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .footer-contact-box p { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 12px; line-height: 1.5; }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+    .footer-bottom p { color: var(--text-muted); font-size: 0.8rem; }
+    .footer-shields { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .shield-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 6px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-muted);
+    }
+
+    /* ── Mobile Nav ── */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+    }
+
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.85); } }
   </style>
 </head>
 <body>
@@ -442,16 +498,60 @@ export function getServersPageHtml(config = {}) {
         </a>
 
         <ul class="nav-links">
-          <li><a href="/" data-t="nav_home">Home</a></li>
-          <li><a href="/servers" class="active" data-t="nav_servers">Server Hub (16k+)</a></li>
-          <li><a href="/#download" data-t="nav_download">Clients</a></li>
-          <li><a href="/#pricing" data-t="nav_pricing">VIP Access</a></li>
-          <li><a href="mailto:itsbaask@gmail.com" data-t="nav_support">Support</a></li>
+          <li>
+            <a href="/" data-t="nav_home">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="/servers" class="active" data-t="nav_servers">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+              Server Hub (16k+)
+            </a>
+          </li>
+          <li>
+            <a href="/#download" data-t="nav_download">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Clients
+            </a>
+          </li>
+          <li>
+            <a href="/#pricing" data-t="nav_pricing">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              VIP Access
+            </a>
+          </li>
+          <li>
+            <a href="mailto:itsbaask@gmail.com" data-t="nav_support">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Support
+            </a>
+          </li>
         </ul>
 
         <div class="nav-actions">
-          <button class="lang-btn" onclick="toggleLanguage()" id="lang-switch-btn">العربية</button>
-          <a href="/#download" class="btn" data-t="nav_get_app">Get App</a>
+          <!-- Language Dropdown -->
+          <div class="lang-dropdown-wrap">
+            <button class="lang-btn" id="lang-dropdown" onclick="toggleLangMenu()" aria-haspopup="true" aria-expanded="false">
+              <span id="lang-current-flag">🇬🇧</span>
+              <span id="lang-current-label">EN</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="lang-menu" role="menu">
+              <div class="lang-option active" onclick="setLanguage('en')" data-lang="en"><span class="flag">🇬🇧</span> English</div>
+              <div class="lang-option" onclick="setLanguage('ar')" data-lang="ar"><span class="flag">🇸🇦</span> العربية</div>
+              <div class="lang-option" onclick="setLanguage('fr')" data-lang="fr"><span class="flag">🇫🇷</span> Français</div>
+              <div class="lang-option" onclick="setLanguage('es')" data-lang="es"><span class="flag">🇪🇸</span> Español</div>
+              <div class="lang-option" onclick="setLanguage('ru')" data-lang="ru"><span class="flag">🇷🇺</span> Русский</div>
+              <div class="lang-option" onclick="setLanguage('tr')" data-lang="tr"><span class="flag">🇹🇷</span> Türkçe</div>
+              <div class="lang-option" onclick="setLanguage('zh')" data-lang="zh"><span class="flag">🇨🇳</span> 中文</div>
+            </div>
+          </div>
+          <a href="/#download" class="btn" data-t="nav_get_app">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Get App
+          </a>
         </div>
       </nav>
     </div>
@@ -460,33 +560,35 @@ export function getServersPageHtml(config = {}) {
   <!-- Hero Section -->
   <section class="hub-hero">
     <div class="container">
-      
-      <!-- Continents Heatmap Ticker -->
+
+      <!-- Continents Bar -->
       <div class="continents-bar" id="continents-bar">
         <button class="continent-pill active" onclick="setCategoryFilter('all')">
-          <span>🌐 Global Network</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-t="cont_global">Global Network</span>
           <span class="continent-num" id="cont-all-num">16,086</span>
         </button>
         <button class="continent-pill" onclick="setCategoryFilter('americas')">
-          <span>🌎 Americas</span>
+          <span>🌎</span><span data-t="cont_americas">Americas</span>
           <span class="continent-num" id="cont-americas-num">5,415</span>
         </button>
         <button class="continent-pill" onclick="setCategoryFilter('europe')">
-          <span>🇪🇺 Europe</span>
+          <span>🇪🇺</span><span data-t="cont_europe">Europe</span>
           <span class="continent-num" id="cont-europe-num">4,870</span>
         </button>
         <button class="continent-pill" onclick="setCategoryFilter('asia')">
-          <span>🌏 Asia Pacific</span>
+          <span>🌏</span><span data-t="cont_asia">Asia Pacific</span>
           <span class="continent-num" id="cont-asia-num">4,520</span>
         </button>
         <button class="continent-pill" onclick="setCategoryFilter('arab')">
-          <span>🕌 Middle East &amp; Arab</span>
+          <span>🕌</span><span data-t="cont_arab">Middle East &amp; Arab</span>
           <span class="continent-num" id="cont-arab-num">890</span>
         </button>
       </div>
 
       <div class="hub-badge" data-t="hub_badge">
-        ⚡ 16,000+ HIGH-SPEED NODES &bull; ZERO LOGS &bull; MULTI-PROTOCOL
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        16,000+ HIGH-SPEED NODES &bull; ZERO LOGS &bull; MULTI-PROTOCOL
       </div>
       <h1 class="hub-title" data-t="hub_title">
         Global Encrypted <span>Server Infrastructure</span>
@@ -495,68 +597,71 @@ export function getServersPageHtml(config = {}) {
         Explore, test, and download standalone configurations and direct connection links for OpenVPN, VLESS, Shadowsocks, VMess, and Trojan across 104 countries. 100% free with sponsor unlock or reward points.
       </p>
 
-      <!-- Protocol Navigation Tabs (Multi-Protocol Separation) -->
+      <!-- Protocol Tabs -->
       <div class="protocol-nav" id="protocol-nav-tabs">
         <button class="proto-tab active" onclick="setProtocolFilter('all')" id="ptab-all">
-          <span>🌐 All Protocols</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-t="proto_all">All Protocols</span>
           <span class="proto-count" id="count-all">16,086</span>
         </button>
         <button class="proto-tab cyan" onclick="setProtocolFilter('openvpn')" id="ptab-openvpn">
-          <span>🔒 OpenVPN (.ovpn)</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          OpenVPN (.ovpn)
           <span class="proto-count" id="count-openvpn">4,633</span>
         </button>
         <button class="proto-tab purple" onclick="setProtocolFilter('vless')" id="ptab-vless">
-          <span>⚡ VLESS (XTLS/Reality)</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          VLESS (XTLS/Reality)
           <span class="proto-count" id="count-vless">4,063</span>
         </button>
         <button class="proto-tab green" onclick="setProtocolFilter('shadowsocks')" id="ptab-shadowsocks">
-          <span>🛡️ Shadowsocks</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Shadowsocks
           <span class="proto-count" id="count-shadowsocks">2,968</span>
         </button>
         <button class="proto-tab blue" onclick="setProtocolFilter('vmess')" id="ptab-vmess">
-          <span>🚀 VMess</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          VMess
           <span class="proto-count" id="count-vmess">2,747</span>
         </button>
         <button class="proto-tab crimson" onclick="setProtocolFilter('trojan')" id="ptab-trojan">
-          <span>🥷 Trojan</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Trojan
           <span class="proto-count" id="count-trojan">756</span>
         </button>
       </div>
 
-      <!-- Category Quick Filters -->
+      <!-- Category Pills -->
       <div class="category-pills" id="category-pills">
-        <button class="cat-btn active" onclick="setCategoryFilter('all')">🌐 All Nodes</button>
-        <button class="cat-btn" onclick="setCategoryFilter('gaming')">🎮 Ultra Low Ping (&lt;40ms)</button>
-        <button class="cat-btn" onclick="setCategoryFilter('gigabit')">⚡ Gigabit Ports (&gt;400 Mbps)</button>
-        <button class="cat-btn" onclick="setCategoryFilter('stealth')">🛡️ Stealth Reality (Anti-DPI)</button>
-        <button class="cat-btn" onclick="setCategoryFilter('arab')">🕌 Arab &amp; Middle East</button>
-        <button class="cat-btn" onclick="setCategoryFilter('europe')">🇪🇺 Europe Hub</button>
-        <button class="cat-btn" onclick="setCategoryFilter('americas')">🇺🇸 North America</button>
-        <button class="cat-btn" onclick="setCategoryFilter('asia')">🌏 Asia Pacific</button>
+        <button class="cat-btn active" onclick="setCategoryFilter('all')" data-t="cat_all">All Nodes</button>
+        <button class="cat-btn" onclick="setCategoryFilter('gaming')" data-t="cat_gaming">Ultra Low Ping (&lt;40ms)</button>
+        <button class="cat-btn" onclick="setCategoryFilter('gigabit')" data-t="cat_gigabit">Gigabit Ports (&gt;400 Mbps)</button>
+        <button class="cat-btn" onclick="setCategoryFilter('stealth')" data-t="cat_stealth">Stealth Reality (Anti-DPI)</button>
+        <button class="cat-btn" onclick="setCategoryFilter('arab')" data-t="cat_arab">Arab &amp; Middle East</button>
+        <button class="cat-btn" onclick="setCategoryFilter('europe')" data-t="cat_europe">Europe Hub</button>
+        <button class="cat-btn" onclick="setCategoryFilter('americas')" data-t="cat_americas">North America</button>
+        <button class="cat-btn" onclick="setCategoryFilter('asia')" data-t="cat_asia">Asia Pacific</button>
       </div>
 
       <!-- Filter & Search Toolbar -->
       <div class="filter-bar">
         <div class="search-input-box">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="server-search-input" class="search-input" placeholder="Search by country (English or العربية), code, city, protocol..." oninput="handleSearchDebounced(this.value)">
+          <input type="text" id="server-search-input" class="search-input" placeholder="Search by country, code, city, protocol..." data-t-placeholder="filter_search_placeholder" oninput="handleSearchDebounced(this.value)">
         </div>
 
         <div class="filter-controls">
-          <!-- Dynamic Country Dropdown (Populated with all 104 countries) -->
           <select id="country-select" class="filter-select" onchange="setCountryFilter(this.value)">
-            <option value="all">🌍 All Countries (104)</option>
+            <option value="all" data-t="filter_all_countries">All Countries (104)</option>
           </select>
 
-          <!-- Sorter -->
           <select id="sort-select" class="filter-select" onchange="setSortFilter(this.value)">
-            <option value="ping">⚡ Lowest Ping (Fastest)</option>
-            <option value="speed">🚀 Highest Speed (Mbps)</option>
-            <option value="load">📊 Optimal Server Load</option>
-            <option value="country">🔤 Country Name (A-Z)</option>
+            <option value="ping" data-t="filter_sort_ping">Lowest Ping (Fastest)</option>
+            <option value="speed" data-t="filter_sort_speed">Highest Speed (Mbps)</option>
+            <option value="load" data-t="filter_sort_load">Optimal Server Load</option>
+            <option value="country" data-t="filter_sort_country">Country Name (A-Z)</option>
           </select>
 
-          <!-- Page Limit Selector -->
           <select id="limit-select" class="filter-select" onchange="setLimitFilter(this.value)" style="max-width: 120px;">
             <option value="24">24 / page</option>
             <option value="48" selected>48 / page</option>
@@ -564,10 +669,20 @@ export function getServersPageHtml(config = {}) {
             <option value="192">192 / page</option>
           </select>
 
-          <!-- View Mode Toggle -->
+          <!-- View Mode Toggle: Grid | Table | Map -->
           <div class="view-mode-toggle">
-            <button class="view-btn active" id="btn-view-grid" onclick="setViewMode('grid')" title="Grid View">🔲</button>
-            <button class="view-btn" id="btn-view-table" onclick="setViewMode('table')" title="Datacenter Table View">📋</button>
+            <button class="view-btn" id="btn-view-grid" onclick="setViewMode('grid')" title="Grid View" data-t="view_grid">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              Grid
+            </button>
+            <button class="view-btn" id="btn-view-table" onclick="setViewMode('table')" title="Table View" data-t="view_table">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              Table
+            </button>
+            <button class="view-btn active" id="btn-view-map" onclick="setViewMode('map')" title="Map View" data-t="view_map">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              Map
+            </button>
           </div>
         </div>
       </div>
@@ -580,10 +695,10 @@ export function getServersPageHtml(config = {}) {
         <div id="loading-spinner-small" style="display: none; width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
       </div>
 
-      <!-- Live Cards Grid View -->
-      <div class="servers-grid" id="servers-grid-container"></div>
+      <!-- Grid View -->
+      <div class="servers-grid" id="servers-grid-container" style="display:none;"></div>
 
-      <!-- Live Datacenter Table View -->
+      <!-- Table View -->
       <div class="table-container" id="servers-table-container">
         <table class="dc-table">
           <thead>
@@ -592,9 +707,9 @@ export function getServersPageHtml(config = {}) {
               <th>Country &amp; Flag</th>
               <th>Server Node &amp; Cipher</th>
               <th>Protocol &amp; Port</th>
-              <th>Server Load</th>
-              <th>Ping</th>
-              <th>Bandwidth</th>
+              <th data-t="server_load">Server Load</th>
+              <th data-t="server_latency">Ping</th>
+              <th data-t="server_uplink">Bandwidth</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -602,8 +717,57 @@ export function getServersPageHtml(config = {}) {
         </table>
       </div>
 
-      <!-- Pagination Controls -->
-      <div class="pagination-bar" id="pagination-container">
+      <!-- Map View -->
+      <div class="map-container active" id="servers-map-container">
+        <div id="map-tooltip" class="map-tooltip">
+          <div class="tt-country" id="tt-country"></div>
+          <div class="tt-count" id="tt-count"></div>
+          <div class="tt-proto" id="tt-proto"></div>
+        </div>
+        <svg id="world-svg-map" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- World outline paths (simplified) -->
+          <rect width="1000" height="500" fill="#06080f"/>
+          <!-- Grid lines -->
+          <line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="500" y1="0" x2="500" y2="500" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="0" y1="125" x2="1000" y2="125" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+          <line x1="0" y1="375" x2="1000" y2="375" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+          <line x1="250" y1="0" x2="250" y2="500" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+          <line x1="750" y1="0" x2="750" y2="500" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+          <!-- Equator label -->
+          <text x="8" y="253" fill="rgba(255,255,255,0.15)" font-size="8" font-family="monospace">0°</text>
+          <!-- Continent Blobs (approximate SVG shapes) -->
+          <!-- North America -->
+          <path d="M80,80 L200,70 L240,100 L260,140 L240,180 L200,200 L160,240 L130,260 L100,240 L70,200 L60,150 Z" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <!-- South America -->
+          <path d="M180,260 L230,255 L250,280 L260,330 L250,380 L220,420 L190,430 L165,400 L155,350 L160,300 Z" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <!-- Europe -->
+          <path d="M430,70 L510,65 L540,80 L550,110 L530,140 L490,150 L460,145 L430,130 L415,100 Z" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <!-- Africa -->
+          <path d="M440,160 L510,155 L540,180 L550,230 L540,290 L510,340 L480,370 L450,360 L425,320 L420,260 L430,200 Z" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <!-- Asia -->
+          <path d="M540,60 L750,55 L820,80 L840,120 L820,160 L760,180 L700,190 L650,185 L590,175 L550,155 L530,120 Z" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <!-- Middle East -->
+          <path d="M540,155 L610,150 L640,170 L640,210 L610,230 L570,230 L540,210 Z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
+          <!-- Southeast Asia -->
+          <path d="M700,190 L780,185 L810,210 L800,240 L760,250 L720,240 L700,220 Z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
+          <!-- Australia -->
+          <path d="M740,310 L840,305 L870,330 L860,380 L820,400 L770,390 L745,360 Z" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <!-- Server dots layer -->
+          <g id="map-dots-layer"></g>
+        </svg>
+        <div class="map-legend">
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#00E5FF;box-shadow:0 0 6px #00E5FF;"></div>OpenVPN</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#9D4EDD;box-shadow:0 0 6px #9D4EDD;"></div>VLESS</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#00F5D4;box-shadow:0 0 6px #00F5D4;"></div>Shadowsocks</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#3A86FF;box-shadow:0 0 6px #3A86FF;"></div>VMess</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#FF006E;box-shadow:0 0 6px #FF006E;"></div>Trojan</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#C6FF00;box-shadow:0 0 6px #C6FF00;"></div>Mixed</div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-bar" id="pagination-container" style="display:none;">
         <div class="page-info" id="pagination-info">Page 1 of 1</div>
         <div class="page-buttons" id="pagination-buttons"></div>
       </div>
@@ -611,19 +775,75 @@ export function getServersPageHtml(config = {}) {
     </div>
   </section>
 
-  <!-- Enterprise Footer -->
-  <footer style="border-top: 1px solid var(--border); padding: 2.5rem 0; margin-top: 2rem; background: rgba(5,6,8,0.95);">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="font-weight: 800; font-size: 1.1rem; color: #fff;">ZVPN Global Network</span>
-        <span style="color: var(--text-muted); font-size: 0.85rem;">&bull; 16,086+ Verified Encrypted Nodes</span>
+  <!-- Professional Footer -->
+  <footer class="pro-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="/" class="logo" style="margin-bottom:14px;">
+            <svg class="logo-mark" viewBox="0 0 100 100" fill="none">
+              <path d="${ZVPN_LOGO_PATH}" fill="url(#zvpn-grad-ft)" />
+              <defs>
+                <linearGradient id="zvpn-grad-ft" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C6FF00" /><stop offset="100%" stop-color="#00E5FF" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>ZVPN</span>
+          </a>
+          <p data-t="footer_desc">Enterprise-grade encrypted VPN network. 16,000+ global nodes across 104 countries, zero logs, multi-protocol support. Free & premium plans.</p>
+        </div>
+        <!-- Navigation -->
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/" data-t="nav_home">Home</a></li>
+            <li><a href="/servers" data-t="nav_servers">Server Hub</a></li>
+            <li><a href="/#download" data-t="nav_download">Clients</a></li>
+            <li><a href="/#pricing" data-t="nav_pricing">VIP Access</a></li>
+          </ul>
+        </div>
+        <!-- Protocols -->
+        <div class="footer-col">
+          <h4>Protocols</h4>
+          <ul>
+            <li><a href="/servers?p=openvpn">OpenVPN</a></li>
+            <li><a href="/servers?p=vless">VLESS / Reality</a></li>
+            <li><a href="/servers?p=shadowsocks">Shadowsocks</a></li>
+            <li><a href="/servers?p=vmess">VMess</a></li>
+            <li><a href="/servers?p=trojan">Trojan</a></li>
+          </ul>
+        </div>
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4 data-t="footer_support">Support</h4>
+          <div class="footer-contact-box">
+            <p data-t="footer_contact_desc">24/7 technical support for all ZVPN users.</p>
+            <a href="mailto:itsbaask@gmail.com" class="btn" style="width:100%;justify-content:center;padding:10px;font-size:0.82rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              itsbaask@gmail.com
+            </a>
+          </div>
+        </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-        <span style="color: var(--text-muted); font-size: 0.88rem;" data-t="support_label">24/7 Dedicated Support:</span>
-        <a href="mailto:itsbaask@gmail.com" class="btn" style="padding: 7px 16px; font-size: 0.82rem; font-weight: 800; text-decoration: none;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span>itsbaask@gmail.com</span>
-        </a>
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <p data-t="footer_rights">&copy; 2025 ZVPN. All rights reserved.</p>
+        <div class="footer-shields">
+          <div class="shield-badge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Cloudflare Protected
+          </div>
+          <div class="shield-badge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            TLS 1.3 Encrypted
+          </div>
+          <div class="shield-badge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Zero Logs Policy
+          </div>
+        </div>
       </div>
     </div>
   </footer>
@@ -632,7 +852,7 @@ export function getServersPageHtml(config = {}) {
   <div class="modal-backdrop" id="server-unlock-modal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeServerUnlockModal()">&times;</button>
-      
+
       <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 16px;">
         <span id="modal-flag" style="font-size: 2.4rem; line-height: 1;">🌐</span>
         <div>
@@ -646,42 +866,35 @@ export function getServersPageHtml(config = {}) {
         </div>
       </div>
 
-      <!-- Option 1: Watch Sponsor Ad -->
+      <!-- Option 1: Sponsor Ad -->
       <div style="background: rgba(198, 255, 0, 0.05); border: 1px solid rgba(198, 255, 0, 0.3); border-radius: 14px; padding: 16px; margin-bottom: 14px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <span style="font-weight: 800; font-size: 0.92rem; color: #C6FF00; display: flex; align-items: center; gap: 6px;">
-            🎬 Free Unlock via Sponsor Ad
+          <span style="font-weight: 800; font-size: 0.92rem; color: #C6FF00; display: flex; align-items: center; gap: 6px;" data-t="modal_ad_title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Free Unlock via Sponsor Ad
           </span>
-          <span style="font-size: 0.7rem; background: #C6FF00; color: #000; font-weight: 800; padding: 2px 8px; border-radius: 999px;">
-            +10 BONUS POINTS
-          </span>
+          <span style="font-size: 0.7rem; background: #C6FF00; color: #000; font-weight: 800; padding: 2px 8px; border-radius: 999px;">+10 BONUS POINTS</span>
         </div>
         <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;" data-t="modal_ad_sub">
           Watch a quick sponsor ad to unlock and download this server configuration and earn +10 bonus points.
         </p>
-
-        <!-- Animated Progress Bar during ad view -->
         <div id="modal-ad-progress-box" style="display: none;">
-          <div class="ad-progress-wrap">
-            <div id="modal-ad-progress-bar" class="ad-progress-bar"></div>
-          </div>
+          <div class="ad-progress-wrap"><div id="modal-ad-progress-bar" class="ad-progress-bar"></div></div>
         </div>
-
         <button id="modal-btn-ad" onclick="triggerServerUnlock('ad')" class="btn" style="width: 100%; justify-content: center; padding: 12px; font-weight: 800; font-size: 0.88rem; cursor: pointer;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           <span id="modal-btn-ad-text">Watch Sponsor Ad &amp; Unlock Free</span>
         </button>
       </div>
 
-      <!-- Option 2: Instant Points Unlock -->
+      <!-- Option 2: Points -->
       <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 16px; margin-bottom: 14px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <span style="font-weight: 700; font-size: 0.9rem; color: #fff;">
-            ⚡ Instant Points Unlock
+          <span style="font-weight: 700; font-size: 0.9rem; color: #fff;" data-t="modal_pts_title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Instant Points Unlock
           </span>
-          <span id="modal-user-points" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 700;">
-            Your Balance: 0 pts
-          </span>
+          <span id="modal-user-points" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 700;">Your Balance: 0 pts</span>
         </div>
         <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;" data-t="modal_pts_sub">
           Deduct 5 points from your ZVPN account balance to unlock immediately.
@@ -691,28 +904,29 @@ export function getServersPageHtml(config = {}) {
         </button>
       </div>
 
-      <!-- Result / Code Box for URI Protocols (VLESS, Shadowsocks, VMess, Trojan) -->
+      <!-- Unlocked Config Box -->
       <div id="modal-unlocked-box" style="display: none; margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 14px;">
-        <div style="font-size: 0.85rem; font-weight: 700; color: #2ed573; margin-bottom: 8px;">
+        <div style="font-size: 0.85rem; font-weight: 700; color: #2ed573; margin-bottom: 8px;" data-t="modal_unlock_success">
           ✓ Configuration Ready &amp; Decrypted:
         </div>
         <div id="modal-code-display" class="code-box"></div>
         <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
           <button id="btn-copy-uri" onclick="copyModalUri()" class="btn" style="flex: 1 1 180px; padding: 10px; font-size: 0.84rem;">
-            📋 Copy Connection Link
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Connection Link
           </button>
           <button id="btn-download-file" onclick="downloadModalFile()" class="btn outline" style="flex: 1 1 180px; padding: 10px; font-size: 0.84rem;">
-            ⬇️ Download Config File
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Config File
           </button>
         </div>
       </div>
 
-      <!-- Status Notification -->
       <div id="modal-status-msg" style="display: none; padding: 10px; border-radius: 8px; font-size: 0.85rem; text-align: center; margin-top: 12px;"></div>
     </div>
   </div>
 
-  <!-- AdBlock Strict Enforce Modal -->
+  <!-- AdBlock Modal -->
   <div class="modal-backdrop" id="adblock-modal">
     <div class="adblock-card">
       <div style="font-size: 3.5rem; margin-bottom: 12px;">🚫</div>
@@ -722,20 +936,22 @@ export function getServersPageHtml(config = {}) {
       <p style="font-size: 0.92rem; color: #F1F3F7; line-height: 1.6; margin-bottom: 20px;" data-t="ab_desc">
         Free high-speed encrypted servers are 100% funded by sponsor ads. To download configuration profiles, please pause your AdBlocker (uBlock, AdGuard, Brave Shields) or whitelist <b>z-vpn.site</b>.
         <br><br>
-        لتحميل ملفات وسيرفرات ZVPN المجانية، يرجى تعطيل مانع الإعلانات أو إلغاء حظر DNS الإعلانات لصفحة الموقع. الإعلانات هي ما يمول استضافة وتشغيل أكثر من 16 ألف سيرفر مجاناً.
+        لتحميل ملفات وسيرفرات ZVPN المجانية، يرجى تعطيل مانع الإعلانات أو إلغاء حظر DNS الإعلانات لصفحة الموقع.
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
         <button onclick="recheckAdBlockAndProceed()" class="btn" style="padding: 12px 24px;">
-          🔄 Recheck After Disabling / إعادة الفحص
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Recheck / إعادة الفحص
         </button>
         <button onclick="unlockWithVipPoints()" class="btn outline" style="padding: 12px 24px;">
-          ⚡ Unlock with VIP Points / الفك بالنقاط
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Unlock with VIP Points
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Client-side Logic Script -->
+  <!-- Client-Side Logic -->
   <script>
     var currentLang = 'en';
     var currentPage = 1;
@@ -745,125 +961,386 @@ export function getServersPageHtml(config = {}) {
     var currentCategory = 'all';
     var currentSort = 'ping';
     var currentSearch = '';
-    var currentViewMode = 'grid';
+    var currentViewMode = 'map';
     var searchDebounceTimer = null;
     var activeModalServer = null;
     var activeUnlockedData = null;
     var adTimerInterval = null;
     var currentUser = null;
     var isAdBlockDetected = false;
+    var langMenuOpen = false;
 
+    /* ── Copy Protection JS ── */
+    document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; }, { capture: true });
+    document.addEventListener('keydown', function(e) {
+      if (e.keyCode === 123 || e.key === 'F12') { e.preventDefault(); return false; }
+      if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) { e.preventDefault(); return false; }
+      if (e.ctrlKey && (e.keyCode === 85 || e.key === 'u' || e.key === 'U')) { e.preventDefault(); return false; }
+      if (e.ctrlKey && (e.keyCode === 83 || e.key === 's' || e.key === 'S')) { e.preventDefault(); return false; }
+    }, { capture: true });
+    document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+    document.addEventListener('copy', function(e) {
+      var active = document.activeElement;
+      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.classList.contains('code-box'))) return;
+      e.preventDefault();
+    });
+    setInterval(function() {
+      try { console.clear(); console.log("%c[ZVPN ACTIVE SECURITY DEFENSE]", "color:#C6FF00;font-size:22px;font-weight:900;"); } catch (_) {}
+    }, 3000);
+
+    /* ── Translations: 7 Languages ── */
     var translations = {
       en: {
         nav_badge: "${formattedServers} NODES",
-        nav_home: "Home",
-        nav_servers: "Server Hub",
-        nav_download: "Clients",
-        nav_pricing: "VIP Access",
-        nav_get_app: "Get App",
-        nav_support: "Support",
-        support_label: "24/7 Dedicated Support:",
-        hub_badge: "⚡ 16,000+ HIGH-SPEED NODES • ZERO LOGS • MULTI-PROTOCOL",
+        nav_home: "Home", nav_servers: "Server Hub (16k+)", nav_download: "Clients",
+        nav_pricing: "VIP Access", nav_support: "Support", nav_get_app: "Get App",
+        hub_badge: "16,000+ HIGH-SPEED NODES • ZERO LOGS • MULTI-PROTOCOL",
         hub_title: "Global Encrypted <span>Server Infrastructure</span>",
         hub_desc: "Explore, test, and download standalone configurations and direct connection links for OpenVPN, VLESS, Shadowsocks, VMess, and Trojan across 104 countries. 100% free with sponsor unlock or reward points.",
-        ab_title: "AdBlocker or Blocking DNS Detected",
-        ab_desc: "Free high-speed encrypted servers are 100% funded by sponsor ads. To download configuration profiles, please pause your AdBlocker (uBlock, AdGuard, Brave Shields) or whitelist z-vpn.site.",
-        download_btn: "Download Config",
-        connect_btn: "Get Link / Config"
+        ab_title: "AdBlocker / Blocking DNS Detected",
+        ab_desc: "Free high-speed encrypted servers are 100% funded by sponsor ads. Please disable your AdBlocker or whitelist z-vpn.site.",
+        download_btn: "Download Config", connect_btn: "Get Link / Config",
+        filter_search_placeholder: "Search by country, code, city, protocol...",
+        filter_all_countries: "All Countries (104)",
+        filter_sort_ping: "Lowest Ping (Fastest)", filter_sort_speed: "Highest Speed (Mbps)",
+        filter_sort_load: "Optimal Server Load", filter_sort_country: "Country Name (A-Z)",
+        view_grid: "Grid", view_table: "Table", view_map: "Map",
+        server_load: "Server Load", server_latency: "Ping", server_uplink: "Bandwidth", server_online: "Online",
+        modal_ad_title: "Free Unlock via Sponsor Ad", modal_pts_title: "Instant Points Unlock",
+        modal_ad_sub: "Watch a quick sponsor ad to unlock and earn +10 bonus points.",
+        modal_pts_sub: "Deduct 5 points from your ZVPN account balance to unlock immediately.",
+        modal_unlock_success: "✓ Configuration Ready & Decrypted:",
+        footer_desc: "Enterprise-grade encrypted VPN network. 16,000+ global nodes across 104 countries, zero logs, multi-protocol support.",
+        footer_support: "Support", footer_contact_desc: "24/7 technical support for all ZVPN users.",
+        footer_rights: "© 2025 ZVPN. All rights reserved.",
+        page_info: function(p,t){ return "Page " + p + " of " + t; },
+        results_text: function(s,e,t){ return "Showing " + s + "–" + e + " of " + t + " verified servers"; },
+        no_servers: "No Matching Servers Found",
+        cont_global: "Global Network", cont_americas: "Americas", cont_europe: "Europe",
+        cont_asia: "Asia Pacific", cont_arab: "Middle East & Arab",
+        proto_all: "All Protocols",
+        cat_all: "All Nodes", cat_gaming: "Ultra Low Ping (<40ms)", cat_gigabit: "Gigabit Ports (>400 Mbps)",
+        cat_stealth: "Stealth Reality (Anti-DPI)", cat_arab: "Arab & Middle East",
+        cat_europe: "Europe Hub", cat_americas: "North America", cat_asia: "Asia Pacific",
+        loading: "Loading verified telemetry from edge..."
       },
       ar: {
         nav_badge: "${formattedServers} سيرفر",
-        nav_home: "الرئيسية",
-        nav_servers: "منصة السيرفرات (16 ألف+)",
-        nav_download: "التطبيقات",
-        nav_pricing: "باقات VIP",
-        nav_get_app: "تحميل التطبيق",
-        nav_support: "الدعم الفني",
-        support_label: "الدعم الفني المباشر 24/7:",
-        hub_badge: "⚡ أكثر من 16,000 سيرفر فائق السرعة • بدون سجلات • متعدد البروتوكولات",
+        nav_home: "الرئيسية", nav_servers: "منصة السيرفرات (16 ألف+)", nav_download: "التطبيقات",
+        nav_pricing: "باقات VIP", nav_support: "الدعم الفني", nav_get_app: "تحميل التطبيق",
+        hub_badge: "أكثر من 16,000 سيرفر فائق السرعة • بدون سجلات • متعدد البروتوكولات",
         hub_title: "البنية التحتية <span>للسيرفرات المشفرة عالمياً</span>",
         hub_desc: "استكشف وفلتر وحمل ملفات الإعدادات والروابط المباشرة لبروتوكولات OpenVPN و VLESS و Shadowsocks و VMess و Trojan عبر 104 دولة. مجاناً 100% بمشاهدة إعلان الراعي أو بنقاط المكافآت.",
         ab_title: "تم اكتشاف مانع إعلانات أو DNS حظر",
-        ab_desc: "لتحميل ملفات وسيرفرات ZVPN المجانية، يرجى تعطيل مانع الإعلانات (AdBlock / Brave Shields) أو إلغاء حظر DNS الإعلانات لصفحة الموقع. الإعلانات هي ما يمول تشغيل أكثر من 16 ألف سيرفر مجاناً.",
-        download_btn: "تحميل التكوين",
-        connect_btn: "جلب الرابط والتكوين"
+        ab_desc: "لتحميل ملفات وسيرفرات ZVPN المجانية، يرجى تعطيل مانع الإعلانات أو إلغاء حظر DNS لصفحة الموقع.",
+        download_btn: "تحميل التكوين", connect_btn: "جلب الرابط والتكوين",
+        filter_search_placeholder: "ابحث بالدولة أو الكود أو البروتوكول...",
+        filter_all_countries: "كل دول العالم (104)",
+        filter_sort_ping: "أقل زمن استجابة (الأسرع)", filter_sort_speed: "أعلى سرعة (ميغابت)",
+        filter_sort_load: "أفضل حمل للسيرفر", filter_sort_country: "اسم الدولة (أ-ي)",
+        view_grid: "شبكة", view_table: "جدول", view_map: "خريطة",
+        server_load: "حمل السيرفر", server_latency: "الاستجابة", server_uplink: "النطاق الترددي", server_online: "متصل",
+        modal_ad_title: "فك مجاني بإعلان الراعي", modal_pts_title: "فك فوري بالنقاط",
+        modal_ad_sub: "شاهد إعلان الراعي لفك القفل وكسب +10 نقاط مكافأة.",
+        modal_pts_sub: "اخصم 5 نقاط من رصيدك في ZVPN للفك الفوري.",
+        modal_unlock_success: "✓ التكوين جاهز ومفكوك:",
+        footer_desc: "شبكة VPN مشفرة على مستوى المؤسسات. أكثر من 16,000 عقدة عالمية في 104 دول، بدون سجلات، دعم متعدد البروتوكولات.",
+        footer_support: "الدعم الفني", footer_contact_desc: "دعم فني على مدار الساعة لجميع مستخدمي ZVPN.",
+        footer_rights: "© 2025 ZVPN. جميع الحقوق محفوظة.",
+        page_info: function(p,t){ return "الصفحة " + p + " من " + t; },
+        results_text: function(s,e,t){ return "عرض " + s + "–" + e + " من " + t + " سيرفر نشط"; },
+        no_servers: "لا توجد سيرفرات مطابقة",
+        cont_global: "الشبكة العالمية", cont_americas: "الأمريكتان", cont_europe: "أوروبا",
+        cont_asia: "آسيا والمحيط الهادئ", cont_arab: "الشرق الأوسط والعالم العربي",
+        proto_all: "جميع البروتوكولات",
+        cat_all: "جميع العقد", cat_gaming: "أقل زمن استجابة (<40 مللي)", cat_gigabit: "منافذ جيجابت (>400 ميغابت)",
+        cat_stealth: "Stealth Reality (ضد DPI)", cat_arab: "العالم العربي والشرق الأوسط",
+        cat_europe: "مركز أوروبا", cat_americas: "أمريكا الشمالية", cat_asia: "آسيا والمحيط الهادئ",
+        loading: "جاري تحميل بيانات السيرفرات الحية..."
+      },
+      fr: {
+        nav_badge: "${formattedServers} NŒUDS",
+        nav_home: "Accueil", nav_servers: "Hub Serveurs (16k+)", nav_download: "Clients",
+        nav_pricing: "Accès VIP", nav_support: "Support", nav_get_app: "Télécharger",
+        hub_badge: "16 000+ NŒUDS ULTRA-RAPIDES • ZÉRO LOGS • MULTI-PROTOCOLE",
+        hub_title: "Infrastructure <span>Serveur Chiffrée Mondiale</span>",
+        hub_desc: "Explorez, testez et téléchargez des configurations standalone et liens de connexion pour OpenVPN, VLESS, Shadowsocks, VMess et Trojan dans 104 pays.",
+        ab_title: "Bloqueur de Publicités Détecté",
+        ab_desc: "Les serveurs gratuits sont financés à 100% par les annonces sponsors. Veuillez désactiver votre bloqueur ou mettre z-vpn.site en liste blanche.",
+        download_btn: "Télécharger Config", connect_btn: "Obtenir Lien / Config",
+        filter_search_placeholder: "Rechercher par pays, code, ville, protocole...",
+        filter_all_countries: "Tous les pays (104)",
+        filter_sort_ping: "Ping le plus bas (Rapide)", filter_sort_speed: "Vitesse la plus élevée",
+        filter_sort_load: "Charge serveur optimale", filter_sort_country: "Nom du pays (A-Z)",
+        view_grid: "Grille", view_table: "Tableau", view_map: "Carte",
+        server_load: "Charge Serveur", server_latency: "Ping", server_uplink: "Bande passante", server_online: "En ligne",
+        modal_ad_title: "Déblocage gratuit via annonce", modal_pts_title: "Déblocage instantané par points",
+        modal_ad_sub: "Regardez une annonce sponsor pour débloquer et gagner +10 points bonus.",
+        modal_pts_sub: "Déduire 5 points de votre solde ZVPN pour débloquer immédiatement.",
+        modal_unlock_success: "✓ Configuration prête et déchiffrée :",
+        footer_desc: "Réseau VPN chiffré de qualité entreprise. 16 000+ nœuds mondiaux dans 104 pays, zéro log, multi-protocole.",
+        footer_support: "Support", footer_contact_desc: "Support technique 24/7 pour tous les utilisateurs ZVPN.",
+        footer_rights: "© 2025 ZVPN. Tous droits réservés.",
+        page_info: function(p,t){ return "Page " + p + " sur " + t; },
+        results_text: function(s,e,t){ return "Affichage " + s + "–" + e + " sur " + t + " serveurs"; },
+        no_servers: "Aucun serveur trouvé",
+        cont_global: "Réseau Mondial", cont_americas: "Amériques", cont_europe: "Europe",
+        cont_asia: "Asie-Pacifique", cont_arab: "Moyen-Orient & Arabe",
+        proto_all: "Tous les protocoles",
+        cat_all: "Tous les nœuds", cat_gaming: "Ultra faible latence (<40ms)", cat_gigabit: "Ports Gigabit (>400 Mbps)",
+        cat_stealth: "Stealth Reality (Anti-DPI)", cat_arab: "Arabe & Moyen-Orient",
+        cat_europe: "Hub Europe", cat_americas: "Amérique du Nord", cat_asia: "Asie-Pacifique",
+        loading: "Chargement des données serveur..."
+      },
+      es: {
+        nav_badge: "${formattedServers} NODOS",
+        nav_home: "Inicio", nav_servers: "Hub de Servidores (16k+)", nav_download: "Clientes",
+        nav_pricing: "Acceso VIP", nav_support: "Soporte", nav_get_app: "Descargar App",
+        hub_badge: "16,000+ NODOS ULTRA-RÁPIDOS • CERO REGISTROS • MULTI-PROTOCOLO",
+        hub_title: "Infraestructura de <span>Servidores Cifrados Global</span>",
+        hub_desc: "Explora, prueba y descarga configuraciones independientes y enlaces de conexión para OpenVPN, VLESS, Shadowsocks, VMess y Trojan en 104 países.",
+        ab_title: "Bloqueador de Anuncios Detectado",
+        ab_desc: "Los servidores gratuitos están financiados al 100% por anuncios patrocinadores. Desactiva tu bloqueador o incluye z-vpn.site en la lista blanca.",
+        download_btn: "Descargar Config", connect_btn: "Obtener Enlace / Config",
+        filter_search_placeholder: "Buscar por país, código, ciudad, protocolo...",
+        filter_all_countries: "Todos los países (104)",
+        filter_sort_ping: "Ping más bajo (Más rápido)", filter_sort_speed: "Velocidad más alta (Mbps)",
+        filter_sort_load: "Carga óptima del servidor", filter_sort_country: "Nombre del país (A-Z)",
+        view_grid: "Cuadrícula", view_table: "Tabla", view_map: "Mapa",
+        server_load: "Carga del Servidor", server_latency: "Ping", server_uplink: "Ancho de banda", server_online: "En línea",
+        modal_ad_title: "Desbloqueo gratis por anuncio", modal_pts_title: "Desbloqueo instantáneo con puntos",
+        modal_ad_sub: "Mira un anuncio patrocinador para desbloquear y ganar +10 puntos.",
+        modal_pts_sub: "Deduce 5 puntos de tu saldo ZVPN para desbloquear de inmediato.",
+        modal_unlock_success: "✓ Configuración lista y descifrada:",
+        footer_desc: "Red VPN cifrada de nivel empresarial. Más de 16,000 nodos globales en 104 países, cero registros, soporte multi-protocolo.",
+        footer_support: "Soporte", footer_contact_desc: "Soporte técnico 24/7 para todos los usuarios ZVPN.",
+        footer_rights: "© 2025 ZVPN. Todos los derechos reservados.",
+        page_info: function(p,t){ return "Página " + p + " de " + t; },
+        results_text: function(s,e,t){ return "Mostrando " + s + "–" + e + " de " + t + " servidores"; },
+        no_servers: "No se encontraron servidores",
+        cont_global: "Red Global", cont_americas: "Américas", cont_europe: "Europa",
+        cont_asia: "Asia Pacífico", cont_arab: "Oriente Medio & Árabe",
+        proto_all: "Todos los protocolos",
+        cat_all: "Todos los nodos", cat_gaming: "Ultra baja latencia (<40ms)", cat_gigabit: "Puertos Gigabit (>400 Mbps)",
+        cat_stealth: "Stealth Reality (Anti-DPI)", cat_arab: "Árabe & Oriente Medio",
+        cat_europe: "Hub Europa", cat_americas: "América del Norte", cat_asia: "Asia Pacífico",
+        loading: "Cargando telemetría de servidores..."
+      },
+      ru: {
+        nav_badge: "${formattedServers} УЗЛОВ",
+        nav_home: "Главная", nav_servers: "Хаб Серверов (16k+)", nav_download: "Клиенты",
+        nav_pricing: "VIP Доступ", nav_support: "Поддержка", nav_get_app: "Скачать",
+        hub_badge: "16 000+ ВЫСОКОСКОРОСТНЫХ УЗЛОВ • НУЛЕВЫЕ ЛОГИ • МУЛЬТИ-ПРОТОКОЛ",
+        hub_title: "Глобальная Зашифрованная <span>Серверная Инфраструктура</span>",
+        hub_desc: "Исследуйте, тестируйте и скачивайте конфигурации и прямые ссылки для OpenVPN, VLESS, Shadowsocks, VMess и Trojan в 104 странах.",
+        ab_title: "Обнаружен Блокировщик Рекламы",
+        ab_desc: "Бесплатные серверы финансируются спонсорской рекламой. Пожалуйста, отключите блокировщик или добавьте z-vpn.site в белый список.",
+        download_btn: "Скачать Конфиг", connect_btn: "Получить Ссылку / Конфиг",
+        filter_search_placeholder: "Поиск по стране, коду, городу, протоколу...",
+        filter_all_countries: "Все страны (104)",
+        filter_sort_ping: "Минимальный пинг (Быстрый)", filter_sort_speed: "Максимальная скорость",
+        filter_sort_load: "Оптимальная нагрузка", filter_sort_country: "Название страны (А-Я)",
+        view_grid: "Сетка", view_table: "Таблица", view_map: "Карта",
+        server_load: "Нагрузка Сервера", server_latency: "Пинг", server_uplink: "Пропускная способность", server_online: "Онлайн",
+        modal_ad_title: "Бесплатная разблокировка через рекламу", modal_pts_title: "Мгновенная разблокировка баллами",
+        modal_ad_sub: "Посмотрите спонсорскую рекламу для разблокировки и получения +10 баллов.",
+        modal_pts_sub: "Спишите 5 баллов с вашего баланса ZVPN для мгновенной разблокировки.",
+        modal_unlock_success: "✓ Конфигурация готова и расшифрована:",
+        footer_desc: "Корпоративная зашифрованная VPN-сеть. 16 000+ глобальных узлов в 104 странах, нулевые логи, мульти-протокол.",
+        footer_support: "Поддержка", footer_contact_desc: "Круглосуточная техническая поддержка для всех пользователей ZVPN.",
+        footer_rights: "© 2025 ZVPN. Все права защищены.",
+        page_info: function(p,t){ return "Страница " + p + " из " + t; },
+        results_text: function(s,e,t){ return "Показано " + s + "–" + e + " из " + t + " серверов"; },
+        no_servers: "Серверы не найдены",
+        cont_global: "Глобальная Сеть", cont_americas: "Америки", cont_europe: "Европа",
+        cont_asia: "Азиатско-Тихоокеанский", cont_arab: "Ближний Восток & Арабский",
+        proto_all: "Все протоколы",
+        cat_all: "Все узлы", cat_gaming: "Ультра низкий пинг (<40мс)", cat_gigabit: "Гигабитные порты (>400 Мбит)",
+        cat_stealth: "Stealth Reality (Анти-DPI)", cat_arab: "Арабский & Ближний Восток",
+        cat_europe: "Хаб Европа", cat_americas: "Северная Америка", cat_asia: "Азиатско-Тихоокеанский",
+        loading: "Загрузка телеметрии серверов..."
+      },
+      tr: {
+        nav_badge: "${formattedServers} DÜĞÜM",
+        nav_home: "Ana Sayfa", nav_servers: "Sunucu Merkezi (16k+)", nav_download: "İstemciler",
+        nav_pricing: "VIP Erişim", nav_support: "Destek", nav_get_app: "Uygulamayı İndir",
+        hub_badge: "16.000+ ULTRA HIZLI DÜĞÜM • SIFIR KAYIT • ÇOKLU PROTOKOL",
+        hub_title: "Global Şifreli <span>Sunucu Altyapısı</span>",
+        hub_desc: "104 ülkede OpenVPN, VLESS, Shadowsocks, VMess ve Trojan için bağımsız yapılandırmaları ve doğrudan bağlantı bağlantılarını keşfedin, test edin ve indirin.",
+        ab_title: "Reklam Engelleyici Tespit Edildi",
+        ab_desc: "Ücretsiz sunucular %100 sponsor reklamlarla finanse edilmektedir. Lütfen reklam engelleyicinizi devre dışı bırakın veya z-vpn.site'yi beyaz listeye ekleyin.",
+        download_btn: "Yapılandırmayı İndir", connect_btn: "Bağlantı / Yapılandırma Al",
+        filter_search_placeholder: "Ülke, kod, şehir, protokole göre ara...",
+        filter_all_countries: "Tüm Ülkeler (104)",
+        filter_sort_ping: "En Düşük Ping (En Hızlı)", filter_sort_speed: "En Yüksek Hız (Mbps)",
+        filter_sort_load: "Optimal Sunucu Yükü", filter_sort_country: "Ülke Adı (A-Z)",
+        view_grid: "Izgara", view_table: "Tablo", view_map: "Harita",
+        server_load: "Sunucu Yükü", server_latency: "Ping", server_uplink: "Bant Genişliği", server_online: "Çevrimiçi",
+        modal_ad_title: "Reklam ile Ücretsiz Kilit Açma", modal_pts_title: "Puanlarla Anında Kilit Açma",
+        modal_ad_sub: "Sponsor reklamı izleyin, kilit açın ve +10 puan kazanın.",
+        modal_pts_sub: "Anında kilit açmak için ZVPN bakiyenizden 5 puan düşün.",
+        modal_unlock_success: "✓ Yapılandırma Hazır ve Şifresi Çözüldü:",
+        footer_desc: "Kurumsal düzeyde şifreli VPN ağı. 104 ülkede 16.000+ global düğüm, sıfır kayıt, çoklu protokol desteği.",
+        footer_support: "Destek", footer_contact_desc: "Tüm ZVPN kullanıcıları için 7/24 teknik destek.",
+        footer_rights: "© 2025 ZVPN. Tüm hakları saklıdır.",
+        page_info: function(p,t){ return p + " / " + t + " Sayfa"; },
+        results_text: function(s,e,t){ return t + " sunucudan " + s + "–" + e + " gösteriliyor"; },
+        no_servers: "Eşleşen Sunucu Bulunamadı",
+        cont_global: "Küresel Ağ", cont_americas: "Amerikalar", cont_europe: "Avrupa",
+        cont_asia: "Asya-Pasifik", cont_arab: "Orta Doğu & Arap",
+        proto_all: "Tüm Protokoller",
+        cat_all: "Tüm Düğümler", cat_gaming: "Ultra Düşük Ping (<40ms)", cat_gigabit: "Gigabit Portlar (>400 Mbps)",
+        cat_stealth: "Stealth Reality (Anti-DPI)", cat_arab: "Arap & Orta Doğu",
+        cat_europe: "Avrupa Merkezi", cat_americas: "Kuzey Amerika", cat_asia: "Asya-Pasifik",
+        loading: "Sunucu telemetrisi yükleniyor..."
+      },
+      zh: {
+        nav_badge: "${formattedServers} 节点",
+        nav_home: "首页", nav_servers: "服务器中心 (16k+)", nav_download: "客户端",
+        nav_pricing: "VIP访问", nav_support: "支持", nav_get_app: "下载应用",
+        hub_badge: "16,000+ 超高速节点 • 零日志 • 多协议",
+        hub_title: "全球加密<span>服务器基础设施</span>",
+        hub_desc: "探索、测试和下载104个国家的OpenVPN、VLESS、Shadowsocks、VMess和Trojan的独立配置和直接连接链接。通过赞助广告或奖励积分100%免费。",
+        ab_title: "检测到广告拦截器",
+        ab_desc: "免费高速加密服务器由赞助广告100%资助。请暂停您的广告拦截器或将z-vpn.site列入白名单。",
+        download_btn: "下载配置", connect_btn: "获取链接/配置",
+        filter_search_placeholder: "按国家、代码、城市、协议搜索...",
+        filter_all_countries: "所有国家 (104)",
+        filter_sort_ping: "最低延迟 (最快)", filter_sort_speed: "最高速度 (Mbps)",
+        filter_sort_load: "最优服务器负载", filter_sort_country: "国家名称 (A-Z)",
+        view_grid: "网格", view_table: "表格", view_map: "地图",
+        server_load: "服务器负载", server_latency: "延迟", server_uplink: "带宽", server_online: "在线",
+        modal_ad_title: "通过赞助广告免费解锁", modal_pts_title: "即时积分解锁",
+        modal_ad_sub: "观看赞助广告以解锁并赚取+10奖励积分。",
+        modal_pts_sub: "从您的ZVPN账户余额中扣除5积分立即解锁。",
+        modal_unlock_success: "✓ 配置已准备好并解密：",
+        footer_desc: "企业级加密VPN网络。104个国家16,000+全球节点，零日志，多协议支持。",
+        footer_support: "支持", footer_contact_desc: "为所有ZVPN用户提供全天候技术支持。",
+        footer_rights: "© 2025 ZVPN. 版权所有。",
+        page_info: function(p,t){ return "第 " + p + " 页 / 共 " + t + " 页"; },
+        results_text: function(s,e,t){ return "显示 " + s + "–" + e + "，共 " + t + " 台服务器"; },
+        no_servers: "未找到匹配的服务器",
+        cont_global: "全球网络", cont_americas: "美洲", cont_europe: "欧洲",
+        cont_asia: "亚太地区", cont_arab: "中东和阿拉伯",
+        proto_all: "所有协议",
+        cat_all: "所有节点", cat_gaming: "超低延迟 (<40ms)", cat_gigabit: "千兆端口 (>400 Mbps)",
+        cat_stealth: "隐身Reality (反DPI)", cat_arab: "阿拉伯和中东",
+        cat_europe: "欧洲中心", cat_americas: "北美", cat_asia: "亚太地区",
+        loading: "正在加载服务器遥测数据..."
       }
     };
 
-    function initPage() {
-      try {
-        var savedUser = localStorage.getItem('zvpn_web_user');
-        if (savedUser) { currentUser = JSON.parse(savedUser); }
-      } catch (_) {}
+    var langFlags = { en:'🇬🇧', ar:'🇸🇦', fr:'🇫🇷', es:'🇪🇸', ru:'🇷🇺', tr:'🇹🇷', zh:'🇨🇳' };
+    var langLabels = { en:'EN', ar:'AR', fr:'FR', es:'ES', ru:'RU', tr:'TR', zh:'ZH' };
 
-      try {
-        var savedLang = localStorage.getItem('zvpn_lang');
-        if (savedLang === 'ar') { setLanguage('ar'); }
-      } catch (_) {}
+    /* ── Country coordinates (lat→y, lon→x in SVG 1000×500) ── */
+    var COUNTRY_COORDS = {
+      US: [120,180], CA: [100,110], MX: [150,210], BR: [210,320], AR: [200,400],
+      GB: [460,95], DE: [480,95], FR: [462,105], NL: [468,88], SE: [490,75],
+      NO: [480,70], FI: [505,68], PL: [495,90], ES: [450,118], IT: [480,120],
+      CH: [472,105], AT: [486,103], BE: [466,90], PT: [445,120], GR: [498,128],
+      TR: [535,120], UA: [515,95], RO: [505,100], HU: [492,97], CZ: [483,93],
+      RU: [570,80], KZ: [590,105], AZ: [545,115], GE: [540,112],
+      SA: [555,170], AE: [570,170], QA: [568,170], KW: [553,160], BH: [565,168],
+      IQ: [545,155], JO: [535,152], LB: [532,145], IL: [530,148], EG: [515,160],
+      MA: [445,148], DZ: [462,148], TN: [472,142], LY: [488,152], SD: [520,182],
+      NG: [476,205], GH: [464,210], KE: [528,222], ZA: [495,350], ET: [535,205],
+      IN: [628,175], PK: [604,152], BD: [657,170], LK: [640,210], NP: [645,160],
+      CN: [700,130], JP: [780,130], KR: [768,138], TW: [755,165], HK: [742,170],
+      TH: [706,195], VN: [720,200], PH: [755,210], MY: [720,220], SG: [722,230],
+      ID: [735,240], AU: [800,340], NZ: [870,380],
+      BR2: [215,330], CL: [195,370], PE: [185,310], CO: [175,278],
+      UZ: [598,120], TM: [585,125], AF: [600,145], IR: [570,145],
+      KH: [718,210], MM: [698,190], LA: [712,200]
+    };
 
-      detectAdBlocker();
-      fetchServerCatalog();
+    /* Approximate SVG coordinate from lat/lon */
+    function coordToSvg(lat, lon) {
+      var x = ((lon + 180) / 360) * 1000;
+      var y = ((90 - lat) / 180) * 500;
+      return [x, y];
     }
 
-    /* ── Strict AdBlock & DNS Blocker Detection ── */
-    async function detectAdBlocker() {
-      // 1. DOM Bait Test
-      var bait = document.createElement('div');
-      bait.className = 'ads-banner pub_300x250 pub_728x90 text-ad text_ad ad-placement sponsor-slot';
-      bait.style.cssText = 'position:absolute;top:-9999px;left:-9999px;width:1px;height:1px;';
-      document.body.appendChild(bait);
-      var baitBlocked = (bait.offsetParent === null || bait.offsetHeight === 0 || bait.offsetLeft === 0 || window.getComputedStyle(bait).display === 'none');
-      try { document.body.removeChild(bait); } catch(_) {}
+    /* ── Language Dropdown ── */
+    function toggleLangMenu() {
+      langMenuOpen = !langMenuOpen;
+      var menu = document.getElementById('lang-menu');
+      var btn = document.getElementById('lang-dropdown');
+      if (menu) menu.classList.toggle('open', langMenuOpen);
+      if (btn) btn.classList.toggle('open', langMenuOpen);
+    }
 
-      // 2. DNS / Network Probe to Monetag
-      var networkBlocked = false;
-      try {
-        await fetch('https://quge5.com/88/tag.min.js', { mode: 'no-cors', cache: 'no-store' });
-      } catch(e) {
-        networkBlocked = true;
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.lang-dropdown-wrap')) {
+        langMenuOpen = false;
+        var menu = document.getElementById('lang-menu');
+        var btn = document.getElementById('lang-dropdown');
+        if (menu) menu.classList.remove('open');
+        if (btn) btn.classList.remove('open');
       }
-
-      isAdBlockDetected = baitBlocked || networkBlocked;
-      return isAdBlockDetected;
-    }
-
-    function toggleLanguage() {
-      setLanguage(currentLang === 'en' ? 'ar' : 'en');
-    }
+    });
 
     function setLanguage(lang) {
+      if (!translations[lang]) return;
       currentLang = lang;
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      var btn = document.getElementById('lang-switch-btn');
-      if (btn) btn.textContent = lang === 'ar' ? 'English' : 'العربية';
+
+      var flagEl = document.getElementById('lang-current-flag');
+      var labelEl = document.getElementById('lang-current-label');
+      if (flagEl) flagEl.textContent = langFlags[lang] || '';
+      if (labelEl) labelEl.textContent = langLabels[lang] || lang.toUpperCase();
+
+      document.querySelectorAll('.lang-option').forEach(function(opt) {
+        opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+      });
+
       try { localStorage.setItem('zvpn_lang', lang); } catch (_) {}
+      langMenuOpen = false;
+      var menu = document.getElementById('lang-menu');
+      var btn = document.getElementById('lang-dropdown');
+      if (menu) menu.classList.remove('open');
+      if (btn) btn.classList.remove('open');
 
       var t = translations[lang];
       document.querySelectorAll('[data-t]').forEach(function(el) {
         var k = el.getAttribute('data-t');
-        if (t[k]) {
+        if (typeof t[k] === 'string') {
           if (k === 'hub_title') el.innerHTML = t[k];
           else el.textContent = t[k];
         }
       });
+      document.querySelectorAll('[data-t-placeholder]').forEach(function(el) {
+        var k = el.getAttribute('data-t-placeholder');
+        if (t[k]) el.placeholder = t[k];
+      });
+
       fetchServerCatalog();
     }
 
+    function T(key) {
+      var t = translations[currentLang] || translations['en'];
+      return t[key] || (translations['en'][key]) || key;
+    }
+
+    /* ── View Mode ── */
     function setViewMode(mode) {
       currentViewMode = mode;
       document.getElementById('btn-view-grid').classList.toggle('active', mode === 'grid');
       document.getElementById('btn-view-table').classList.toggle('active', mode === 'table');
+      document.getElementById('btn-view-map').classList.toggle('active', mode === 'map');
       document.getElementById('servers-grid-container').style.display = mode === 'grid' ? 'grid' : 'none';
       document.getElementById('servers-table-container').style.display = mode === 'table' ? 'block' : 'none';
+      document.getElementById('servers-map-container').classList.toggle('active', mode === 'map');
       renderCurrentServers();
     }
 
+    /* ── Fetch Server Catalog ── */
     async function fetchServerCatalog() {
       var spinner = document.getElementById('loading-spinner-small');
       var resultsText = document.getElementById('results-count-text');
       if (spinner) spinner.style.display = 'inline-block';
-      if (resultsText) resultsText.textContent = currentLang === 'ar' ? 'جاري فحص وتحديث التيليمتري الحية للسيرفرات...' : 'Loading verified telemetry from edge...';
+      if (resultsText) resultsText.textContent = T('loading');
 
       var url = '/api/v1/servers/catalog?page=' + currentPage +
         '&limit=' + currentLimit +
@@ -877,7 +1354,6 @@ export function getServersPageHtml(config = {}) {
         var res = await fetch(url);
         var data = await res.json();
         if (spinner) spinner.style.display = 'none';
-
         if (data.success) {
           window.lastCatalogData = data;
           renderCatalogData(data);
@@ -891,33 +1367,30 @@ export function getServersPageHtml(config = {}) {
     }
 
     function renderCatalogData(data) {
-      // 1. Populate Country Dropdown with all 104 Countries (First time or refresh)
       if (data.summary && data.summary.countries) {
         populateCountryDropdown(data.summary.countries);
       }
-
-      // 2. Update Protocol Counts
       if (data.summary && data.summary.protocols) {
         var p = data.summary.protocols;
-        if (p.all) document.getElementById('count-all').textContent = Number(p.all).toLocaleString();
-        if (p.openvpn) document.getElementById('count-openvpn').textContent = Number(p.openvpn).toLocaleString();
-        if (p.vless) document.getElementById('count-vless').textContent = Number(p.vless).toLocaleString();
-        if (p.shadowsocks) document.getElementById('count-shadowsocks').textContent = Number(p.shadowsocks).toLocaleString();
-        if (p.vmess) document.getElementById('count-vmess').textContent = Number(p.vmess).toLocaleString();
-        if (p.trojan) document.getElementById('count-trojan').textContent = Number(p.trojan).toLocaleString();
+        if (p.all !== undefined) document.getElementById('count-all').textContent = Number(p.all).toLocaleString();
+        if (p.openvpn !== undefined) document.getElementById('count-openvpn').textContent = Number(p.openvpn).toLocaleString();
+        if (p.vless !== undefined) document.getElementById('count-vless').textContent = Number(p.vless).toLocaleString();
+        if (p.shadowsocks !== undefined) document.getElementById('count-shadowsocks').textContent = Number(p.shadowsocks).toLocaleString();
+        if (p.vmess !== undefined) document.getElementById('count-vmess').textContent = Number(p.vmess).toLocaleString();
+        if (p.trojan !== undefined) document.getElementById('count-trojan').textContent = Number(p.trojan).toLocaleString();
       }
 
-      // 3. Results Indicator Text
       var resultsText = document.getElementById('results-count-text');
       if (resultsText) {
         var start = (data.page - 1) * data.limit + 1;
         var end = Math.min(data.page * data.limit, data.filtered_total);
         if (data.filtered_total === 0) {
-          resultsText.textContent = currentLang === 'ar' ? 'لم يتم العثور على أي سيرفرات مطابقة' : 'No servers found matching criteria';
+          resultsText.textContent = T('no_servers');
         } else {
-          resultsText.textContent = currentLang === 'ar'
-            ? 'عرض ' + start + '–' + end + ' من إجمالي ' + Number(data.filtered_total).toLocaleString() + ' سيرفر نشط'
-            : 'Showing ' + start + '–' + end + ' of ' + Number(data.filtered_total).toLocaleString() + ' verified servers';
+          var rfn = (translations[currentLang] || translations['en']).results_text;
+          resultsText.textContent = typeof rfn === 'function'
+            ? rfn(start, end, Number(data.filtered_total).toLocaleString())
+            : (start + '–' + end + ' / ' + Number(data.filtered_total).toLocaleString());
         }
       }
 
@@ -929,10 +1402,9 @@ export function getServersPageHtml(config = {}) {
     function populateCountryDropdown(countries) {
       var select = document.getElementById('country-select');
       if (!select || select.options.length > 5) return;
-
       var currentVal = select.value || 'all';
-      var html = '<option value="all">' + (currentLang === 'ar' ? '🌍 كل دول العالم (104 دولة)' : '🌍 All Countries (104)') + '</option>';
-
+      var allLabel = T('filter_all_countries');
+      var html = '<option value="all">' + allLabel + '</option>';
       countries.forEach(function(c) {
         var displayName = currentLang === 'ar' ? (c.ar_name || c.name) : c.name;
         html += '<option value="' + c.code + '">' + (c.flag || '🌐') + ' ' + displayName + ' (' + c.count + ')</option>';
@@ -943,25 +1415,18 @@ export function getServersPageHtml(config = {}) {
 
     function renderCurrentServers() {
       var servers = window.currentRenderedServers || [];
-      if (currentViewMode === 'grid') {
-        renderGridView(servers);
-      } else {
-        renderTableView(servers);
-      }
+      if (currentViewMode === 'grid') renderGridView(servers);
+      else if (currentViewMode === 'table') renderTableView(servers);
+      else renderMapView(servers);
     }
 
     function renderGridView(servers) {
       var grid = document.getElementById('servers-grid-container');
       if (!grid) return;
-
       if (!servers || servers.length === 0) {
-        grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-muted);">' +
-          '<div style="font-size: 3rem; margin-bottom: 10px;">🔍</div>' +
-          '<h3>' + (currentLang === 'ar' ? 'لا توجد سيرفرات مطابقة' : 'No Matching Servers Found') + '</h3>' +
-          '</div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);"><div style="font-size:3rem;margin-bottom:10px;">🔍</div><h3>' + T('no_servers') + '</h3></div>';
         return;
       }
-
       grid.innerHTML = servers.map(function(s) {
         var pingColor = s.latency_ms <= 40 ? 'green' : '';
         var proto = (s.protocol || 'openvpn').toLowerCase();
@@ -970,11 +1435,7 @@ export function getServersPageHtml(config = {}) {
         else if (proto.includes('shadow') || proto === 'ss') protoClass = 'shadowsocks';
         else if (proto.includes('vmess')) protoClass = 'vmess';
         else if (proto.includes('trojan')) protoClass = 'trojan';
-
-        var actionBtnLabel = (protoClass === 'openvpn')
-          ? (currentLang === 'ar' ? '⬇️ تحميل التكوين' : '⬇️ Download Config')
-          : (currentLang === 'ar' ? '⚡ جلب الرابط والتكوين' : '⚡ Get Link / Config');
-
+        var actionBtnLabel = protoClass === 'openvpn' ? T('download_btn') : T('connect_btn');
         var actionBtnClass = protoClass === 'vless' ? 'action-btn purple' : 'action-btn';
         var loadHeavy = s.load_percent > 70 ? 'heavy' : '';
         var cName = currentLang === 'ar' ? (s.ar_country || s.country) : s.country;
@@ -984,47 +1445,24 @@ export function getServersPageHtml(config = {}) {
             '<div class="card-top">' +
               '<div class="country-identity">' +
                 '<span class="country-flag">' + (s.flag || '🌐') + '</span>' +
-                '<div>' +
-                  '<div class="country-name">' + cName + '</div>' +
-                  '<div class="server-id-sub" title="' + s.name + '">' + (s.name || s.id) + '</div>' +
-                '</div>' +
+                '<div><div class="country-name">' + cName + '</div>' +
+                '<div class="server-id-sub" title="' + s.name + '">' + (s.name || s.id) + '</div></div>' +
               '</div>' +
               '<span class="badge-proto ' + protoClass + '">' + proto.toUpperCase() + '</span>' +
             '</div>' +
-
             '<div class="load-box">' +
-              '<div class="load-header">' +
-                '<span>' + (currentLang === 'ar' ? 'سعة السيرفر' : 'Server Load') + '</span>' +
-                '<span style="font-family:var(--font-mono);">' + s.load_percent + '%</span>' +
-              '</div>' +
-              '<div class="load-bar-wrap">' +
-                '<div class="load-bar-fill ' + loadHeavy + '" style="width:' + s.load_percent + '%;"></div>' +
-              '</div>' +
+              '<div class="load-header"><span>' + T('server_load') + '</span><span style="font-family:var(--font-mono);">' + s.load_percent + '%</span></div>' +
+              '<div class="load-bar-wrap"><div class="load-bar-fill ' + loadHeavy + '" style="width:' + s.load_percent + '%;"></div></div>' +
             '</div>' +
-
             '<div class="card-metrics">' +
-              '<div class="metric-col">' +
-                '<span class="metric-label">' + (currentLang === 'ar' ? 'الاستجابة' : 'Latency') + '</span>' +
-                '<span class="metric-val ' + pingColor + '">⚡ ' + s.latency_ms + ' ms</span>' +
-              '</div>' +
-              '<div class="metric-col" style="margin-left: auto;">' +
-                '<span class="metric-label">' + (currentLang === 'ar' ? 'السرعة' : 'Uplink') + '</span>' +
-                '<span class="metric-val">' + s.speed_mbps + ' Mbps</span>' +
-              '</div>' +
+              '<div class="metric-col"><span class="metric-label">' + T('server_latency') + '</span>' +
+                '<span class="metric-val ' + pingColor + '">⚡ ' + s.latency_ms + ' ms</span></div>' +
+              '<div class="metric-col" style="margin-left:auto;"><span class="metric-label">' + T('server_uplink') + '</span>' +
+                '<span class="metric-val">' + s.speed_mbps + ' Mbps</span></div>' +
             '</div>' +
-
-            '<div class="feature-tags">' +
-              '<span class="ftag lime">' + s.cipher + '</span>' +
-              '<span class="ftag cyan">Port ' + s.port + '</span>' +
-              '<span class="ftag">P2P Ready</span>' +
-            '</div>' +
+            '<div class="feature-tags"><span class="ftag lime">' + s.cipher + '</span><span class="ftag cyan">:' + s.port + '</span><span class="ftag">P2P</span></div>' +
           '</div>' +
-
-          '<div class="card-actions">' +
-            '<button class="' + actionBtnClass + '" data-id="' + s.id + '" onclick="openServerUnlockModalById(this.dataset.id)">' +
-              actionBtnLabel +
-            '</button>' +
-          '</div>' +
+          '<button class="' + actionBtnClass + '" data-id="' + s.id + '" onclick="openServerUnlockModalById(this.dataset.id)">' + actionBtnLabel + '</button>' +
         '</div>';
       }).join('');
     }
@@ -1032,7 +1470,6 @@ export function getServersPageHtml(config = {}) {
     function renderTableView(servers) {
       var tbody = document.getElementById('servers-table-body');
       if (!tbody) return;
-
       tbody.innerHTML = servers.map(function(s) {
         var proto = (s.protocol || 'openvpn').toLowerCase();
         var protoClass = 'openvpn';
@@ -1040,83 +1477,155 @@ export function getServersPageHtml(config = {}) {
         else if (proto.includes('shadow') || proto === 'ss') protoClass = 'shadowsocks';
         else if (proto.includes('vmess')) protoClass = 'vmess';
         else if (proto.includes('trojan')) protoClass = 'trojan';
-
         var cName = currentLang === 'ar' ? (s.ar_country || s.country) : s.country;
-
         return '<tr>' +
-          '<td><span style="color:#2ed573;">● Online</span></td>' +
+          '<td><span style="color:#2ed573;">● ' + T('server_online') + '</span></td>' +
           '<td><b>' + (s.flag || '🌐') + ' ' + cName + '</b></td>' +
           '<td><div style="font-weight:700;">' + (s.name || s.id) + '</div><div style="font-size:0.74rem;color:var(--text-muted);">' + s.cipher + '</div></td>' +
           '<td><span class="badge-proto ' + protoClass + '">' + proto.toUpperCase() + '</span> :' + s.port + '</td>' +
           '<td><span style="font-family:var(--font-mono);">' + s.load_percent + '%</span></td>' +
           '<td><span style="color:#2ed573;font-family:var(--font-mono);font-weight:800;">⚡ ' + s.latency_ms + ' ms</span></td>' +
           '<td><span style="font-family:var(--font-mono);font-weight:700;">' + s.speed_mbps + ' Mbps</span></td>' +
-          '<td>' +
-            '<button class="btn" style="padding:6px 14px;font-size:0.8rem;" data-id="' + s.id + '" onclick="openServerUnlockModalById(this.dataset.id)">' +
-              (protoClass === 'openvpn' ? '⬇️ Download' : '⚡ Connect') +
-            '</button>' +
-          '</td>' +
+          '<td><button class="btn" style="padding:6px 14px;font-size:0.8rem;" data-id="' + s.id + '" onclick="openServerUnlockModalById(this.dataset.id)">' +
+            (protoClass === 'openvpn' ? T('download_btn') : T('connect_btn')) + '</button></td>' +
         '</tr>';
       }).join('');
     }
 
+    /* ── Map View ── */
+    var PROTO_COLORS = {
+      openvpn: '#00E5FF', vless: '#9D4EDD', shadowsocks: '#00F5D4',
+      ss: '#00F5D4', vmess: '#3A86FF', trojan: '#FF006E', mixed: '#C6FF00'
+    };
+
+    function renderMapView(servers) {
+      var layer = document.getElementById('map-dots-layer');
+      if (!layer) return;
+
+      /* Group servers by country */
+      var byCountry = {};
+      (servers || []).forEach(function(s) {
+        var code = (s.country_code || 'US').toUpperCase();
+        if (!byCountry[code]) byCountry[code] = { count: 0, protocols: {}, country: s.country, flag: s.flag };
+        byCountry[code].count++;
+        var p = (s.protocol || 'openvpn').toLowerCase();
+        if (p.includes('vless')) p = 'vless';
+        else if (p.includes('shadow') || p === 'ss') p = 'shadowsocks';
+        else if (p.includes('vmess')) p = 'vmess';
+        else if (p.includes('trojan')) p = 'trojan';
+        else p = 'openvpn';
+        byCountry[code].protocols[p] = (byCountry[code].protocols[p] || 0) + 1;
+      });
+
+      /* Fallback demo dots if no servers */
+      if (Object.keys(byCountry).length === 0) {
+        var demoCodes = ['US','DE','GB','JP','SG','BR','AU','RU','IN','FR','NL','CA','TR','SA','ZA','KR','CN','IT','SE','AE'];
+        var demoProtos = ['openvpn','vless','shadowsocks','vmess','trojan'];
+        demoCodes.forEach(function(code, i) {
+          byCountry[code] = { count: Math.floor(Math.random()*500)+20, protocols: {}, country: code, flag: '' };
+          byCountry[code].protocols[demoProtos[i % demoProtos.length]] = byCountry[code].count;
+        });
+      }
+
+      var dots = '';
+      Object.keys(byCountry).forEach(function(code) {
+        var info = byCountry[code];
+        var coord = COUNTRY_COORDS[code];
+        if (!coord) return;
+        var x = coord[0], y = coord[1];
+
+        /* Dominant protocol */
+        var dominant = 'openvpn';
+        var maxCount = 0;
+        Object.keys(info.protocols).forEach(function(p) {
+          if (info.protocols[p] > maxCount) { maxCount = info.protocols[p]; dominant = p; }
+        });
+        var protoKeys = Object.keys(info.protocols);
+        if (protoKeys.length > 1) dominant = 'mixed';
+
+        var color = PROTO_COLORS[dominant] || '#C6FF00';
+        var r = Math.min(4 + Math.log2(info.count + 1) * 1.6, 14);
+        var protoStr = protoKeys.join(', ').toUpperCase();
+
+        dots += '<circle class="map-dot" cx="' + x + '" cy="' + y + '" r="' + r + '" ' +
+          'fill="' + color + '" opacity="0.82" ' +
+          'style="filter:drop-shadow(0 0 ' + (r*0.9) + 'px ' + color + ');animation:pulse-dot ' + (2.5 + Math.random()*2) + 's ease-in-out infinite;" ' +
+          'data-country="' + info.country + '" data-count="' + info.count + '" data-proto="' + protoStr + '" ' +
+          'onmouseover="showMapTooltip(event,this)" onmouseleave="hideMapTooltip()" ' +
+          'onclick="filterByCountryCode(\'' + code + '\')">' +
+          '</circle>';
+
+        /* Pulse ring for large clusters */
+        if (info.count > 100) {
+          dots += '<circle cx="' + x + '" cy="' + y + '" r="' + (r + 4) + '" ' +
+            'fill="none" stroke="' + color + '" stroke-width="1" opacity="0.3" ' +
+            'style="animation:pulse-dot 2s ease-in-out infinite;"></circle>';
+        }
+      });
+
+      layer.innerHTML = dots;
+    }
+
+    function showMapTooltip(e, el) {
+      var tt = document.getElementById('map-tooltip');
+      if (!tt) return;
+      document.getElementById('tt-country').textContent = el.getAttribute('data-country');
+      document.getElementById('tt-count').textContent = el.getAttribute('data-count') + ' servers';
+      document.getElementById('tt-proto').textContent = el.getAttribute('data-proto');
+      var rect = document.getElementById('servers-map-container').getBoundingClientRect();
+      var svgEl = document.getElementById('world-svg-map');
+      var svgRect = svgEl.getBoundingClientRect();
+      var cx = parseFloat(el.getAttribute('cx'));
+      var cy = parseFloat(el.getAttribute('cy'));
+      var vb = svgEl.viewBox.baseVal;
+      var px = (cx / vb.width) * svgRect.width + svgRect.left - rect.left;
+      var py = (cy / vb.height) * svgRect.height + svgRect.top - rect.top;
+      tt.style.left = (px + 12) + 'px';
+      tt.style.top = (py - 20) + 'px';
+      tt.style.display = 'block';
+    }
+
+    function hideMapTooltip() {
+      var tt = document.getElementById('map-tooltip');
+      if (tt) tt.style.display = 'none';
+    }
+
+    function filterByCountryCode(code) {
+      setCountryFilter(code);
+      var sel = document.getElementById('country-select');
+      if (sel) sel.value = code;
+    }
+
+    /* ── Pagination ── */
     function renderPagination(totalPages, page) {
       var container = document.getElementById('pagination-container');
       var info = document.getElementById('pagination-info');
       var btnBox = document.getElementById('pagination-buttons');
       if (!container || !info || !btnBox) return;
-
-      if (totalPages <= 1) {
-        container.style.display = 'none';
-        return;
-      }
+      if (totalPages <= 1) { container.style.display = 'none'; return; }
       container.style.display = 'flex';
-      info.textContent = currentLang === 'ar'
-        ? 'الصفحة ' + page + ' من ' + totalPages
-        : 'Page ' + page + ' of ' + totalPages;
+      var pfn = (translations[currentLang] || translations['en']).page_info;
+      info.textContent = typeof pfn === 'function' ? pfn(page, totalPages) : ('Page ' + page + ' of ' + totalPages);
 
-      var buttonsHtml = '';
-      buttonsHtml += '<button class="pg-btn" onclick="goToPage(' + (page - 1) + ')" ' + (page <= 1 ? 'disabled' : '') + '>‹</button>';
-
-      var startP = Math.max(1, page - 2);
-      var endP = Math.min(totalPages, page + 2);
-
-      if (startP > 1) {
-        buttonsHtml += '<button class="pg-btn" onclick="goToPage(1)">1</button>';
-        if (startP > 2) buttonsHtml += '<span style="color:var(--text-muted);">...</span>';
-      }
-
-      for (var i = startP; i <= endP; i++) {
-        buttonsHtml += '<button class="pg-btn ' + (i === page ? 'active' : '') + '" onclick="goToPage(' + i + ')">' + i + '</button>';
-      }
-
-      if (endP < totalPages) {
-        if (endP < totalPages - 1) buttonsHtml += '<span style="color:var(--text-muted);">...</span>';
-        buttonsHtml += '<button class="pg-btn" onclick="goToPage(' + totalPages + ')">' + totalPages + '</button>';
-      }
-
-      buttonsHtml += '<button class="pg-btn" onclick="goToPage(' + (page + 1) + ')" ' + (page >= totalPages ? 'disabled' : '') + '>›</button>';
-      btnBox.innerHTML = buttonsHtml;
+      var html = '<button class="pg-btn" onclick="goToPage(' + (page - 1) + ')" ' + (page <= 1 ? 'disabled' : '') + '>‹</button>';
+      var startP = Math.max(1, page - 2), endP = Math.min(totalPages, page + 2);
+      if (startP > 1) { html += '<button class="pg-btn" onclick="goToPage(1)">1</button>'; if (startP > 2) html += '<span style="color:var(--text-muted);">...</span>'; }
+      for (var i = startP; i <= endP; i++) html += '<button class="pg-btn ' + (i === page ? 'active' : '') + '" onclick="goToPage(' + i + ')">' + i + '</button>';
+      if (endP < totalPages) { if (endP < totalPages - 1) html += '<span style="color:var(--text-muted);">...</span>'; html += '<button class="pg-btn" onclick="goToPage(' + totalPages + ')">' + totalPages + '</button>'; }
+      html += '<button class="pg-btn" onclick="goToPage(' + (page + 1) + ')" ' + (page >= totalPages ? 'disabled' : '') + '>›</button>';
+      btnBox.innerHTML = html;
     }
 
-    function goToPage(p) {
-      currentPage = p;
-      fetchServerCatalog();
-      window.scrollTo({ top: 450, behavior: 'smooth' });
-    }
-
+    function goToPage(p) { currentPage = p; fetchServerCatalog(); window.scrollTo({ top: 450, behavior: 'smooth' }); }
     function setProtocolFilter(proto) {
-      currentProtocol = proto;
-      currentPage = 1;
+      currentProtocol = proto; currentPage = 1;
       document.querySelectorAll('.proto-tab').forEach(function(b) { b.classList.remove('active'); });
       var tab = document.getElementById('ptab-' + proto);
       if (tab) tab.classList.add('active');
       fetchServerCatalog();
     }
-
     function setCategoryFilter(cat) {
-      currentCategory = cat;
-      currentPage = 1;
+      currentCategory = cat; currentPage = 1;
       document.querySelectorAll('.cat-btn').forEach(function(b) {
         b.classList.toggle('active', b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + cat + "'"));
       });
@@ -1125,42 +1634,39 @@ export function getServersPageHtml(config = {}) {
       });
       fetchServerCatalog();
     }
-
     function setCountryFilter(countryCode) {
-      currentCountry = countryCode;
-      currentPage = 1;
-      var select = document.getElementById('country-select');
-      if (select) select.value = countryCode;
+      currentCountry = countryCode; currentPage = 1;
+      var sel = document.getElementById('country-select');
+      if (sel) sel.value = countryCode;
       fetchServerCatalog();
     }
-
-    function setSortFilter(sort) {
-      currentSort = sort;
-      currentPage = 1;
-      fetchServerCatalog();
-    }
-
-    function setLimitFilter(limit) {
-      currentLimit = parseInt(limit);
-      currentPage = 1;
-      fetchServerCatalog();
-    }
-
+    function setSortFilter(sort) { currentSort = sort; currentPage = 1; fetchServerCatalog(); }
+    function setLimitFilter(limit) { currentLimit = parseInt(limit); currentPage = 1; fetchServerCatalog(); }
     function handleSearchDebounced(val) {
-      currentSearch = val.trim();
-      currentPage = 1;
+      currentSearch = val.trim(); currentPage = 1;
       clearTimeout(searchDebounceTimer);
-      searchDebounceTimer = setTimeout(function() {
-        fetchServerCatalog();
-      }, 300);
+      searchDebounceTimer = setTimeout(function() { fetchServerCatalog(); }, 300);
     }
-
     function showEmptyGrid(msg) {
       var grid = document.getElementById('servers-grid-container');
-      if (grid) grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 50px;">' + msg + '</p>';
+      if (grid) grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:50px;">' + msg + '</p>';
     }
 
-    /* Modal Unlock Logic */
+    /* ── AdBlock Detection ── */
+    async function detectAdBlocker() {
+      var bait = document.createElement('div');
+      bait.className = 'ads-banner pub_300x250 pub_728x90 text-ad text_ad ad-placement sponsor-slot';
+      bait.style.cssText = 'position:absolute;top:-9999px;left:-9999px;width:1px;height:1px;';
+      document.body.appendChild(bait);
+      var baitBlocked = (bait.offsetParent === null || bait.offsetHeight === 0 || bait.offsetLeft === 0 || window.getComputedStyle(bait).display === 'none');
+      try { document.body.removeChild(bait); } catch(_) {}
+      var networkBlocked = false;
+      try { await fetch('https://quge5.com/88/tag.min.js', { mode: 'no-cors', cache: 'no-store' }); } catch(e) { networkBlocked = true; }
+      isAdBlockDetected = baitBlocked || networkBlocked;
+      return isAdBlockDetected;
+    }
+
+    /* ── Modal Logic ── */
     function openServerUnlockModalById(id) {
       var s = (window.currentRenderedServers || []).find(function(x) { return x.id === id; });
       if (!s) return;
@@ -1168,14 +1674,12 @@ export function getServersPageHtml(config = {}) {
     }
 
     function openServerUnlockModal(s) {
-      activeModalServer = s;
-      activeUnlockedData = null;
-
+      activeModalServer = s; activeUnlockedData = null;
       document.getElementById('modal-flag').textContent = s.flag || '🌐';
       var cName = currentLang === 'ar' ? (s.ar_country || s.country) : s.country;
       document.getElementById('modal-name').textContent = cName + ' – ' + (s.name || s.id);
       document.getElementById('modal-proto').textContent = (s.protocol || 'openvpn').toUpperCase();
-      document.getElementById('modal-proto').className = 'badge-proto ' + s.protocol;
+      document.getElementById('modal-proto').className = 'badge-proto ' + (s.protocol || 'openvpn');
       document.getElementById('modal-ping').textContent = '⚡ ' + s.latency_ms + ' ms';
       document.getElementById('modal-speed').textContent = s.speed_mbps + ' Mbps';
       document.getElementById('modal-cipher').textContent = s.cipher || 'TLS 1.3';
@@ -1186,23 +1690,15 @@ export function getServersPageHtml(config = {}) {
 
       var statusMsg = document.getElementById('modal-status-msg');
       if (statusMsg) { statusMsg.style.display = 'none'; statusMsg.textContent = ''; }
-
       var unlockedBox = document.getElementById('modal-unlocked-box');
       if (unlockedBox) unlockedBox.style.display = 'none';
-
       var progressBox = document.getElementById('modal-ad-progress-box');
       if (progressBox) progressBox.style.display = 'none';
 
       var btnAd = document.getElementById('modal-btn-ad');
       var btnPts = document.getElementById('modal-btn-pts');
-      if (btnAd) {
-        btnAd.disabled = false;
-        document.getElementById('modal-btn-ad-text').textContent = currentLang === 'ar' ? 'مشاهدة إعلان الراعي والتحميل مجاناً (+10 نقاط)' : 'Watch Sponsor Ad & Unlock Free (+10 Pts)';
-      }
-      if (btnPts) {
-        btnPts.disabled = false;
-        btnPts.textContent = currentLang === 'ar' ? 'خصم 5 نقاط والتحميل الفوري' : 'Deduct 5 Points & Unlock Now';
-      }
+      if (btnAd) { btnAd.disabled = false; document.getElementById('modal-btn-ad-text').textContent = T('download_btn') === T('connect_btn') ? 'Watch Sponsor Ad & Unlock Free' : 'Watch Sponsor Ad & Unlock Free'; }
+      if (btnPts) { btnPts.disabled = false; }
 
       var modal = document.getElementById('server-unlock-modal');
       if (modal) modal.classList.add('open');
@@ -1212,11 +1708,9 @@ export function getServersPageHtml(config = {}) {
       if (adTimerInterval) { clearInterval(adTimerInterval); adTimerInterval = null; }
       var modal = document.getElementById('server-unlock-modal');
       if (modal) modal.classList.remove('open');
-      activeModalServer = null;
-      activeUnlockedData = null;
+      activeModalServer = null; activeUnlockedData = null;
     }
 
-    /* AdBlock Blocker Alert */
     function showAdBlockWarning() {
       closeServerUnlockModal();
       var m = document.getElementById('adblock-modal');
@@ -1231,21 +1725,16 @@ export function getServersPageHtml(config = {}) {
     async function recheckAdBlockAndProceed() {
       var isBlocked = await detectAdBlocker();
       if (isBlocked) {
-        alert(currentLang === 'ar'
-          ? '⚠️ ما زال مانع الإعلانات أو DNS الحظر مفعل! يرجى تعطيله بالكامل للمتابعة.'
-          : '⚠️ AdBlocker or blocking DNS is still active! Please disable it completely to continue.');
+        alert('⚠️ AdBlocker or blocking DNS is still active! Please disable it completely to continue.');
       } else {
         closeAdBlockWarning();
-        if (activeModalServer) { openServerUnlockModal(activeModalServer); }
+        if (activeModalServer) openServerUnlockModal(activeModalServer);
       }
     }
 
     function unlockWithVipPoints() {
       closeAdBlockWarning();
-      if (activeModalServer) {
-        openServerUnlockModal(activeModalServer);
-        triggerServerUnlock('points');
-      }
+      if (activeModalServer) { openServerUnlockModal(activeModalServer); triggerServerUnlock('points'); }
     }
 
     async function triggerServerUnlock(method) {
@@ -1272,12 +1761,8 @@ export function getServersPageHtml(config = {}) {
       }
 
       if (method === 'ad') {
-        // Strict AdBlock Verification
         var blocked = await detectAdBlocker();
-        if (blocked) {
-          showAdBlockWarning();
-          return;
-        }
+        if (blocked) { showAdBlockWarning(); return; }
 
         if (btnAd) btnAd.disabled = true;
         if (btnPts) btnPts.disabled = true;
@@ -1294,28 +1779,23 @@ export function getServersPageHtml(config = {}) {
           statusMsg.style.border = '1px solid rgba(198, 255, 0, 0.3)';
         }
 
-        // Trigger Monetag OnClick Popunder / Sponsor Link
         try {
           var pop = window.open('https://quge5.com/88/tag.min.js', '_blank');
           if (pop) { pop.blur(); window.focus(); }
         } catch (_) {}
 
-        var totalSeconds = 8;
-        var seconds = totalSeconds;
+        var totalSeconds = 8, seconds = totalSeconds;
 
         var renderCountdown = function() {
           var pct = Math.round(((totalSeconds - seconds) / totalSeconds) * 100);
           if (progressBar) progressBar.style.width = pct + '%';
-
           if (statusMsg) {
             statusMsg.innerHTML = currentLang === 'ar'
-              ? '🎬 <b>جاري عرض إعلان الراعي...</b> يرجى الانتظار <span style="font-size:1.15rem; color:#fff; font-weight:800;">(' + seconds + ' ثوانٍ)</span> لفك القفل مجاناً وربح +10 نقاط.'
-              : '🎬 <b>Viewing Sponsor Ad...</b> Please wait <span style="font-size:1.15rem; color:#fff; font-weight:800;">(' + seconds + 's)</span> to unlock free & claim +10 bonus points.';
+              ? '🎬 <b>جاري عرض إعلان الراعي...</b> يرجى الانتظار <span style="font-size:1.15rem;color:#fff;font-weight:800;">(' + seconds + ' ثوانٍ)</span> لفك القفل.'
+              : '🎬 <b>Viewing Sponsor Ad...</b> Please wait <span style="font-size:1.15rem;color:#fff;font-weight:800;">(' + seconds + 's)</span> to unlock free.';
           }
           var btnText = document.getElementById('modal-btn-ad-text');
-          if (btnText) {
-            btnText.textContent = (currentLang === 'ar' ? 'جاري التحقق من الإعلان (' : 'Verifying Ad (') + seconds + 's)...';
-          }
+          if (btnText) btnText.textContent = 'Verifying Ad (' + seconds + 's)...';
         };
         renderCountdown();
 
@@ -1324,15 +1804,12 @@ export function getServersPageHtml(config = {}) {
           if (seconds > 0) {
             renderCountdown();
           } else {
-            clearInterval(adTimerInterval);
-            adTimerInterval = null;
+            clearInterval(adTimerInterval); adTimerInterval = null;
             if (progressBar) progressBar.style.width = '100%';
             if (statusMsg) {
               statusMsg.style.background = 'rgba(0, 229, 255, 0.15)';
               statusMsg.style.color = '#00e5ff';
-              statusMsg.innerHTML = currentLang === 'ar'
-                ? '✓ <b>تم التحقق بنجاح!</b> جاري فك تشفير السيرفر...'
-                : '✓ <b>Ad verified!</b> Decrypting server configuration...';
+              statusMsg.innerHTML = '✓ <b>Ad verified!</b> Decrypting server configuration...';
             }
             await executeUnlockServer('ad');
           }
@@ -1343,48 +1820,32 @@ export function getServersPageHtml(config = {}) {
     async function executeUnlockServer(method) {
       var statusMsg = document.getElementById('modal-status-msg');
       var accId = currentUser ? (currentUser.account_key || ('user_' + currentUser.uid)) : 'dev_guest';
-
       try {
         var res = await fetch('/api/v1/servers/download-config', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            server_id: activeModalServer.id,
-            unlock_method: method,
-            account_id: accId
-          })
+          body: JSON.stringify({ server_id: activeModalServer.id, unlock_method: method, account_id: accId })
         });
         var data = await res.json();
         if (!res.ok || !data.success) {
-          if (statusMsg) {
-            statusMsg.style.background = 'rgba(255, 71, 87, 0.15)';
-            statusMsg.style.color = '#ff4757';
-            statusMsg.textContent = data.error || 'Failed to unlock server.';
-          }
+          if (statusMsg) { statusMsg.style.background='rgba(255,71,87,0.15)'; statusMsg.style.color='#ff4757'; statusMsg.textContent = data.error || 'Failed to unlock server.'; }
           return;
         }
-
         activeUnlockedData = data;
-
-        if (currentUser) {
-          currentUser.total_points = data.remaining_points;
-          localStorage.setItem('zvpn_web_user', JSON.stringify(currentUser));
-        }
+        if (currentUser) { currentUser.total_points = data.remaining_points; localStorage.setItem('zvpn_web_user', JSON.stringify(currentUser)); }
         var ptsEl = document.getElementById('modal-user-points');
         if (ptsEl) ptsEl.textContent = (currentLang === 'ar' ? 'رصيدك: ' : 'Your Balance: ') + (data.remaining_points || 0) + ' pts';
 
         if (statusMsg) {
-          statusMsg.style.background = 'rgba(46, 213, 115, 0.15)';
-          statusMsg.style.color = '#2ed573';
+          statusMsg.style.background = 'rgba(46,213,115,0.15)'; statusMsg.style.color = '#2ed573';
           statusMsg.innerHTML = currentLang === 'ar'
-            ? '✓ <b>تم فك قفل السيرفر بنجاح!</b> تم إضافة +10 نقاط لرصيدك (الرصيد: ' + (data.remaining_points || 0) + ' نقطة).'
-            : '✓ <b>Config unlocked successfully!</b> +10 bonus points added (Balance: ' + (data.remaining_points || 0) + ' pts).';
+            ? '✓ <b>تم فك قفل السيرفر بنجاح!</b> رصيدك الآن: ' + (data.remaining_points || 0) + ' نقطة.'
+            : '✓ <b>Config unlocked successfully!</b> Balance: ' + (data.remaining_points || 0) + ' pts.';
         }
 
         var unlockedBox = document.getElementById('modal-unlocked-box');
         var codeDisplay = document.getElementById('modal-code-display');
         var btnCopy = document.getElementById('btn-copy-uri');
-
         var proto = (data.protocol || '').toLowerCase();
         var isOvpn = proto === 'openvpn' || proto === 'wireguard';
 
@@ -1397,15 +1858,9 @@ export function getServersPageHtml(config = {}) {
           var uriText = data.raw_uri || data.config_data || '';
           if (codeDisplay) codeDisplay.textContent = uriText;
         }
-
         if (unlockedBox) unlockedBox.style.display = 'block';
-
       } catch (err) {
-        if (statusMsg) {
-          statusMsg.style.background = 'rgba(255, 71, 87, 0.15)';
-          statusMsg.style.color = '#ff4757';
-          statusMsg.textContent = 'Error: ' + err.message;
-        }
+        if (statusMsg) { statusMsg.style.background='rgba(255,71,87,0.15)'; statusMsg.style.color='#ff4757'; statusMsg.textContent = 'Error: ' + err.message; }
       }
     }
 
@@ -1415,14 +1870,9 @@ export function getServersPageHtml(config = {}) {
       var blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
-      a.href = url;
-      a.download = activeUnlockedData.filename || 'zvpn-config.txt';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function() {
-        try { document.body.removeChild(a); } catch (_) {}
-        URL.revokeObjectURL(url);
-      }, 200);
+      a.href = url; a.download = activeUnlockedData.filename || 'zvpn-config.txt';
+      document.body.appendChild(a); a.click();
+      setTimeout(function() { try { document.body.removeChild(a); } catch(_) {} URL.revokeObjectURL(url); }, 200);
     }
 
     function copyModalUri() {
@@ -1431,22 +1881,18 @@ export function getServersPageHtml(config = {}) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text);
       } else {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
+        var ta = document.createElement('textarea'); ta.value = text;
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
       }
       var btn = document.getElementById('btn-copy-uri');
       if (btn) {
-        var old = btn.textContent;
-        btn.textContent = currentLang === 'ar' ? '✓ تم النسخ بنجاح!' : '✓ Link Copied!';
-        setTimeout(function() { btn.textContent = old; }, 2000);
+        var old = btn.innerHTML;
+        btn.textContent = currentLang === 'ar' ? '✓ تم النسخ!' : '✓ Copied!';
+        setTimeout(function() { btn.innerHTML = old; }, 2000);
       }
     }
 
-    // Cursor Animation
+    /* ── Cursor Animation ── */
     (function initCursor() {
       var trail = document.getElementById('zvpn-cursor-trail');
       if (!trail || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
@@ -1459,8 +1905,25 @@ export function getServersPageHtml(config = {}) {
       })();
     })();
 
+    /* ── Init ── */
+    function initPage() {
+      try {
+        var savedUser = localStorage.getItem('zvpn_web_user');
+        if (savedUser) currentUser = JSON.parse(savedUser);
+      } catch (_) {}
+      try {
+        var savedLang = localStorage.getItem('zvpn_lang');
+        if (savedLang && translations[savedLang]) setLanguage(savedLang);
+      } catch (_) {}
+
+      /* Default view is map */
+      setViewMode('map');
+      detectAdBlocker();
+      fetchServerCatalog();
+    }
+
     window.addEventListener('DOMContentLoaded', initPage);
-  </script>
+  <\/script>
 </body>
 </html>`;
 }
