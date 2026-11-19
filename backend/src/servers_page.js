@@ -446,6 +446,7 @@ export function getServersPageHtml(config = {}) {
           <li><a href="/servers" class="active" data-t="nav_servers">Server Hub (16k+)</a></li>
           <li><a href="/#download" data-t="nav_download">Clients</a></li>
           <li><a href="/#pricing" data-t="nav_pricing">VIP Access</a></li>
+          <li><a href="mailto:itsbaask@gmail.com" data-t="nav_support">Support</a></li>
         </ul>
 
         <div class="nav-actions">
@@ -610,6 +611,23 @@ export function getServersPageHtml(config = {}) {
     </div>
   </section>
 
+  <!-- Enterprise Footer -->
+  <footer style="border-top: 1px solid var(--border); padding: 2.5rem 0; margin-top: 2rem; background: rgba(5,6,8,0.95);">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-weight: 800; font-size: 1.1rem; color: #fff;">ZVPN Global Network</span>
+        <span style="color: var(--text-muted); font-size: 0.85rem;">&bull; 16,086+ Verified Encrypted Nodes</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <span style="color: var(--text-muted); font-size: 0.88rem;" data-t="support_label">24/7 Dedicated Support:</span>
+        <a href="mailto:itsbaask@gmail.com" class="btn" style="padding: 7px 16px; font-size: 0.82rem; font-weight: 800; text-decoration: none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>itsbaask@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
   <!-- Server Unlock & Download Modal -->
   <div class="modal-backdrop" id="server-unlock-modal">
     <div class="modal-card">
@@ -743,6 +761,8 @@ export function getServersPageHtml(config = {}) {
         nav_download: "Clients",
         nav_pricing: "VIP Access",
         nav_get_app: "Get App",
+        nav_support: "Support",
+        support_label: "24/7 Dedicated Support:",
         hub_badge: "⚡ 16,000+ HIGH-SPEED NODES • ZERO LOGS • MULTI-PROTOCOL",
         hub_title: "Global Encrypted <span>Server Infrastructure</span>",
         hub_desc: "Explore, test, and download standalone configurations and direct connection links for OpenVPN, VLESS, Shadowsocks, VMess, and Trojan across 104 countries. 100% free with sponsor unlock or reward points.",
@@ -758,6 +778,8 @@ export function getServersPageHtml(config = {}) {
         nav_download: "التطبيقات",
         nav_pricing: "باقات VIP",
         nav_get_app: "تحميل التطبيق",
+        nav_support: "الدعم الفني",
+        support_label: "الدعم الفني المباشر 24/7:",
         hub_badge: "⚡ أكثر من 16,000 سيرفر فائق السرعة • بدون سجلات • متعدد البروتوكولات",
         hub_title: "البنية التحتية <span>للسيرفرات المشفرة عالمياً</span>",
         hub_desc: "استكشف وفلتر وحمل ملفات الإعدادات والروابط المباشرة لبروتوكولات OpenVPN و VLESS و Shadowsocks و VMess و Trojan عبر 104 دولة. مجاناً 100% بمشاهدة إعلان الراعي أو بنقاط المكافآت.",

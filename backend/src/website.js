@@ -2228,7 +2228,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <p>All connections are protected by authenticated ciphers including ChaCha20-Poly1305 and AES-256-GCM with perfect forward secrecy.</p>
 
     <h4 style="color: #fff; margin: 16px 0 6px;">3. 30-Day Money-Back Guarantee</h4>
-    <p>If you are not 100% satisfied with our global speeds, gaming latency, or security, contact our 24/7 billing desk within 30 days for a full refund.</p>
+    <p>If you are not 100% satisfied with our global speeds, gaming latency, or security, contact our 24/7 billing desk at <a href="mailto:itsbaask@gmail.com" style="color:var(--accent); font-weight:700;">itsbaask@gmail.com</a> within 30 days for a full refund.</p>
 
     <h4 style="color: #fff; margin: 16px 0 6px;">4. Acceptable Use Policy</h4>
     <p>Users must not engage in distributed denial-of-service (DDoS) attacks, automated spam relays, or illegal intrusions.</p>
@@ -2467,6 +2467,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <li><a href="javascript:void(0)" onclick="document.getElementById('legal-dialog').showModal()">Zero-Logs Policy</a></li>
           <li><a href="javascript:void(0)" onclick="document.getElementById('legal-dialog').showModal()">Terms of Service</a></li>
           <li><a href="javascript:void(0)" onclick="document.getElementById('legal-dialog').showModal()">Refund Policy</a></li>
+          <li><a href="mailto:itsbaask@gmail.com" style="color:var(--accent); font-weight:700;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> itsbaask@gmail.com</a></li>
         </ul>
       </div>
     </div>
@@ -2607,7 +2608,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     </div>
 
     <div class="footer-bottom">
-      <div>© 2026 ZVPN Network. All rights reserved.</div>
+      <div>© 2026 ZVPN Network. All rights reserved. &bull; 24/7 Support: <a href="mailto:itsbaask@gmail.com" style="color:var(--accent); font-weight:700;">itsbaask@gmail.com</a></div>
       <div>Edge Protected by Cloudflare · Encrypted by WebCrypto</div>
     </div>
   </div>
