@@ -4399,6 +4399,11 @@ window.watchAdForPointsWeb = async function() {
     btn.innerHTML = '<span style="display:inline-block;animation:spin 1s linear infinite;">⏳</span> ' + (currentLang === 'ar' ? 'جارٍ تحميل الإعلان...' : 'Loading Ad...');
   }
 
+  // Open the Monetag Direct Link in a new tab
+  try {
+    window.open('https://uplcm.com/4/12319668', '_blank', 'noopener');
+  } catch (_) {}
+
   // Create an engaging Cyberpunk Reward Modal
   let adModal = document.getElementById('zvpn-ad-watcher-modal');
   if (!adModal) {
@@ -4413,16 +4418,18 @@ window.watchAdForPointsWeb = async function() {
   adModal.innerHTML = 
     '<div style="background:#0c101d;border:1px solid #00E5FF;border-radius:18px;width:100%;max-width:440px;padding:24px;box-shadow:0 0 40px rgba(0,229,255,0.25);text-align:center;position:relative;direction:' + (isAr ? 'rtl' : 'ltr') + ';">' +
       '<div style="font-size:2rem;margin-bottom:8px;">🎁</div>' +
-      '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'مشاهدة إعلان الراعي الرسمي' : 'Sponsor Video Ad') + '</h3>' +
-      '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 18px;">' + (isAr ? 'شاهد الإعلان بالكامل لتحصل فوراً على <b style="color:#C6FF00;">+10 نقاط مجانية</b>!' : 'Watch the sponsor message to earn <b style="color:#C6FF00;">+10 Free Reward Points</b>!') + '</p>' +
-      '<div style="background:#060913;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden;">' +
-        '<div id="ad-video-mock" style="height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">' +
-          '<div style="width:40px;height:40px;border-radius:50%;background:rgba(0,229,255,0.15);border:1px solid #00E5FF;display:flex;align-items:center;justify-content:center;">' +
-            '<svg width="18" height="18" viewBox="0 0 24 24" fill="#00E5FF"><polygon points="5 3 19 12 5 21 5 3"/></svg>' +
-          '</div>' +
-          '<span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'بث الإعلان جارٍ الآن...' : 'SPONSOR STREAM ACTIVE') + '</span>' +
+      '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'إعلان الراعي الرسمي' : 'Official Sponsor Ad') + '</h3>' +
+      '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 14px;">' + (isAr ? 'تم فتح إعلان الراعي الرسمي. تصفح الإعلان لمدة <b style="color:#C6FF00;">10 ثوانٍ</b> لتحصل فوراً على <b style="color:#C6FF00;">+10 نقاط مجانية</b>!' : 'Sponsor ad opened. View it for <b style="color:#C6FF00;">10 seconds</b> to earn <b style="color:#C6FF00;">+10 Free Reward Points</b>!') + '</p>' +
+      '<a href="https://uplcm.com/4/12319668" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:8px 16px;border-radius:8px;background:rgba(0,229,255,0.12);border:1px solid #00E5FF;color:#00E5FF;font-size:0.8rem;font-weight:700;text-decoration:none;">' +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ' +
+        (isAr ? '🔗 فتح الإعلان مجدداً إذا لم يفتح تلقائياً' : '🔗 Reopen Sponsor Ad') +
+      '</a>' +
+      '<div style="background:#060913;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;margin-bottom:16px;position:relative;overflow:hidden;">' +
+        '<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;">' +
+          '<div style="width:10px;height:10px;border-radius:50%;background:#C6FF00;animation:pulse 1.5s infinite;"></div>' +
+          '<span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'التحقق من مشاهدة إعلان الراعي...' : 'VERIFYING SPONSOR AD STREAM...') + '</span>' +
         '</div>' +
-        '<div style="width:100%;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;margin-top:10px;">' +
+        '<div style="width:100%;height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;">' +
           '<div id="ad-progress-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#00E5FF,#C6FF00);transition:width 0.2s linear;"></div>' +
         '</div>' +
       '</div>' +
@@ -4449,7 +4456,7 @@ window.watchAdForPointsWeb = async function() {
       clearInterval(interval);
       const closeBtn = document.getElementById('ad-close-btn');
       const countLbl = document.getElementById('ad-countdown-lbl');
-      if (countLbl) countLbl.innerHTML = '<span style="color:#C6FF00;">' + (isAr ? '✓ اكتمل الإعلان! اضغط أدناه لاستلام النقاط.' : '✓ Ad Completed! Click below to claim.') + '</span>';
+      if (countLbl) countLbl.innerHTML = '<span style="color:#C6FF00;">' + (isAr ? '✓ اكتمل الإعلان بنجاح! اضغط أدناه لاستلام النقاط.' : '✓ Ad Completed! Click below to claim.') + '</span>';
       if (closeBtn) {
         closeBtn.disabled = false;
         closeBtn.style.background = '#C6FF00';
@@ -5135,6 +5142,7 @@ async function confirmConfigUnlock(method) {
   if (method === 'ad') {
     if (btnAd) btnAd.disabled = true;
     if (btnPts) btnPts.disabled = true;
+    try { window.open('https://uplcm.com/4/12319668', '_blank', 'noopener'); } catch (_) {}
 
     if (statusEl) {
       statusEl.style.display = 'block';
