@@ -1854,7 +1854,13 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#0078D4" d="M3 5l7-1v7H3zM11 4l9-2v9h-9zM3 13h7v7l-7-1zM11 13h9v9l-9-2z"/></svg> Windows (MSI Installer)
         </a>
         <button type="button" onclick="triggerDownload('chrome')" class="btn outline" style="padding: 14px 24px; cursor: pointer;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="4" fill="#4285F4"/><circle cx="12" cy="12" r="2" fill="#fff"/><path d="M12 8a10 10 0 018 4" stroke="#EA4335" stroke-width="3" fill="none"/><path d="M8 16a10 10 0 01-2-10" stroke="#34A853" stroke-width="3" fill="none"/><path d="M16 16a10 10 0 01-10 0" stroke="#FBBC04" stroke-width="3" fill="none"/></svg> Chrome Web Extension
+          <svg width="15" height="15" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px; flex-shrink:0;">
+  <circle cx="24" cy="24" r="12" fill="#FFFFFF"/>
+  <path d="M24 12h20.781A23.994 23.994 0 0 0 3.217 12.003L13.608 30l.009-.002A11.985 11.985 0 0 1 24 12z" fill="#EA4335"/>
+  <circle cx="24" cy="24" r="9.5" fill="#1A73E8"/>
+  <path d="M34.391 30.003L24 48a23.994 23.994 0 0 0 20.78-35.997H23.999l-.003.009A11.985 11.985 0 0 1 34.391 30.003z" fill="#FBBC04"/>
+  <path d="M13.609 30.003L3.218 12.006A23.994 23.994 0 0 0 24.003 48l10.39-17.997-.007-.007a11.985 11.985 0 0 1-20.377.007z" fill="#34A853"/>
+</svg> Chrome Web Extension
         </a>
         <button type="button" onclick="triggerDownload('mac')" class="btn outline" style="padding: 14px 24px; cursor: pointer;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#c8c8d2" d="M18.7 10.6c-.1.1-2.5 1.4-2.5 4.4 0 3.4 3 4.6 3.1 4.6-.1 0-.4 1.6-1.6 3.3-1 1.4-2 2.8-3.6 2.8s-2-1-3.8-1c-1.7 0-2.4.9-3.8.9s-2.4-.9-3.6-2.9c-1-1.9-1.8-4.8-1.8-7.6 0-4.5 2.9-6.9 5.8-6.9 1.5 0 2.8 1 3.7 1 .9 0 2.3-1.1 4.1-1.1.7 0 3 .1 4.6 2.3zm-5.4-4.2c.7-.9 1.2-2 1.2-3.2 0-.2 0-.3-.1-.5-1.2 0-2.6.8-3.4 1.7-.6.7-1.3 1.9-1.3 3.1 0 .2 0 .3.1.4h.3c1 0 2.4-.7 3.1-1.6z"/></svg> macOS (DMG Package)
@@ -2416,20 +2422,31 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <!-- ═══ Chrome Extension ═══ -->
         <div class="dl-card" style="--dl-accent:rgba(66,133,244,0.6); --dl-icon-bg:rgba(66,133,244,0.08); --dl-icon-border:rgba(66,133,244,0.25); --dl-icon-glow:rgba(66,133,244,0.3);">
           <div class="dl-os-icon">
-            <!-- Chrome logo SVG -->
-            <svg width="38" height="38" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="Chrome Extension">
-              <circle cx="24" cy="24" r="12" fill="#fff"/>
-              <circle cx="24" cy="24" r="7" fill="#4285F4"/>
+            <!-- Official Authentic Google Chrome Logo SVG -->
+            <svg width="44" height="44" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="Chrome Extension">
+              <defs>
+                <linearGradient id="ch-icon-red" x1="3.217" y1="15" x2="44.781" y2="15" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#D93025"/>
+                  <stop offset="100%" stop-color="#EA4335"/>
+                </linearGradient>
+                <linearGradient id="ch-icon-yellow" x1="20.722" y1="47.68" x2="41.504" y2="11.684" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FCC934"/>
+                  <stop offset="100%" stop-color="#FBBC04"/>
+                </linearGradient>
+                <linearGradient id="ch-icon-green" x1="26.598" y1="46.502" x2="5.816" y2="10.506" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1E8E3E"/>
+                  <stop offset="100%" stop-color="#34A853"/>
+                </linearGradient>
+              </defs>
+              <circle cx="24" cy="24" r="12" fill="#FFFFFF"/>
               <!-- Red segment -->
-              <path d="M12.5 15.5A14 14 0 0 1 24 10h12.1a14 14 0 0 0-23.6 5.5z" fill="#EA4335"/>
-              <!-- Green segment -->
-              <path d="M35.5 15.5A14 14 0 0 1 38 24a14 14 0 0 1-2.6 8l-6-10.4A7 7 0 0 0 24 17z" fill="#34A853"/>
+              <path d="M24 12h20.781A23.994 23.994 0 0 0 3.217 12.003L13.608 30l.009-.002A11.985 11.985 0 0 1 24 12z" fill="url(#ch-icon-red)"/>
+              <!-- Center Blue Core -->
+              <circle cx="24" cy="24" r="9.5" fill="#1A73E8"/>
               <!-- Yellow segment -->
-              <path d="M12.5 32.5A14 14 0 0 1 10 24a14 14 0 0 1 2.5-8.5L18.6 25.9A7 7 0 0 0 24 31z" fill="#FBBC04"/>
-              <!-- Blue arc for bottom -->
-              <path d="M24 31a7 7 0 0 0 5.4-11.1l6.1-10.4A14 14 0 0 1 12.5 32.5z" fill="#4285F4" opacity="0.2"/>
-              <circle cx="24" cy="24" r="5" fill="#4285F4"/>
-              <circle cx="24" cy="24" r="2.5" fill="#fff"/>
+              <path d="M34.391 30.003L24 48a23.994 23.994 0 0 0 20.78-35.997H23.999l-.003.009A11.985 11.985 0 0 1 34.391 30.003z" fill="url(#ch-icon-yellow)"/>
+              <!-- Green segment -->
+              <path d="M13.609 30.003L3.218 12.006A23.994 23.994 0 0 0 24.003 48l10.39-17.997-.007-.007a11.985 11.985 0 0 1-20.377.007z" fill="url(#ch-icon-green)"/>
             </svg>
           </div>
           <div class="dl-platform">Chrome Extension</div>
