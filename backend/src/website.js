@@ -4410,32 +4410,29 @@ window.watchAdForPointsWeb = async function() {
   }
 
   const isAr = currentLang === 'ar';
-  adModal.innerHTML = `
-    <div style="background:#0c101d;border:1px solid #00E5FF;border-radius:18px;width:100%;max-width:440px;padding:24px;box-shadow:0 0 40px rgba(0,229,255,0.25);text-align:center;position:relative;direction:${isAr ? 'rtl' : 'ltr'};">
-      <div style="font-size:2rem;margin-bottom:8px;">🎁</div>
-      <h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">${isAr ? 'مشاهدة إعلان الراعي الرسمي' : 'Sponsor Video Ad'}</h3>
-      <p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 18px;">${isAr ? 'شاهد الإعلان بالكامل لتحصل فوراً على <b style="color:#C6FF00;">+10 نقاط مجانية</b>!' : 'Watch the sponsor message to earn <b style="color:#C6FF00;">+10 Free Reward Points</b>!'}</p>
-      
-      <div style="background:#060913;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden;">
-        <div id="ad-video-mock" style="height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
-          <div style="width:40px;height:40px;border-radius:50%;background:rgba(0,229,255,0.15);border:1px solid #00E5FF;display:flex;align-items:center;justify-content:center;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#00E5FF"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          </div>
-          <span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">${isAr ? 'بث الإعلان جارٍ الآن...' : 'SPONSOR STREAM ACTIVE'}</span>
-        </div>
-        <div style="width:100%;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;margin-top:10px;">
-          <div id="ad-progress-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#00E5FF,#C6FF00);transition:width 0.2s linear;"></div>
-        </div>
-      </div>
-
-      <div id="ad-countdown-lbl" style="font-family:var(--font-mono);font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:12px;">
-        ${isAr ? 'يرجى الانتظار <span id="ad-timer-sec" style="color:#C6FF00;font-size:1.1rem;">10</span> ثوانٍ...' : 'Please wait <span id="ad-timer-sec" style="color:#C6FF00;font-size:1.1rem;">10</span> seconds...'}
-      </div>
-      <button id="ad-close-btn" disabled style="width:100%;padding:12px;border-radius:12px;font-weight:800;font-size:0.9rem;background:rgba(255,255,255,0.1);color:#666;border:none;cursor:not-allowed;">
-        ${isAr ? 'استلام النقاط (+10)' : 'Claim Reward (+10 Pts)'}
-      </button>
-    </div>
-  `;
+  adModal.innerHTML = 
+    '<div style="background:#0c101d;border:1px solid #00E5FF;border-radius:18px;width:100%;max-width:440px;padding:24px;box-shadow:0 0 40px rgba(0,229,255,0.25);text-align:center;position:relative;direction:' + (isAr ? 'rtl' : 'ltr') + ';">' +
+      '<div style="font-size:2rem;margin-bottom:8px;">🎁</div>' +
+      '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'مشاهدة إعلان الراعي الرسمي' : 'Sponsor Video Ad') + '</h3>' +
+      '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 18px;">' + (isAr ? 'شاهد الإعلان بالكامل لتحصل فوراً على <b style="color:#C6FF00;">+10 نقاط مجانية</b>!' : 'Watch the sponsor message to earn <b style="color:#C6FF00;">+10 Free Reward Points</b>!') + '</p>' +
+      '<div style="background:#060913;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden;">' +
+        '<div id="ad-video-mock" style="height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">' +
+          '<div style="width:40px;height:40px;border-radius:50%;background:rgba(0,229,255,0.15);border:1px solid #00E5FF;display:flex;align-items:center;justify-content:center;">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="#00E5FF"><polygon points="5 3 19 12 5 21 5 3"/></svg>' +
+          '</div>' +
+          '<span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'بث الإعلان جارٍ الآن...' : 'SPONSOR STREAM ACTIVE') + '</span>' +
+        '</div>' +
+        '<div style="width:100%;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;margin-top:10px;">' +
+          '<div id="ad-progress-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#00E5FF,#C6FF00);transition:width 0.2s linear;"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div id="ad-countdown-lbl" style="font-family:var(--font-mono);font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:12px;">' +
+        (isAr ? 'يرجى الانتظار <span id="ad-timer-sec" style="color:#C6FF00;font-size:1.1rem;">10</span> ثوانٍ...' : 'Please wait <span id="ad-timer-sec" style="color:#C6FF00;font-size:1.1rem;">10</span> seconds...') +
+      '</div>' +
+      '<button id="ad-close-btn" disabled style="width:100%;padding:12px;border-radius:12px;font-weight:800;font-size:0.9rem;background:rgba(255,255,255,0.1);color:#666;border:none;cursor:not-allowed;">' +
+        (isAr ? 'استلام النقاط (+10)' : 'Claim Reward (+10 Pts)') +
+      '</button>' +
+    '</div>';
   adModal.style.display = 'flex';
 
   let duration = 10;
@@ -4483,7 +4480,7 @@ window.watchAdForPointsWeb = async function() {
                 const accPts = document.getElementById('acc-pts');
                 if (accPts) accPts.textContent = newPts.toLocaleString() + ' PTS';
                 const navPts = document.getElementById('nav-points');
-                if (navPts) navPts.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> ${newPts.toLocaleString()} PTS`;
+                if (navPts) navPts.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> ' + newPts.toLocaleString() + ' PTS';
               }
               alert(isAr ? '🎉 مبروك! تمت إضافة +10 نقاط لرصيدك بنجاح! رصيدك الحالي: ' + newPts + ' نقطة.' : '🎉 Congratulations! +10 Points added successfully! Current balance: ' + newPts + ' PTS.');
             } else if (data.error) {
