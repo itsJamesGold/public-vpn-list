@@ -345,10 +345,10 @@ export function getServersPageHtml(config = {}) {
     .dc-table td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); vertical-align: middle; }
     .dc-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
 
-    /* ── Realistic Cyber World Map (Leaflet & CartoDB Dark Matter) ── */
+    /* ── Realistic Cyber World Vector Map (100% Offline, Zero API Key) ── */
     .map-container {
       display: none;
-      background: #090d16;
+      background: #060913;
       border: 1px solid rgba(0, 229, 255, 0.35);
       border-radius: 20px;
       margin-bottom: 2.5rem;
@@ -418,101 +418,87 @@ export function getServersPageHtml(config = {}) {
     [dir="rtl"] .active-region-clear { margin-left: 0; margin-right: auto; }
     .active-region-clear:hover { color: #fff; }
 
-    /* Leaflet Viewport Overrides */
-    #leaflet-world-map {
-      width: 100%; height: 500px; background: #090d16; position: relative; z-index: 1;
+    /* SVG Viewport */
+    .cyber-map-viewport {
+      position: relative; width: 100%; overflow: hidden; background: #060913;
     }
-    .leaflet-container {
-      background: #090d16 !important; font-family: inherit;
-    }
-    .leaflet-control-zoom {
-      border: 1px solid rgba(0, 229, 255, 0.3) !important;
-      border-radius: 10px !important; overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7) !important;
-    }
-    .leaflet-control-zoom-in, .leaflet-control-zoom-out {
-      background: #0d121f !important; color: var(--accent-cyan) !important;
-      border-color: rgba(255, 255, 255, 0.08) !important; font-weight: 800 !important;
-    }
-    .leaflet-control-zoom-in:hover, .leaflet-control-zoom-out:hover {
-      background: var(--accent) !important; color: #000 !important;
+    #world-vector-svg {
+      width: 100%; height: auto; min-height: 460px; display: block;
     }
 
-    /* Cyber Map Pins */
-    .leaflet-cyber-div-icon {
-      background: none !important; border: none !important;
-    }
-    .cyber-map-pin {
-      position: relative; width: 34px; height: 34px;
-      display: flex; align-items: center; justify-content: center;
+    /* Country Polygons */
+    .country-poly {
+      fill: rgba(14, 22, 38, 0.88);
+      stroke: rgba(0, 229, 255, 0.22);
+      stroke-width: 0.6;
       cursor: pointer;
+      transition: fill 0.2s, stroke 0.2s, filter 0.2s;
     }
-    .pin-core {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: rgba(13, 18, 31, 0.94); border: 2px solid var(--accent-cyan);
-      display: flex; align-items: center; justify-content: center; font-size: 14px;
-      box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
-      z-index: 2;
+    .country-poly:hover {
+      fill: rgba(0, 229, 255, 0.25) !important;
+      stroke: #00E5FF !important;
+      stroke-width: 1.2;
+      filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.6));
     }
-    .cyber-map-pin:hover .pin-core, .cyber-map-pin.active-pin .pin-core {
-      transform: scale(1.25); border-color: var(--accent);
-      box-shadow: 0 0 20px var(--accent-glow);
+    .country-poly.active-country {
+      fill: rgba(198, 255, 0, 0.28) !important;
+      stroke: #C6FF00 !important;
+      stroke-width: 1.5;
+      filter: drop-shadow(0 0 10px rgba(198, 255, 0, 0.7));
     }
-    .pin-badge {
-      position: absolute; top: -6px; right: -8px;
-      background: #00E5FF; color: #000;
-      font-family: var(--font-mono); font-size: 10px; font-weight: 900;
-      padding: 1px 5px; border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.6); z-index: 3;
-    }
-    .cyber-map-pin:hover .pin-badge, .cyber-map-pin.active-pin .pin-badge {
-      background: #C6FF00;
-    }
-    .pin-pulse {
-      position: absolute; width: 44px; height: 44px; border-radius: 50%;
-      border: 1.5px solid var(--accent-cyan);
-      animation: leaflet-radar-pulse 2.4s infinite cubic-bezier(0.2, 0, 0.4, 1);
-      pointer-events: none; z-index: 1;
-    }
-    .pin-pulse.high-hub { border-color: #C6FF00; animation-duration: 1.8s; }
-    @keyframes leaflet-radar-pulse {
-      0% { transform: scale(0.6); opacity: 0.9; }
-      100% { transform: scale(1.9); opacity: 0; }
+    .country-poly.has-servers {
+      fill: rgba(16, 26, 44, 0.95);
+      stroke: rgba(0, 229, 255, 0.35);
     }
 
-    /* Cyber Popup Styling */
-    .leaflet-popup-content-wrapper {
-      background: rgba(10, 14, 24, 0.97) !important;
-      border: 1px solid var(--accent-cyan) !important;
-      border-radius: 14px !important;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 229, 255, 0.3) !important;
-      backdrop-filter: blur(14px); color: #fff !important; padding: 0 !important;
+    /* Cyber Floating Tooltip */
+    .map-tooltip {
+      position: absolute; pointer-events: none;
+      background: rgba(10, 14, 24, 0.96); border: 1px solid var(--accent-cyan);
+      border-radius: 12px; padding: 12px 16px; min-width: 220px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 229, 255, 0.25);
+      backdrop-filter: blur(14px); z-index: 999;
+      transform: translate(-50%, -120%);
+      opacity: 0; transition: opacity 0.15s ease-out;
+      display: none;
     }
-    .leaflet-popup-tip {
-      background: rgba(10, 14, 24, 0.97) !important;
-      border: 1px solid var(--accent-cyan) !important;
+    .map-tooltip.visible { opacity: 1; display: block; }
+    .tt-header {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+      padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .leaflet-popup-content { margin: 14px 16px !important; line-height: 1.4 !important; }
-    .l-popup-card { min-width: 220px; }
-    .l-popup-header {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
-      padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    .tt-flag { font-size: 1.6rem; line-height: 1; }
+    .tt-country { font-weight: 900; color: #fff; font-size: 0.95rem; }
+    .tt-metrics { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; }
+    .tt-count { font-family: var(--font-mono); color: var(--accent-cyan); font-weight: 800; font-size: 0.84rem; }
+    .tt-proto { color: var(--text-muted); font-size: 0.74rem; }
+    .tt-ping { color: #2ed573; font-weight: 700; font-size: 0.76rem; }
+    .tt-action {
+      margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.1);
+      font-size: 0.72rem; color: var(--accent); font-weight: 800; text-align: center;
     }
-    .l-popup-flag { font-size: 1.8rem; line-height: 1; }
-    .l-popup-title { font-size: 1rem; font-weight: 900; color: #fff; }
-    .l-popup-stats {
-      display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 0.8rem;
+
+    /* Server Node Elements */
+    .map-node-group { cursor: pointer; }
+    .map-node-core {
+      transition: transform 0.2s, r 0.2s, fill 0.2s;
     }
-    .l-popup-count { font-family: var(--font-mono); font-weight: 800; color: var(--accent-cyan); font-size: 0.88rem; }
-    .l-popup-ping { color: #2ed573; font-weight: 700; font-size: 0.78rem; }
-    .l-popup-btn {
-      width: 100%; padding: 8px 12px; border-radius: 8px; font-size: 0.82rem;
-      font-weight: 800; background: var(--accent); color: #000; border: none;
-      cursor: pointer; transition: all 0.2s; display: inline-flex;
-      align-items: center; justify-content: center; gap: 6px;
+    .map-node-group:hover .map-node-core {
+      r: 8px !important; fill: #C6FF00 !important; filter: drop-shadow(0 0 8px #C6FF00);
     }
-    .l-popup-btn:hover { box-shadow: 0 0 14px var(--accent-glow); }
+    .map-node-group.active-node .map-node-core {
+      r: 9px !important; fill: #C6FF00 !important; filter: drop-shadow(0 0 12px #C6FF00);
+    }
+
+    /* CSS Radar Pulse */
+    @keyframes cyber-radar-pulse {
+      0% { r: 5px; opacity: 0.9; stroke-width: 1.8px; }
+      100% { r: 24px; opacity: 0; stroke-width: 0.4px; }
+    }
+    .radar-pulse-ring {
+      animation: cyber-radar-pulse 2.5s infinite cubic-bezier(0.2, 0, 0.4, 1);
+      pointer-events: none;
+    }
 
     /* Cyber Map Legend */
     .map-legend {
@@ -609,8 +595,7 @@ export function getServersPageHtml(config = {}) {
     @keyframes spin { 100% { transform: rotate(360deg); } }
     @keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.85); } }
   </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
-</head>
+  </head>
 <body>
 
   <!-- Custom Cursor Trail -->
@@ -832,7 +817,7 @@ export function getServersPageHtml(config = {}) {
         <div id="loading-spinner-small" style="display: none; width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
       </div>
 
-      <!-- World-Class Realistic Cyber World Map (Leaflet & CartoDB Dark Matter) -->
+      <!-- World-Class Realistic Vector Cyber World Map (169 Countries, Zero API Key) -->
       <div class="map-container active" id="servers-map-container">
         <!-- Map HUD Header -->
         <div class="map-hud-header">
@@ -841,7 +826,7 @@ export function getServersPageHtml(config = {}) {
             <span data-t="map_hud_title">LIVE CYBER RADAR • 16,086 GLOBAL NODES</span>
           </div>
           <div class="map-hud-controls">
-            <span class="hud-hint" data-t="map_hud_hint">Click any node or country to inspect servers</span>
+            <span class="hud-hint" data-t="map_hud_hint">Click any country or node to inspect servers</span>
             <button class="hud-reset-btn" id="map-reset-btn" onclick="resetCountryFilter()">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               <span data-t="map_reset_btn">All Servers</span>
@@ -860,14 +845,242 @@ export function getServersPageHtml(config = {}) {
           <button onclick="resetCountryFilter()" class="active-region-clear" title="Reset filter">&times;</button>
         </div>
 
-        <!-- Leaflet Map Viewport -->
-        <div id="leaflet-world-map"></div>
+        <!-- Map Viewport -->
+        <div class="cyber-map-viewport" id="cyber-map-viewport">
+          <!-- Cyber Floating Tooltip -->
+          <div id="map-tooltip" class="map-tooltip">
+            <div class="tt-header">
+              <span class="tt-flag" id="tt-flag">🌐</span>
+              <span class="tt-country" id="tt-country">United States</span>
+            </div>
+            <div class="tt-metrics">
+              <div class="tt-count" id="tt-count">3,411 Active Nodes</div>
+              <div class="tt-proto" id="tt-proto">VLESS • OpenVPN • Shadowsocks</div>
+              <div class="tt-ping" id="tt-ping">⚡ Ultra-Low Ping: 18ms</div>
+            </div>
+            <div class="tt-action" data-t="tt_action">Click node to inspect servers</div>
+          </div>
+
+          <!-- World SVG Map with Real Country Paths -->
+          <svg id="world-vector-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="map-bg-grad" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#0a1326" />
+                <stop offset="65%" stop-color="#05070f" />
+                <stop offset="100%" stop-color="#020306" />
+              </radialGradient>
+              <linearGradient id="cyber-arc-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.8" />
+                <stop offset="50%" stop-color="#C6FF00" stop-opacity="1" />
+                <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.8" />
+              </linearGradient>
+            </defs>
+
+            <!-- Deep Space Background -->
+            <rect width="1000" height="500" fill="url(#map-bg-grad)"/>
+
+            <!-- Cyber Radar Scan Lines -->
+            <line x1="0" y1="125" x2="1000" y2="125" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="4,6"/>
+            <line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(0,229,255,0.12)" stroke-width="1.2"/>
+            <line x1="0" y1="375" x2="1000" y2="375" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="4,6"/>
+            <line x1="250" y1="0" x2="250" y2="500" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="4,6"/>
+            <line x1="500" y1="0" x2="500" y2="500" stroke="rgba(0,229,255,0.12)" stroke-width="1.2"/>
+            <line x1="750" y1="0" x2="750" y2="500" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="4,6"/>
+
+            <!-- Real Country Polygons Layer (169 Countries) -->
+            <g id="countries-poly-layer">
+              <path class="country-poly" id="cpoly-FJ" data-code="FJ" d="M1000,294.6L1000,296L996.5,297.3L996.1,296.2L1000,294.6Z M994.8,298.6L996.4,299L996,300.4L992.7,300.5L993.5,298.3L994.8,298.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TZ" data-code="TZ" d="M594.2,252.6L604.7,258.6L604.9,260.2L608.9,263L607.6,266.4L607.8,268L609.6,269L608.9,273.6L612,278.7L609.8,280.3L601.4,282.6L596,282L593.7,276.2L585.4,273.2L582.3,268.1L581.5,262.5L585.4,259.3L584.6,256.7L585.6,254.7L584.5,253.2L594.2,252.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-EH" data-code="EH" d="M475.9,173.2L475.9,178.1L466.8,178L466.8,185.1L464.2,185.3L464.1,190.8L453.2,190.7L452.6,191.7L452.7,190.5L459,190.3L461.4,184.2L465.3,181.2L468.4,175.3L475.6,174.7L475.9,173.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CA" data-code="CA" d="M158.8,113.9L151,110L146,108.8L144.5,106.3L144.9,104.6L141.3,103.5L140.8,101.2L137.5,99.2L138.9,94.7L134.1,92.9L129.6,87.7L123.7,83.9L118.2,86.4L113.8,83.3L108.3,82.5L108.4,56.4L120.8,58.6L126.6,56.6L130.8,56.9L139.5,55L141.4,56.2L144.1,54.2L150.7,57L154.4,55.1L154.8,57.2L162.6,56.1L179.9,58.6L183.6,60L179.7,61.4L184.7,62L194.6,61.2L197.6,62.8L200.6,61.4L197.7,60.2L199.5,59.3L205.1,58.9L210.2,61.1L218.2,62.1L226.6,61.7L226.2,60L228.7,59.5L233,60.4L233,63.1L234.7,60.9L237,60.9L238.2,58.1L232,55.3L232.2,52.2L235.5,50.2L242,51.9L245.8,55L243.3,56.4L248.5,57L248.5,59.8L252.2,57.6L255.5,59.4L254.7,61.5L257.4,63.3L262.3,58.9L262.4,55.9L270.5,56.5L274.2,57.9L274.4,59.3L272.3,60.7L274.3,62.2L273.9,63.6L268.5,65.5L261.8,65.1L257.4,70.1L248.1,73.3L247.9,75.1L244.6,75.5L238.2,80.8L237,86.3L241.1,86.7L243.6,91.4L247.5,90.9L263.9,96.4L271.5,96.8L271.9,102L273.9,105.1L278,107.8L280.2,106.9L281.7,104L280.2,99.6L278.2,98.1L282.7,96.8L287.4,93L285.3,88.7L281.9,86.7L285.2,83.7L283,76.9L294.9,76.5L301.7,80.2L306.7,80.4L307.5,86.2L312.1,88.3L316.1,86.8L320.6,82.4L329.5,91.8L328.3,93.5L340.7,98.3L341.8,100.6L345.1,102L345.3,105.1L333.2,110.4L315.6,110.5L309.7,113.7L302.5,119.9L304.8,119.5L309.3,115.8L319.3,113.2L321.8,114.6L319.1,116.5L320.9,121.6L324.5,122.9L329.1,122.5L331.9,119.4L332.1,121.4L333.9,122.4L318.4,129L316.3,128.8L316.2,126.5L321,124.2L313.5,124.6L311.7,123L311.7,119.3L307.7,118.2L303.7,123.7L301.4,125L292,125L286.6,128.8L281.3,128.8L280.1,129.3L280.7,130.9L271,134.2L269,133.4L271.8,129L270.7,124L264.2,119.7L254.5,115.8L245.4,116.3L238,114.8L236.6,112.8L235.7,113.9L158.8,113.9Z M266.7,76.5L268.7,75.2L272.6,75.3L269.3,77.3L266.7,76.5Z M278.4,47.8L275.3,46.3L275.5,45.3L283.2,45.4L288.2,47.7L278.4,47.8Z M240,41.7L238.5,42.8L231.1,41.9L236.5,39.9L240,41.7Z M231.2,31.2L234.6,32.2L229.7,33.7L227.4,33.1L226,30.9L231.2,31.2Z M255.1,43.4L243.3,42.1L242,39.2L239.2,38L230.2,36.8L231.3,35.7L245.5,36.7L247.9,37.6L247.3,38.7L252.3,40L274.6,39.7L278.2,41.9L272.4,43.2L255.1,43.4Z M190.9,32.9L194.8,33.3L188.8,35L184.6,34.1L190.9,32.9Z M191.8,31.1L195.4,31.7L187.4,32.2L191.8,31.1Z M345.6,107.5L342.2,111.6L344,110.7L345.9,111.3L344.9,112.3L351.5,113.2L350.6,115.2L352.5,114.8L353.7,118L352.6,120.4L349.5,120L349.3,117.4L346.1,119.8L344.5,119.7L346.4,118.4L343.8,117.7L335.4,117.8L335,116.9L336.7,116L335.5,115.2L340.7,109.1L344.8,106.6L346.1,106.7L345.6,107.5Z M267,69.1L277.5,73L275,73.9L269.1,71.9L262.4,74.9L261.5,73.2L257.7,73.5L260.1,72.1L261.4,67.4L267,69.1Z M281.2,49L283.8,47.9L293.8,50.6L294.2,51.9L299.3,51.2L302.2,53L308.9,54.1L314,57.8L308.9,59.1L319.8,61.5L323.8,64.1L328.2,64.3L327.3,66.2L322.5,69.5L314.7,65.6L311.1,65.9L310.7,67.5L318.6,71.2L320.4,73.9L319.4,75.9L308.9,72.9L316.2,78L308.7,76.9L292.1,70.3L292.2,71.1L284.1,71.6L281.8,70.6L283.6,68.6L294.6,68.2L293.6,67.2L294.6,65.8L298.2,63.1L296.4,60.9L286.5,58.6L288.3,57.9L280.7,55.1L274.2,56.3L253.7,54.4L251.3,53.4L254.3,52.2L250.3,52.2L249.4,49.3L254.4,45.7L261.6,45L259.6,46.8L261.7,48.5L264.3,46.3L271.4,45.1L276.1,48L275.7,49.8L281.2,49Z M237.5,44.1L248.6,44.8L238.1,49.9L235,49.8L233.3,46L237.5,44.1Z M158.7,38.6L169.2,34.7L177.2,34.3L176.9,36.5L174.7,37.4L162.5,39.2L158.7,38.6Z M131.4,99.9L134,99.7L133.2,102.8L135.6,105.1L130.4,101.6L130.1,99.5L131.4,99.9Z M207,29.7L219.9,31.1L223.1,33.6L207.8,32.3L210.5,31.4L207.2,30.8L207,29.7Z M156.9,115.3L151,114.4L147.1,111.6L144.3,111.1L143.5,109L150.7,110.3L156.9,115.3Z M162.4,43.2L173.4,43.9L179.1,45.9L168.8,48.6L165.4,50.5L165.4,51.7L158.1,53L150.2,50.4L155.7,45.3L153,43.6L162.4,43.2Z M200.5,39.3L205.9,39L206.4,40.3L204.7,41.6L188.3,43.3L184,43.4L183.7,42.4L189.5,41.2L173,41L179.4,37.6L197,40.4L193.1,37.7L195.6,36.7L198.5,37L200.5,39.3Z M204.1,47L207.2,48.1L209.8,52.8L219.5,55.5L219.2,56.7L214.6,56.9L216.4,58L215.5,59L205.7,57.8L185.2,59.6L183.7,58.3L177.5,57.9L174.1,55.7L187.7,54.5L172.5,54.1L171,53L177.5,51.9L168.3,51.2L172.6,48L180,46.3L182.9,46.9L181.5,48.2L187.7,47.3L191.5,48.8L194.7,47.3L197.2,48.2L199.5,51L200.9,49.8L198.9,47L204.1,47Z M221,48L217.9,46.2L221.2,44.9L229.5,45.1L230.2,45.9L227.6,47.2L231.8,48.4L231.3,50.9L226.8,52L215.3,48.6L215.3,47.7L221,48Z M203.9,45.6L209.7,46.1L207.3,47.9L202.9,45.9L203.9,45.6Z M226.4,36.9L228.5,38.2L227.3,41.7L222.8,42L219.8,41.5L219.8,39.9L215.3,40.1L215.1,38L226.4,36.9Z M233.3,26.1L238.1,25.1L236.9,24.4L243.3,24.3L256.1,26.9L261.6,29.6L252.7,32.5L242,32.4L239,31.3L241.3,29.5L236.2,29.5L231.4,27.3L233.3,26.1Z M245.6,22.5L262.5,20.4L268.9,21.3L271.1,19.8L279.7,19.1L297.7,18.8L328.2,20.5L312.1,23.6L318.1,23.6L307,26.1L302.3,28.3L286.4,29.7L290.2,30L288.3,30.5L290.6,31.9L278.4,35.5L283.6,36.7L276.2,38.4L251.4,37.6L251.1,36.2L256.2,35.6L254.8,33.6L264,34.6L255.7,32.3L263.6,29.6L258.5,27.1L268.3,27.5L272.6,26.5L256.7,26.3L245.6,22.5Z M291.1,62.7L286.2,63.6L285.5,62.3L286.6,60.7L289.2,60.3L291.4,61.1L291.1,62.7Z M232.6,57L234.3,58L232.6,59L222.8,57.2L227.2,55.2L232.6,57Z M320.8,111.5L325.4,111.9L328.3,113.6L320.8,111.5Z M322.2,119.3L323.2,120.7L327.7,121L325.4,122.3L321.8,121.1L321.1,120.2L322.2,119.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-US" data-code="US" d="M158.8,113.9L235.7,113.9L236.6,112.8L238,114.8L245.4,116.3L254.5,115.8L264.2,119.7L270.7,124L271.8,129L269.1,133.1L270.3,134.2L280.7,130.9L280.1,129.3L281.3,128.8L286.6,128.8L292,125L301.4,125L303.7,123.7L307.7,118.2L311.7,119.3L311.7,123L314,125.5L305.2,128.7L303.3,132.4L305.7,134.3L295.2,136.3L300.2,136.3L294.6,136.8L293.9,139.7L291.9,141.8L290.2,140.3L291.5,143.3L289.1,146.6L289.7,144.6L287.9,141.3L288,144.2L286.1,143.8L288,144.7L289.6,151.2L287.9,153.3L280.4,157L274.1,162.7L274.1,166.6L277.6,175.3L276.7,180L274.5,180L273,178.1L269.8,172.5L270.4,170.7L267.5,166.8L263.6,167.7L260,165.6L251.1,166.2L251.6,169L241,167.3L237,168.1L230.2,172.7L230.2,178.1L229.1,178.2L224.9,176.8L219.6,168.4L215.3,167.3L213.6,169.5L211.3,168.7L204.2,161.8L191.6,163L181.3,159.1L174.6,159.6L170.8,155.5L164.9,153.9L154.5,138L154.1,131.2L155.8,123.5L153.6,116.2L158,116.6L159.5,119.2L158.8,113.9Z M68.3,194.2L70,195.8L67.5,197.5L66.5,195.3L67,193.7L68.3,194.2Z M74.4,89L77.4,90L72.2,92.4L70.8,91.7L70.4,90.4L74.4,89Z M108.4,56.4L108.3,82.5L113.8,83.3L118.2,86.4L123.7,83.9L129.6,87.7L134.1,92.9L138.9,94.7L138.9,96.4L137.4,97.8L133.4,95.8L132.6,93.4L129.1,91.2L127.6,88.5L120.5,88.3L111.5,84.6L100.1,83.3L91.4,80.9L88.3,81.5L88.8,83.4L78.6,85.7L79.4,81.3L82.4,80.5L81.6,79.8L72.2,85.1L74.2,86.5L71.6,88.5L65.8,90.5L59.9,94.5L47,98.1L41.8,98.4L59.2,91.6L61.9,90.1L63.8,86.3L58.2,87.7L54.6,85.9L50.1,87L50.4,84.4L48.6,83.4L45,83.9L40.7,81.9L40.7,80.4L38.5,79.2L39.6,77.6L42.9,74.6L47,74.8L53.4,72.9L51.3,71.1L53.4,70L47.9,71.3L41.8,71L37.7,70.3L33,67.6L43.1,65.1L45.4,65.1L45,66.5L50.9,66.3L36.8,60.1L38.3,58.7L43.2,58.6L50.2,54.6L65,51.8L71.3,53.6L77.2,53.2L108.4,56.4Z M23,72.8L31.4,74.2L29.1,75.1L23.5,74.1L23,72.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-KZ" data-code="KZ" d="M742.7,113.3L738.2,115.4L738.1,118.2L736.6,119.4L731.1,118.5L729,123.5L722.1,125.2L724.6,130.1L722.7,130.8L722.9,132.4L719.8,131L710.1,130.9L706.1,129.7L704.6,130.3L704.1,131.9L697.7,131.4L691.9,135L690.6,137L688.9,135.7L685.3,135.6L684.7,133.4L683.4,133.3L683.6,130.6L680.3,128.5L672.3,129.2L669.6,126.6L662.5,123.4L655.4,125L655.5,135.3L654,135.4L650.2,132.4L645.8,133.9L645.8,131.1L642.6,130.2L639.7,126.1L642.4,126.3L642.5,124.3L647.3,124.3L647.3,119.9L642.2,119.3L636.4,121.1L635,120.7L635.3,119.2L633.5,117.4L631.4,117.5L629.1,115.6L632.1,109.8L634.9,111.5L635.3,109.4L641,106.4L645.4,106.3L654.8,109.4L657.7,108.2L662.1,108.2L665.7,109.6L670.4,108.9L671.1,107.6L666.6,105.7L671.4,102.8L669.4,100.9L670.7,100L681.1,99L691.9,96.2L696.8,96.7L697.7,99.6L700.6,99L704.2,99.9L704,101.4L713.6,98.6L712.6,99.5L716.1,101.7L722.3,108.7L723.8,107.3L727.6,108.9L731.6,108.1L737.6,112L741.2,111.6L742.7,113.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-UZ" data-code="UZ" d="M655.5,135.3L655.4,125L662.5,123.4L669.6,126.6L672.3,129.2L680.3,128.5L683.6,130.6L683.4,133.3L684.7,133.4L685.3,135.6L688.9,135.7L689.6,137L697.1,132.6L697.9,132.9L695.6,134.7L702.9,136.5L699.4,138.5L696.1,138.3L696.3,136.2L692.6,136.9L690.4,140.2L688.1,140.1L687.3,141.3L689.4,141.9L690,144L688.4,146.8L684.8,146.2L684.9,144.5L678.2,142L673.3,138.7L671.9,135.9L668,135.5L666.6,132.7L662.9,131.2L658.2,133.8L658.6,135.2L655.5,135.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-PG" data-code="PG" d="M891.7,257.2L901.6,260.7L905.5,265.2L910.1,266.9L910.8,268.4L908.2,268.7L908.9,270.5L913.1,275.3L914.7,275.2L914.6,276.4L918.9,278.6L918.6,279.4L910.9,278.1L905.7,272.4L902.1,271.2L898,272.9L898.4,275L896.2,275.9L891.8,275.3L891.7,257.2Z M924,260.2L925.4,262.5L924.5,263.2L923.4,260.5L918.5,257.6L919.3,256.9L924,260.2Z M920.3,266.2L915.9,267.5L912,266L912.2,265.1L916.2,265.3L917.1,263.9L917.3,265.4L918.9,265.2L921.2,263.2L920.9,261.6L922.6,261.5L923.1,263.5L920.3,266.2Z M929.9,264.8L933.4,268.2L933,268.9L931,268.2L929.2,264.3L929.9,264.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-ID" data-code="ID" d="M891.7,257.2L891.8,275.3L889.3,273L882.3,273.4L885.2,270.3L883.1,265L871.3,259.8L869.4,261.4L868.8,259.2L866.6,257.8L871.4,256.2L867.3,256.1L862.5,252.6L867.7,251L872.2,252.2L873.4,257.7L876.3,259.4L881.8,254.7L891.7,257.2Z M847.1,274.7L847.5,276.1L845.7,278.2L842.9,278.4L844.4,275.8L847.1,274.7Z M827.5,238.5L825.9,241L827.9,243.6L827.4,244.9L830.5,247.5L827.3,247.8L826.4,252.2L823.8,254.1L822.6,261.1L822.2,260.2L819.1,261.4L818,259.7L814.6,258.7L811.3,259.7L810.3,258.3L806.2,258.2L805.8,254.4L803,251.3L802.6,248.8L804.6,244.4L807,247.9L813.5,245.8L816.1,246.6L818.4,246L821.9,238L827.5,238.5Z M859.4,257.8L862.4,258.6L863.4,260.7L855.3,259.4L855.9,257.9L859.4,257.8Z M855.4,244L857.5,246.9L857.3,249.3L855.9,249L855.8,252.5L853.9,247.2L855.4,244Z M841.5,247.6L847.9,246.1L845.7,248.8L843.6,249.3L833.8,249.3L833.4,251.4L835.9,253.9L842.6,251.7L842.4,253L841.2,252.6L837.5,255.3L840.1,258.8L839.6,259.8L842.1,263L842.1,264.8L840.6,265.7L839.6,264.7L840.9,262.4L838.2,263.5L837.5,262.7L837.8,261.6L835.8,260L836,257.3L834.2,258.1L834.5,265.4L832.8,265.8L831.6,264.9L831.9,259.7L830.8,259.7L829.9,257.8L832.9,249.6L835.8,246.4L841.5,247.6Z M834.1,278.5L830.5,276.5L833.1,276L835.5,277.7L834.1,278.5Z M837.1,273.7L841.4,272.5L841,274L833.1,274.5L833.1,273.5L835.3,272.9L837.1,273.7Z M828.5,273.2L830.2,273L830.9,274.2L824.3,275.1L827.5,272.5L828.5,273.2Z M801.4,267.8L801.7,268.8L807,269.1L807.7,268L812.8,269.3L813.8,271.1L821.4,273.3L818.2,274.3L800.8,271.6L792.7,269L794.6,266.4L801.4,267.8Z M789.9,253L791.3,256.5L793.4,256.7L794.8,258.5L793.9,266.3L790.9,266.3L785,261.7L775.7,249.5L773.9,244.9L764.7,234.8L770.8,235.4L779.6,244.2L782.4,244.2L784.7,246.1L788.4,249.7L787.3,252L789.9,253Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-AR" data-code="AR" d="M309.3,396.2L311.8,399.6L319.3,401.9L318.1,403.3L315.4,403.5L309.3,402.4L309.3,396.2Z M339.9,333.9L337.5,345.6L341,348L340.7,349.9L342.4,351.1L342.3,352.5L339.6,356.1L335.5,357.6L326.8,357.9L327.4,363L325.7,364L319.1,364.1L319.5,366.8L321.4,367.7L322.9,366.8L323.7,368.2L318.9,370.8L317.9,375.1L313.1,376.5L312.3,378.6L317.7,381.2L316.7,383.7L313.4,385.3L311.6,388.5L307.9,390.9L310.7,395.4L300.2,394.5L299.1,390.8L296.3,389.9L296.1,387L299.1,384L301,374.9L302.2,374.4L300.6,372.8L301.5,371.6L299.6,367.4L300.7,366.8L300.2,363.4L301.6,358.1L303.3,357.1L302.4,351.8L304.5,350L306.1,345L304.1,337.1L305.8,334.3L306.5,329.1L310.3,324.7L310,318.1L313,316.7L313.6,313.2L315.9,310.6L319.5,311.3L321.2,313.3L322.3,311.1L325.4,311.2L331,316.3L339.5,319.9L339.9,321.1L337.2,325.3L345.3,326.1L349.6,321L351,322.6L351,324.8L339.9,333.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CL" data-code="CL" d="M309.3,396.2L309.3,402.4L314,402.5L310.7,404.5L302.8,402.9L292.6,396.8L302.5,400.2L304.8,397L309.3,396.2Z M306.7,298.8L309.9,303.9L309,306.6L311.6,313.5L313.9,313.8L313,316.7L310,318.1L310.3,324.7L306.5,329.1L305.8,334.3L304.1,337.1L306.1,345L304.5,350L302.4,351.8L303.3,357.1L301.6,358.1L300.2,363.4L300.7,366.8L299.6,367.4L301.5,371.6L300.6,372.8L302.2,374.4L301,374.9L299.1,384L296.1,387L296.3,389.9L299.1,390.8L300.2,394.5L309.5,395.3L303.2,396.9L302.8,399.5L301.6,399.6L291.8,395.2L290,385.2L291.2,382.5L294.1,380.4L289.9,379.6L292.5,377.1L293.5,372.5L296.6,373.5L298,367.7L296.1,367L295.3,370.5L293.5,370.1L296.6,359.1L295.6,353.2L296.8,353.1L301.6,340.1L301.4,330.2L303,326.8L305.3,309.4L304.5,301L306.7,298.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CD" data-code="CD" d="M581.5,262.5L582.3,268.1L585.4,273.2L579.8,273.7L578.8,282.8L582.3,283.8L582.5,286.8L580.4,286.8L575.5,282.2L573.8,283.1L567.4,280.4L561.5,280.8L560.4,270.3L555.8,269.3L553.9,269.9L552.8,272.2L548.5,272.4L545.4,266.3L534.2,266.9L533.8,266.1L535.1,263.9L537.8,262.5L540.5,263.8L544.5,259.8L545.6,254.8L549,251.2L551.5,238.3L554.1,236L562.2,238.8L563.5,236.9L571.3,235.4L576,235.5L579,238.1L582.5,237.2L585.7,240.3L585.5,243.5L586.6,243.9L583,248.3L580.6,257.9L581.5,262.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SO" data-code="SO" d="M615.5,254.7L613.9,252.4L613.8,242.3L617,238.2L621.3,236.2L624.9,236.1L635.9,223.7L636,218.3L642,216.6L640.4,224.4L635,235.2L629.3,242.1L619.8,249.2L615.5,254.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-KE" data-code="KE" d="M608.9,263L604.9,260.2L604.7,258.6L594.2,252.6L594.2,249.7L597.3,244.7L594.5,238.2L598,234.7L599.5,235.2L600.4,237.6L605.9,240L609.9,240.5L613.2,238.2L616.3,239.1L613.8,242.3L613.9,252.4L615.5,254.7L611.8,257.1L608.9,263Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SD" data-code="SD" d="M568.2,227.1L565.2,225.1L565.4,222L561.9,214.9L560.9,215L564,206.4L566.4,206.6L566.2,194.4L569.5,194.4L569.5,188.9L602.4,188.9L604.1,198.3L606.7,200L602.4,202.9L600.7,212.3L595.2,220.5L594.4,225.9L593.7,221.3L592.2,220.2L592.2,216.2L591,216L589.1,216.7L590,219.2L587.1,222.8L583.3,221.4L580.5,223.9L574.3,223.7L571.6,221.1L569.6,221.5L568.2,225.2L566.4,226.1L568.2,227.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TD" data-code="TD" d="M566.2,195.6L566.4,206.6L564,206.4L560.9,215L561.9,214.9L563.5,219.1L560.3,220.6L558.3,223.7L552.3,225L552.5,226L549.9,228.1L542.4,229.4L541.6,225.6L538.8,223.5L539.4,222.2L543,222.3L541.5,219.7L540.6,213L538.8,212.9L537.6,210.1L538.8,206.4L542.4,203.8L544.2,193.4L541.9,190.8L541.3,186.5L544.1,185L566.2,195.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-HT" data-code="HT" d="M300.8,195.2L300.8,199.9L293.2,199L293.4,198.2L299.1,198.1L297.8,195.9L296.1,195.4L296.7,194.7L300.8,195.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-DO" data-code="DO" d="M300.8,199.9L301.2,194.8L305.7,195.4L310.2,198.3L309.2,199.4L303.7,198.8L301.7,201.1L300.8,199.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-RU" data-code="RU" d="M636.4,121.1L629.7,126.1L635,133.9L632.8,135.7L626.3,131.9L611,129.4L601.9,124.3L606.2,121.6L604.7,120.5L608.7,119.3L606.2,119.2L606.3,117.9L610.4,116.9L611.3,112.2L598.2,109.5L597.3,107.8L595.1,107.6L595.5,106.2L593.8,104.6L588.3,105.3L587,102.6L590.8,101.8L585.4,97.7L585.8,95.7L578.3,94L575.8,90.3L577,89.5L576.2,86.9L580.9,83.3L578,81.9L587.5,75.4L583.4,73.5L584.6,71.7L582.1,69.6L583.9,67.2L580.7,64L583.3,62L579,60.1L579.4,58.2L589.3,55.8L593.8,57.5L601.4,58.2L614.1,62.6L614.2,64.5L606.6,66.7L592.2,64.9L596.7,66.9L597.1,71.1L602.8,72.6L603.2,71.3L601.5,70.1L603.3,69L610,70.8L612.3,70.1L610.5,68.1L616.9,65.3L622.1,66.5L623.7,64.6L621.4,62.9L622.8,61.2L620.7,59.5L628.5,60.4L630.1,62L626.5,62.3L626.6,63.9L628.7,64.8L633,64.2L633.7,62.4L649.2,58.7L651.3,58.9L648.6,60.6L663.3,58.7L666.5,60.3L669.7,58.5L666.7,56.9L668.2,56L676.4,56.8L690.3,60.9L692.2,59.4L689.3,57.3L685.9,57.1L686.8,55.8L685.3,52.7L694.3,47.1L701.6,47.8L702.2,49.4L699.6,51.6L702.2,54.5L701.6,58.3L704.6,60L698,65.8L701.2,66.2L708.5,61.8L706.9,60.2L708.2,58.4L705.1,58.1L704.4,56.6L706.7,53.8L703.1,51.5L708,49.7L707.4,47.7L710.2,49.2L709.1,51.8L712.1,52.4L710.8,50.3L715.5,49.3L721.2,49.1L726.4,50.7L723.9,48.4L723.6,45.4L741.2,44.6L738.9,43.2L742.1,41.3L759,38.8L768.6,39.1L779.9,37.7L783.3,35.3L789.9,34.2L794.6,35.1L790.8,35.8L797.1,36.2L797.9,37.6L808.5,36.9L817,39.3L816.3,40.8L803.9,43.9L813.9,44.5L815.4,46.3L821,45.1L842.2,47.3L842.4,45.2L852.7,45.7L857.2,47.1L858.5,48.9L856.8,50.1L864.7,53.4L867.4,50.5L871.8,51.7L888.5,51.4L886.5,48.8L890.2,47.6L915.3,49.4L924.9,53.2L941.7,53.1L944,54.3L943.6,56.3L947.1,57.1L966.2,56.7L971.1,59.2L974.5,58.3L972.2,56.5L973.5,55.3L988.1,55.9L1000,58.4L1000,69.5L992.8,70.5L998.2,75.1L997.9,76.9L992.7,76.3L982.5,78.7L973.1,83.7L969.2,81.7L961.9,83.9L960.7,82.9L958,84.1L954.3,83.7L950,88.2L950.1,89.3L953.3,90L952.9,94L950.4,94.1L949.2,96.4L950.3,97.6L945.5,99L944.5,102.2L940.4,102.9L939.5,105.7L935.5,108.3L931.8,96.2L933.1,92.3L935.6,89.4L939.9,88.7L954.6,80.2L956.9,76.2L953.5,76.5L951.8,78.8L944.8,81.8L942.5,78.4L935.3,79.3L928.4,84L930.7,85.7L920.2,86.7L920.4,84.7L916.1,84.3L912.6,85.7L895,86L875.3,98L879.7,98.3L881.1,100.1L883.8,100.7L885.6,99.3L888.6,99.5L892.6,102.5L889.1,115.4L874.6,129.4L870.9,131.1L867.4,129.8L863.3,132.7L862.9,130.8L864.3,130.7L864.7,127.5L864,125.1L869.7,124.6L875.1,115.3L863.9,117.3L862.7,114.6L859.4,112.7L854.6,111.8L849.9,103.4L843.3,101.5L836.1,102.1L833.8,103.5L835.4,104.1L835.4,105.7L831.3,109.5L831.4,110.7L827.4,112.5L817.7,110.4L807.4,113.5L801.3,113.1L796.9,110.3L788,110.9L784,109.7L783.5,107.6L774.6,105.4L771.7,108.3L772.9,109.9L770.2,111.9L756.2,108.9L742.7,113.3L741.2,111.6L737.6,112L731.6,108.1L727.6,108.9L723.8,107.3L722.3,108.7L716.1,101.7L712.6,99.5L713.6,98.6L704,101.4L704.2,99.9L700.6,99L697.7,99.6L696.8,96.7L691.9,96.2L681.1,99L670.7,100L669.4,100.9L671.4,102.8L666.6,105.7L671.1,107.6L670.4,108.9L665.7,109.6L662.1,108.2L657.7,108.2L654.8,109.4L645.4,106.3L641,106.4L635.3,109.4L634.9,111.5L632.1,109.8L629.1,115.6L631.4,117.5L633.5,117.4L635.3,119.2L635,120.7L636.4,121.1Z M760.5,24.9L766.5,24.3L778.3,28.4L777.6,30.9L771.6,31.2L759.2,29.4L757.1,27.4L753.3,26.8L760.5,24.9Z M785.7,29.8L792.7,31.3L791.9,32.5L776.2,33.6L781.3,29.9L785.7,29.8Z M885.6,38.5L903,40.1L900.8,42.2L886,42.7L880.5,40.9L882,39L885.6,38.5Z M911.7,40.7L918.7,41.4L915.5,42.5L905.9,41.2L906.6,40.3L911.7,40.7Z M888.5,46.2L894.6,44.8L898.9,46.6L888.5,46.2Z M624.6,26.1L643.1,25.8L632.2,27.7L629.2,27.1L630.8,26.2L624.6,26.1Z M563.1,99.1L554.6,98.8L555.2,97.6L559.1,96.7L563.2,97.6L563.1,99.1Z M648.6,45.1L655.3,42.7L654.5,41.4L669.9,38.2L689.3,36.3L691.2,37.4L662.4,43.6L653.9,49L654.5,51.3L659.8,53.6L649.1,53.4L648.4,52.2L643.3,51.5L642.9,50L645.8,49.4L645.7,47.8L651.2,45.5L648.6,45.1Z M897,100.8L897.9,106.2L901.8,114L897.7,113L896,117.1L898.7,119.9L898.6,121.8L896.5,120.2L894.7,122.3L894.9,108.5L893.3,105.7L893.6,101.9L896.1,100.7L895,99.4L896.3,99L897,100.8Z M14.1,63.3L13.9,65L15.7,65.7L15.1,63.7L22.6,64.1L28.1,66.7L20.8,68.2L20.7,70.9L19.6,71.5L11.2,69.7L10.5,68.5L4.6,68.4L3.1,67.4L3.6,66.4L0.3,67L1.6,68.3L0,69.5L0,58.4L14.1,63.3Z M3.6,53.1L0,53.2L0,51.3L6.7,52L3.6,53.1Z M592.9,122.3L593.6,121.6L598.6,123.9L601.5,123.7L594.1,126.8L592.6,126.2L593.2,124.9L590.2,124.1L592.9,122.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BS" data-code="BS" d="M282.8,180L284.6,184L282.2,181.7L282.8,180Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-FK" data-code="FK" d="M330,394L337.4,391.9L339.6,393.2L335,395L333.7,394L331.4,395.3L330,394Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-NO" data-code="NO" d="M542.1,28.7L547.2,27.6L559.8,30.7L552.8,31.8L551.3,33.8L548.9,34.3L547.6,36.6L544.2,36.8L538.2,35.1L540.7,34.1L531.2,30.9L529,28.7L536.6,27.7L542.1,28.7Z M586.4,56.8L579.4,58.2L580.6,56.2L577,55.1L572.7,56L568.7,59.3L562.1,58.8L559,57.3L555.6,58.2L555.2,60L550,59.5L549.2,61.1L546.6,61.1L537.7,70L538.7,71L537.7,72.1L535,72L533.1,74.6L533.3,78.3L535.1,79.7L534.2,83L530.6,86.5L528.8,84.8L523.3,88L519.6,88.7L515.7,87.3L513.9,77.9L529.2,70.9L541,61.6L553.3,56.1L564,55L568.2,52.7L578.2,52.3L586.9,54.3L583.4,55L586.4,56.8Z M576.1,27.6L572,29.1L564,29.4L555.8,29L548.2,26.9L563.7,26L576.1,27.6Z M568.7,33.7L562.5,34.9L557.6,34.2L559.5,33.5L557.8,32.6L563.6,32.1L568.7,33.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GL" data-code="GL" d="M370.1,20.5L392.7,17.9L424.7,18L442.1,20.2L437,21.3L411.4,21.7L431,22.8L436.4,22L438.7,23L435.6,24.6L456.2,22.5L464.5,23L466.1,24.2L444.3,27.3L450.8,27.4L445.3,31.2L445.3,34.3L448.7,36.1L439.8,37.1L444.9,38.6L445.6,41L442.6,41.2L446.2,43.6L440,43.8L443.2,45L442.3,45.9L434.5,46.4L438,48.2L438.1,49.5L432.6,48.3L431.1,49.1L438.5,51.5L439.6,53.7L434.6,54.2L429.1,51.6L430,53.5L426.8,54.9L437.9,55.2L422.9,59.8L411.7,60.8L405,64.8L389.4,68.2L387,69.9L385.6,73.7L381.1,75.9L382.2,78L379.5,83.1L375.6,83.2L371.5,81L365.9,80.9L356.6,73.3L354.8,69L350.9,66.4L351.9,64.3L350.1,63.4L352.8,60.1L357,59.1L358.7,55.7L351.5,57.5L348.1,56.6L349,53.3L357.2,54L350,51.3L344.9,51L348,48.4L340.8,42.5L337.2,41.4L337.3,40.2L329.8,38.6L309.7,38.7L301.7,36.1L314.5,35.1L296.4,33.2L296.8,32.1L317.5,29.5L318.5,28.5L311,27.5L327.1,24.1L326,22.9L341.1,21.7L352.7,22.5L360,21L376.3,23.2L369.7,21.7L370.1,20.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TF" data-code="TF" d="M691.5,385.1L696,386.8L695.2,388.1L691,388.3L691.5,385.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TL" data-code="TL" d="M847.1,274.7L853.7,273.3L847.5,276.1L847.1,274.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-ZA" data-code="ZA" d="M545.4,329.4L546.7,328L548.3,330L551.3,330.7L555.3,329.1L555.3,318.8L557.7,321.9L558,324.5L560,324.2L564.8,320.2L567.3,321.3L571.3,320.8L575.3,315.5L581.8,311.4L586.6,311.8L588.7,317.7L588.4,321.8L586.2,321.5L585.2,324.3L586.9,325.8L591.2,324.3L589.5,329.9L578.4,341L571.6,344.3L562.7,344.1L555.7,346.7L551,344.8L549.8,340.6L550.6,337.9L545.4,329.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-LS" data-code="LS" d="M580.5,330.4L581.5,331.3L578.1,334.9L575,333L578,330.1L580.5,330.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MX" data-code="MX" d="M174.6,159.6L181.3,159.1L191.6,163L204.2,161.8L211.3,168.7L213.6,169.5L215.3,167.3L217.6,167.3L223.6,173.5L224.9,176.8L230.2,178.1L228.1,187.7L233.6,197.7L237.7,199.6L246.1,197.6L247.9,196.4L249.2,191.7L258.2,190.2L258.8,192.1L256.6,195.4L256,199.3L254.2,198.6L253.2,200.3L247.2,200.5L247.2,202.1L246,202.1L248.7,205.4L245.2,205.4L243.8,209.6L239.2,205.7L237,205L231.8,206.5L212.5,199.2L207,194.6L206.3,193.2L207.6,190.5L205.5,186.7L196.5,178.9L196.4,176.5L193.4,174.5L192.7,172.6L188.3,169.6L185.7,163.4L181.2,161.7L180.7,162.8L181.5,166.2L190,175.9L192.6,182.5L196.1,185.1L194.8,186.6L188.4,181.3L188.1,177.7L180.4,173L181.8,172.9L182.9,170.6L179.1,167.9L174.6,159.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-UY" data-code="UY" d="M339.9,333.9L341.7,333.6L350.6,339L352.2,340.9L350.5,345.5L347.4,347.1L343.8,346.8L337.7,344.2L339.9,333.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BR" data-code="BR" d="M351.7,343.8L351,342.2L352.2,340.9L350.6,339L341.7,333.6L339.9,333.9L351,324.8L351,322.6L349.6,321L348.3,321.5L349.2,316.7L346.1,316.5L345,312.1L339.1,311.4L338.4,306.1L340.3,300.5L338.1,298L338.2,295.3L332.9,295.2L331.9,288.3L321.3,284.6L318.3,282.1L318.5,277.1L314.9,277.6L310.4,280.6L304,280.6L304.2,276.4L301.9,278L299.5,277.9L296.6,276.3L297.2,275.1L294.5,270.9L296.9,268.4L297.5,264.7L303.3,261.8L305.9,261.9L307.2,253.1L305.5,248.5L307.6,248.3L307.7,247.3L306.1,247L306.1,245.2L311.5,245.3L312.4,244.3L313.7,246.9L317.9,247.8L324,243.9L321.5,243.1L321.2,239.5L320,238.7L324.7,239.5L330.6,237.4L331.3,235.6L333.4,236.1L333,237.3L334.6,239L333.4,242.3L336,246.3L340.7,244.6L344.5,245L344.5,243L352.9,244.1L357.5,238.3L359.7,244.7L361.2,245.2L361.3,247.1L359.2,249.4L360,250.2L365,250.7L365,253.4L367.1,251.6L375.3,254.3L376.6,255.9L376.2,257.5L379.4,256.6L389,258L396.6,263.4L401.1,264.3L403.5,270.4L402.4,275L392.6,286.3L390.9,299.6L386.3,310.9L383.4,313.8L376,314.9L367.6,319.1L365.3,321.9L364.2,329.6L351.7,343.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BO" data-code="BO" d="M306.9,280.4L310.4,280.6L314.9,277.6L318.5,277.1L318.3,282.1L321.3,284.6L331.9,288.3L332.9,295.2L338.2,295.3L338.1,298L340.3,300.5L339.3,305.5L338.4,306.1L335.8,303.8L328.4,304.5L325.9,311.8L322.3,311.1L321.2,313.3L319.5,311.3L315.9,310.6L313.6,313.2L311.6,313.5L309,306.6L309.9,303.9L306.7,298.8L308.4,295.8L307.4,291.5L309.3,284.9L306.9,280.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-PE" data-code="PE" d="M305.9,261.9L303.3,261.8L297.5,264.7L296.9,268.4L294.5,270.9L297.2,275.1L296.6,276.3L299.5,277.9L301.9,278L304.2,276.4L304,280.6L306.9,280.4L309.3,284.9L307.4,291.5L308.4,295.8L304.5,301L288.9,290.7L278.4,270L274.3,267L275.2,265.8L273.9,263.2L276.9,259.5L276.6,262.3L278.8,262.4L280,263.8L281.6,262.6L283.8,258.3L287.1,257.2L290.2,254.3L291.4,250.2L297,256.4L303.3,256.3L305.4,257.6L303.6,260.4L305.9,261.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CO" data-code="CO" d="M314.2,246.5L312.4,244.3L311.5,245.3L306.1,245.2L306.1,247L307.7,247.3L307.6,248.3L305.5,248.5L307.2,253.1L305.9,261.9L303.6,260.4L305.4,257.6L303.3,256.3L297,256.4L291.4,250.2L284.9,248.9L280.6,245.3L285.8,239.3L284.7,238.6L285.2,233.8L283.7,229.9L285.4,228L284.8,226.3L289.8,223.8L290.3,220.5L291.9,219.2L296.1,218.8L301.7,215.6L301.9,217.3L300.1,217.8L297.5,221L296.4,224.6L297.8,224.8L298.8,229.4L300.1,230.6L305.3,230.7L307.3,233.1L312.9,233.1L311.6,237.5L313.1,240.8L311.6,242.2L314.2,246.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-PA" data-code="PA" d="M285.1,225.9L285.4,228L283.7,229.9L282.1,227.6L282.8,226.9L280.2,225L276.7,226.9L277.8,229L275.3,229.9L274.8,228.3L273.6,228.6L273,227.5L269.9,227.6L269.6,223.7L273.8,225.6L280.5,223.5L285.1,225.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CR" data-code="CR" d="M270.7,223.4L269.6,223.7L269.5,227.2L264,222L263.6,223.5L262.1,222.4L261.3,219.7L262.3,218.8L267.6,219.6L270.7,223.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-NI" data-code="NI" d="M267.6,219.6L261.9,219.2L256.5,214.1L259.1,213.2L259,211.8L261.7,211.6L264.1,208.9L269,208.3L267.6,219.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-HN" data-code="HN" d="M269,208.3L264.1,208.9L257.5,213.9L255.9,211.4L251.8,209.9L252.4,208.1L255.8,205.9L263.9,205.6L269,208.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SV" data-code="SV" d="M251.8,209.9L256.3,211.7L255.8,213.5L249.7,211.8L251.8,209.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GT" data-code="GT" d="M243.8,209.6L245.2,205.4L248.7,205.4L246,202.1L247.2,202.1L247.2,200.5L252.4,200.5L252.1,205.9L254.9,206.3L251.8,209.9L249.7,211.8L243.8,209.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BZ" data-code="BZ" d="M252.4,200.5L254.2,198.6L255.3,199L254.6,204.1L253,205.9L252.1,205.9L252.4,200.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-VE" data-code="VE" d="M331.3,235.6L330.6,237.4L324.7,239.5L320,238.7L321.2,239.5L321.5,243.1L324,243.9L317.9,247.8L315.8,248L311.6,242.2L313.1,240.8L311.6,237.5L312.9,233.1L307.3,233.1L305.3,230.7L300.1,230.6L298.8,229.4L297.8,224.8L296.4,224.6L297.5,221L300.1,217.8L301.9,217.3L300.1,218.3L301,221L299.8,222.6L300.8,224.8L302,224.6L301.7,219.5L305.1,218.4L305.7,216.2L310.6,220.7L316,220.4L319.8,222L321.3,220.4L328.1,220.2L325.7,221.1L331,223.9L331.5,226.2L334,226.8L331.8,228.4L332.5,230.4L330.1,231.4L329.4,233.4L331.3,235.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GY" data-code="GY" d="M342.9,244.7L340.7,244.6L337.4,246.5L334.3,245L333.4,242.3L334.6,239L333,237.3L333.4,236.1L329.4,233.4L330.1,231.4L332.5,230.4L331.8,228.4L334,226.8L341.3,233.4L338.8,238.7L342.9,244.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SR" data-code="SR" d="M348.5,243.6L344.5,243L344.5,245L342.9,244.7L340,240.7L338.8,238.7L341.3,233.4L350.1,234L348.7,236.4L350,239.9L348.5,243.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-FR" data-code="FR" d="M356.5,238.5L352.9,244.1L348.5,243.6L350,239.9L348.7,236.4L350.1,234L353.1,235L356.5,238.5Z M517.2,112.6L522.5,113.8L520.7,117.7L518.7,117.9L516.8,120.2L516.7,121.5L518.1,121L519,122.2L519.7,124.1L518.7,124.9L519.5,127.1L521,127.4L520.7,128.6L518.1,130.2L512.7,129.4L508.6,130.4L508.3,132L505.1,132.4L494.7,129.4L496.2,127.7L496.7,122.2L491.8,117.9L487.5,116.8L487.3,114.8L495.5,114.9L494.6,111.7L497.2,112.9L503.7,110.8L504.6,108.5L507,107.9L511.9,111.4L517.2,112.6Z M524.3,131.6L526.1,130.5L525.6,135.1L524.4,134.5L524.3,131.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-EC" data-code="EC" d="M290.6,250.4L290.2,254.3L287.1,257.2L283.8,258.3L281.6,262.6L280,263.8L278.8,262.4L276.6,262.3L278.4,257.4L277.8,256.2L276.8,257.5L275.1,256.2L275.2,252.9L277.5,247.9L281,246.2L284.9,248.9L288.1,248.8L290.6,250.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-JM" data-code="JM" d="M284.5,198.6L288.3,200.3L285.5,200.8L282.4,199.4L284.5,198.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CU" data-code="CU" d="M271.5,185.6L282.4,187.5L289.8,192.4L293.9,193.7L284,194.8L285.9,193.3L282.9,192.4L281.3,190L271.7,187.8L272.8,187.1L264,189.2L267.3,186.7L271.5,185.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-ZW" data-code="ZW" d="M586.6,311.8L577.8,309.7L577,306.9L572.7,303.6L570.2,299.3L575.1,299.8L580.4,294.6L584.1,293.1L584.3,294.1L586.6,294.1L591.2,296.4L590.7,306.4L586.6,311.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BW" data-code="BW" d="M581.8,311.4L575.3,315.5L571.3,320.8L567.3,321.3L564.8,320.2L560,324.2L558,324.5L557.7,321.9L555.3,318.8L555.3,310.7L558,310.6L558.1,300.7L564.4,299.6L565.5,300.8L570.2,299.3L572.7,303.6L577,306.9L577.8,309.7L581.8,311.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-NA" data-code="NA" d="M555.3,318.8L555.3,329.1L551.3,330.7L548.3,330L546.7,328L545.4,329.4L542.2,325.3L539.6,311.4L532.8,300.2L532.6,298.1L537.4,297.1L539.1,298.4L550.7,298.1L552.7,299.4L559.4,299.8L566.8,298L569.7,298.8L565.5,300.8L564.4,299.6L558.1,300.7L558,310.6L555.3,310.7L555.3,318.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SN" data-code="SN" d="M453.6,212.2L451,209.1L455.2,204.3L459.5,203.9L462.7,205.4L466.2,209.4L468,215.4L453.7,215.6L453.2,213.5L461.5,212.5L458.1,211.5L453.6,212.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-ML" data-code="ML" d="M468,215.4L466.2,209.4L467.6,207.3L484.6,206.9L485.2,205L482.1,180.7L486.3,180.6L508.7,195.3L508.8,197.1L511.8,196.8L511.9,203.2L510.1,206.8L497,208.4L491.4,212.4L488.9,212.6L485.5,217.5L485,221.2L477.7,221.6L474.6,215.8L471.8,217.1L468.2,216.5L468,215.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MR" data-code="MR" d="M452.6,191.7L453.2,190.7L464.1,190.8L464.2,185.3L466.8,185.1L466.8,178L475.9,178.1L475.9,173.9L486.3,180.6L482.1,180.7L485.2,205L484.6,206.9L467.6,207.3L466.2,209.4L462.7,205.4L459.5,203.9L454.3,205.2L454.8,194.2L452.6,191.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BJ" data-code="BJ" d="M507.5,232.6L505.2,232.9L504.6,224.6L502.1,220.9L504,217.9L507.9,216L510,217.6L510.6,220.2L507.6,226.4L507.5,232.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-NE" data-code="NE" d="M541.3,186.5L541.9,190.8L544.2,193.4L542.4,203.8L538.8,206.4L537.6,210.1L538.8,212.9L540.6,213L539.4,215.3L536.3,212.2L534.2,213.8L530.5,212.8L525,214.4L521.7,212.9L518.9,213.6L515.1,211.5L511.4,212.4L510,217.6L507.9,216L506,216.8L506.1,214.9L502.8,214.3L501,208.5L510.1,206.8L511.9,203.2L511.8,196.8L515.8,195.6L533.3,184.8L539.3,187.5L541.3,186.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-NG" data-code="NG" d="M507.5,232.6L507.6,226.4L510.3,222L510.2,215.1L512.1,211.8L515.1,211.5L518.9,213.6L521.7,212.9L525,214.4L530.5,212.8L534.2,213.8L536.3,212.2L540.5,216.4L532.6,230.6L530.7,231.5L528.1,230.4L525.6,232.1L523.6,236.7L516.4,238.2L512,232.6L507.5,232.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CM" data-code="CM" d="M540.3,214.3L543,222.3L539.4,222.2L538.8,223.5L541.6,225.6L542.9,228.6L540.4,232.7L540.2,236.9L544.1,241.6L544.3,245.2L539.8,243.8L526.8,243.7L527.2,241.5L523.6,237.5L524.3,234.8L528.1,230.4L530.7,231.5L532.6,230.6L537.7,220L540,217.9L540.5,216.4L539.4,215.3L540.3,214.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TG" data-code="TG" d="M502.5,219.5L502.1,220.9L504.6,224.6L505.2,232.9L502.9,233.5L501.6,230.8L501,221.7L499.9,220.3L502.5,219.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GH" data-code="GH" d="M500.1,219.4L502,226.9L501.6,230.8L502.9,233.5L494.5,236.9L492.1,236.1L491,232.6L492.9,227.2L491.8,219.5L500.1,219.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CI" data-code="CI" d="M477.7,221.6L482.8,220.8L483.2,222L485,221.2L488,223.3L492.1,223.2L492.9,227.2L491,232.6L492.1,236.1L487.1,235.6L478.6,237.9L479,234.1L476.1,232L477,226.9L478.2,226.2L476.9,222.8L477.7,221.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GN" data-code="GN" d="M461.9,215L468,215.4L468.2,216.5L471.8,217.1L474.6,215.8L477.7,221.6L476.9,222.8L478.2,226.2L477,226.9L477,228.6L474.4,229.7L472.9,226.3L470.8,226.8L469.1,222.1L465.5,222.7L463.2,225.3L458,219.3L461.8,217.2L461.9,215Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GW" data-code="GW" d="M453.7,215.6L461.9,215L461.8,217.2L458,219.3L453.7,215.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-LR" data-code="LR" d="M476.6,228.6L476.1,232L479,234.1L478.6,237.9L475,236.6L468.2,231.2L471.6,226.6L472.9,226.3L474.4,229.7L476.6,228.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SL" data-code="SL" d="M463.2,225.3L465.5,222.7L469.1,222.1L471.6,226.6L468.2,231.2L464,228.3L463.2,225.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BF" data-code="BF" d="M485,221.2L485.5,217.5L488.1,213.3L491.4,212.4L497,208.4L501,208.5L502.8,214.3L506.1,214.9L505.4,217.7L502.5,219.5L491.8,219.5L492.1,223.2L488,223.3L485,221.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CF" data-code="CF" d="M576,235.5L567.8,235.8L563.5,236.9L562.2,238.8L554.1,236L551.5,238.3L551.3,240.3L547.6,239.6L544.5,243.7L540.2,236.9L540.2,234.9L542.4,229.4L549.9,228.1L552.5,226L552.3,225L558.3,223.7L560.3,220.6L563.5,219.1L565.4,222L565.2,225.1L569.8,228.3L576,235.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CG" data-code="CG" d="M551.3,240.3L549,251.2L545.6,254.8L544.5,259.8L540.5,263.8L539.3,262.5L536.8,263.6L535.1,262.3L533.1,264L530.8,261.1L532.9,259.5L531.9,257.7L534.7,256.6L534.9,255.4L538.9,256.9L540.1,253.7L538.5,249.9L539.7,246.7L536.9,246.3L536.3,243.7L544.3,245.2L547.6,239.6L551.3,240.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GA" data-code="GA" d="M531.3,243.7L536,243.5L536.9,246.3L539.7,246.7L538.5,249.9L540.1,253.7L538.9,256.9L534.9,255.4L534.7,256.6L531.9,257.7L532.9,259.5L530.8,261.1L524.4,253.1L526.4,247.2L531.3,247.1L531.3,243.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GQ" data-code="GQ" d="M526.8,243.7L531.3,243.7L531.3,247.1L526.4,247.2L526.8,243.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-ZM" data-code="ZM" d="M585.4,273.2L592.3,276.9L592.5,284.5L590.8,288.1L592.3,288.8L583.8,291.1L584.1,293.1L580.4,294.6L575.1,299.8L568.6,298.2L564.5,298.7L560.8,294.7L560.9,285.8L566.7,285.9L566.4,280.4L571.5,282.7L575.5,282.2L580.4,286.8L582.5,286.8L582.3,283.8L578.8,282.8L579,275.5L580.6,273.4L585.4,273.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MW" data-code="MW" d="M591,275.6L593.7,276.2L595.2,278.2L596,287.7L599.1,290.6L599.4,294.2L597.3,296.7L595.5,295L595.7,290.6L590.8,288.1L592.5,284.5L593,279.2L591,275.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MZ" data-code="MZ" d="M596,282L604.1,282.1L612,278.7L613.3,290.8L609.6,296.4L603.9,298.8L596.6,305L596.4,306.9L598.8,311.4L598.5,317L591.7,320.4L590.5,321.5L591.2,324.3L589.1,324.3L588.7,317.7L586.6,311.8L590.7,306.4L591.2,296.4L586.6,294.1L584.3,294.1L583.8,291.1L592.3,288.8L595.7,290.6L595.5,295L597.3,296.7L599.4,294.2L599.1,290.6L596,287.7L596,282Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SZ" data-code="SZ" d="M589.1,324.3L586.9,325.8L585.2,324.3L586.2,321.5L588.4,321.8L589.1,324.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-AO" data-code="AO" d="M536.1,263.3L533.8,266.1L533.1,264L535.1,262.3L536.1,263.3Z M534.2,266.9L545.4,266.3L548.5,272.4L552.8,272.2L553.9,269.9L555.8,269.3L560.4,270.3L561.5,280.8L565.2,280.2L566.7,281.2L566.7,285.9L560.9,285.8L560.8,294.7L564.5,298.7L559.4,299.8L552.7,299.4L550.7,298.1L539.1,298.4L537.4,297.1L532.6,298.1L533.8,290.1L538.2,281.4L534.2,266.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BI" data-code="BI" d="M584.6,256.7L585.4,259.3L581.5,262.5L580.6,257.9L584.6,256.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-IL" data-code="IL" d="M599.2,159.1L597.7,159.6L597.1,161.5L597,162.9L598.3,162.5L598.4,163.6L597,168.1L595.2,163.3L597.5,158.1L599.5,157.6L599.2,159.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-LB" data-code="LB" d="M599.5,157.6L597.6,158.1L600,153.8L601.3,153.9L601.7,155L599.5,157.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MG" data-code="MG" d="M637.6,284.6L639.9,293.6L639.4,294.4L638.5,292.8L638,293.6L638.3,296.9L630.8,319.3L626.1,321.1L622.3,319.4L620.4,313.3L620.6,309.3L621.9,308.8L623.5,304L622.1,298.4L623.5,295L628.6,293.8L632.5,290.5L633,288L634.1,288.3L636.7,283.4L637.6,284.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GM" data-code="GM" d="M453.6,212.2L458.1,211.5L461.5,212.5L453.2,213.5L453.6,212.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TN" data-code="TN" d="M526.3,165.8L525.2,160.8L521.1,157.4L520.9,155.3L522.6,153.7L523.4,147.4L526.4,146.3L528.4,146.6L528.3,148L530.6,147L529.4,148.9L530,153.2L528.2,154.6L528.7,156.2L531.9,158L531.8,160.1L527.6,162.8L527.7,165.2L526.3,165.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-DZ" data-code="DZ" d="M475.9,173.9L475.9,169.9L485.4,166.7L489.8,164.2L489.9,162.1L496.4,160.4L496.9,159.3L494,152.3L496.6,150.8L504.1,148.3L523.4,147.4L522.6,153.7L520.9,155.3L521.1,157.4L525.2,160.8L527.2,168.3L527,176.4L525.9,177.5L528.6,182.3L529.9,181.8L533.3,184.8L515.8,195.6L508.8,197.1L508.7,195.3L475.9,173.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-JO" data-code="JO" d="M598.7,160L599.2,159.1L602.3,160.2L607.8,157.3L608.9,160.7L602.8,162.5L605.6,165.3L600.2,168.9L597,168.1L598.7,160Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-AE" data-code="AE" d="M643.3,182.7L650,183L655.8,177.6L656.3,178.6L656.7,180.8L655.2,180.8L655.5,183L654.2,183.5L652.8,187.5L644.4,186.1L643.3,182.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-QA" data-code="QA" d="M641.1,181.2L641,179.2L642.5,177.5L643.4,180L642.8,181.6L641.1,181.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-KW" data-code="KW" d="M633.3,166.7L634.5,170.7L629.4,169.2L631.4,166.5L633.3,166.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-IQ" data-code="IQ" d="M608.9,160.7L607.8,157.3L613.9,154.4L614.7,149L618.8,146.2L624.4,146.7L626.2,150.1L628,150.9L628.2,152.5L626.2,155.6L628.1,158.3L631.5,159.8L632.9,161.9L632.5,163.9L634.9,166.9L631.4,166.5L629.4,169.2L624.2,168.9L616.4,163.4L608.9,160.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-OM" data-code="OM" d="M653.4,186.9L654.2,183.5L655.5,183L655.2,180.8L656.7,180.8L659.4,183.7L663.1,184.5L666.1,188L662.5,193.3L660.6,193.8L660.3,197.4L657.3,198.4L656.3,200.3L654.6,200.3L652.2,202.9L647.5,203.7L644.4,197.2L652.8,194.4L654.6,188.9L653.4,186.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-KH" data-code="KH" d="M785,216.2L784.3,212.8L786.1,210.5L789.7,210L794.6,211.4L795.8,209.5L798.3,210.6L798.9,212.4L798.6,215.7L793.9,217.9L795.1,219.5L787.5,220.5L785,216.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TH" data-code="TH" d="M792.3,210.4L786.1,210.5L784.3,212.8L785,216.2L780.1,214.9L780.5,212.7L778,212.8L775.6,224.3L777.4,224.4L779,229.4L783.7,232.7L781,234.2L780.8,232.8L778,232L772.6,226.8L776.6,217L775.3,211.6L772.8,208L774.7,205.1L770.5,198.8L772.9,195.3L778.1,193.3L779.5,195.8L781.3,195.9L780.7,201.4L786.7,199.1L788.8,199.3L790.9,201.6L791.1,204.3L793.3,206.8L792.3,210.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-LA" data-code="LA" d="M798.3,210.6L795.8,209.5L794.6,211.4L792.3,210.4L793.3,206.8L788.8,199.3L783.6,199.7L780.7,201.4L781.3,195.9L779.5,195.8L778.1,193.3L781,190.5L782.8,191.2L782.4,188L783.8,187.6L786.7,192.3L790.1,192.3L791.2,194.8L788.6,196.5L791.9,198.1L798.1,205.8L798.3,210.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MM" data-code="MM" d="M778.1,193.3L772.9,195.3L770.5,198.8L774.7,205.1L772.8,208L775.3,211.6L776.6,217L773.8,222.4L773.6,213.6L769.9,203L764.9,206.3L761.6,205.4L762,199.4L760.2,195.2L756.6,192.6L756.4,190.3L757.4,190.8L757.4,188.8L758.8,188.1L759.2,183.1L761.4,183.7L764.2,176.2L767.8,174.3L769.8,174.8L770.4,171.5L772,171.3L774.1,173.6L774.1,178L771.5,180.3L771.1,183.6L774.1,183.2L774.7,185.7L776.5,186.3L775.7,188.6L778.9,190.1L781,189.3L778.1,193.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-VN" data-code="VN" d="M789.8,220.9L795.1,219.5L793.9,217.9L798.6,215.7L798.8,207.8L791.9,198.1L788.6,196.5L791.2,194.8L790.1,192.3L786.7,192.3L783.8,187.6L790.2,186.6L792.6,185.1L796.5,186.7L796,188.3L797.3,189.4L800.1,190.1L796.4,192.5L793.5,197.1L802.4,207.6L803.7,212.7L803.3,217.6L792.1,226.1L791.1,224.3L791.9,222.4L789.8,220.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-KP" data-code="KP" d="M862.9,132.2L860.2,134.4L860.3,136.4L854.3,139.6L853.8,141.1L856.1,143.4L848,145.4L846.4,144.1L848.3,140.6L845.2,139.1L847.4,137.3L852.4,133.8L856.1,134.8L855.7,133.3L860,132.2L861.1,130.6L862.9,132.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-KR" data-code="KR" d="M850.5,145.1L856.5,142.7L859.6,147.8L858.6,152.6L851.3,154.5L850.3,148L852.4,147.5L850.5,145.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MN" data-code="MN" d="M743.8,113.1L756.2,108.9L770.2,111.9L772.9,109.9L771.7,108.3L774.6,105.4L783.5,107.6L784,109.7L788,110.9L796.9,110.3L801.3,113.1L807.4,113.5L817.7,110.4L824.1,111.4L820.8,116.3L821.5,117.4L828,116.5L832.7,119.3L832.4,120.3L826.2,120.4L815.2,125.5L810.8,124.7L809.3,126.5L810.6,128.5L806.7,130.9L791.6,134.5L780.1,131.5L767.6,131.3L764.7,127.1L759.7,125.1L752.6,124.2L751.6,123L752.7,119.8L750.8,117.5L744.5,115L743.8,113.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-IN" data-code="IN" d="M770.4,171.5L769.8,174.8L767.8,174.3L764.2,176.2L761.4,183.7L759.2,183.1L758.8,188.1L757.4,188.8L756,184.4L754.7,186.2L753.2,184.7L756.6,180.6L749.8,179.8L749.5,177.9L746,176.5L745,178.4L747,179.9L744.7,181.9L746.4,182.7L746.9,189.7L741.6,190.3L741.8,192.4L740.3,194L736.3,195.9L728.3,202.7L728.3,204L723.1,205.8L721.8,221.2L720.4,221.4L719.1,223.5L720,224.4L717.4,225.2L715.4,227.9L712.8,225.3L706.8,209.4L704.3,205.6L701.7,190.7L695.8,192L692.1,188.6L693.5,187.6L692.6,186.5L689.4,184.2L691.2,182.3L697.3,182.3L694.9,176.4L693.1,175.2L696.2,172.3L699.4,172.5L706.7,163.9L706.7,162L709.1,160.4L706.8,159L704.9,154.7L706.2,153.5L713.5,153.7L716.2,151.4L719.2,154.7L720,158.4L719.9,159.8L717.9,159.4L718.7,162.5L725.3,166.2L722.5,170L731.4,174L744.6,176.6L744.8,172.6L746.5,172L746.8,174.7L749.3,175.8L755.6,175.4L754.7,172.9L762.7,168.7L765,169.4L767,168.2L768.3,169.9L767.4,171.1L770.4,171.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BD" data-code="BD" d="M757.4,188.8L756.6,192.6L753.9,186.8L751.4,186.7L750.8,189.3L747.3,188.7L746.4,182.7L744.7,181.9L747,179.9L745,178.4L746,176.5L749.5,177.9L749.8,179.8L756.6,180.6L753.2,184.7L754.7,186.2L756,184.4L757.4,188.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BT" data-code="BT" d="M754.7,172.9L755.6,175.4L749.3,175.8L746.8,174.7L750,171.4L754.7,172.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-NP" data-code="NP" d="M744.8,172.6L744.6,176.6L742.3,176.7L731.4,174L722.5,170L723.6,167.4L726.5,165.5L738.4,171.7L744.8,172.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-PK" data-code="PK" d="M716.2,151.4L713.5,153.7L706.2,153.5L704.9,154.7L706.8,159L709.1,160.4L706.7,162L706.7,163.9L699.4,172.5L696.2,172.3L693.1,175.2L694.9,176.4L697.3,182.3L691.2,182.3L689.4,184.2L687.3,183.5L684.4,179.4L670.8,180.3L671.9,177.1L675.9,175.7L674.3,173.9L674.3,171.5L671.6,170.3L669.1,167.1L673.7,168.6L684.3,167L684.4,164.6L685.9,163L692.5,161.4L692.4,159.7L695.3,157.3L694.3,155.5L696.9,155.6L698.9,152.4L697.9,149.8L699.6,148.6L708.8,146.9L711.7,150.3L716.2,151.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-AF" data-code="AF" d="M684.8,146.2L692.2,146.8L696.7,143.1L698.2,143.7L699.6,148L703.5,145.8L708.8,146.9L697.9,149.8L698.9,152.4L696.9,155.6L694.3,155.5L695.3,157.3L692.4,159.7L692.5,161.4L685.9,163L684.4,164.6L684.3,167L673.7,168.6L669.1,167.1L671.6,164.6L671.4,162.8L669.3,162.4L668.2,158.4L669.3,156.9L668.1,156.5L670,151L675,151.7L675.5,150.4L679.3,149.1L679.9,146.9L682.6,145.4L684.8,146.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TJ" data-code="TJ" d="M688.4,146.8L690,144L689.4,141.9L687.3,141.3L688.1,140.1L690.4,140.2L692.6,136.9L696.3,136.2L695.7,137.5L697.3,138.2L693.2,138.6L693,140.2L704.6,140.5L705.4,143L708,143.4L708.3,146.1L703.5,145.8L699.6,148L698.2,143.7L696.7,143.1L692.2,146.8L688.4,146.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-KG" data-code="KG" d="M697.1,132.6L699.6,131L704.1,131.9L704.6,130.3L706.1,129.7L710.1,130.9L719.8,131L722.9,132.4L717.2,135.6L713.6,135.9L712.6,137.7L707.7,137.9L704.6,140.5L693,140.2L693.2,138.6L699.4,138.5L702.9,136.5L695.6,134.7L697.9,132.9L697.1,132.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TM" data-code="TM" d="M645.8,133.9L650.2,132.4L654,135.4L658.6,135.2L658.2,133.8L662.9,131.2L666.6,132.7L668,135.5L671.9,135.9L673.3,138.7L678.2,142L684.9,144.5L684.8,146.2L682.6,145.4L679.9,146.9L679.3,149.1L672.9,152L670,151L669.8,148.6L659.3,144.4L654.2,144.5L649.8,146.7L649.7,141.8L647.5,140.9L648.2,139L646.4,138.8L647,136.5L649.6,137.1L652,136.2L649.2,133L647,133.7L646.7,135.7L645.8,133.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-IR" data-code="IR" d="M634.9,166.9L632.5,163.9L632.9,161.9L631.5,159.8L628.1,158.3L626.2,155.6L628.2,152.5L628,150.9L626.2,150.1L622.8,144.5L622.5,140.5L624.4,139.7L626.3,142L628.2,142.4L633.5,140L634.3,140.9L633.4,142.2L635.8,143.6L636.7,145.6L641.2,147.6L649.5,147.3L657.3,144.1L669.8,148.6L668.1,156.5L669.3,156.9L668.2,158.4L669.3,162.4L671.4,162.8L671.6,164.6L669.1,167.1L671.6,170.3L674.3,171.5L674.3,173.9L675.9,175.7L671.9,177.1L670.8,180.3L659.4,178.5L658.3,175.1L652,176.4L648.6,175.5L643.1,172.6L639.2,166.3L636,165.8L634.9,166.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SY" data-code="SY" d="M599.2,159.1L601.7,155L600,153.8L599.7,151.6L602.1,147.7L609.8,148L617.6,146.6L614.7,149L613.9,154.4L602.3,160.2L599.2,159.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-AM" data-code="AM" d="M629.2,142.3L621.3,138.2L621.1,135.9L624.9,135.4L626.6,136.6L626,137.3L627.5,138.3L626.7,139.2L629.1,140.4L629.2,142.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SE" data-code="SE" d="M530.6,86.5L534.2,83L535.1,79.7L533.3,78.3L533.1,74.6L535,72L537.7,72.1L538.7,71L537.7,70L546.6,61.1L549.2,61.1L550,59.5L555.2,60L555.6,58.2L557.4,58L565.4,61.3L566.4,66.6L561.6,67.4L558.9,69.4L559.4,71.1L549.6,75.7L547.6,79.6L552.2,83.1L549.6,86.2L546.7,86.9L544.1,94.2L540.7,93.9L539.2,96.1L536,96.2L530.6,86.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BY" data-code="BY" d="M578.3,94L585.8,95.7L585.4,97.7L590.8,101.8L587,102.6L588.3,105.3L585.9,105.4L584.9,107.4L570.4,105.8L565.3,106.7L564.4,104.2L566.1,103.6L565.2,100.2L570.9,99.2L571.6,97.7L573.9,96.8L573.6,95.5L578.3,94Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-UA" data-code="UA" d="M588.3,105.3L593.8,104.6L595.5,106.2L595.1,107.6L597.3,107.8L598.2,109.5L611.3,112.2L610.4,116.9L597.1,121.5L597.3,122.9L588.2,121.3L588,120.3L585.4,120.6L582.2,124.2L579.7,124.2L578.4,123.6L580.2,121L583.4,121L579.6,116.3L576.5,115.4L569.1,117.4L563.1,117L561.3,115.5L563.3,113.8L562.6,112.6L566.4,109.9L565.3,106.7L570.4,105.8L584.9,107.4L585.9,105.4L588.3,105.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-PL" data-code="PL" d="M565.2,100.2L566.1,103.6L564.4,104.2L566.8,109.2L562.6,112.6L563.3,113.8L560,112.6L555.1,113.3L548.8,110.1L544.9,109.9L541.7,108L539.1,102.8L539.2,100.7L549,97.6L551.9,98.8L563.1,99.1L565.2,100.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-AT" data-code="AT" d="M547.2,116.3L547,117.5L545.4,117.5L544.5,120.3L540.6,121L533.8,119.1L530.7,120.1L526.3,119.2L527.5,117.8L535.9,118.1L535.8,115.9L537.8,114.2L539.8,115.1L542.4,113.8L545.8,114.5L547.2,116.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-HU" data-code="HU" d="M561.3,115.5L563.1,117L558.4,121.3L551.3,122.9L545,119.9L545.4,117.5L547,117.5L547.2,116.3L549.6,117.3L557.8,114.9L561.3,115.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MD" data-code="MD" d="M573.9,116.1L576.5,115.4L579.6,116.3L583.4,121L580.2,121L578.4,123.6L578.1,120L573.9,116.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-RO" data-code="RO" d="M578.4,123.6L582.2,124.2L580.1,125.2L579.3,128.6L575.7,127.3L571,128.6L563.7,128.3L563.1,126.2L559.9,125.6L556.2,121.9L558.4,121.3L561.4,117.6L564.3,116.4L569.1,117.4L573.9,116.1L578.1,120L578.4,123.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-LT" data-code="LT" d="M573.6,95.5L573.9,96.8L571.6,97.7L570.9,99.2L565.2,100.2L563.1,99.1L563.2,97.6L559.1,96.7L558.5,94.4L569.1,93.4L573.6,95.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-LV" data-code="LV" d="M575.8,90.3L578.3,94L573.6,95.5L569.1,93.4L558.5,94.4L559.9,90.5L562.6,89.6L564.8,91.6L567,91.6L567.5,89.5L569.9,89L575.8,90.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-EE" data-code="EE" d="M577.7,84.8L576.2,86.9L577,89.5L575.8,90.3L567.5,89.5L567.9,87.8L565.1,87.2L564.8,85.6L577.7,84.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-DE" data-code="DE" d="M539.2,100.7L539.1,102.8L541.7,108L534,110.4L534.8,112.4L537.8,114.2L535.8,115.9L535.9,118.1L520.7,117.7L522.5,113.8L518.5,113.3L516.8,110.8L516.6,106L519,104.9L519.7,100.8L522.6,101.3L524.5,99.9L523.7,97.3L527.6,97.3L530.4,100L534.8,98.7L539.2,100.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BG" data-code="BG" d="M562.9,127.1L563.7,128.3L571,128.6L575.7,127.3L579.3,128.6L576.9,131.7L577.8,133.3L572.5,133.8L572.5,135.2L563.8,135.2L562.2,132.4L563.9,130L562.5,128.8L562.9,127.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GR" data-code="GR" d="M573,151.9L568.7,153L565.3,152L565.8,150.8L573,151.9Z M563.8,135.2L572.5,135.2L572.5,133.8L573.9,134.5L572.4,136.6L565.9,137L567.8,138.5L562.8,138.2L564.9,141.1L563.8,141.7L566.7,143.8L566.8,145.4L564.2,144.7L565,146.1L563.3,146.4L564.3,148.8L562.5,148.9L560.2,147.7L556,139.9L558.4,136.5L563.8,135.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TR" data-code="TR" d="M624.4,146.7L618.8,146.2L609.8,148L602.1,147.7L600.4,150.5L599.4,149.2L600.4,148.2L596.4,147.8L594.5,149.4L590.3,149.7L585.1,148.1L582.5,149.6L579.8,148.1L576.8,148.2L573.1,143.9L574.5,141.7L572.7,140.4L575.8,137.7L580.1,137.6L581.2,135.5L586.5,135.9L593.1,133.3L597.7,133.2L606.5,136.3L618.4,134.5L621.1,135.9L621.3,138.2L624.4,139.7L622.5,140.5L622.8,144.5L624.4,146.7Z M572.5,133.8L577.8,133.3L580.5,135.3L573.2,138.5L572.4,136.6L573.9,134.5L572.5,133.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-AL" data-code="AL" d="M558.4,136.5L556,139.9L553.9,138.2L553.6,132.8L554.8,131.4L557,132.7L557.2,135.9L558.4,136.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-HR" data-code="HR" d="M546,120.8L552.3,122.5L553.9,124.3L552.8,125.4L544.3,124.4L543.8,125.5L551.2,132L544.5,129.1L541.4,124.8L539.6,124.4L538.8,125.6L537.9,124.6L538.1,123.6L542.6,123.7L543.8,121.6L546,120.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CH" data-code="CH" d="M526.6,118L526.3,119.2L529,119.7L528.8,120.9L520.2,122.8L518.1,121L516.7,121.5L518.7,117.9L523.7,117.1L526.6,118Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BE" data-code="BE" d="M517.1,108.9L515.8,112.4L511.9,111.4L507,107.9L513.8,107L517.1,108.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-NL" data-code="NL" d="M519.2,101.4L519,104.9L516.6,106L517.1,108.9L513.8,107L509.2,107.4L513.1,102.5L519.2,101.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-PT" data-code="PT" d="M474.9,133.7L477,132.6L477.7,133.9L481.5,133.7L482.2,135L481,135.8L480.4,139.7L479.2,139.9L480.5,144.2L478.2,147.7L475.3,147.6L475.4,143.7L473.5,142.4L475.6,136.8L474.9,133.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-ES" data-code="ES" d="M479.3,147L480.5,144.2L479.2,139.9L480.4,139.7L481,135.8L482.2,135L481.5,133.7L477.7,133.9L477,132.6L474.9,133.7L473.9,130.5L477.8,128.5L494.7,129.4L500.9,131.7L508.3,132L508.4,133.6L505.8,135.5L502.3,136.1L499.2,140.8L500.3,142.4L494,148.1L487.9,148.1L485.1,150.1L481.9,147.4L479.3,147Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-IE" data-code="IE" d="M482.8,100.4L483.2,102.3L481.1,104.8L476.2,106.5L472.3,106.1L474.5,103.2L473.1,100.3L479,96.9L479,99.8L482.8,100.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-NC" data-code="NC" d="M960.5,308.6L964.2,311.6L963.2,312.2L959.7,310.2L955.6,305.9L960.5,308.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SB" data-code="SB" d="M943.5,272.3L944.2,273.7L939.5,270.6L943.5,272.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-NZ" data-code="NZ" d="M991.3,361.3L988.9,364.7L986.8,365.8L985.1,364.7L986.7,362.4L982.8,359.7L984.9,357.8L985.3,353.8L979.5,345.9L984.3,348L987,353.4L987.1,351.5L988.4,352.2L988.8,354.3L992.9,355.5L995.9,354.7L994.4,358.8L992.2,358.7L991.3,361.3Z M971.3,371L980,362.5L981.2,364.8L983.2,363.7L984,364.9L979.8,370.5L980.8,371.8L976.3,372.9L973.9,377.5L970.4,379.6L963,378.4L964,375.3L971.3,371Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-AU" data-code="AU" d="M910.2,363.4L911.9,363.5L910.9,370L909.9,369.3L908,371.2L905.7,371L902.1,363.1L906.6,364.3L910.2,363.4Z M850.4,339.5L845.1,341.6L843.5,344.1L833,344.4L827.8,347.4L824,347.3L819.5,345L819.6,343.4L821.4,342.4L821.7,339.5L819.6,331.8L814.8,322.5L816.1,323.8L815.1,321.2L817.3,323L815,317.7L815.9,312.4L817.1,310.4L817.3,312.6L818.5,310.6L824.2,307.5L835.7,304.7L839.6,300.5L839.8,297.9L841.7,295.6L842.9,298L844.1,297.4L843.1,296.1L843.9,294.8L845.2,295.4L845.5,293.2L849.1,289.5L853,288.4L856.5,291.3L860.1,291.6L859.5,290.1L862.8,284.8L868.3,283.6L868.2,282.2L866.2,281.3L867.7,280.9L875.8,284L879.1,282.9L880.4,284.3L877.7,287L876.4,291.7L889.5,299.2L891.3,298.2L892.4,295.5L893.6,291.8L893.6,284.5L895.9,279.6L899.8,290.4L901.6,289.4L903.8,291.6L906.6,302.7L913.5,306.6L915.8,312.1L918.7,312.2L919.2,315.2L924.6,320.2L926.6,328.1L924.7,337.9L917.6,349.1L916.7,354L912,355L906.4,358.4L902.4,356.7L902.9,355.3L898.9,357.8L890.7,355.6L887.7,350.4L883.7,348.9L884.6,347.6L883.9,345.5L882.6,347.4L880.1,347.9L883,343.4L882.8,341.4L877.7,346.9L875.6,345.8L873,340.6L864.8,337.5L850.4,339.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-LK" data-code="LK" d="M727.2,229.1L726.8,232L723.2,233.4L721.4,227.2L722.6,222.7L727.2,229.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CN" data-code="CN" d="M804.1,199.5L801.8,198.6L801.7,196.2L807.7,194.2L808.4,195.3L806.5,198.1L804.1,199.5Z M722.9,132.4L722.7,130.8L724.6,130.1L722.1,125.2L729,123.5L731.1,118.5L736.6,119.4L738.1,118.2L738.2,115.4L743.8,113.1L744.5,115L750.8,117.5L752.7,119.8L751.6,123L752.6,124.2L759.7,125.1L764.7,127.1L767.6,131.3L780.1,131.5L791.6,134.5L803.4,131.9L810.6,128.5L809.3,126.5L810.8,124.7L815.2,125.5L826.2,120.4L832.4,120.3L832.7,119.3L828,116.5L821.5,117.4L820.8,116.3L824.1,111.4L827.4,112.5L831.4,110.7L831.3,109.5L835.4,105.7L835.4,104.1L833.8,103.5L839.6,101.6L849.9,103.4L854.6,111.8L859.4,112.7L862.7,114.6L863.9,117.3L875.1,115.3L869.7,124.6L864,125.1L864.3,130.7L862.9,130.8L862.9,132.2L861.1,130.6L860,132.2L855.7,133.3L856.1,134.8L852.4,133.8L845.2,139.1L836.3,142L839.4,137.7L837.9,136.3L826.5,142.4L832.5,146.8L835.6,144.8L839.9,146L840.3,147.4L836.4,148.2L831,153L834,154.6L838.6,162L838.6,164L836.9,164.8L839.1,167.1L838,171.6L836.5,171.8L829.6,181.8L821.9,186.7L817.1,188.3L816.1,187.4L807.7,190.6L806.8,193.5L805.2,193.7L805.2,190.6L797.3,189.4L796,188.3L796.5,186.7L792.6,185.1L790.2,186.6L782.4,188L782.8,191.2L781.3,191.1L781,189.3L778.9,190.1L775.7,188.6L776.5,186.3L774.7,185.7L774.1,183.2L771.1,183.6L771.5,180.3L774.1,178L774.1,173.6L772,171.3L767.4,171.1L768.3,169.9L767,168.2L765,169.4L762.7,168.7L757,172.5L750,171.4L746.7,174.2L746.5,172L738.4,171.7L718.7,162.5L717.9,159.4L719.9,159.8L720,158.4L719.2,154.7L716.2,151.4L711.7,150.3L708.3,146.1L708,143.4L705.4,143L704.6,140.5L707.7,137.9L712.6,137.7L713.6,135.9L717.2,135.6L722.9,132.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-TW" data-code="TW" d="M838.3,182.2L835.4,189L833.6,184.6L837.5,179.7L838.8,180.6L838.3,182.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-IT" data-code="IT" d="M529,119.7L533.8,119.1L538.4,120.8L538.7,123.4L534.2,123.9L535,127.5L542.1,133.5L544.2,133.4L544.1,134.6L551,137.9L550.8,139.4L546.9,137.7L545.7,139.5L547.7,140.5L547.4,141.9L543.6,144.7L544.7,141.8L542.8,138.8L531.1,132.3L528.3,128L524.7,126.8L520.7,128.6L521,127.4L519.5,127.1L518.7,124.9L519.7,124.1L519,122.2L524.9,122.1L525.5,121L528.8,120.9L529,119.7Z M541,144L543.1,143.8L541.9,148.3L534.5,145.5L534.9,144.1L541,144Z M524.2,136.4L525.6,135.5L527.2,137.5L526.9,141.2L524.5,141.9L523.4,141.2L522.7,136.2L524.2,136.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-DK" data-code="DK" d="M527.6,97.3L523.7,97.3L522.5,92.9L523.7,91.4L529.4,89.6L528.5,92L530.3,93.2L526.8,95.9L527.6,97.3Z M534.4,94.1L535.3,95.5L533.6,97.8L530.7,96.2L530.3,95.1L534.4,94.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GB" data-code="GB" d="M482.8,100.4L479,99.8L479,96.9L481.3,96.7L484.3,98.5L482.8,100.4Z M491.4,101.7L491.8,100L489.9,98.3L485.9,97L486.9,95.8L486,95L484.5,96.4L484.3,93.7L482.9,92.3L486.1,87.1L491.6,87.1L488.7,90.1L494.6,89.8L491.3,94.5L494.2,94.7L496.9,98.3L498.8,98.7L501.3,103L504.7,103.5L502.9,106.1L504,107.5L501.5,109L484,110.7L490.5,107.1L486.2,106.7L485.4,105.6L488.3,104.7L486.7,103.2L487.3,101.4L491.4,101.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-IS" data-code="IS" d="M459.7,65.4L459.1,67.2L462.2,69.1L458.6,71.2L448.2,73.6L436.8,72.3L439.5,71.1L433.5,69.7L438.4,69.2L438.3,68.4L432.4,67.8L434.3,65.9L438.5,65.5L442.8,67.4L447.1,65.9L450.6,66.7L455.1,65.2L459.7,65.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-AZ" data-code="AZ" d="M628.9,133.7L632.8,135.7L635,133.9L640,138.2L637.7,138.4L635.8,143.6L633.4,142.2L634.3,140.9L633.5,140L629.2,142.3L629.1,140.4L626.7,139.2L627.5,138.3L624.9,135.4L629.2,135.9L628.9,133.7Z M628.2,142.4L626.3,142L624.4,139.7L627.1,140.4L628.2,142.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-GE" data-code="GE" d="M611,129.4L626.3,131.9L629.6,135.6L621.1,135.9L615.4,134.6L615.2,131.5L611,129.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-PH" data-code="PH" d="M835.6,214.7L834.2,212.6L837.6,213.7L836.8,216.1L835.6,214.7Z M840.5,222.3L841.5,219.8L843,219.6L842.6,221.5L844.7,218.8L844.4,221.4L841.7,224.9L839.9,223L840.5,222.3Z M851,226.6L851.5,230L850.6,232.6L849.5,229.7L848.2,231.2L849.1,233.2L848.3,234.5L845.1,232.9L844.3,230.9L845.1,229.6L843.4,228.2L839.1,230.8L838.7,230L839.7,227.7L843,225.9L844,227.1L848.5,225L848.4,222.9L850.6,224.2L851,226.6Z M829.2,224.1L825.5,226.8L832,218.4L832.5,220.7L829.2,224.1Z M839.8,199.4L840.3,202.5L837.9,205.7L838.1,210.2L844.3,211.7L844.7,215.2L841.5,212.4L840.8,213.4L839,211.7L835.1,211.5L836.1,209.7L835.3,209L834.9,210L833.1,207.2L835.3,198.6L839.8,199.4Z M839,218.3L838.6,217L842,217.8L838.9,221L839,218.3Z M848.6,216.2L849.4,219.3L847.3,218.6L848,221.2L846.7,221.9L845.3,218.1L846.9,218.3L846.9,217.2L845.2,215.1L848.6,216.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MY" data-code="MY" d="M778,232L780.8,232.8L781,234.2L783.7,232.7L786,234.7L789.5,246.4L787.5,246.6L781.6,242.3L778,232Z M827.5,238.5L821.9,238L818.4,246L813.5,245.8L807,247.9L805.1,246.3L804.6,244.4L808.8,244.9L809.4,242.5L813.9,241.4L817.2,237.4L818.5,238.9L820.4,238L820.7,234.9L824.2,230.8L825.4,230.8L826.9,233.4L831.1,235L827.5,238.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BN" data-code="BN" d="M820.7,234.9L820.4,238L818.5,238.9L817.2,237.4L820.7,234.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SI" data-code="SI" d="M538.4,120.8L545,119.9L546,120.8L543.8,121.6L542.6,123.7L538.1,123.6L538.4,120.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-FI" data-code="FI" d="M579.4,58.2L579,60.1L583.3,62L580.7,64L583.9,67.2L582.1,69.6L584.6,71.7L583.4,73.5L587.5,75.4L586.5,76.8L578,81.9L563.5,83.8L559.2,81.3L559.9,78.6L558.5,76.1L559.8,74.5L570.6,69.1L570.3,68L565.5,65.6L565.4,61.3L557.4,58L559,57.3L562.1,58.8L568.7,59.3L572.7,56L577,55.1L580.6,56.2L579.4,58.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SK" data-code="SK" d="M562.7,113.6L560.8,115.8L557.8,114.9L549.6,117.3L546.9,115.4L551.5,112.5L560,112.6L562.7,113.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-CZ" data-code="CZ" d="M541.7,108L546.4,110.5L548.8,110.1L552.4,112.5L547.1,115L542.4,113.8L539.8,115.1L534.8,112.4L534,110.4L541.7,108Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-ER" data-code="ER" d="M601.2,209.9L602.4,202.9L606.7,200L609.1,205.8L619.7,214.7L617.6,215.2L611.2,209.7L607,209.7L605.3,208.4L604.4,210.5L601.2,209.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-JP" data-code="JP" d="M894.1,141.2L891.6,144L891,150.4L889.6,152.4L881.2,153.9L877.2,157L875.3,156L875.2,153.9L863.8,155.9L866.7,157.9L864.8,162.6L863,163.8L861.7,162.7L862.3,160.2L859.5,157.5L868.4,151.6L876.9,151.3L879.8,146.4L881.6,147.7L887.3,143.8L889.7,135.6L892.7,135.1L894.1,141.2Z M901.7,127.9L903.7,126.7L904.3,129.8L900.2,130.6L897.7,133.3L893.4,131.4L891.9,134.5L888.8,134.5L888.4,131.8L889.8,129.6L892.7,129.5L894.4,123.5L897.6,126.4L901.7,127.9Z M867.7,157L872,154.5L874.4,156.1L872.8,157.8L871.6,156.9L870.2,157.5L869.5,159.2L867.7,158.4L867.7,157Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-PY" data-code="PY" d="M338.4,306.1L339.1,311.4L345,312.1L346.1,316.5L349.2,316.7L347.8,323.9L345.3,326.1L337.2,325.3L339.9,321.1L339.5,319.9L331,316.3L325.9,311.8L328.4,304.5L335.8,303.8L338.4,306.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-YE" data-code="YE" d="M644.4,197.2L647.5,203.7L645.5,204.5L644.9,206.7L635.2,211.1L626.7,213.1L625,214.7L620.8,214.9L618.3,207.7L620.5,201.2L629.9,202L630.5,202.9L636.4,198.3L644.4,197.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SA" data-code="SA" d="M597.1,168.5L600.2,168.9L604.2,166.7L605.6,165.3L602.8,162.5L608.9,160.7L616.4,163.4L624.2,168.9L631.8,169.4L632.5,170.8L634.5,170.7L635.6,173.1L639.3,175.9L639.6,178.9L642.8,181.6L644.4,186.1L653.4,186.9L654.6,188.9L652.8,194.4L644.4,197.2L636.4,198.3L630.5,202.9L629.9,202L620.5,201.2L618.8,204.6L613.7,195.9L608.7,190.9L606.9,184.2L604.1,182.5L597.6,172L596.2,172.1L597.1,168.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-AQ" data-code="AQ" d="M364.8,466.8L370.4,466.2L378,468L379.6,472.3L359.8,475.1L349.5,474L350,472.8L358.4,471.2L364.8,466.8Z M315.9,472.9L328.1,473.3L331.6,471.2L334.5,472.3L332.9,475L320.9,474.8L315.9,472.9Z M294.7,448L299.8,447.8L300.7,443.1L304.8,441.3L310.2,448.3L308.9,450.5L302.6,451.4L298.9,451.3L300.3,450.3L293.9,451L291.8,450.2L291.6,449.1L294.7,448Z M215.7,449.7L231.1,449.9L232.8,451.4L220.1,451.4L215.7,449.7Z M159.4,454.6L160,453.7L170.2,454.1L166,455.8L159.4,454.6Z M146.4,454.1L148.5,453.5L155.5,455.2L146.4,454.1Z M45.2,468.3L46.9,467.3L52.1,467.7L57.8,470.8L52.4,471.2L45.2,468.3Z M1000,485.3L1000,500L0,500L0,485.3L2.6,483.7L7.6,484.6L11.6,483.7L15.6,484.8L27.9,483L36.1,484.9L60.9,487.2L68.9,486.4L87.4,487.8L102.5,486.2L103.1,484.9L83.2,484.2L73.4,482.5L75.9,479L75.4,477.9L64.3,475.3L81.5,475.9L93.3,473.2L92.3,472L84.6,470.4L68.5,469.6L61,466.7L60.1,463.6L64,464.7L72.9,464.1L75.2,465.3L79.6,465L94.1,462.4L93.1,460.4L93.9,459.4L97.5,458.9L99.1,459.8L124.4,456.4L163.7,457L183.5,454.8L188.1,457.5L190.9,456.7L201.2,458.8L208.7,458.2L220.4,459.2L221.9,458L218.7,456.1L215.2,455.9L212,451.7L224.6,452.5L232.4,454.5L249.8,453.7L252.1,451.6L254.4,452.8L273.7,455.1L277,453.1L292,455.2L312.9,451.3L313.2,449L309.6,443.7L312.7,439.3L311.8,437L323.3,430.3L339.4,425.7L341,426.5L336,428.8L331.6,428.6L327.7,430L326,431.9L327.4,433.9L322.9,434.7L317.6,438.8L324.5,442.3L328.3,446.4L331.4,453.2L331,454.7L321.2,459.1L303.9,462.9L285.5,463.1L295.4,466.4L283.5,467.7L283.3,469.9L290.7,472.9L334.2,478.8L338.3,481.2L361.8,477L381.1,478L386.7,476L420.7,473.2L417.5,470.2L401,470.7L400.6,467.6L419.8,463L437.6,461.4L451.3,458.7L456.4,456.9L457.2,455.9L454.3,455.2L457.1,453.2L465.9,451.1L471.4,448L479.4,449.2L480.9,447L487.9,448.5L498.2,447.9L499.4,449L521.5,444.2L526.5,444.5L530.1,446.8L537.3,444.4L542,445.6L553.5,444.2L559.6,444.6L562.7,446.4L575.3,445.7L588.9,443.5L594.1,440.3L607.4,443.8L616.6,440.6L631.8,438.1L643.9,434L651.5,432.8L656.5,433.3L663.2,436.9L670.6,438.8L677.9,437.2L691.4,438.7L693.5,442.3L693.2,443.5L688.4,445.3L688.7,446.4L691.8,446.3L688.7,449.6L694.1,450.7L697.3,450.2L705.2,444.1L715.7,443L719.8,439.8L729.9,436.7L741,436.5L744.4,433.9L749.1,436.5L766.1,437.2L777,436.8L785.6,432.1L794.9,435.9L806.2,435.3L815.6,433L821.1,435.3L832.9,436.9L842.3,434.7L857.8,435.4L874.3,433.9L875.2,431.4L879.5,435.5L881.8,436L904.1,435.9L907.3,438.6L913.5,440L923.6,441.3L928.6,440.5L935.6,442.7L942.2,443.3L948.8,446.1L964.8,446.8L975.6,449.2L970.2,454.6L961.4,456.6L954.4,461.8L954.1,464.1L957.6,467.2L962.8,467.6L963.9,468.7L949.4,469.9L943.9,474.8L954.7,478.9L969.2,481.5L970.6,482.8L1000,485.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MA" data-code="MA" d="M494,152.3L496.9,159.3L496.4,160.4L489.9,162.1L489.8,164.2L485.4,166.7L475.9,169.9L475.6,174.7L468.4,175.3L465.3,181.2L461.4,184.2L459,190.3L452.7,190.5L459.9,177.1L464.9,172.1L467.5,171.8L473.4,166.8L472.7,163.4L475.9,157.7L480.8,155.2L483.5,150.7L494,152.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-EG" data-code="EG" d="M602.4,188.9L569.5,188.9L568.6,166.5L569.9,162.3L580.3,164.2L586.1,162.3L588.8,164.1L589.4,163.2L595.2,163.3L597,168.1L594.9,172.7L592.1,171.1L589.8,167.3L599.1,183.5L598.7,185.8L602.4,188.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-LY" data-code="LY" d="M569.5,188.9L569.5,194.4L566.2,194.4L566.2,195.6L544.1,185L539.3,187.5L533.3,184.8L529.9,181.8L528.6,182.3L525.9,177.5L527,176.4L527.4,169.6L526.3,165.8L527.7,165.2L527.6,162.8L531.8,160.1L531.9,158L542.4,160.4L543.6,162.8L553,165.9L555.7,163.9L555.1,161.8L557.9,159.1L563.6,159.3L564.6,160.6L569.2,161.4L569.5,188.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-ET" data-code="ET" d="M632.7,227.8L624.9,236.1L621.3,236.2L616.3,239.1L613.2,238.2L609.9,240.5L600.4,237.6L596.4,231.7L593.2,228.6L591.5,228.4L594,226.7L595.2,220.5L599.6,215.1L601.2,209.9L604.4,210.5L605.3,208.4L607,209.7L611.2,209.7L615.5,212.6L617.6,215.2L615.7,217.7L616,219.3L618.8,219.6L618.2,220.6L621.3,224.5L632.7,227.8Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-DJ" data-code="DJ" d="M617.6,215.2L620.3,215.6L618.7,217.4L619.9,218.2L618.8,219.6L616,219.3L615.7,217.7L617.6,215.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-UG" data-code="UG" d="M594.2,252.6L582.2,253.7L583,248.3L586.6,243.9L585.5,243.5L585.7,240.3L586.8,239.5L592.8,239.5L594.5,238.2L595.8,240.1L597.3,244.7L594.2,249.7L594.2,252.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-RW" data-code="RW" d="M584.5,253.2L585.4,256.4L580.6,257.9L581.4,254.5L584.5,253.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-BA" data-code="BA" d="M551.6,131.5L545.7,127.7L543.8,125.5L544.3,124.4L553.8,125.4L554,129L551.6,131.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-MK" data-code="MK" d="M562.2,132.4L563.8,135.2L558.4,136.5L557.2,135.9L557.7,133.2L562.2,132.4Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-RS" data-code="RS" d="M552.3,122.5L556.2,121.9L559.9,125.6L563.1,126.2L562.2,127.8L563.9,130L562.6,132.1L559.9,132.7L560.5,131.4L557.8,129.8L556.3,131.1L553.4,129.1L554.4,127.7L553.1,126.6L553.9,124.3L552.3,122.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-ME" data-code="ME" d="M555.7,131.7L554.8,131.4L553.8,133.7L551.2,132L553.4,129.1L556.5,130.8L555.7,131.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-XK" data-code="XK" d="M557.2,133.7L555.7,131.7L557.3,130L560.5,131.4L557.2,133.7Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+<path class="country-poly" id="cpoly-SS" data-code="SS" d="M585.7,240.3L582.5,237.2L577.7,237.8L569.8,228.3L566.4,226.1L568.2,225.2L569.6,221.5L571.6,221.1L574.3,223.7L580.5,223.9L583.3,221.4L587.1,222.8L590,219.2L589.1,216.7L592.2,216.2L592.2,220.2L593.7,221.3L594.4,225.9L591.5,228.4L594.7,229.9L598,234.7L592.8,239.5L585.7,240.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
+
+            </g>
+
+            <!-- Cyber Telemetry Connection Arcs -->
+            <g class="cyber-telemetry-arcs" stroke="url(#cyber-arc-grad)" stroke-width="1.2" fill="none" opacity="0.45">
+              <path d="M229,140 Q378,80 527,108" stroke-dasharray="6,4" />
+              <path d="M527,108 Q575,130 624,184" stroke-dasharray="6,4" />
+              <path d="M527,108 Q705,70 885,150" stroke-dasharray="6,4" />
+              <path d="M624,184 Q700,200 780,210" stroke-dasharray="6,4" />
+              <path d="M160,135 Q100,80 30,90" stroke-dasharray="6,4" />
+              <path d="M970,90 Q930,100 885,150" stroke-dasharray="6,4" />
+            </g>
+
+            <!-- Dynamic Server Dots Layer -->
+            <g id="map-dots-layer"></g>
+          </svg>
+        </div>
 
         <!-- Cyber Map Legend -->
         <div class="map-legend">
           <div class="map-legend-items">
-            <div class="map-legend-item"><div class="map-legend-dot" style="background:#00E5FF;box-shadow:0 0 8px #00E5FF;"></div>Server Node</div>
-            <div class="map-legend-item"><div class="map-legend-dot" style="background:#C6FF00;box-shadow:0 0 8px #C6FF00;"></div>High Capacity Hub (500+)</div>
+            <div class="map-legend-item"><div class="map-legend-dot" style="background:#00E5FF;box-shadow:0 0 8px #00E5FF;"></div>OpenVPN / VLESS</div>
+            <div class="map-legend-item"><div class="map-legend-dot" style="background:#C6FF00;box-shadow:0 0 8px #C6FF00;"></div>Active Hub / Selected</div>
             <div class="map-legend-item"><div class="map-legend-dot" style="background:#9D4EDD;box-shadow:0 0 8px #9D4EDD;"></div>Stealth Reality</div>
           </div>
           <div class="map-telemetry-badge">
@@ -1083,8 +1296,7 @@ export function getServersPageHtml(config = {}) {
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-  <!-- Client-Side Logic -->
+    <!-- Client-Side Logic -->
   <script>
     var currentLang = 'en';
     var currentPage = 1;
@@ -1470,15 +1682,7 @@ export function getServersPageHtml(config = {}) {
       var gridCont = document.getElementById('servers-grid-container');
       var tableCont = document.getElementById('servers-table-container');
 
-      if (mapCont) {
-        mapCont.style.display = (mode === 'map') ? 'block' : 'none';
-        if (mode === 'map') {
-          setTimeout(function() {
-            if (!leafletMap) initLeafletMap();
-            else leafletMap.invalidateSize();
-          }, 50);
-        }
-      }
+      if (mapCont) mapCont.style.display = (mode === 'map') ? 'block' : 'none';
       if (gridCont) gridCont.style.display = (mode === 'grid' || mode === 'map') ? 'grid' : 'none';
       if (tableCont) tableCont.style.display = (mode === 'table') ? 'block' : 'none';
 
@@ -1654,140 +1858,16 @@ export function getServersPageHtml(config = {}) {
       ss: '#00F5D4', vmess: '#3A86FF', trojan: '#FF006E', mixed: '#C6FF00'
     };
 
-    /* ── Accurate Lat/Lon for all 108 Countries ── */
-    var COUNTRY_COORDS_LL = {
-      US: [37.0902, -95.7129], CA: [56.1304, -106.3468], MX: [23.6345, -102.5528],
-      GB: [55.3781, -3.4360], DE: [51.1657, 10.4515], FR: [46.2276, 2.2137],
-      NL: [52.1326, 5.2913], SE: [60.1282, 18.6435], NO: [60.4720, 8.4689],
-      FI: [61.9241, 25.7482], PL: [51.9194, 19.1451], ES: [40.4637, -3.7492],
-      IT: [41.8719, 12.5674], CH: [46.8182, 8.2275], AT: [47.5162, 14.5501],
-      BE: [50.5039, 4.4699], PT: [39.3999, -8.2245], GR: [39.0742, 21.8243],
-      TR: [38.9637, 35.2433], UA: [48.3794, 31.1656], RO: [45.9432, 24.9668],
-      RU: [61.5240, 105.3188], KZ: [48.0196, 66.9237], AZ: [40.1431, 47.5769],
-      SA: [23.8859, 45.0792], AE: [23.4241, 53.8478], QA: [25.3548, 51.1839],
-      KW: [29.3117, 47.4818], BH: [26.0667, 50.5577], IQ: [33.2232, 43.6793],
-      JO: [30.5852, 36.2384], LB: [33.8547, 35.8623], IL: [31.0461, 34.8516],
-      EG: [26.8206, 30.8025], MA: [31.7917, -7.0926], DZ: [28.0339, 1.6596],
-      TN: [33.8869, 9.5375], ZA: [-30.5595, 22.9375], NG: [9.0820, 8.6753],
-      KE: [-0.0236, 37.9062], IN: [20.5937, 78.9629], PK: [30.3753, 69.3451],
-      BD: [23.6850, 90.3563], CN: [35.8617, 104.1954], JP: [36.2048, 138.2529],
-      KR: [35.9078, 127.7669], TW: [23.6978, 120.9605], HK: [22.3193, 114.1694],
-      SG: [1.3521, 103.8198], MY: [4.2105, 101.9758], TH: [15.8700, 100.9925],
-      VN: [14.0583, 108.2772], ID: [-0.7893, 113.9213], PH: [12.8797, 121.7740],
-      AU: [-25.2744, 133.7751], NZ: [-40.9006, 174.8860], BR: [-14.2350, -51.9253],
-      AR: [-38.4161, -63.6167], CL: [-35.6751, -71.5430], CO: [4.5709, -74.2973],
-      CZ: [49.8175, 15.4730], HU: [47.1625, 19.5033], DK: [56.2639, 9.5018],
-      IE: [53.1424, -7.6921], IS: [64.9631, -19.0208], BG: [42.7339, 25.4858],
-      RS: [44.0165, 21.0059], HR: [45.1000, 15.2000], SI: [46.1512, 14.9955],
-      SK: [48.6690, 19.6990], LT: [55.1694, 23.8813], LV: [56.8796, 24.6032],
-      EE: [58.5953, 25.0136], CY: [35.1264, 33.4299], MT: [35.9375, 14.3754],
-      LU: [49.8153, 6.1296], OM: [21.5126, 55.9233], GE: [42.3154, 43.3569],
-      AM: [40.0691, 45.0382], MD: [47.4116, 28.3699], BY: [53.7098, 27.9534]
-    };
+    /* ── Country Center Anchors for 169 Real Countries ── */
+    var COUNTRY_MAP_ANCHORS = {"FJ":[994.4,299.5],"TZ":[597.1,266.8],"EH":[464.9,183.4],"CA":[216.9,82.4],"US":[229.2,140.2],"KZ":[690.8,113.7],"UZ":[677.8,134.2],"PG":[899.7,265.8],"ID":[783,252.7],"AR":[321.7,343.1],"CL":[299.1,356],"CD":[565.2,255.2],"SO":[625.5,240.1],"KE":[605.3,248.5],"SD":[581.3,204.6],"TD":[551.8,207.9],"HT":[299.4,196.5],"DO":[303.7,196.9],"RU":[624.1,88.2],"BS":[285.7,176.7],"FK":[336.8,393.4],"NO":[526.9,79.6],"GL":[390.7,43.6],"TF":[692,387],"TL":[849.6,274.5],"ZA":[565.7,332.5],"LS":[578.5,331.9],"MX":[215.9,183.6],"UY":[344.5,341.6],"BR":[362.3,283.6],"BO":[320.6,296.3],"PE":[297.5,286],"CO":[296.7,240.6],"PA":[276.8,225.8],"CR":[266.5,222],"NI":[263.7,214.8],"HN":[258.6,208.9],"SV":[253.1,212],"GT":[248.6,208.4],"BZ":[253.6,202.2],"VE":[320.6,230],"GY":[336.3,235.8],"SR":[344.7,238.5],"FR":[507.1,120.3],"EC":[282.8,253.5],"JM":[285.2,199.6],"CU":[283.4,190.7],"ZW":[583.1,302.5],"BW":[567.2,311.4],"NA":[547.5,307.2],"SN":[458.9,207.9],"ML":[494.3,198.1],"MR":[472.9,195.6],"BJ":[506.5,221.3],"NE":[526.4,201.5],"NG":[520.8,223.8],"CM":[534.6,237.3],"TG":[502.9,225.5],"GH":[497.1,228.6],"CI":[484.5,229.2],"GN":[472.2,220.5],"GW":[459.7,216.2],"LR":[473.7,232.1],"SL":[467.3,226.1],"BF":[496.2,214.8],"CF":[558.1,230.6],"CG":[544.2,249.6],"GA":[532.9,251.2],"GQ":[525,243.5],"ZM":[573.3,290.7],"MW":[593.4,287.2],"MZ":[605.1,288.7],"SZ":[587.4,323.7],"AO":[550,283.8],"BI":[583.1,259.3],"IL":[596.8,164.1],"LB":[600,155.2],"MG":[629.7,301.7],"GM":[458.3,212.1],"TN":[525,156.4],"DZ":[507.8,173.9],"JO":[601,164.4],"AE":[651.5,184.8],"QA":[642.1,179.9],"KW":[631.4,168.3],"IQ":[620.2,158.1],"OM":[659.3,188.6],"KH":[790.3,214.9],"TH":[780.8,207.1],"LA":[784.8,196],"MM":[766.1,190.1],"VN":[792.7,189.7],"KP":[851.2,139.2],"KR":[855.9,148.9],"MN":[789.3,122.2],"IN":[720.4,187],"BD":[749.1,182.7],"BT":[750.1,173.5],"NP":[732.3,171.4],"PK":[690.4,168.5],"AF":[684.7,155.1],"TJ":[701.6,143.9],"KG":[707,134.3],"TM":[663,139.3],"IR":[652.6,160.6],"SY":[606.3,152.8],"AM":[624.4,137.6],"SE":[552.8,67.1],"BY":[578.9,100.5],"UA":[589.3,111.9],"PL":[554.1,105.6],"AT":[539.3,118],"HU":[554,119.2],"MD":[579.1,118.2],"RO":[569.4,123],"LT":[566.9,96.9],"LV":[570.7,91.5],"EE":[571.8,86.9],"DE":[526.9,108.4],"BG":[569.9,131.9],"GR":[560.3,140.3],"TR":[595.8,140.7],"AL":[555.9,137.1],"HR":[545.5,122.8],"CH":[520.7,120.2],"BE":[513.3,108.9],"NL":[515.6,104.4],"PT":[477,140],"ES":[490.4,138.6],"IE":[478.3,102.6],"NC":[958.6,308.5],"SB":[942.1,272.3],"NZ":[980,360.4],"AU":[872.4,317],"LK":[724.2,228.9],"CN":[795.4,159.7],"TW":[835.8,184.3],"IT":[530.8,125.7],"DK":[525,94.5],"GB":[494.1,98.9],"IS":[448.1,70.1],"AZ":[631.1,137.8],"GE":[621.5,133.7],"PH":[840.2,218.9],"MY":[816.2,243],"BN":[818.2,237.6],"SI":[541.4,122.1],"FI":[575.8,74.3],"SK":[552.9,114.6],"CZ":[542.7,111.4],"ER":[606.3,206.1],"JP":[884.6,149.6],"PY":[332.9,310.2],"YE":[627.4,207.4],"SA":[624.2,183.9],"AQ":[599.7,471.8],"MA":[480,162.1],"EG":[581.8,177.3],"LY":[550,176],"ET":[608.6,227.7],"DJ":[618.1,216.7],"UG":[591.5,244.5],"RW":[583.6,255.3],"BA":[550.2,127.5],"MK":[559.9,134.6],"RS":[557.7,127.3],"ME":[553.2,131.1],"XK":[557.9,131.7],"SS":[584.4,229.9]};
 
-    var leafletMap = null;
-    var leafletMarkersLayer = null;
     var selectedMapCountryCode = null;
 
-    /* Initialize Leaflet with CartoDB Dark Matter Basemap */
-    function initLeafletMap() {
-      if (leafletMap || typeof L === 'undefined') return;
-      var container = document.getElementById('leaflet-world-map');
-      if (!container) return;
-
-      leafletMap = L.map('leaflet-world-map', {
-        center: [25, 10],
-        zoom: 2,
-        minZoom: 2,
-        maxZoom: 7,
-        maxBounds: [[-85, -200], [85, 200]],
-        maxBoundsViscosity: 1.0,
-        zoomControl: false,
-        attributionControl: false
-      });
-
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd',
-        maxZoom: 19
-      }).addTo(leafletMap);
-
-      L.control.zoom({ position: 'bottomright' }).addTo(leafletMap);
-      leafletMarkersLayer = L.layerGroup().addTo(leafletMap);
-
-      if (window.fullCatalogSummary && window.fullCatalogSummary.countries) {
-        renderLeafletMarkers(window.fullCatalogSummary.countries);
-      }
-    }
-
-    /* Render Leaflet Real Markers */
-    function renderLeafletMarkers(countries) {
-      if (!leafletMap) initLeafletMap();
-      if (!leafletMap || !leafletMarkersLayer || typeof L === 'undefined') return;
-
-      leafletMarkersLayer.clearLayers();
-
-      /* Rebuild Quick Country Bar */
-      renderQuickCountryBar(countries.slice(0, 24));
-
-      /* Update HUD Badge */
-      var badge = document.getElementById('map-telemetry-nodes-count');
-      var totalNodes = countries.reduce(function(acc, c) { return acc + (c.count || 0); }, 0);
-      if (badge) badge.textContent = Number(totalNodes || 16086).toLocaleString() + ' NODES';
-
-      countries.forEach(function(c) {
-        var ll = COUNTRY_COORDS_LL[c.code];
-        if (!ll) return;
-
-        var count = c.count || 1;
-        var isSelected = (selectedMapCountryCode === c.code);
-        var isBigHub = count >= 500;
-        var flag = c.flag || '🌐';
-        var name = currentLang === 'ar' ? (c.ar_name || c.name) : c.name;
-
-        var badgeText = count >= 1000 ? (Math.round(count / 100) / 10 + 'k') : count;
-        var iconHtml = '<div class="cyber-map-pin ' + (isSelected ? 'active-pin' : '') + '" id="pin-' + c.code + '">' +
-          (isBigHub || isSelected ? '<div class="pin-pulse ' + (isBigHub ? 'high-hub' : '') + '"></div>' : '') +
-          '<div class="pin-core"><span class="pin-flag">' + flag + '</span></div>' +
-          '<div class="pin-badge">' + badgeText + '</div>' +
-          '</div>';
-
-        var customIcon = L.divIcon({
-          html: iconHtml,
-          className: 'leaflet-cyber-div-icon',
-          iconSize: [34, 34],
-          iconAnchor: [17, 17],
-          popupAnchor: [0, -18]
-        });
-
-        var marker = L.marker(ll, { icon: customIcon });
-
-        var popupHtml = '<div class="l-popup-card">' +
-          '<div class="l-popup-header">' +
-            '<span class="l-popup-flag">' + flag + '</span>' +
-            '<div class="l-popup-title">' + name + ' (' + c.code + ')</div>' +
-          '</div>' +
-          '<div class="l-popup-stats">' +
-            '<div class="l-popup-count">⚡ ' + Number(count).toLocaleString() + (currentLang === 'ar' ? ' سيرفر نشط' : ' Active Servers') + '</div>' +
-            '<div style="color:var(--text-muted);font-size:0.75rem;">VLESS • OpenVPN • Shadowsocks</div>' +
-            '<div class="l-popup-ping">Ping: ' + (Math.floor(Math.random() * 15) + 8) + ' ms (Fastest)</div>' +
-          '</div>' +
-          '<button class="l-popup-btn" data-code="' + c.code + '" onclick="selectMapCountry(this.dataset.code)">' +
-            (currentLang === 'ar' ? 'تصفية سيرفرات الدولة' : 'Inspect Servers') +
-          '</button>' +
-        '</div>';
-
-        marker.bindPopup(popupHtml, { closeButton: false, offset: [0, -10] });
-
-        marker.on('click', function() {
-          selectMapCountry(c.code);
-        });
-
-        leafletMarkersLayer.addLayer(marker);
-      });
-    }
-
-    /* Fallback / Wrapper for renderMapView */
+    /* Render Cyber Radar Map Nodes on Real Vector World Map */
     function renderMapView(servers) {
+      var layer = document.getElementById('map-dots-layer');
+      if (!layer) return;
+
       var summary = window.fullCatalogSummary;
       var countries = (summary && summary.countries) ? summary.countries : [];
 
@@ -1801,9 +1881,70 @@ export function getServersPageHtml(config = {}) {
         countries = Object.values(group);
       }
 
-      if (typeof L !== 'undefined') {
-        renderLeafletMarkers(countries);
+      /* Rebuild Quick Country Bar */
+      renderQuickCountryBar(countries.slice(0, 24));
+
+      /* Update total count badge */
+      var badge = document.getElementById('map-telemetry-nodes-count');
+      if (badge && summary && summary.protocols && summary.protocols.all) {
+        badge.textContent = Number(summary.protocols.all).toLocaleString() + ' NODES';
       }
+
+      /* Mark countries with servers */
+      countries.forEach(function(c) {
+        var poly = document.getElementById('cpoly-' + c.code);
+        if (poly) {
+          poly.classList.add('has-servers');
+          poly.dataset.name = c.name || c.code;
+          poly.dataset.arName = c.ar_name || c.name || c.code;
+          poly.dataset.flag = c.flag || '🌐';
+          poly.dataset.count = c.count || 1;
+        }
+      });
+
+      var nodesHtml = '';
+      countries.forEach(function(c) {
+        var anchor = COUNTRY_MAP_ANCHORS[c.code];
+        if (!anchor) return;
+
+        var x = anchor[0];
+        var y = anchor[1];
+        var count = c.count || 1;
+
+        var isSelected = (selectedMapCountryCode === c.code);
+        var baseR = Math.min(3.5 + Math.log2(count + 1) * 1.15, 11);
+        var color = isSelected ? '#C6FF00' : (count > 500 ? '#00E5FF' : '#00F5D4');
+
+        nodesHtml += '<g class="map-node-group ' + (isSelected ? 'active-node' : '') + '" ' +
+          'data-code="' + c.code + '" ' +
+          'data-name="' + (c.name || c.code) + '" ' +
+          'data-ar-name="' + (c.ar_name || c.name || c.code) + '" ' +
+          'data-flag="' + (c.flag || '🌐') + '" ' +
+          'data-count="' + count + '" ' +
+          'onmouseenter="showMapTooltip(this, event)" ' +
+          'onmouseleave="hideMapTooltip()" ' +
+          'onclick="selectMapCountry(this.dataset.code)">';
+
+        /* Animated Radar Ripple for Top Hubs */
+        if (count >= 300 || isSelected) {
+          nodesHtml += '<circle class="radar-pulse-ring" cx="' + x + '" cy="' + y + '" r="' + (baseR + 4) + '" ' +
+            'fill="none" stroke="' + color + '" />';
+        }
+
+        /* Active Target Crosshair Reticle */
+        if (isSelected) {
+          nodesHtml += '<circle cx="' + x + '" cy="' + y + '" r="' + (baseR + 8) + '" ' +
+            'fill="none" stroke="#C6FF00" stroke-width="2" stroke-dasharray="3,3" />';
+        }
+
+        /* Solid Glowing Core Node */
+        nodesHtml += '<circle class="map-node-core" cx="' + x + '" cy="' + y + '" r="' + baseR + '" ' +
+          'fill="' + color + '" stroke="#060913" stroke-width="1.8" />';
+
+        nodesHtml += '</g>';
+      });
+
+      layer.innerHTML = nodesHtml;
     }
 
     /* Quick Country Bar Carousel */
@@ -1827,15 +1968,42 @@ export function getServersPageHtml(config = {}) {
       bar.innerHTML = html;
     }
 
+    /* Show Tooltip on Hover */
+    window.showMapTooltip = function(el, e) {
+      var tt = document.getElementById('map-tooltip');
+      var vp = document.getElementById('cyber-map-viewport');
+      if (!tt || !vp) return;
+
+      var flag = el.dataset.flag || '🌐';
+      var name = currentLang === 'ar' ? (el.dataset.arName || el.dataset.name) : el.dataset.name;
+      var count = Number(el.dataset.count || 0).toLocaleString();
+
+      document.getElementById('tt-flag').textContent = flag;
+      document.getElementById('tt-country').textContent = name;
+      document.getElementById('tt-count').textContent = count + (currentLang === 'ar' ? ' سيرفر نشط' : ' Active Servers');
+      document.getElementById('tt-proto').textContent = 'VLESS • OpenVPN • Shadowsocks';
+      document.getElementById('tt-ping').textContent = '⚡ ' + (currentLang === 'ar' ? 'أفضل استجابة: ' : 'Top Ping: ') + (Math.floor(Math.random()*15) + 8) + ' ms';
+
+      var vpRect = vp.getBoundingClientRect();
+      var nodeRect = el.getBoundingClientRect();
+      var left = (nodeRect.left + nodeRect.width / 2) - vpRect.left;
+      var top = nodeRect.top - vpRect.top - 10;
+
+      tt.style.left = left + 'px';
+      tt.style.top = top + 'px';
+      tt.classList.add('visible');
+    };
+
+    window.hideMapTooltip = function() {
+      var tt = document.getElementById('map-tooltip');
+      if (tt) tt.classList.remove('visible');
+    };
+
     /* Select Country from Map */
     window.selectMapCountry = function(code) {
       selectedMapCountryCode = code;
 
-      var ll = COUNTRY_COORDS_LL[code];
-      if (leafletMap && ll) {
-        leafletMap.flyTo(ll, 4, { duration: 0.8 });
-      }
-
+      /* Update active pill */
       var pill = document.getElementById('map-active-region-pill');
       var pillFlag = document.getElementById('active-region-flag');
       var pillText = document.getElementById('active-region-text');
@@ -1858,40 +2026,34 @@ export function getServersPageHtml(config = {}) {
         pill.style.display = 'flex';
       }
 
+      /* Highlight country polygon */
+      document.querySelectorAll('.country-poly').forEach(function(p) { p.classList.remove('active-country'); });
+      var activePoly = document.getElementById('cpoly-' + code);
+      if (activePoly) activePoly.classList.add('active-country');
+
+      /* Update filters & re-render */
       setCountryFilter(code);
 
       var sel = document.getElementById('country-select');
       if (sel) sel.value = code;
 
-      document.querySelectorAll('.cyber-map-pin').forEach(function(el) { el.classList.remove('active-pin'); });
-      var activePin = document.getElementById('pin-' + code);
-      if (activePin) activePin.classList.add('active-pin');
-
-      if (window.fullCatalogSummary && window.fullCatalogSummary.countries) {
-        renderQuickCountryBar(window.fullCatalogSummary.countries.slice(0, 24));
-      }
+      renderMapView(window.currentRenderedServers || []);
     };
 
     /* Reset Filter */
     window.resetCountryFilter = function() {
       selectedMapCountryCode = null;
-      if (leafletMap) {
-        leafletMap.flyTo([25, 10], 2, { duration: 0.6 });
-        leafletMap.closePopup();
-      }
       var pill = document.getElementById('map-active-region-pill');
       if (pill) pill.style.display = 'none';
+
+      document.querySelectorAll('.country-poly').forEach(function(p) { p.classList.remove('active-country'); });
 
       setCountryFilter('all');
 
       var sel = document.getElementById('country-select');
       if (sel) sel.value = 'all';
 
-      document.querySelectorAll('.cyber-map-pin').forEach(function(el) { el.classList.remove('active-pin'); });
-
-      if (window.fullCatalogSummary && window.fullCatalogSummary.countries) {
-        renderQuickCountryBar(window.fullCatalogSummary.countries.slice(0, 24));
-      }
+      renderMapView(window.currentRenderedServers || []);
     };
 
     /* ── Pagination ── */
@@ -2216,8 +2378,7 @@ export function getServersPageHtml(config = {}) {
 
       /* Default view is map */
       setViewMode('map');
-      initLeafletMap();
-      detectAdBlocker();
+            detectAdBlocker();
       fetchServerCatalog();
     }
 
