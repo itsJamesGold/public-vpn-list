@@ -2744,11 +2744,6 @@ export function getServersPageHtml(config = {}) {
           statusMsg.style.border = '1px solid rgba(198, 255, 0, 0.3)';
         }
 
-        try {
-          var pop = window.open('https://quge5.com/88/tag.min.js', '_blank');
-          if (pop) { pop.blur(); window.focus(); }
-        } catch (_) {}
-
         var totalSeconds = 8, seconds = totalSeconds;
 
         var renderCountdown = function() {
