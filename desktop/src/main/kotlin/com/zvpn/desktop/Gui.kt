@@ -122,10 +122,10 @@ fun main(args: Array<String>) {
     LicenseManager.init(DesktopKeyValueStore("license"))
     com.zvpn.domain.auth.UserAuthManager.init(DesktopKeyValueStore("auth"))
 
-    // Periodic auth sync — polls every 15 seconds while running
+    // Periodic auth sync — runs conservatively every 5 minutes to preserve network and Cloudflare resources
     kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {
         while (true) {
-            kotlinx.coroutines.delay(15_000L)
+            kotlinx.coroutines.delay(300_000L)
             runCatching {
                 val session = com.zvpn.domain.auth.UserAuthManager.session.value
                 if (session.isSignedIn && session.userId.isNotBlank()) {

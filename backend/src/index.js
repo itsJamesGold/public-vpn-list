@@ -114,6 +114,30 @@ const FINGERPRINT_TO_DEVICE_MAP = new Map();
 const REDEEMED_REFERRALS = new Set();
 const IP_ACCOUNT_COUNTS = new Map();
 
+// ── Ultra-Low Resource In-Memory Structures (Zero KV Writes / Zero KV Reads) ──
+const IN_MEMORY_RATE_LIMIT = new Map(); // ip_min -> count
+const NEGATIVE_LOOKUP_CACHE = new Map(); // key -> expireTimestamp
+const IN_MEMORY_NONCES = new Map(); // nonce -> timestamp
+const IN_MEMORY_AD_COOLDOWNS = new Map(); // account -> timestamp
+const IN_MEMORY_DAILY_ADS = new Map(); // account_day -> count
+
+function isRateLimitedInMemory(ip, maxPerMinute = 60) {
+  const now = Date.now();
+  const minuteBucket = Math.floor(now / 60000);
+  const key = `${ip}_${minuteBucket}`;
+  const count = (IN_MEMORY_RATE_LIMIT.get(key) || 0) + 1;
+  IN_MEMORY_RATE_LIMIT.set(key, count);
+
+  // Clean stale rate limit buckets if map grows
+  if (IN_MEMORY_RATE_LIMIT.size > 5000) {
+    for (const [k] of IN_MEMORY_RATE_LIMIT) {
+      const bucket = parseInt(k.split('_').pop() || '0');
+      if (bucket < minuteBucket) IN_MEMORY_RATE_LIMIT.delete(k);
+    }
+  }
+  return count > maxPerMinute;
+}
+
 // Fallback Payment Gateway Credentials (loaded from production vault)
 const DEFAULT_STRIPE_SECRET_KEY = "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";
 const DEFAULT_STRIPE_PUBLISHABLE_KEY = "pk_live_51T42L0CeFh2ZrqnHFgfABZC4Q9cJoYIZlRdokXuDr72E0Fc7MLMPlg3En9YeXkNMxqWV9YLefQgHpNsUAdegcWX700BXxNhHmk";
@@ -147,9 +171,13 @@ function getPayPalApiBase(env) {
 }
 
 
-// Global Edge Storage Helpers (Layer 2 Persistent Distributed Cloudflare KV)
+// Global Edge Storage Helpers (Layer 2 Persistent Distributed Cloudflare KV with Negative Caching)
 async function getStorage(env, key, defaultVal = null) {
   if (USER_POINTS_STORE.has(key)) return USER_POINTS_STORE.get(key);
+  const now = Date.now();
+  const negExpiry = NEGATIVE_LOOKUP_CACHE.get(key);
+  if (negExpiry && now < negExpiry) return defaultVal;
+
   if (env.CORRECTIONS_KV) {
     try {
       const val = await env.CORRECTIONS_KV.get(key);
@@ -162,6 +190,14 @@ async function getStorage(env, key, defaultVal = null) {
           USER_POINTS_STORE.set(key, val);
           return val;
         }
+      } else {
+        // Cache negative lookup for 5 minutes to prevent querying KV repeatedly on misses
+        NEGATIVE_LOOKUP_CACHE.set(key, now + 300000);
+        if (NEGATIVE_LOOKUP_CACHE.size > 5000) {
+          for (const [k, exp] of NEGATIVE_LOOKUP_CACHE) {
+            if (now > exp) NEGATIVE_LOOKUP_CACHE.delete(k);
+          }
+        }
       }
     } catch (_) {}
   }
@@ -170,6 +206,7 @@ async function getStorage(env, key, defaultVal = null) {
 
 async function setStorage(env, key, val, ttl = undefined) {
   USER_POINTS_STORE.set(key, val);
+  NEGATIVE_LOOKUP_CACHE.delete(key);
   if (env.CORRECTIONS_KV) {
     try {
       const str = typeof val === 'object' ? JSON.stringify(val) : String(val);
@@ -316,7 +353,8 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
 
 
     // ════════════════════════════════════════════════════════════════
-    // Enterprise IP Rate Limiter (Anti-DDoS / Anti-Scraping)
+    // Enterprise In-Memory IP Rate Limiter (Anti-DDoS / Anti-Scraping)
+    // Runs 100% in-memory with ZERO KV Reads & ZERO KV Writes (Ultra-Low Consumption)
     // Max 60 requests/minute per IP for public endpoints
     // ════════════════════════════════════════════════════════════════
     const isPublicEndpoint = pathname.startsWith('/api/v1/servers') ||
@@ -324,18 +362,12 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
                              pathname === '/servers' || pathname === '/';
     if (isPublicEndpoint && request.method === 'GET') {
       const reqIp = request.headers.get('cf-connecting-ip') || '127.0.0.1';
-      const rl_key = `rl_${reqIp}_${Math.floor(Date.now() / 60000)}`;
-      try {
-        const current = await env.CORRECTIONS_KV.get(rl_key);
-        const count_rl = current ? parseInt(current) : 0;
-        if (count_rl > 60) {
-          return new Response(JSON.stringify({ error: 'Rate limit exceeded. Please wait 1 minute.', retry_after: 60 }), {
-            status: 429,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': '60', 'X-RateLimit-Limit': '60', 'X-RateLimit-Remaining': '0' }
-          });
-        }
-        ctx.waitUntil(env.CORRECTIONS_KV.put(rl_key, String(count_rl + 1), { expirationTtl: 120 }));
-      } catch (_) { /* KV unavailable - allow request */ }
+      if (isRateLimitedInMemory(reqIp, 60)) {
+        return new Response(JSON.stringify({ error: 'Rate limit exceeded. Please wait 1 minute.', retry_after: 60 }), {
+          status: 429,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': '60', 'X-RateLimit-Limit': '60', 'X-RateLimit-Remaining': '0' }
+        });
+      }
     }
     try {
       // Extract Multi-Layer Anti-Tamper Headers
@@ -1130,9 +1162,8 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
           }
         }
 
-        // Anti-Fraud Bot-Farm Protection: Max 5 new accounts per IP per 24 hours
-        const ipKey = `ip_reg_${clientIP}`;
-        let ipRegistrations = await getStorage(env, ipKey, 0);
+        // Anti-Fraud Bot-Farm Protection: Max 5 new accounts per IP (In-Memory, Zero KV Cost)
+        let ipRegistrations = IP_ACCOUNT_COUNTS.get(clientIP) || 0;
         const existingProfile = await getStorage(env, `user_profile_${userUid}`, null);
 
         if (!existingProfile) {
@@ -1142,7 +1173,7 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
               code: 'ip_rate_limited'
             }, 429, corsHeaders);
           }
-          await setStorage(env, ipKey, ipRegistrations + 1, 86400); // 24 hours TTL
+          IP_ACCOUNT_COUNTS.set(clientIP, ipRegistrations + 1);
         }
         await setStorage(env, `user_profile_${userUid}`, {
           uid: userUid,
@@ -1397,19 +1428,21 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
           return jsonResponse({ error: 'Request timestamp expired (anti-replay check failed).' }, 403, corsHeaders);
         }
 
-        // Security: Anti-Replay nonce registry (24 hours TTL)
-        const nonceKey = `nonce_${nonce}`;
-        const used = await getStorage(env, nonceKey, null);
-        if (used) {
+        // Security: Anti-Replay nonce registry (In-Memory Ultra-Low Resource, 24h TTL, 0 KV Writes)
+        if (IN_MEMORY_NONCES.has(nonce)) {
           return jsonResponse({ error: 'Nonce already used (replay attack detected).' }, 409, corsHeaders);
         }
-        await setStorage(env, nonceKey, '1', 86400);
+        IN_MEMORY_NONCES.set(nonce, now);
+        if (IN_MEMORY_NONCES.size > 10000) {
+          for (const [n, ts] of IN_MEMORY_NONCES) {
+            if (now - ts > 86400000) IN_MEMORY_NONCES.delete(n);
+          }
+        }
 
         const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
 
-        // Security: Rate-limit ad claims (Maximum 1 reward every 30 seconds per account)
-        const lastAdKey = `user_last_ad_${boundAccount}`;
-        const lastAdTime = await getStorage(env, lastAdKey, 0);
+        // Security: Rate-limit ad claims (Maximum 1 reward every 30 seconds per account, In-Memory, 0 KV Writes)
+        const lastAdTime = IN_MEMORY_AD_COOLDOWNS.get(boundAccount) || 0;
         if (lastAdTime && (now - lastAdTime) < 30000) {
           const waitSec = Math.ceil((30000 - (now - lastAdTime)) / 1000);
           return jsonResponse({
@@ -1417,19 +1450,29 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
             cooldown_seconds: waitSec
           }, 429, corsHeaders);
         }
-        await setStorage(env, lastAdKey, now, 86400);
+        IN_MEMORY_AD_COOLDOWNS.set(boundAccount, now);
+        if (IN_MEMORY_AD_COOLDOWNS.size > 10000) {
+          for (const [acc, ts] of IN_MEMORY_AD_COOLDOWNS) {
+            if (now - ts > 86400000) IN_MEMORY_AD_COOLDOWNS.delete(acc);
+          }
+        }
 
-        // Security: Daily cap of 30 ads per account per 24 hours
+        // Security: Daily cap of 30 ads per account per 24 hours (In-Memory, 0 KV Writes)
         const todayStr = new Date().toISOString().slice(0, 10);
-        const dailyAdCountKey = `user_ad_count_${boundAccount}_${todayStr}`;
-        const dailyCount = await getStorage(env, dailyAdCountKey, 0);
+        const dailyKey = `${boundAccount}_${todayStr}`;
+        const dailyCount = IN_MEMORY_DAILY_ADS.get(dailyKey) || 0;
         if (dailyCount >= 30) {
           return jsonResponse({
             error: 'Daily ad reward limit reached (30 ads/day). Please return tomorrow!',
             daily_limit_reached: true
           }, 429, corsHeaders);
         }
-        await setStorage(env, dailyAdCountKey, dailyCount + 1, 86400);
+        IN_MEMORY_DAILY_ADS.set(dailyKey, dailyCount + 1);
+        if (IN_MEMORY_DAILY_ADS.size > 10000) {
+          for (const [dk] of IN_MEMORY_DAILY_ADS) {
+            if (!dk.endsWith(todayStr)) IN_MEMORY_DAILY_ADS.delete(dk);
+          }
+        }
 
         let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
         const newTotal = currentPoints + rewardPoints;

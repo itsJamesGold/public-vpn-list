@@ -1,6 +1,22 @@
 # GitLab CI/CD Pipeline for ZVPN Server Sync
 # Auto-sync is handled by GitHub Actions; GitLab sync runs only when manually triggered.
 
+# ── Zero-Quota Waste Guard ─────────────────────────────────────────────
+# Prevents consuming shared runner compute minutes on pushes/schedules
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: never
+    - if: '$CI_COMMIT_MESSAGE =~ /\[ci skip\]/i'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "api"'
+      when: always
+    - when: never
+
 stages:
   - sync
   - build_desktop
