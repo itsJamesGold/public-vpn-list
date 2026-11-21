@@ -561,6 +561,22 @@ export function getServersPageHtml(config = {}) {
       #mt-search { flex: 1; width: auto; }
       .mt-search { flex: 1; }
     }
+    /* ── Pagination (v2) ── */
+    .pagination-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      padding: 14px 18px; margin: 0 0 2.5rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; }
+    .page-info { font-size: 0.84rem; color: var(--text-muted); font-weight: 600; }
+    .page-buttons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pg-btn { min-width: 38px; height: 38px; padding: 0 10px; border-radius: 9px; font-size: 0.88rem; font-weight: 700;
+      font-family: var(--font-mono); color: var(--text); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      cursor: pointer; transition: all 0.2s; }
+    .pg-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: rgba(198, 255, 0, 0.08); }
+    .pg-btn.active { background: var(--accent); border-color: var(--accent); color: #000; }
+    .pg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .pg-btn:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+    .pg-gap { color: var(--text-muted); padding: 0 4px; }
+    #servers-grid-container, #servers-table-container { scroll-margin-top: 90px; }
+    @media (max-width: 600px) { .pagination-bar { justify-content: center; } }
+
 /* ── Modals ── */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(14px);
@@ -1822,6 +1838,7 @@ export function getServersPageHtml(config = {}) {
 
     /* ── Fetch Server Catalog ── */
     async function fetchServerCatalog() {
+      var myReq = (window.__catalogReq = (window.__catalogReq || 0) + 1);
       var spinner = document.getElementById('loading-spinner-small');
       var resultsText = document.getElementById('results-count-text');
       if (spinner) spinner.style.display = 'inline-block';
@@ -1838,6 +1855,7 @@ export function getServersPageHtml(config = {}) {
       try {
         var res = await fetch(url);
         var data = await res.json();
+        if (myReq !== window.__catalogReq) return;
         if (spinner) spinner.style.display = 'none';
         if (data.success) {
           window.lastCatalogData = data;
@@ -2475,27 +2493,62 @@ export function getServersPageHtml(config = {}) {
       svg.addEventListener('focusin', function(e) { var t = e.target; if (t && t.dataset && t.dataset.code) showMapTooltip(t, null); });
       svg.addEventListener('focusout', hideMapTooltip);
     })();
-/* ── Pagination ── */
+    /* ── Pagination (v2) ── */
+    function pgRange(page, total) {
+      var narrow = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
+      var span = narrow ? 1 : 2, out = [];
+      var start = Math.max(1, page - span), end = Math.min(total, page + span);
+      if (start > 1) { out.push(1); if (start > 2) out.push('gap'); }
+      for (var i = start; i <= end; i++) out.push(i);
+      if (end < total) { if (end < total - 1) out.push('gap'); out.push(total); }
+      return out;
+    }
+
     function renderPagination(totalPages, page) {
       var container = document.getElementById('pagination-container');
       var info = document.getElementById('pagination-info');
       var btnBox = document.getElementById('pagination-buttons');
       if (!container || !info || !btnBox) return;
+      totalPages = Number(totalPages) || 1;
+      page = Number(page) || 1;
       if (totalPages <= 1) { container.style.display = 'none'; return; }
       container.style.display = 'flex';
+
       var pfn = (translations[currentLang] || translations['en']).page_info;
       info.textContent = typeof pfn === 'function' ? pfn(page, totalPages) : ('Page ' + page + ' of ' + totalPages);
 
-      var html = '<button class="pg-btn" onclick="goToPage(' + (page - 1) + ')" ' + (page <= 1 ? 'disabled' : '') + '>‹</button>';
-      var startP = Math.max(1, page - 2), endP = Math.min(totalPages, page + 2);
-      if (startP > 1) { html += '<button class="pg-btn" onclick="goToPage(1)">1</button>'; if (startP > 2) html += '<span style="color:var(--text-muted);">...</span>'; }
-      for (var i = startP; i <= endP; i++) html += '<button class="pg-btn ' + (i === page ? 'active' : '') + '" onclick="goToPage(' + i + ')">' + i + '</button>';
-      if (endP < totalPages) { if (endP < totalPages - 1) html += '<span style="color:var(--text-muted);">...</span>'; html += '<button class="pg-btn" onclick="goToPage(' + totalPages + ')">' + totalPages + '</button>'; }
-      html += '<button class="pg-btn" onclick="goToPage(' + (page + 1) + ')" ' + (page >= totalPages ? 'disabled' : '') + '>›</button>';
+      var rtl = document.documentElement.dir === 'rtl';
+      var html = '<button type="button" class="pg-btn pg-nav" data-page="' + (page - 1) + '" aria-label="Previous page"' +
+        (page <= 1 ? ' disabled' : '') + '>' + (rtl ? '›' : '‹') + '</button>';
+      pgRange(page, totalPages).forEach(function(x) {
+        if (x === 'gap') { html += '<span class="pg-gap">…</span>'; return; }
+        html += '<button type="button" class="pg-btn' + (x === page ? ' active' : '') + '" data-page="' + x + '"' +
+          (x === page ? ' aria-current="page"' : '') + '>' + x + '</button>';
+      });
+      html += '<button type="button" class="pg-btn pg-nav" data-page="' + (page + 1) + '" aria-label="Next page"' +
+        (page >= totalPages ? ' disabled' : '') + '>' + (rtl ? '‹' : '›') + '</button>';
       btnBox.innerHTML = html;
+
+      if (!btnBox.getAttribute('data-bound')) {
+        btnBox.setAttribute('data-bound', '1');
+        btnBox.addEventListener('click', function(e) {
+          var b = e.target.closest ? e.target.closest('.pg-btn') : null;
+          if (!b || b.disabled) return;
+          goToPage(b.getAttribute('data-page'));
+        });
+      }
     }
 
-    function goToPage(p) { currentPage = p; fetchServerCatalog(); window.scrollTo({ top: 450, behavior: 'smooth' }); }
+    function goToPage(p) {
+      p = parseInt(p, 10);
+      var last = (window.lastCatalogData && window.lastCatalogData.total_pages) || 1;
+      if (!p || p < 1 || p > last || p === currentPage) return;
+      currentPage = p;
+      fetchServerCatalog();
+      var target = document.getElementById(currentViewMode === 'table' ? 'servers-table-container' : 'servers-grid-container');
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function setProtocolFilter(proto) {
       currentProtocol = proto; currentPage = 1;
       document.querySelectorAll('.proto-tab').forEach(function(b) { b.classList.remove('active'); });
