@@ -213,9 +213,13 @@ fun MainScaffold(
                         }
                     },
                     onDismiss = { showPaywallSheet = false },
-                    onWatchAd = if (!platform.isComputer && userTier == com.zvpn.domain.billing.UserTier.Free) ({
+                    onWatchAd = if (userTier == com.zvpn.domain.billing.UserTier.Free) ({
                         showPaywallSheet = false
-                        onUpgrade?.invoke()
+                        if (platform.isComputer) {
+                            platform.openUri("https://z-vpn.site/#account")
+                        } else {
+                            onUpgrade?.invoke()
+                        }
                     }) else null,
                 )
             }

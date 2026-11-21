@@ -111,12 +111,10 @@ fun main(args: Array<String>) {
     configRepository.subscriptions.value
         .filter {
             it.url.contains("raw.githubusercontent") ||
-            it.url.contains("zvpn-backend") ||
             it.name == "ZVPN Cloud Servers" ||
             it.url.contains("vpngate.net") ||
             it.url.contains("ALIILAPRO") ||
-            it.url.contains("omgvpn") ||
-            it.id == com.zvpn.domain.config.SystemBackendConfig.SYSTEM_BACKEND_SUB_ID
+            it.url.contains("omgvpn")
         }
         .forEach { configRepository.removeSubscription(it.id) }
 
@@ -124,8 +122,50 @@ fun main(args: Array<String>) {
     LicenseManager.init(DesktopKeyValueStore("license"))
     com.zvpn.domain.auth.UserAuthManager.init(DesktopKeyValueStore("auth"))
 
+    // Periodic auth sync — polls every 15 seconds while running
+    kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {
+        while (true) {
+            kotlinx.coroutines.delay(15_000L)
+            runCatching {
+                val session = com.zvpn.domain.auth.UserAuthManager.session.value
+                if (session.isSignedIn && session.userId.isNotBlank()) {
+                    // Sync cloud points after sign-in
+                    val url = "https://z-vpn.site/api/v1/user/profile?uid=${session.userId}"
+                    val resp = java.net.URL(url).openConnection().also {
+                        (it as java.net.HttpURLConnection).setRequestProperty("User-Agent", "ZVPN-Desktop/1.0")
+                        it.connectTimeout = 5000
+                        it.readTimeout = 5000
+                    }.getInputStream().bufferedReader().readText()
+                    val pts = Regex("\"points\":\\s*(\\d+)").find(resp)?.groupValues?.get(1)?.toIntOrNull()
+                    if (pts != null && pts > 0) {
+                        PointsManager.syncCloudPoints(pts)
+                    }
+                }
+            }
+        }
+    }
+
     kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {
         runCatching { configRepository.syncSystemBackendServers() }
+    }
+
+    // Startup points sync
+    kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {
+        runCatching {
+            val session = com.zvpn.domain.auth.UserAuthManager.session.value
+            if (session.isSignedIn && session.userId.isNotBlank()) {
+                val url = "https://z-vpn.site/api/v1/user/profile?uid=${session.userId}"
+                val resp = java.net.URL(url).openConnection().also {
+                    (it as java.net.HttpURLConnection).setRequestProperty("User-Agent", "ZVPN-Desktop/1.0")
+                    it.connectTimeout = 8000
+                    it.readTimeout = 8000
+                }.getInputStream().bufferedReader().readText()
+                val pts = Regex("\"points\":\\s*(\\d+)").find(resp)?.groupValues?.get(1)?.toIntOrNull()
+                if (pts != null && pts > 0) {
+                    PointsManager.syncCloudPoints(pts)
+                }
+            }
+        }
     }
 
     kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {

@@ -103,7 +103,8 @@ const PLAN_CATALOG = {
   'lifetime':             { amount: 89.99, title: 'Lifetime Unlimited', tier: 'premium_plus', points: 50000 },
   'pts_500':              { amount: 0.99,  title: '500 Points Pack', tier: 'free', points: 500 },
   'pts_1200':             { amount: 1.99,  title: '1,200 Points Pack', tier: 'free', points: 1200 },
-  'pts_3000':             { amount: 3.99,  title: '3,000 Points Pack', tier: 'free', points: 3000 }
+  'pts_3000':             { amount: 3.99,  title: '3,000 Points Pack', tier: 'free', points: 3000 },
+  'pts_10000':            { amount: 9.99,  title: '10,000 Mega Points Pack', tier: 'free', points: 10000 }
 };
 
 const USER_POINTS_STORE = new Map();
@@ -596,11 +597,19 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
           servers = servers.slice(0, limit);
         }
 
+        const isLight = url.searchParams.get('light') === 'true' || request.headers.get('X-Platform') === 'chrome-extension';
+        const finalServers = isLight
+          ? servers.map(s => {
+              const { config_data, ...rest } = s;
+              return rest;
+            })
+          : servers;
+
         const responsePayload = {
           schema_version: serverData.schema_version,
           version: serverData.version,
-          total_servers: servers.length,
-          servers: servers
+          total_servers: finalServers.length,
+          servers: finalServers
         };
 
         const res = jsonResponse(responsePayload, 200, corsHeaders);
@@ -1390,11 +1399,11 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
 
         const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
 
-        // Security: Rate-limit ad claims (Maximum 1 reward every 90 seconds per account)
+        // Security: Rate-limit ad claims (Maximum 1 reward every 30 seconds per account)
         const lastAdKey = `user_last_ad_${boundAccount}`;
         const lastAdTime = await getStorage(env, lastAdKey, 0);
-        if (lastAdTime && (now - lastAdTime) < 90000) {
-          const waitSec = Math.ceil((90000 - (now - lastAdTime)) / 1000);
+        if (lastAdTime && (now - lastAdTime) < 30000) {
+          const waitSec = Math.ceil((30000 - (now - lastAdTime)) / 1000);
           return jsonResponse({
             error: `Ad reward cooldown active. Please wait ${waitSec} seconds.`,
             cooldown_seconds: waitSec

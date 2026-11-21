@@ -73,7 +73,10 @@ function getLocalizedCountry(code, name, lang) {
 // ZVPN Chrome Extension — Enterprise Service Worker (MV3)
 // Real-time proxy routing, WebRTC anti-leak shield, points engine, multi-country server catalog
 
-const BACKEND = 'https://z-vpn.site';
+const BACKENDS = [
+  'https://z-vpn.site',
+  'https://zvpn-backend.xocqoc.workers.dev'
+];
 const CONNECT_ALARM = 'zvpn_session_tick';
 const STREAK_ALARM  = 'zvpn_daily_streak';
 const POINTS_SYNC_ALARM = 'zvpn_points_sync';
@@ -161,42 +164,52 @@ async function getAccountId() {
 
 // ─── Backend API ─────────────────────────────────────────────────────────────
 async function apiGet(path) {
-  try {
-    const accountId = await getAccountId();
-    const r = await fetch(`${BACKEND}${path}`, {
-      headers: {
-        'X-Device-ID': accountId,
-        'X-Platform': 'chrome-extension',
-        'Accept': 'application/json'
-      }
-    });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return await r.json();
-  } catch (e) {
-    console.warn('[ZVPN SW] apiGet error:', e);
-    return null;
+  const accountId = await getAccountId();
+  for (const base of BACKENDS) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      const r = await fetch(`${base}${path}`, {
+        signal: controller.signal,
+        headers: {
+          'X-Device-ID': accountId,
+          'X-Platform': 'chrome-extension',
+          'Accept': 'application/json'
+        }
+      });
+      clearTimeout(timer);
+      if (r.ok) return await r.json();
+    } catch (e) {
+      console.warn(`[ZVPN SW] apiGet error on ${base}:`, e.message || e);
+    }
   }
+  return null;
 }
 
 async function apiPost(path, body = {}) {
-  try {
-    const accountId = await getAccountId();
-    const r = await fetch(`${BACKEND}${path}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Device-ID': accountId,
-        'X-Platform': 'chrome-extension',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({ ...body, account_id: accountId, device_id: accountId })
-    });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return await r.json();
-  } catch (e) {
-    console.warn('[ZVPN SW] apiPost error:', e);
-    return null;
+  const accountId = await getAccountId();
+  for (const base of BACKENDS) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const r = await fetch(`${base}${path}`, {
+        method: 'POST',
+        signal: controller.signal,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Device-ID': accountId,
+          'X-Platform': 'chrome-extension',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({ ...body, account_id: accountId, device_id: accountId })
+      });
+      clearTimeout(timer);
+      if (r.ok) return await r.json();
+    } catch (e) {
+      console.warn(`[ZVPN SW] apiPost error on ${base}:`, e.message || e);
+    }
   }
+  return null;
 }
 
 // ─── Points Engine ───────────────────────────────────────────────────────────
@@ -415,13 +428,13 @@ async function handleMessage(msg) {
 
     case 'GET_SERVERS': {
       const limit = msg.limit || 1000;
-      const data = await apiGet(`/api/v1/servers?limit=${limit}`);
+      const data = await apiGet(`/api/v1/servers?light=true&limit=${limit}`);
       return data || { servers: [] };
     }
 
     case 'GET_COUNTRY_SERVERS': {
       const country = encodeURIComponent(msg.country || '');
-      const data = await apiGet(`/api/v1/servers?country=${country}&limit=100`);
+      const data = await apiGet(`/api/v1/servers?light=true&country=${country}&limit=100`);
       return data || { servers: [] };
     }
 
