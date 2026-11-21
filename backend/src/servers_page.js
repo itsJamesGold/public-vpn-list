@@ -657,7 +657,31 @@ export function getServersPageHtml(config = {}) {
     @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     @keyframes spin { 100% { transform: rotate(360deg); } }
     @keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.85); } }
-  </style>
+  
+    /* === Cyber Icon & Flag Styles === */
+    .cyber-flag-img {
+      width: 20px; height: 14px; border-radius: 3px; object-fit: cover;
+      display: inline-block; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0;
+    }
+    .cyber-flag-img.flag-lg {
+      width: 38px; height: 26px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .cyber-flag-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 14px; vertical-align: middle;
+    }
+    .cyber-flag-fallback {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 900;
+      color: var(--accent-cyan); background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 3px;
+      padding: 1px 4px; line-height: 1; vertical-align: middle;
+    }
+    .cyber-svg-icon {
+      display: inline-block; vertical-align: middle; line-height: 1; flex-shrink: 0;
+    }
+</style>
   </head>
 <body>
 
@@ -719,18 +743,18 @@ export function getServersPageHtml(config = {}) {
           <!-- Language Dropdown -->
           <div class="lang-dropdown-wrap">
             <button class="lang-btn" id="lang-dropdown" onclick="toggleLangMenu()" aria-haspopup="true" aria-expanded="false">
-              <span id="lang-current-flag">🇬🇧</span>
+              <span id="lang-current-flag"><img class="cyber-flag-img" src="https://flagcdn.com/w40/gb.png" srcset="https://flagcdn.com/w80/gb.png 2x" width="20" height="14" alt="en" /></span>
               <span id="lang-current-label">EN</span>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div id="lang-menu" role="menu">
-              <div class="lang-option active" onclick="setLanguage('en')" data-lang="en"><span class="flag">🇬🇧</span> English</div>
-              <div class="lang-option" onclick="setLanguage('ar')" data-lang="ar"><span class="flag">🇸🇦</span> العربية</div>
-              <div class="lang-option" onclick="setLanguage('fr')" data-lang="fr"><span class="flag">🇫🇷</span> Français</div>
-              <div class="lang-option" onclick="setLanguage('es')" data-lang="es"><span class="flag">🇪🇸</span> Español</div>
-              <div class="lang-option" onclick="setLanguage('ru')" data-lang="ru"><span class="flag">🇷🇺</span> Русский</div>
-              <div class="lang-option" onclick="setLanguage('tr')" data-lang="tr"><span class="flag">🇹🇷</span> Türkçe</div>
-              <div class="lang-option" onclick="setLanguage('zh')" data-lang="zh"><span class="flag">🇨🇳</span> 中文</div>
+              <div class="lang-option active" onclick="setLanguage('en')" data-lang="en"><img class="cyber-flag-img" src="https://flagcdn.com/w40/gb.png" srcset="https://flagcdn.com/w80/gb.png 2x" width="20" height="14" alt="en" /> English</div>
+              <div class="lang-option" onclick="setLanguage('ar')" data-lang="ar"><img class="cyber-flag-img" src="https://flagcdn.com/w40/sa.png" srcset="https://flagcdn.com/w80/sa.png 2x" width="20" height="14" alt="ar" /> العربية</div>
+              <div class="lang-option" onclick="setLanguage('fr')" data-lang="fr"><img class="cyber-flag-img" src="https://flagcdn.com/w40/fr.png" srcset="https://flagcdn.com/w80/fr.png 2x" width="20" height="14" alt="fr" /> Français</div>
+              <div class="lang-option" onclick="setLanguage('es')" data-lang="es"><img class="cyber-flag-img" src="https://flagcdn.com/w40/es.png" srcset="https://flagcdn.com/w80/es.png 2x" width="20" height="14" alt="es" /> Español</div>
+              <div class="lang-option" onclick="setLanguage('ru')" data-lang="ru"><img class="cyber-flag-img" src="https://flagcdn.com/w40/ru.png" srcset="https://flagcdn.com/w80/ru.png 2x" width="20" height="14" alt="ru" /> Русский</div>
+              <div class="lang-option" onclick="setLanguage('tr')" data-lang="tr"><img class="cyber-flag-img" src="https://flagcdn.com/w40/tr.png" srcset="https://flagcdn.com/w80/tr.png 2x" width="20" height="14" alt="tr" /> Türkçe</div>
+              <div class="lang-option" onclick="setLanguage('zh')" data-lang="zh"><img class="cyber-flag-img" src="https://flagcdn.com/w40/cn.png" srcset="https://flagcdn.com/w80/cn.png 2x" width="20" height="14" alt="zh" /> 中文</div>
             </div>
           </div>
           <a href="/#download" class="btn" data-t="nav_get_app">
@@ -754,19 +778,19 @@ export function getServersPageHtml(config = {}) {
           <span class="continent-num" id="cont-all-num">16,086</span>
         </button>
         <button class="continent-pill" onclick="setCategoryFilter('americas')">
-          <span>🌎</span><span data-t="cont_americas">Americas</span>
+          <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 10c1-2 3-2 4-1 2 2 1 4 3 4s3-1 3-2"/></svg> <span data-t="cont_americas">Americas</span>
           <span class="continent-num" id="cont-americas-num">5,415</span>
         </button>
         <button class="continent-pill" onclick="setCategoryFilter('europe')">
-          <span>🇪🇺</span><span data-t="cont_europe">Europe</span>
+          <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 6 13.5 9 16.5 9 14 11 15 14 12 12.5 9 14 10 11 7.5 9 10.5 9"/></svg> <span data-t="cont_europe">Europe</span>
           <span class="continent-num" id="cont-europe-num">4,870</span>
         </button>
         <button class="continent-pill" onclick="setCategoryFilter('asia')">
-          <span>🌏</span><span data-t="cont_asia">Asia Pacific</span>
+          <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 8c2 1 2 3 1 4-2 2-4 2-5 4"/></svg> <span data-t="cont_asia">Asia Pacific</span>
           <span class="continent-num" id="cont-asia-num">4,520</span>
         </button>
         <button class="continent-pill" onclick="setCategoryFilter('arab')">
-          <span>🕌</span><span data-t="cont_arab">Middle East &amp; Arab</span>
+          <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg> <span data-t="cont_arab">Middle East &amp; Arab</span>
           <span class="continent-num" id="cont-arab-num">890</span>
         </button>
       </div>
@@ -1215,7 +1239,7 @@ export function getServersPageHtml(config = {}) {
 
             <div class="mtd-actions">
               <button class="mtd-btn-engage" onclick="scrollToServers()">
-                <span>⚡ View Filtered Servers</span>
+                <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span>View Filtered Servers</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <button class="mtd-btn-clear" onclick="resetCountryFilter()" title="Clear Filter">&times;</button>
@@ -1421,7 +1445,7 @@ export function getServersPageHtml(config = {}) {
   <!-- AdBlock Modal -->
   <div class="modal-backdrop" id="adblock-modal">
     <div class="adblock-card">
-      <div style="font-size: 3.5rem; margin-bottom: 12px;">🚫</div>
+      <div style="margin-bottom: 16px;"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ff4757" stroke-width="2" style="filter:drop-shadow(0 0 16px rgba(255,71,87,0.4));"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
       <h2 style="font-size: 1.4rem; font-weight: 900; color: #ff4757; margin-bottom: 10px;" data-t="ab_title">
         AdBlocker / Blocking DNS Detected
       </h2>
@@ -1445,6 +1469,15 @@ export function getServersPageHtml(config = {}) {
 
     <!-- Client-Side Logic -->
   <script>
+    function renderCyberFlag(code, size) {
+      if (!code || code === 'all' || code === 'XX' || code === 'GLOBAL' || code === '🌐') {
+        return '<span class="cyber-flag-badge"><svg class="cyber-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>';
+      }
+      var c = String(code).toLowerCase();
+      var isLg = (size === 'lg');
+      return '<img class="cyber-flag-img ' + (isLg ? 'flag-lg' : '') + '" src="https://flagcdn.com/' + (isLg ? 'w80' : 'w40') + '/' + c + '.png" srcset="https://flagcdn.com/' + (isLg ? 'w160' : 'w80') + '/' + c + '.png 2x" width="' + (isLg ? 38 : 20) + '" height="' + (isLg ? 26 : 14) + '" alt="' + code + '" loading="lazy" onerror="this.hidden=true" />';
+    }
+
     var currentLang = 'en';
     var currentPage = 1;
     var currentLimit = 48;
@@ -1722,7 +1755,7 @@ export function getServersPageHtml(config = {}) {
       }
     };
 
-    var langFlags = { en:'🇬🇧', ar:'🇸🇦', fr:'🇫🇷', es:'🇪🇸', ru:'🇷🇺', tr:'🇹🇷', zh:'🇨🇳' };
+    var langFlags = { en:'gb', ar:'sa', fr:'fr', es:'es', ru:'ru', tr:'tr', zh:'cn' };
     var langLabels = { en:'EN', ar:'AR', fr:'FR', es:'ES', ru:'RU', tr:'TR', zh:'ZH' };
 
     /* ── Country coordinates (lat→y, lon→x in SVG 1000×500) ── */
@@ -1933,7 +1966,7 @@ export function getServersPageHtml(config = {}) {
       var grid = document.getElementById('servers-grid-container');
       if (!grid) return;
       if (!servers || servers.length === 0) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);"><div style="font-size:3rem;margin-bottom:10px;">🔍</div><h3>' + T('no_servers') + '</h3></div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);"><div style="margin-bottom:14px;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="1.8" style="opacity:0.7;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><h3>' + T('no_servers') + '</h3></div>';
         return;
       }
       grid.innerHTML = servers.map(function(s) {
@@ -1953,7 +1986,7 @@ export function getServersPageHtml(config = {}) {
           '<div>' +
             '<div class="card-top">' +
               '<div class="country-identity">' +
-                '<span class="country-flag">' + (s.flag || '🌐') + '</span>' +
+                '<span class="country-flag">' + renderCyberFlag(s.country_code) + '</span>' +
                 '<div><div class="country-name">' + cName + '</div>' +
                 '<div class="server-id-sub" title="' + s.name + '">' + (s.name || s.id) + '</div></div>' +
               '</div>' +
@@ -1965,7 +1998,7 @@ export function getServersPageHtml(config = {}) {
             '</div>' +
             '<div class="card-metrics">' +
               '<div class="metric-col"><span class="metric-label">' + T('server_latency') + '</span>' +
-                '<span class="metric-val ' + pingColor + '">⚡ ' + s.latency_ms + ' ms</span></div>' +
+                '<span class="metric-val ' + pingColor + '"><svg class="cyber-svg-icon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> ' + s.latency_ms + ' ms</span></div>' +
               '<div class="metric-col" style="margin-left:auto;"><span class="metric-label">' + T('server_uplink') + '</span>' +
                 '<span class="metric-val">' + s.speed_mbps + ' Mbps</span></div>' +
             '</div>' +
@@ -1989,11 +2022,11 @@ export function getServersPageHtml(config = {}) {
         var cName = currentLang === 'ar' ? (s.ar_country || s.country) : s.country;
         return '<tr>' +
           '<td><span style="color:#2ed573;">● ' + T('server_online') + '</span></td>' +
-          '<td><b>' + (s.flag || '🌐') + ' ' + cName + '</b></td>' +
+          '<td><div style="display:flex;align-items:center;gap:8px;">' + renderCyberFlag(s.country_code) + ' <b>' + cName + '</b></div></td>' +
           '<td><div style="font-weight:700;">' + (s.name || s.id) + '</div><div style="font-size:0.74rem;color:var(--text-muted);">' + s.cipher + '</div></td>' +
           '<td><span class="badge-proto ' + protoClass + '">' + proto.toUpperCase() + '</span> :' + s.port + '</td>' +
           '<td><span style="font-family:var(--font-mono);">' + s.load_percent + '%</span></td>' +
-          '<td><span style="color:#2ed573;font-family:var(--font-mono);font-weight:800;">⚡ ' + s.latency_ms + ' ms</span></td>' +
+          '<td><span style="color:#2ed573;font-family:var(--font-mono);font-weight:800;display:inline-flex;align-items:center;gap:4px;"><svg class="cyber-svg-icon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> ' + s.latency_ms + ' ms</span></td>' +
           '<td><span style="font-family:var(--font-mono);font-weight:700;">' + s.speed_mbps + ' Mbps</span></td>' +
           '<td><button class="btn" style="padding:6px 14px;font-size:0.8rem;" data-id="' + s.id + '" onclick="openServerUnlockModalById(this.dataset.id)">' +
             (protoClass === 'openvpn' ? T('download_btn') : T('connect_btn')) + '</button></td>' +
@@ -2277,7 +2310,7 @@ export function getServersPageHtml(config = {}) {
           '<span>🌐</span><span>' + allLabel + '</span></button>';
         countries.forEach(function(c) {
           html += '<button class="gcb-item" data-code="' + mapEsc(c.code) + '" onclick="selectMapCountry(this.dataset.code)">' +
-            '<span>' + mapEsc(c.flag || '🌐') + '</span><span>' + mapEsc(mapName(c)) + '</span>' +
+            renderCyberFlag(c.code) + '<span>' + mapEsc(mapName(c)) + '</span>' +
             '<span class="gcb-num">' + Number(c.count).toLocaleString() + '</span></button>';
         });
         bar.innerHTML = html;
@@ -2293,7 +2326,7 @@ export function getServersPageHtml(config = {}) {
       var tt = document.getElementById('map-tooltip'), vp = document.getElementById('cyber-map-viewport');
       var c = mapIdx[el.dataset.code];
       if (!tt || !vp || !c || countryValue(c) <= 0) { hideMapTooltip(); return; }
-      document.getElementById('tt-flag').textContent = c.flag || '🌐';
+      document.getElementById('tt-flag').innerHTML = renderCyberFlag(c.code, 'lg');
       document.getElementById('tt-country').textContent = mapName(c);
       document.getElementById('tt-code').textContent = c.code;
       document.getElementById('tt-count').textContent = countryValue(c).toLocaleString() + ' Nodes';
@@ -2381,7 +2414,7 @@ export function getServersPageHtml(config = {}) {
       if (a) { triggerShockwave(a[0], a[1]); renderTacticalReticleAndBeams(code, a[0], a[1]); flyToCountry(code); }
 
       var drawer = document.getElementById('map-tactical-drawer');
-      document.getElementById('mtd-flag').textContent = c.flag || '🌐';
+      document.getElementById('mtd-flag').innerHTML = renderCyberFlag(c.code, 'lg');
       document.getElementById('mtd-title').textContent = mapName(c) + ' (' + code + ')';
       document.getElementById('mtd-count').textContent = Number(c.count || 1).toLocaleString() + ' Nodes';
       document.getElementById('mtd-ping').textContent = pingText(countryPing(c));
@@ -2607,12 +2640,12 @@ export function getServersPageHtml(config = {}) {
 
     function openServerUnlockModal(s) {
       activeModalServer = s; activeUnlockedData = null;
-      document.getElementById('modal-flag').textContent = s.flag || '🌐';
+      document.getElementById('modal-flag').innerHTML = renderCyberFlag(s.country_code, 'lg');
       var cName = currentLang === 'ar' ? (s.ar_country || s.country) : s.country;
       document.getElementById('modal-name').textContent = cName + ' – ' + (s.name || s.id);
       document.getElementById('modal-proto').textContent = (s.protocol || 'openvpn').toUpperCase();
       document.getElementById('modal-proto').className = 'badge-proto ' + (s.protocol || 'openvpn');
-      document.getElementById('modal-ping').textContent = '⚡ ' + s.latency_ms + ' ms';
+      document.getElementById('modal-ping').innerHTML = '<svg class="cyber-svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> ' + s.latency_ms + ' ms';
       document.getElementById('modal-speed').textContent = s.speed_mbps + ' Mbps';
       document.getElementById('modal-cipher').textContent = s.cipher || 'TLS 1.3';
 

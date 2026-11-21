@@ -1077,6 +1077,30 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   .config-grid { grid-template-columns: 1fr; }
   .unlock-modal-card { padding: 20px; }
 }
+
+  /* === Cyber Icon & Flag Styles === */
+  .cyber-flag-img {
+    width: 20px; height: 14px; border-radius: 3px; object-fit: cover;
+    display: inline-block; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0;
+  }
+  .cyber-flag-img.flag-lg {
+    width: 38px; height: 26px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  }
+  .cyber-flag-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 14px; vertical-align: middle;
+  }
+  .cyber-flag-fallback {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 0.65rem; font-weight: 900;
+    color: var(--accent-cyan); background: rgba(0, 229, 255, 0.12);
+    border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 3px;
+    padding: 1px 4px; line-height: 1; vertical-align: middle;
+  }
+  .cyber-svg-icon {
+    display: inline-block; vertical-align: middle; line-height: 1; flex-shrink: 0;
+  }
 </style>
 </head>
 <body>
@@ -1142,6 +1166,15 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div class="hero-glow"></div>
     <canvas id="gl-canvas"></canvas>
     <script>
+    function renderCyberFlag(code, size) {
+      if (!code || code === 'all' || code === 'XX' || code === 'GLOBAL' || code === '🌐') {
+        return '<span class="cyber-flag-badge"><svg class="cyber-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>';
+      }
+      var c = String(code).toLowerCase();
+      var isLg = (size === 'lg');
+      return '<img class="cyber-flag-img ' + (isLg ? 'flag-lg' : '') + '" src="https://flagcdn.com/' + (isLg ? 'w80' : 'w40') + '/' + c + '.png" srcset="https://flagcdn.com/' + (isLg ? 'w160' : 'w80') + '/' + c + '.png 2x" width="' + (isLg ? 38 : 20) + '" height="' + (isLg ? 26 : 14) + '" alt="' + code + '" loading="lazy" onerror="this.hidden=true" />';
+    }
+
     (function initHeroGlobe() {
       var canvas = document.getElementById('gl-canvas');
       if (!canvas) return;
@@ -1751,7 +1784,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div class="container">
       <div class="section-head" style="text-align: center; margin-bottom: 2rem;">
         <div class="badge" style="background: rgba(0, 229, 255, 0.12); border-color: var(--accent-cyan); color: var(--accent-cyan);" data-t="hub_badge">
-          ⚡ DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)
+          <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)
         </div>
         <h2 style="font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; margin: 12px 0;" data-t="hub_title">
           Download High-Speed Server Configs
@@ -1761,7 +1794,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </p>
         <div style="margin-top: 1.5rem;">
           <a href="/servers" class="btn" style="padding: 11px 24px; font-size: 0.95rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-            <span>🌐 Open Dedicated Server Hub (16,000+ Nodes)</span>
+            <svg class="cyber-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span>Open Dedicated Server Hub (16,000+ Nodes)</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
@@ -1770,28 +1803,28 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <!-- Filter Categories -->
       <div class="config-filter-tabs">
         <button class="config-tab-btn active" onclick="filterConfigs('all')" id="cfg-filter-all">
-          <span>🌐 All Servers</span>
+          <svg class="cyber-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span>All Servers</span>
         </button>
         <button class="config-tab-btn" onclick="filterConfigs('gaming')" id="cfg-filter-gaming">
-          <span>⚡ Low Ping Gaming (&lt;50ms)</span>
+          <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span>Low Ping Gaming (&lt;50ms)</span>
         </button>
         <button class="config-tab-btn" onclick="filterConfigs('US')" id="cfg-filter-US">
-          <span>🇺🇸 United States</span>
+          <img class="cyber-flag-img" src="https://flagcdn.com/w40/us.png" srcset="https://flagcdn.com/w80/us.png 2x" width="20" height="14" alt="US" /> <span>United States</span>
         </button>
         <button class="config-tab-btn" onclick="filterConfigs('DE')" id="cfg-filter-DE">
-          <span>🇩🇪 Germany</span>
+          <img class="cyber-flag-img" src="https://flagcdn.com/w40/de.png" srcset="https://flagcdn.com/w80/de.png 2x" width="20" height="14" alt="DE" /> <span>Germany</span>
         </button>
         <button class="config-tab-btn" onclick="filterConfigs('JP')" id="cfg-filter-JP">
-          <span>🇯🇵 Japan</span>
+          <img class="cyber-flag-img" src="https://flagcdn.com/w40/jp.png" srcset="https://flagcdn.com/w80/jp.png 2x" width="20" height="14" alt="JP" /> <span>Japan</span>
         </button>
         <button class="config-tab-btn" onclick="filterConfigs('GB')" id="cfg-filter-GB">
-          <span>🇬🇧 United Kingdom</span>
+          <img class="cyber-flag-img" src="https://flagcdn.com/w40/gb.png" srcset="https://flagcdn.com/w80/gb.png 2x" width="20" height="14" alt="GB" /> <span>United Kingdom</span>
         </button>
         <button class="config-tab-btn" onclick="filterConfigs('SG')" id="cfg-filter-SG">
-          <span>🇸🇬 Singapore</span>
+          <img class="cyber-flag-img" src="https://flagcdn.com/w40/sg.png" srcset="https://flagcdn.com/w80/sg.png 2x" width="20" height="14" alt="SG" /> <span>Singapore</span>
         </button>
         <button class="config-tab-btn" onclick="filterConfigs('FR')" id="cfg-filter-FR">
-          <span>🇫🇷 France</span>
+          <img class="cyber-flag-img" src="https://flagcdn.com/w40/fr.png" srcset="https://flagcdn.com/w80/fr.png 2x" width="20" height="14" alt="FR" /> <span>France</span>
         </button>
       </div>
 
@@ -2070,7 +2103,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div style="background: rgba(198, 255, 0, 0.05); border: 1px solid rgba(198, 255, 0, 0.3); border-radius: 14px; padding: 16px; margin-bottom: 14px; position: relative;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
         <span style="font-weight: 800; font-size: 0.92rem; color: #C6FF00; display: flex; align-items: center; gap: 6px;">
-          🎬 Free Unlock via Sponsor Ad
+          <svg class="cyber-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Free Unlock via Sponsor Ad
         </span>
         <span style="font-size: 0.7rem; background: #C6FF00; color: #000; font-weight: 800; padding: 2px 8px; border-radius: 999px;">
           +10 BONUS POINTS
@@ -2089,7 +2122,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 16px; margin-bottom: 14px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
         <span style="font-weight: 700; font-size: 0.9rem; color: #fff;">
-          ⚡ Instant Points Unlock
+          <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Instant Points Unlock
         </span>
         <span id="modal-cfg-user-pts" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 700;">
           Your Balance: 0 pts
@@ -2917,7 +2950,7 @@ const I18N = {
     "nav_downloads": "التحميل",
     "nav_activate": "تفعيل الترخيص",
     "nav_donate": "دعم وتبرع",
-    "hub_badge": "⚡ تحميل ملفات السيرفرات المباشرة (.OVPN / WIREGUARD)",
+    "hub_badge": "<svg class='cyber-svg-icon' width='13' height='13' viewBox='0 0 24 24' fill='currentColor'><polygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/></svg> تحميل ملفات السيرفرات المباشرة (.OVPN / WIREGUARD)",
     "hub_title": "تحميل ملفات تكوين وإعدادات السيرفرات فائقة السرعة",
     "hub_sub": "حمّل ملفات وإعدادات جاهزة لبرامج OpenVPN و WireGuard و VLESS. فك القفل فوراً برصيد 5 نقاط أو بمشاهدة إعلان راعي سريع.",
     "modal_cfg_desc": "اختر طريقة فك قفل وتحميل ملف التكوين المشفر فائق السرعة:",
@@ -4800,9 +4833,9 @@ window.copyCliCommand = copyCliCommand;
 
 // ── Server Configs Hub & Monetized Downloads ──
 let allFeaturedConfigs = [
-  { id: 'vpngate_164.70.136.183_1671_1823', name: '⚡ Japan Ultra #1823', country: 'Japan', country_code: 'JP', flag: '🇯🇵', protocol: 'openvpn', speed_mbps: 928, latency_ms: 2, cost_points: 5 },
-  { id: 'vpngate_70.184.69.178_1505_536', name: '⚡ United States High-Speed #536', country: 'United States', country_code: 'US', flag: '🇺🇸', protocol: 'openvpn', speed_mbps: 324, latency_ms: 7, cost_points: 5 },
-  { id: 'vpngate_211.224.33.64_995_1431', name: '⚡ South Korea Gigabit #1431', country: 'South Korea', country_code: 'KR', flag: '🇰🇷', protocol: 'openvpn', speed_mbps: 654, latency_ms: 24, cost_points: 5 },
+  { id: 'vpngate_164.70.136.183_1671_1823', name: 'Japan Ultra #1823', country: 'Japan', country_code: 'JP', flag: '🇯🇵', protocol: 'openvpn', speed_mbps: 928, latency_ms: 2, cost_points: 5 },
+  { id: 'vpngate_70.184.69.178_1505_536', name: 'United States High-Speed #536', country: 'United States', country_code: 'US', flag: '🇺🇸', protocol: 'openvpn', speed_mbps: 324, latency_ms: 7, cost_points: 5 },
+  { id: 'vpngate_211.224.33.64_995_1431', name: 'South Korea Gigabit #1431', country: 'South Korea', country_code: 'KR', flag: '🇰🇷', protocol: 'openvpn', speed_mbps: 654, latency_ms: 24, cost_points: 5 },
   { id: 'omgvpn_omgvip_DE01.GIAMPING.COM_185.220.101.5_10', name: '🇩🇪 Germany Frankfurt #10', country: 'Germany', country_code: 'DE', flag: '🇩🇪', protocol: 'openvpn', speed_mbps: 450, latency_ms: 28, cost_points: 5 },
   { id: 'omgvpn_omgvip_GB01.GIAMPING.COM_185.220.102.5_15', name: '🇬🇧 United Kingdom London #15', country: 'United Kingdom', country_code: 'GB', flag: '🇬🇧', protocol: 'openvpn', speed_mbps: 380, latency_ms: 32, cost_points: 5 },
   { id: 'omgvpn_omgvip_SG01.GIAMPING.COM_185.220.103.5_20', name: '🇸🇬 Singapore SuperNode #20', country: 'Singapore', country_code: 'SG', flag: '🇸🇬', protocol: 'openvpn', speed_mbps: 520, latency_ms: 18, cost_points: 5 },
@@ -4850,7 +4883,7 @@ function renderConfigCards(servers) {
       '<div>' +
         '<div class="config-card-header">' +
           '<div class="config-country-box">' +
-            '<span class="config-flag">' + (s.flag || '🌐') + '</span>' +
+            '<span class="config-flag">' + renderCyberFlag(s.country_code) + '</span>' +
             '<div>' +
               '<div class="config-country-title">' + s.country + '</div>' +
               '<div class="config-country-sub">' + s.name + '</div>' +
@@ -4911,10 +4944,10 @@ function openConfigUnlockModal(serverId) {
     btnPts.innerHTML = currentLang === 'ar' ? 'خصم 5 نقاط والتحميل الفوري' : 'Deduct 5 Points & Download Now';
   }
 
-  document.getElementById('modal-cfg-flag').textContent = s.flag || '🌐';
+  document.getElementById('modal-cfg-flag').innerHTML = renderCyberFlag(s.country_code, 'lg');
   document.getElementById('modal-cfg-name').textContent = s.country + ' – ' + s.name;
   document.getElementById('modal-cfg-proto').textContent = (s.protocol || 'OPENVPN').toUpperCase();
-  document.getElementById('modal-cfg-ping').textContent = '⚡ ' + s.latency_ms + ' ms';
+  document.getElementById('modal-cfg-ping').innerHTML = '<svg class="cyber-svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> ' + s.latency_ms + ' ms';
   document.getElementById('modal-cfg-speed').textContent = s.speed_mbps + ' Mbps';
 
   const userPts = currentUser ? (currentUser.total_points || 0) : 0;
