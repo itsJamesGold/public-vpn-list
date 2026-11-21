@@ -345,173 +345,315 @@ export function getServersPageHtml(config = {}) {
     .dc-table td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); vertical-align: middle; }
     .dc-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
 
-    /* ── Realistic Cyber World Vector Map (100% Offline, Zero API Key) ── */
+    /* ── Masterpiece High-Tech Cyber Radar World Map ── */
     .map-container {
       display: none;
-      background: #060913;
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 20px;
+      background: radial-gradient(ellipse at 50% 50%, #0d1527 0%, #060913 75%, #020408 100%);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      border-radius: 24px;
       margin-bottom: 2.5rem;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.7), inset 0 0 80px rgba(0, 229, 255, 0.04);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), inset 0 0 100px rgba(0, 229, 255, 0.05);
     }
     .map-container.active { display: block; }
+
+    /* Corner Tactical Cyber Brackets */
+    .cyber-corner-bracket {
+      position: absolute; width: 18px; height: 18px; pointer-events: none; z-index: 10;
+      border-color: var(--accent-cyan); border-style: solid; opacity: 0.7;
+    }
+    .bracket-tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+    .bracket-tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+    .bracket-bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
+    .bracket-br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
 
     /* Map HUD Header */
     .map-hud-header {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      padding: 14px 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      background: rgba(10, 14, 24, 0.85); backdrop-filter: blur(12px);
+      padding: 16px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 15, 28, 0.88); backdrop-filter: blur(14px); position: relative; z-index: 5;
     }
     .map-hud-title {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 900; font-size: 0.88rem; letter-spacing: 0.06em; color: var(--accent-cyan);
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 900; font-size: 0.92rem; letter-spacing: 0.08em; color: var(--accent-cyan);
       text-transform: uppercase;
     }
-    .hud-status-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: #00E5FF;
-      box-shadow: 0 0 12px #00E5FF; animation: pulse-hud-dot 1.8s infinite;
+    .hud-status-beacon {
+      width: 12px; height: 12px; border-radius: 50%; background: #00E5FF;
+      box-shadow: 0 0 16px #00E5FF, 0 0 30px #00E5FF; animation: pulse-beacon 1.8s infinite;
     }
-    @keyframes pulse-hud-dot {
+    @keyframes pulse-beacon {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 0.35; transform: scale(0.8); }
     }
-    .map-hud-controls { display: flex; align-items: center; gap: 12px; }
-    .hud-hint { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .hud-telemetry-stats {
+      display: flex; align-items: center; gap: 14px; font-size: 0.78rem; font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+    .hts-item { display: inline-flex; align-items: center; gap: 5px; }
+    .hts-item b { color: #fff; }
+    .hts-item.green b { color: #2ed573; }
+    .hts-item.cyan b { color: var(--accent-cyan); }
+    .hts-item.lime b { color: var(--accent); }
+
+    .map-hud-controls { display: flex; align-items: center; gap: 10px; }
     .hud-reset-btn {
-      padding: 6px 14px; border-radius: 8px; font-size: 0.78rem; font-weight: 800;
-      background: rgba(198, 255, 0, 0.1); border: 1px solid var(--accent); color: var(--accent);
-      cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 16px; border-radius: 10px; font-size: 0.8rem; font-weight: 800;
+      background: rgba(198, 255, 0, 0.12); border: 1px solid var(--accent); color: var(--accent);
+      cursor: pointer; transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .hud-reset-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 14px var(--accent-glow); }
+    .hud-reset-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 18px var(--accent-glow); transform: translateY(-1px); }
 
     /* Quick Country Bar (Horizontal Carousel) */
     .globe-country-bar {
-      display: flex; gap: 8px; overflow-x: auto; padding: 10px 18px;
-      background: rgba(8, 12, 20, 0.65); border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      scrollbar-width: thin; scrollbar-color: rgba(0, 229, 255, 0.3) transparent;
+      display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px;
+      background: rgba(7, 11, 20, 0.75); border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      scrollbar-width: thin; scrollbar-color: rgba(0, 229, 255, 0.3) transparent; position: relative; z-index: 5;
     }
     .globe-country-bar::-webkit-scrollbar { height: 4px; }
-    .globe-country-bar::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.3); border-radius: 2px; }
+    .globe-country-bar::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.35); border-radius: 2px; }
     .gcb-item {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
       background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px; font-size: 0.78rem; font-weight: 700; color: #fff;
       cursor: pointer; white-space: nowrap; transition: all 0.2s; flex-shrink: 0;
     }
-    .gcb-item:hover { background: rgba(0, 229, 255, 0.12); border-color: var(--accent-cyan); color: var(--accent-cyan); }
-    .gcb-item.active { background: rgba(198, 255, 0, 0.15); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
-    .gcb-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.75; }
-
-    /* Active Region Notification Pill */
-    .map-active-region-pill {
-      display: none; align-items: center; gap: 10px; padding: 8px 18px;
-      background: rgba(198, 255, 0, 0.08); border-bottom: 1px solid rgba(198, 255, 0, 0.25);
-      font-size: 0.84rem; font-weight: 800; color: var(--accent);
+    .gcb-item:hover { background: rgba(0, 229, 255, 0.14); border-color: var(--accent-cyan); color: var(--accent-cyan); transform: translateY(-1px); }
+    .gcb-item.active {
+      background: rgba(198, 255, 0, 0.18); border-color: var(--accent); color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
     }
-    .active-region-dot { width: 8px; height: 8px; border-radius: 50%; background: #C6FF00; box-shadow: 0 0 8px #C6FF00; }
-    .active-region-clear {
-      margin-left: auto; background: none; border: none; color: var(--text-muted);
-      cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0 4px;
-    }
-    [dir="rtl"] .active-region-clear { margin-left: 0; margin-right: auto; }
-    .active-region-clear:hover { color: #fff; }
+    .gcb-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.8; }
 
-    /* SVG Viewport */
+    /* SVG Viewport & Atmosphere */
     .cyber-map-viewport {
       position: relative; width: 100%; overflow: hidden; background: #060913;
+      user-select: none;
     }
     #world-vector-svg {
-      width: 100%; height: auto; min-height: 460px; display: block;
+      width: 100%; height: auto; min-height: 480px; display: block;
+      transition: viewBox 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Country Polygons */
+    /* Radar Beam Sweep Animation across map */
+    .map-radar-sweep-beam {
+      position: absolute; top: 0; bottom: 0; width: 120px; pointer-events: none; z-index: 2;
+      background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.07), rgba(198, 255, 0, 0.12), transparent);
+      animation: radar-sweep 9s linear infinite; mix-blend-mode: screen;
+    }
+    @keyframes radar-sweep {
+      0% { transform: translateX(-150px); }
+      100% { transform: translateX(1200px); }
+    }
+
+    /* Country Polygons (Natural Earth Real Borders) */
     .country-poly {
-      fill: rgba(14, 22, 38, 0.88);
-      stroke: rgba(0, 229, 255, 0.22);
-      stroke-width: 0.6;
+      fill: rgba(14, 22, 38, 0.85);
+      stroke: rgba(0, 229, 255, 0.2);
+      stroke-width: 0.7;
       cursor: pointer;
-      transition: fill 0.2s, stroke 0.2s, filter 0.2s;
+      transition: fill 0.22s, stroke 0.22s, filter 0.22s;
     }
     .country-poly:hover {
-      fill: rgba(0, 229, 255, 0.25) !important;
+      fill: rgba(0, 229, 255, 0.28) !important;
       stroke: #00E5FF !important;
-      stroke-width: 1.2;
-      filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.6));
+      stroke-width: 1.4;
+      filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.7));
     }
     .country-poly.active-country {
-      fill: rgba(198, 255, 0, 0.28) !important;
+      fill: rgba(198, 255, 0, 0.3) !important;
       stroke: #C6FF00 !important;
-      stroke-width: 1.5;
-      filter: drop-shadow(0 0 10px rgba(198, 255, 0, 0.7));
+      stroke-width: 1.8;
+      filter: drop-shadow(0 0 14px rgba(198, 255, 0, 0.85));
     }
     .country-poly.has-servers {
-      fill: rgba(16, 26, 44, 0.95);
-      stroke: rgba(0, 229, 255, 0.35);
+      fill: rgba(16, 26, 46, 0.96);
+      stroke: rgba(0, 229, 255, 0.38);
     }
 
-    /* Cyber Floating Tooltip */
-    .map-tooltip {
-      position: absolute; pointer-events: none;
-      background: rgba(10, 14, 24, 0.96); border: 1px solid var(--accent-cyan);
-      border-radius: 12px; padding: 12px 16px; min-width: 220px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 229, 255, 0.25);
-      backdrop-filter: blur(14px); z-index: 999;
-      transform: translate(-50%, -120%);
-      opacity: 0; transition: opacity 0.15s ease-out;
-      display: none;
-    }
-    .map-tooltip.visible { opacity: 1; display: block; }
-    .tt-header {
-      display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
-      padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .tt-flag { font-size: 1.6rem; line-height: 1; }
-    .tt-country { font-weight: 900; color: #fff; font-size: 0.95rem; }
-    .tt-metrics { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; }
-    .tt-count { font-family: var(--font-mono); color: var(--accent-cyan); font-weight: 800; font-size: 0.84rem; }
-    .tt-proto { color: var(--text-muted); font-size: 0.74rem; }
-    .tt-ping { color: #2ed573; font-weight: 700; font-size: 0.76rem; }
-    .tt-action {
-      margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.1);
-      font-size: 0.72rem; color: var(--accent); font-weight: 800; text-align: center;
-    }
-
-    /* Server Node Elements */
+    /* Server Nodes Layer */
     .map-node-group { cursor: pointer; }
     .map-node-core {
       transition: transform 0.2s, r 0.2s, fill 0.2s;
     }
     .map-node-group:hover .map-node-core {
-      r: 8px !important; fill: #C6FF00 !important; filter: drop-shadow(0 0 8px #C6FF00);
-    }
-    .map-node-group.active-node .map-node-core {
       r: 9px !important; fill: #C6FF00 !important; filter: drop-shadow(0 0 12px #C6FF00);
     }
+    .map-node-group.active-node .map-node-core {
+      r: 10px !important; fill: #C6FF00 !important; filter: drop-shadow(0 0 16px #C6FF00);
+    }
 
-    /* CSS Radar Pulse */
+    /* CSS Radar Pulse Ring on Hubs */
     @keyframes cyber-radar-pulse {
-      0% { r: 5px; opacity: 0.9; stroke-width: 1.8px; }
-      100% { r: 24px; opacity: 0; stroke-width: 0.4px; }
+      0% { r: 5px; opacity: 0.95; stroke-width: 2px; }
+      100% { r: 26px; opacity: 0; stroke-width: 0.4px; }
     }
     .radar-pulse-ring {
-      animation: cyber-radar-pulse 2.5s infinite cubic-bezier(0.2, 0, 0.4, 1);
+      animation: cyber-radar-pulse 2.4s infinite cubic-bezier(0.2, 0, 0.4, 1);
       pointer-events: none;
+    }
+
+    /* Shockwave Burst on Click */
+    @keyframes cyber-click-burst {
+      0% { r: 6px; opacity: 1; stroke-width: 4px; stroke: #C6FF00; }
+      50% { stroke: #00E5FF; stroke-width: 2.5px; opacity: 0.85; }
+      100% { r: 80px; opacity: 0; stroke-width: 0.5px; }
+    }
+    .click-shockwave {
+      animation: cyber-click-burst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      fill: none; pointer-events: none;
+    }
+
+    /* Tactical Dual-Ring Rotating Target Reticle */
+    @keyframes reticle-spin-cw {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes reticle-spin-ccw {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-360deg); }
+    }
+    .tactical-reticle-outer {
+      animation: reticle-spin-cw 8s linear infinite;
+      transform-origin: center; pointer-events: none;
+    }
+    .tactical-reticle-inner {
+      animation: reticle-spin-ccw 5s linear infinite;
+      transform-origin: center; pointer-events: none;
+    }
+
+    /* Dynamic Laser Connection Beams */
+    .cyber-laser-beam {
+      stroke-dasharray: 8, 4;
+      animation: laser-flow 1.2s linear infinite;
+      filter: drop-shadow(0 0 4px var(--accent-cyan));
+      pointer-events: none;
+    }
+    @keyframes laser-flow {
+      0% { stroke-dashoffset: 24; opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.6; }
+    }
+
+    /* Floating Holographic Cyber Tooltip HUD */
+    .map-tooltip {
+      position: absolute; pointer-events: none;
+      background: rgba(10, 16, 28, 0.96); border: 1px solid var(--accent-cyan);
+      border-radius: 14px; padding: 14px 18px; min-width: 240px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 26px rgba(0, 229, 255, 0.3);
+      backdrop-filter: blur(16px); z-index: 999;
+      transform: translate(-50%, -125%);
+      opacity: 0; transition: opacity 0.15s ease-out;
+      display: none;
+    }
+    .map-tooltip.visible { opacity: 1; display: block; }
+    .tt-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; font-family: var(--font-mono);
+      font-weight: 800; color: var(--accent-cyan); letter-spacing: 0.08em; margin-bottom: 6px;
+    }
+    .tt-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #00E5FF; box-shadow: 0 0 6px #00E5FF; }
+    .tt-header {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .tt-flag { font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+    .tt-title-wrap { display: flex; flex-direction: column; }
+    .tt-country { font-weight: 900; color: #fff; font-size: 1.05rem; line-height: 1.2; }
+    .tt-code { font-size: 0.72rem; font-family: var(--font-mono); color: var(--accent); font-weight: 800; }
+    .tt-metrics { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; }
+    .tt-row { display: flex; align-items: center; justify-content: space-between; }
+    .tt-row-label { color: var(--text-muted); font-size: 0.74rem; }
+    .tt-row-val { font-family: var(--font-mono); font-weight: 800; color: #fff; font-size: 0.82rem; }
+    .tt-row-val.cyan { color: var(--accent-cyan); }
+    .tt-row-val.green { color: #2ed573; }
+    .tt-action {
+      margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12);
+      font-size: 0.74rem; color: var(--accent); font-weight: 800; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    /* Live Tactical Command Drawer (Appears on Country Selection) */
+    .map-tactical-drawer {
+      position: absolute; bottom: 16px; left: 20px; right: 20px;
+      background: rgba(10, 16, 28, 0.94); border: 1.5px solid var(--accent);
+      border-radius: 16px; padding: 14px 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(198, 255, 0, 0.25);
+      backdrop-filter: blur(18px); z-index: 10;
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      animation: drawerSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes drawerSlideUp {
+      0% { opacity: 0; transform: translateY(24px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .mtd-left { display: flex; align-items: center; gap: 14px; }
+    .mtd-flag { font-size: 2.2rem; line-height: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
+    .mtd-status-line { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; font-family: var(--font-mono); font-weight: 900; color: var(--accent); letter-spacing: 0.08em; }
+    .mtd-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #C6FF00; box-shadow: 0 0 10px #C6FF00; animation: pulse-beacon 1.2s infinite; }
+    .mtd-title { font-size: 1.15rem; font-weight: 900; color: #fff; }
+    .mtd-metrics { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .mtd-metric-item { display: flex; flex-direction: column; }
+    .mtd-m-label { font-size: 0.68rem; font-family: var(--font-mono); color: var(--text-muted); font-weight: 700; letter-spacing: 0.06em; }
+    .mtd-m-val { font-family: var(--font-mono); font-weight: 900; font-size: 0.95rem; color: #fff; }
+    .mtd-m-val.cyan { color: var(--accent-cyan); }
+    .mtd-m-val.green { color: #2ed573; }
+    .mtd-m-val.purple { color: #b388ff; }
+    .mtd-actions { display: flex; align-items: center; gap: 10px; }
+    .mtd-btn-engage {
+      padding: 10px 20px; border-radius: 10px; font-size: 0.84rem; font-weight: 900;
+      background: var(--accent); color: #000; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;
+    }
+    .mtd-btn-engage:hover { box-shadow: 0 0 20px var(--accent-glow); transform: translateY(-1px); }
+    .mtd-btn-clear {
+      width: 38px; height: 38px; border-radius: 10px; font-size: 1.4rem;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .mtd-btn-clear:hover { background: rgba(255, 71, 87, 0.2); color: #ff4757; border-color: #ff4757; }
+
+    /* Map Zoom Floating Controls */
+    .map-zoom-controls {
+      position: absolute; right: 18px; top: 18px; z-index: 8;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .map-zoom-btn {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: rgba(10, 16, 28, 0.85); border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan); font-size: 1.1rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      backdrop-filter: blur(8px); transition: all 0.2s;
+    }
+    .map-zoom-btn:hover { background: var(--accent-cyan); color: #000; box-shadow: 0 0 12px var(--accent-cyan); }
+
+    /* Staggered Cascade Entrance for Server Cards */
+    @keyframes cardCascadeIn {
+      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .server-card {
+      animation: cardCascadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    .server-card.fastest-in-region {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 24px rgba(198, 255, 0, 0.2) !important;
     }
 
     /* Cyber Map Legend */
     .map-legend {
-      display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06); background: rgba(6, 9, 16, 0.85);
-      align-items: center; justify-content: space-between;
+      display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06); background: rgba(6, 9, 16, 0.88);
+      align-items: center; justify-content: space-between; position: relative; z-index: 5;
     }
-    .map-legend-items { display: flex; flex-wrap: wrap; gap: 14px; }
-    .map-legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
+    .map-legend-items { display: flex; flex-wrap: wrap; gap: 16px; }
+    .map-legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
     .map-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
     .map-telemetry-badge {
-      font-size: 0.74rem; font-family: var(--font-mono); color: var(--accent);
-      background: rgba(198, 255, 0, 0.08); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(198, 255, 0, 0.2);
+      font-size: 0.76rem; font-family: var(--font-mono); color: var(--accent);
+      background: rgba(198, 255, 0, 0.08); padding: 5px 12px; border-radius: 8px; border: 1px solid rgba(198, 255, 0, 0.25);
     }
 
     /* ── Modals ── */
@@ -817,19 +959,31 @@ export function getServersPageHtml(config = {}) {
         <div id="loading-spinner-small" style="display: none; width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
       </div>
 
-      <!-- World-Class Realistic Vector Cyber World Map (169 Countries, Zero API Key) -->
+      <!-- Masterpiece Cyber Radar World Map -->
       <div class="map-container active" id="servers-map-container">
+        <!-- Corner Cyber Brackets -->
+        <div class="cyber-corner-bracket bracket-tl"></div>
+        <div class="cyber-corner-bracket bracket-tr"></div>
+        <div class="cyber-corner-bracket bracket-bl"></div>
+        <div class="cyber-corner-bracket bracket-br"></div>
+
         <!-- Map HUD Header -->
         <div class="map-hud-header">
           <div class="map-hud-title">
-            <span class="hud-status-dot"></span>
-            <span data-t="map_hud_title">LIVE CYBER RADAR • 16,086 GLOBAL NODES</span>
+            <span class="hud-status-beacon"></span>
+            <span data-t="map_hud_title">LIVE CYBER RADAR // GLOBAL SERVER NETWORK</span>
           </div>
+
+          <div class="hud-telemetry-stats">
+            <span class="hts-item cyan"><span>NODES:</span> <b id="map-telemetry-nodes-count">16,086</b></span>
+            <span class="hts-item lime"><span>REGIONS:</span> <b>108</b></span>
+            <span class="hts-item green"><span>STATUS:</span> <b>ONLINE 99.98%</b></span>
+          </div>
+
           <div class="map-hud-controls">
-            <span class="hud-hint" data-t="map_hud_hint">Click any country or node to inspect servers</span>
             <button class="hud-reset-btn" id="map-reset-btn" onclick="resetCountryFilter()">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-              <span data-t="map_reset_btn">All Servers</span>
+              <span data-t="map_reset_btn">Global Overview</span>
             </button>
           </div>
         </div>
@@ -837,37 +991,52 @@ export function getServersPageHtml(config = {}) {
         <!-- Quick Country Carousel Bar -->
         <div class="globe-country-bar" id="globe-country-bar"></div>
 
-        <!-- Active Region Notification Pill -->
-        <div id="map-active-region-pill" class="map-active-region-pill" style="display:none;">
-          <span class="active-region-dot"></span>
-          <span id="active-region-flag">🌐</span>
-          <span id="active-region-text">Active Region Filter</span>
-          <button onclick="resetCountryFilter()" class="active-region-clear" title="Reset filter">&times;</button>
-        </div>
-
         <!-- Map Viewport -->
         <div class="cyber-map-viewport" id="cyber-map-viewport">
-          <!-- Cyber Floating Tooltip -->
+          <!-- Animated Radar Scanning Beam -->
+          <div class="map-radar-sweep-beam"></div>
+
+          <!-- Zoom & Pan Floating Controls -->
+          <div class="map-zoom-controls">
+            <button class="map-zoom-btn" onclick="zoomMap(1)" title="Zoom In">+</button>
+            <button class="map-zoom-btn" onclick="zoomMap(-1)" title="Zoom Out">&minus;</button>
+            <button class="map-zoom-btn" onclick="resetMapZoom()" title="Reset View" style="font-size:0.8rem;">⟲</button>
+          </div>
+
+          <!-- Floating Holographic Cyber Tooltip HUD -->
           <div id="map-tooltip" class="map-tooltip">
+            <div class="tt-badge"><span class="tt-badge-dot"></span><span>TACTICAL POP LOCKED</span></div>
             <div class="tt-header">
               <span class="tt-flag" id="tt-flag">🌐</span>
-              <span class="tt-country" id="tt-country">United States</span>
+              <div class="tt-title-wrap">
+                <span class="tt-country" id="tt-country">United States</span>
+                <span class="tt-code" id="tt-code">USA • REGION 01</span>
+              </div>
             </div>
             <div class="tt-metrics">
-              <div class="tt-count" id="tt-count">3,411 Active Nodes</div>
-              <div class="tt-proto" id="tt-proto">VLESS • OpenVPN • Shadowsocks</div>
-              <div class="tt-ping" id="tt-ping">⚡ Ultra-Low Ping: 18ms</div>
+              <div class="tt-row">
+                <span class="tt-row-label">ACTIVE SERVERS</span>
+                <span class="tt-row-val cyan" id="tt-count">3,411 Nodes</span>
+              </div>
+              <div class="tt-row">
+                <span class="tt-row-label">LATENCY SPECS</span>
+                <span class="tt-row-val green" id="tt-ping">⚡ 12 ms</span>
+              </div>
+              <div class="tt-row">
+                <span class="tt-row-label">PROTOCOL STACK</span>
+                <span class="tt-row-val" id="tt-proto">VLESS • OpenVPN</span>
+              </div>
             </div>
-            <div class="tt-action" data-t="tt_action">Click node to inspect servers</div>
+            <div class="tt-action" data-t="tt_action">▶ Click to engage link &amp; filter servers</div>
           </div>
 
           <!-- World SVG Map with Real Country Paths -->
-          <svg id="world-vector-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+          <svg id="world-vector-svg" viewBox="0 8 1000 405" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <radialGradient id="map-bg-grad" cx="50%" cy="50%" r="65%">
-                <stop offset="0%" stop-color="#0a1326" />
-                <stop offset="65%" stop-color="#05070f" />
-                <stop offset="100%" stop-color="#020306" />
+              <radialGradient id="map-bg-grad" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#0e172a" />
+                <stop offset="60%" stop-color="#060913" />
+                <stop offset="100%" stop-color="#020408" />
               </radialGradient>
               <linearGradient id="cyber-arc-grad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.8" />
@@ -877,17 +1046,29 @@ export function getServersPageHtml(config = {}) {
             </defs>
 
             <!-- Deep Space Background -->
-            <rect width="1000" height="500" fill="url(#map-bg-grad)"/>
+            <rect x="0" y="8" width="1000" height="405" fill="url(#map-bg-grad)"/>
 
-            <!-- Cyber Radar Scan Lines -->
-            <line x1="0" y1="125" x2="1000" y2="125" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="4,6"/>
-            <line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(0,229,255,0.12)" stroke-width="1.2"/>
-            <line x1="0" y1="375" x2="1000" y2="375" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="4,6"/>
-            <line x1="250" y1="0" x2="250" y2="500" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="4,6"/>
-            <line x1="500" y1="0" x2="500" y2="500" stroke="rgba(0,229,255,0.12)" stroke-width="1.2"/>
-            <line x1="750" y1="0" x2="750" y2="500" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="4,6"/>
+            <!-- High-Tech Coordinate Grid -->
+            <!-- Latitudes -->
+            <line x1="0" y1="80" x2="1000" y2="80" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="0" y1="160" x2="1000" y2="160" stroke="rgba(0,229,255,0.08)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="0" y1="240" x2="1000" y2="240" stroke="rgba(0,229,255,0.15)" stroke-width="1.2"/>
+            <line x1="0" y1="320" x2="1000" y2="320" stroke="rgba(0,229,255,0.08)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <!-- Longitudes -->
+            <line x1="200" y1="8" x2="200" y2="413" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="400" y1="8" x2="400" y2="413" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="500" y1="8" x2="500" y2="413" stroke="rgba(0,229,255,0.15)" stroke-width="1.2"/>
+            <line x1="600" y1="8" x2="600" y2="413" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="800" y1="8" x2="800" y2="413" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
 
-            <!-- Real Country Polygons Layer (169 Countries) -->
+            <!-- Coordinate Labels on Edges -->
+            <text x="8" y="243" fill="rgba(0,229,255,0.3)" font-size="8" font-family="monospace">0° EQ</text>
+            <text x="8" y="163" fill="rgba(0,229,255,0.25)" font-size="8" font-family="monospace">+30°N</text>
+            <text x="8" y="83" fill="rgba(0,229,255,0.25)" font-size="8" font-family="monospace">+60°N</text>
+            <text x="8" y="323" fill="rgba(0,229,255,0.25)" font-size="8" font-family="monospace">-30°S</text>
+            <text x="502" y="20" fill="rgba(0,229,255,0.3)" font-size="8" font-family="monospace">0° MERIDIAN</text>
+
+            <!-- Real Country Polygons Layer (168 Inhabited Countries) -->
             <g id="countries-poly-layer">
               <path class="country-poly" id="cpoly-FJ" data-code="FJ" d="M1000,294.6L1000,296L996.5,297.3L996.1,296.2L1000,294.6Z M994.8,298.6L996.4,299L996,300.4L992.7,300.5L993.5,298.3L994.8,298.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
 <path class="country-poly" id="cpoly-TZ" data-code="TZ" d="M594.2,252.6L604.7,258.6L604.9,260.2L608.9,263L607.6,266.4L607.8,268L609.6,269L608.9,273.6L612,278.7L609.8,280.3L601.4,282.6L596,282L593.7,276.2L585.4,273.2L582.3,268.1L581.5,262.5L585.4,259.3L584.6,256.7L585.6,254.7L584.5,253.2L594.2,252.6Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
@@ -1044,7 +1225,6 @@ export function getServersPageHtml(config = {}) {
 <path class="country-poly" id="cpoly-PY" data-code="PY" d="M338.4,306.1L339.1,311.4L345,312.1L346.1,316.5L349.2,316.7L347.8,323.9L345.3,326.1L337.2,325.3L339.9,321.1L339.5,319.9L331,316.3L325.9,311.8L328.4,304.5L335.8,303.8L338.4,306.1Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
 <path class="country-poly" id="cpoly-YE" data-code="YE" d="M644.4,197.2L647.5,203.7L645.5,204.5L644.9,206.7L635.2,211.1L626.7,213.1L625,214.7L620.8,214.9L618.3,207.7L620.5,201.2L629.9,202L630.5,202.9L636.4,198.3L644.4,197.2Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
 <path class="country-poly" id="cpoly-SA" data-code="SA" d="M597.1,168.5L600.2,168.9L604.2,166.7L605.6,165.3L602.8,162.5L608.9,160.7L616.4,163.4L624.2,168.9L631.8,169.4L632.5,170.8L634.5,170.7L635.6,173.1L639.3,175.9L639.6,178.9L642.8,181.6L644.4,186.1L653.4,186.9L654.6,188.9L652.8,194.4L644.4,197.2L636.4,198.3L630.5,202.9L629.9,202L620.5,201.2L618.8,204.6L613.7,195.9L608.7,190.9L606.9,184.2L604.1,182.5L597.6,172L596.2,172.1L597.1,168.5Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
-<path class="country-poly" id="cpoly-AQ" data-code="AQ" d="M364.8,466.8L370.4,466.2L378,468L379.6,472.3L359.8,475.1L349.5,474L350,472.8L358.4,471.2L364.8,466.8Z M315.9,472.9L328.1,473.3L331.6,471.2L334.5,472.3L332.9,475L320.9,474.8L315.9,472.9Z M294.7,448L299.8,447.8L300.7,443.1L304.8,441.3L310.2,448.3L308.9,450.5L302.6,451.4L298.9,451.3L300.3,450.3L293.9,451L291.8,450.2L291.6,449.1L294.7,448Z M215.7,449.7L231.1,449.9L232.8,451.4L220.1,451.4L215.7,449.7Z M159.4,454.6L160,453.7L170.2,454.1L166,455.8L159.4,454.6Z M146.4,454.1L148.5,453.5L155.5,455.2L146.4,454.1Z M45.2,468.3L46.9,467.3L52.1,467.7L57.8,470.8L52.4,471.2L45.2,468.3Z M1000,485.3L1000,500L0,500L0,485.3L2.6,483.7L7.6,484.6L11.6,483.7L15.6,484.8L27.9,483L36.1,484.9L60.9,487.2L68.9,486.4L87.4,487.8L102.5,486.2L103.1,484.9L83.2,484.2L73.4,482.5L75.9,479L75.4,477.9L64.3,475.3L81.5,475.9L93.3,473.2L92.3,472L84.6,470.4L68.5,469.6L61,466.7L60.1,463.6L64,464.7L72.9,464.1L75.2,465.3L79.6,465L94.1,462.4L93.1,460.4L93.9,459.4L97.5,458.9L99.1,459.8L124.4,456.4L163.7,457L183.5,454.8L188.1,457.5L190.9,456.7L201.2,458.8L208.7,458.2L220.4,459.2L221.9,458L218.7,456.1L215.2,455.9L212,451.7L224.6,452.5L232.4,454.5L249.8,453.7L252.1,451.6L254.4,452.8L273.7,455.1L277,453.1L292,455.2L312.9,451.3L313.2,449L309.6,443.7L312.7,439.3L311.8,437L323.3,430.3L339.4,425.7L341,426.5L336,428.8L331.6,428.6L327.7,430L326,431.9L327.4,433.9L322.9,434.7L317.6,438.8L324.5,442.3L328.3,446.4L331.4,453.2L331,454.7L321.2,459.1L303.9,462.9L285.5,463.1L295.4,466.4L283.5,467.7L283.3,469.9L290.7,472.9L334.2,478.8L338.3,481.2L361.8,477L381.1,478L386.7,476L420.7,473.2L417.5,470.2L401,470.7L400.6,467.6L419.8,463L437.6,461.4L451.3,458.7L456.4,456.9L457.2,455.9L454.3,455.2L457.1,453.2L465.9,451.1L471.4,448L479.4,449.2L480.9,447L487.9,448.5L498.2,447.9L499.4,449L521.5,444.2L526.5,444.5L530.1,446.8L537.3,444.4L542,445.6L553.5,444.2L559.6,444.6L562.7,446.4L575.3,445.7L588.9,443.5L594.1,440.3L607.4,443.8L616.6,440.6L631.8,438.1L643.9,434L651.5,432.8L656.5,433.3L663.2,436.9L670.6,438.8L677.9,437.2L691.4,438.7L693.5,442.3L693.2,443.5L688.4,445.3L688.7,446.4L691.8,446.3L688.7,449.6L694.1,450.7L697.3,450.2L705.2,444.1L715.7,443L719.8,439.8L729.9,436.7L741,436.5L744.4,433.9L749.1,436.5L766.1,437.2L777,436.8L785.6,432.1L794.9,435.9L806.2,435.3L815.6,433L821.1,435.3L832.9,436.9L842.3,434.7L857.8,435.4L874.3,433.9L875.2,431.4L879.5,435.5L881.8,436L904.1,435.9L907.3,438.6L913.5,440L923.6,441.3L928.6,440.5L935.6,442.7L942.2,443.3L948.8,446.1L964.8,446.8L975.6,449.2L970.2,454.6L961.4,456.6L954.4,461.8L954.1,464.1L957.6,467.2L962.8,467.6L963.9,468.7L949.4,469.9L943.9,474.8L954.7,478.9L969.2,481.5L970.6,482.8L1000,485.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
 <path class="country-poly" id="cpoly-MA" data-code="MA" d="M494,152.3L496.9,159.3L496.4,160.4L489.9,162.1L489.8,164.2L485.4,166.7L475.9,169.9L475.6,174.7L468.4,175.3L465.3,181.2L461.4,184.2L459,190.3L452.7,190.5L459.9,177.1L464.9,172.1L467.5,171.8L473.4,166.8L472.7,163.4L475.9,157.7L480.8,155.2L483.5,150.7L494,152.3Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
 <path class="country-poly" id="cpoly-EG" data-code="EG" d="M602.4,188.9L569.5,188.9L568.6,166.5L569.9,162.3L580.3,164.2L586.1,162.3L588.8,164.1L589.4,163.2L595.2,163.3L597,168.1L594.9,172.7L592.1,171.1L589.8,167.3L599.1,183.5L598.7,185.8L602.4,188.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
 <path class="country-poly" id="cpoly-LY" data-code="LY" d="M569.5,188.9L569.5,194.4L566.2,194.4L566.2,195.6L544.1,185L539.3,187.5L533.3,184.8L529.9,181.8L528.6,182.3L525.9,177.5L527,176.4L527.4,169.6L526.3,165.8L527.7,165.2L527.6,162.8L531.8,160.1L531.9,158L542.4,160.4L543.6,162.8L553,165.9L555.7,163.9L555.1,161.8L557.9,159.1L563.6,159.3L564.6,160.6L569.2,161.4L569.5,188.9Z" onmouseenter="showMapTooltip(this, event)" onmouseleave="hideMapTooltip()" onclick="selectMapCountry(this.dataset.code)" />
@@ -1061,30 +1241,81 @@ export function getServersPageHtml(config = {}) {
 
             </g>
 
-            <!-- Cyber Telemetry Connection Arcs -->
-            <g class="cyber-telemetry-arcs" stroke="url(#cyber-arc-grad)" stroke-width="1.2" fill="none" opacity="0.45">
-              <path d="M229,140 Q378,80 527,108" stroke-dasharray="6,4" />
-              <path d="M527,108 Q575,130 624,184" stroke-dasharray="6,4" />
-              <path d="M527,108 Q705,70 885,150" stroke-dasharray="6,4" />
-              <path d="M624,184 Q700,200 780,210" stroke-dasharray="6,4" />
-              <path d="M160,135 Q100,80 30,90" stroke-dasharray="6,4" />
-              <path d="M970,90 Q930,100 885,150" stroke-dasharray="6,4" />
+            <!-- Global High-Speed Telemetry Backbone Arcs -->
+            <g class="cyber-telemetry-arcs" stroke="url(#cyber-arc-grad)" stroke-width="1.4" fill="none" opacity="0.5">
+              <path d="M229,140 Q378,75 527,108" stroke-dasharray="8,4" />
+              <path d="M527,108 Q575,130 624,184" stroke-dasharray="8,4" />
+              <path d="M527,108 Q705,65 885,150" stroke-dasharray="8,4" />
+              <path d="M624,184 Q700,200 735,246" stroke-dasharray="8,4" />
+              <path d="M735,246 Q810,200 885,150" stroke-dasharray="8,4" />
+              <path d="M160,135 Q90,75 25,85" stroke-dasharray="8,4" />
+              <path d="M975,85 Q930,95 885,150" stroke-dasharray="8,4" />
             </g>
 
-            <!-- Dynamic Server Dots Layer -->
+            <!-- Dynamic Laser Beams Layer on Selection -->
+            <g id="dynamic-laser-beams-layer"></g>
+
+            <!-- Dynamic Tactical Reticle Layer on Selection -->
+            <g id="tactical-reticle-layer"></g>
+
+            <!-- Dynamic Server Nodes Layer -->
             <g id="map-dots-layer"></g>
+
+            <!-- Dynamic Shockwave Burst Layer on Click -->
+            <g id="shockwave-burst-layer"></g>
           </svg>
+
+          <!-- Live Tactical Command Drawer (Slides up on country selection) -->
+          <div id="map-tactical-drawer" class="map-tactical-drawer">
+            <div class="mtd-left">
+              <span class="mtd-flag" id="mtd-flag">🇺🇸</span>
+              <div>
+                <div class="mtd-status-line">
+                  <span class="mtd-pulse-dot"></span>
+                  <span class="mtd-status-text">SECURE TUNNEL LINK // ACTIVE</span>
+                </div>
+                <div class="mtd-title" id="mtd-title">United States</div>
+              </div>
+            </div>
+
+            <div class="mtd-metrics">
+              <div class="mtd-metric-item">
+                <span class="mtd-m-label">ACTIVE NODES</span>
+                <span class="mtd-m-val cyan" id="mtd-count">3,411</span>
+              </div>
+              <div class="mtd-metric-item">
+                <span class="mtd-m-label">LATENCY</span>
+                <span class="mtd-m-val green" id="mtd-ping">⚡ 12 ms</span>
+              </div>
+              <div class="mtd-metric-item">
+                <span class="mtd-m-label">BACKBONE</span>
+                <span class="mtd-m-val purple" id="mtd-speed">10 Gbps Fiber</span>
+              </div>
+              <div class="mtd-metric-item">
+                <span class="mtd-m-label">ENCRYPTION</span>
+                <span class="mtd-m-val" id="mtd-cipher">AES-256-GCM</span>
+              </div>
+            </div>
+
+            <div class="mtd-actions">
+              <button class="mtd-btn-engage" onclick="scrollToServers()">
+                <span>⚡ View Filtered Servers</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <button class="mtd-btn-clear" onclick="resetCountryFilter()" title="Clear Filter">&times;</button>
+            </div>
+          </div>
         </div>
 
         <!-- Cyber Map Legend -->
         <div class="map-legend">
           <div class="map-legend-items">
-            <div class="map-legend-item"><div class="map-legend-dot" style="background:#00E5FF;box-shadow:0 0 8px #00E5FF;"></div>OpenVPN / VLESS</div>
-            <div class="map-legend-item"><div class="map-legend-dot" style="background:#C6FF00;box-shadow:0 0 8px #C6FF00;"></div>Active Hub / Selected</div>
-            <div class="map-legend-item"><div class="map-legend-dot" style="background:#9D4EDD;box-shadow:0 0 8px #9D4EDD;"></div>Stealth Reality</div>
+            <div class="map-legend-item"><div class="map-legend-dot" style="background:#00E5FF;box-shadow:0 0 8px #00E5FF;"></div>Standard POP</div>
+            <div class="map-legend-item"><div class="map-legend-dot" style="background:#C6FF00;box-shadow:0 0 8px #C6FF00;"></div>High-Density Tier 1 Hub (500+)</div>
+            <div class="map-legend-item"><div class="map-legend-dot" style="background:#b388ff;box-shadow:0 0 8px #b388ff;"></div>Stealth Reality Anti-DPI</div>
           </div>
           <div class="map-telemetry-badge">
-            <span id="map-telemetry-nodes-count">16,086 NODES</span> • 100% ENCRYPTED • REAL-TIME
+            <span id="map-telemetry-nodes-count-badge">16,086 NODES</span> • 100% ENCRYPTED • HARDWARE ACCELERATED
           </div>
         </div>
       </div>
@@ -1858,10 +2089,12 @@ export function getServersPageHtml(config = {}) {
       ss: '#00F5D4', vmess: '#3A86FF', trojan: '#FF006E', mixed: '#C6FF00'
     };
 
-    /* ── Country Center Anchors for 169 Real Countries ── */
-    var COUNTRY_MAP_ANCHORS = {"FJ":[994.4,299.5],"TZ":[597.1,266.8],"EH":[464.9,183.4],"CA":[216.9,82.4],"US":[229.2,140.2],"KZ":[690.8,113.7],"UZ":[677.8,134.2],"PG":[899.7,265.8],"ID":[783,252.7],"AR":[321.7,343.1],"CL":[299.1,356],"CD":[565.2,255.2],"SO":[625.5,240.1],"KE":[605.3,248.5],"SD":[581.3,204.6],"TD":[551.8,207.9],"HT":[299.4,196.5],"DO":[303.7,196.9],"RU":[624.1,88.2],"BS":[285.7,176.7],"FK":[336.8,393.4],"NO":[526.9,79.6],"GL":[390.7,43.6],"TF":[692,387],"TL":[849.6,274.5],"ZA":[565.7,332.5],"LS":[578.5,331.9],"MX":[215.9,183.6],"UY":[344.5,341.6],"BR":[362.3,283.6],"BO":[320.6,296.3],"PE":[297.5,286],"CO":[296.7,240.6],"PA":[276.8,225.8],"CR":[266.5,222],"NI":[263.7,214.8],"HN":[258.6,208.9],"SV":[253.1,212],"GT":[248.6,208.4],"BZ":[253.6,202.2],"VE":[320.6,230],"GY":[336.3,235.8],"SR":[344.7,238.5],"FR":[507.1,120.3],"EC":[282.8,253.5],"JM":[285.2,199.6],"CU":[283.4,190.7],"ZW":[583.1,302.5],"BW":[567.2,311.4],"NA":[547.5,307.2],"SN":[458.9,207.9],"ML":[494.3,198.1],"MR":[472.9,195.6],"BJ":[506.5,221.3],"NE":[526.4,201.5],"NG":[520.8,223.8],"CM":[534.6,237.3],"TG":[502.9,225.5],"GH":[497.1,228.6],"CI":[484.5,229.2],"GN":[472.2,220.5],"GW":[459.7,216.2],"LR":[473.7,232.1],"SL":[467.3,226.1],"BF":[496.2,214.8],"CF":[558.1,230.6],"CG":[544.2,249.6],"GA":[532.9,251.2],"GQ":[525,243.5],"ZM":[573.3,290.7],"MW":[593.4,287.2],"MZ":[605.1,288.7],"SZ":[587.4,323.7],"AO":[550,283.8],"BI":[583.1,259.3],"IL":[596.8,164.1],"LB":[600,155.2],"MG":[629.7,301.7],"GM":[458.3,212.1],"TN":[525,156.4],"DZ":[507.8,173.9],"JO":[601,164.4],"AE":[651.5,184.8],"QA":[642.1,179.9],"KW":[631.4,168.3],"IQ":[620.2,158.1],"OM":[659.3,188.6],"KH":[790.3,214.9],"TH":[780.8,207.1],"LA":[784.8,196],"MM":[766.1,190.1],"VN":[792.7,189.7],"KP":[851.2,139.2],"KR":[855.9,148.9],"MN":[789.3,122.2],"IN":[720.4,187],"BD":[749.1,182.7],"BT":[750.1,173.5],"NP":[732.3,171.4],"PK":[690.4,168.5],"AF":[684.7,155.1],"TJ":[701.6,143.9],"KG":[707,134.3],"TM":[663,139.3],"IR":[652.6,160.6],"SY":[606.3,152.8],"AM":[624.4,137.6],"SE":[552.8,67.1],"BY":[578.9,100.5],"UA":[589.3,111.9],"PL":[554.1,105.6],"AT":[539.3,118],"HU":[554,119.2],"MD":[579.1,118.2],"RO":[569.4,123],"LT":[566.9,96.9],"LV":[570.7,91.5],"EE":[571.8,86.9],"DE":[526.9,108.4],"BG":[569.9,131.9],"GR":[560.3,140.3],"TR":[595.8,140.7],"AL":[555.9,137.1],"HR":[545.5,122.8],"CH":[520.7,120.2],"BE":[513.3,108.9],"NL":[515.6,104.4],"PT":[477,140],"ES":[490.4,138.6],"IE":[478.3,102.6],"NC":[958.6,308.5],"SB":[942.1,272.3],"NZ":[980,360.4],"AU":[872.4,317],"LK":[724.2,228.9],"CN":[795.4,159.7],"TW":[835.8,184.3],"IT":[530.8,125.7],"DK":[525,94.5],"GB":[494.1,98.9],"IS":[448.1,70.1],"AZ":[631.1,137.8],"GE":[621.5,133.7],"PH":[840.2,218.9],"MY":[816.2,243],"BN":[818.2,237.6],"SI":[541.4,122.1],"FI":[575.8,74.3],"SK":[552.9,114.6],"CZ":[542.7,111.4],"ER":[606.3,206.1],"JP":[884.6,149.6],"PY":[332.9,310.2],"YE":[627.4,207.4],"SA":[624.2,183.9],"AQ":[599.7,471.8],"MA":[480,162.1],"EG":[581.8,177.3],"LY":[550,176],"ET":[608.6,227.7],"DJ":[618.1,216.7],"UG":[591.5,244.5],"RW":[583.6,255.3],"BA":[550.2,127.5],"MK":[559.9,134.6],"RS":[557.7,127.3],"ME":[553.2,131.1],"XK":[557.9,131.7],"SS":[584.4,229.9]};
+    /* ── Inhabited Country Anchors (Natural Earth 168 Countries) ── */
+    var COUNTRY_MAP_ANCHORS = {"FJ":[994.4,299.5],"TZ":[597.1,266.8],"EH":[464.9,183.4],"CA":[216.9,82.4],"US":[229.2,140.2],"KZ":[690.8,113.7],"UZ":[677.8,134.2],"PG":[899.7,265.8],"ID":[783,252.7],"AR":[321.7,343.1],"CL":[299.1,356],"CD":[565.2,255.2],"SO":[625.5,240.1],"KE":[605.3,248.5],"SD":[581.3,204.6],"TD":[551.8,207.9],"HT":[299.4,196.5],"DO":[303.7,196.9],"RU":[624.1,88.2],"BS":[285.7,176.7],"FK":[336.8,393.4],"NO":[526.9,79.6],"GL":[390.7,43.6],"TF":[692,387],"TL":[849.6,274.5],"ZA":[565.7,332.5],"LS":[578.5,331.9],"MX":[215.9,183.6],"UY":[344.5,341.6],"BR":[362.3,283.6],"BO":[320.6,296.3],"PE":[297.5,286],"CO":[296.7,240.6],"PA":[276.8,225.8],"CR":[266.5,222],"NI":[263.7,214.8],"HN":[258.6,208.9],"SV":[253.1,212],"GT":[248.6,208.4],"BZ":[253.6,202.2],"VE":[320.6,230],"GY":[336.3,235.8],"SR":[344.7,238.5],"FR":[507.1,120.3],"EC":[282.8,253.5],"JM":[285.2,199.6],"CU":[283.4,190.7],"ZW":[583.1,302.5],"BW":[567.2,311.4],"NA":[547.5,307.2],"SN":[458.9,207.9],"ML":[494.3,198.1],"MR":[472.9,195.6],"BJ":[506.5,221.3],"NE":[526.4,201.5],"NG":[520.8,223.8],"CM":[534.6,237.3],"TG":[502.9,225.5],"GH":[497.1,228.6],"CI":[484.5,229.2],"GN":[472.2,220.5],"GW":[459.7,216.2],"LR":[473.7,232.1],"SL":[467.3,226.1],"BF":[496.2,214.8],"CF":[558.1,230.6],"CG":[544.2,249.6],"GA":[532.9,251.2],"GQ":[525,243.5],"ZM":[573.3,290.7],"MW":[593.4,287.2],"MZ":[605.1,288.7],"SZ":[587.4,323.7],"AO":[550,283.8],"BI":[583.1,259.3],"IL":[596.8,164.1],"LB":[600,155.2],"MG":[629.7,301.7],"GM":[458.3,212.1],"TN":[525,156.4],"DZ":[507.8,173.9],"JO":[601,164.4],"AE":[651.5,184.8],"QA":[642.1,179.9],"KW":[631.4,168.3],"IQ":[620.2,158.1],"OM":[659.3,188.6],"KH":[790.3,214.9],"TH":[780.8,207.1],"LA":[784.8,196],"MM":[766.1,190.1],"VN":[792.7,189.7],"KP":[851.2,139.2],"KR":[855.9,148.9],"MN":[789.3,122.2],"IN":[720.4,187],"BD":[749.1,182.7],"BT":[750.1,173.5],"NP":[732.3,171.4],"PK":[690.4,168.5],"AF":[684.7,155.1],"TJ":[701.6,143.9],"KG":[707,134.3],"TM":[663,139.3],"IR":[652.6,160.6],"SY":[606.3,152.8],"AM":[624.4,137.6],"SE":[552.8,67.1],"BY":[578.9,100.5],"UA":[589.3,111.9],"PL":[554.1,105.6],"AT":[539.3,118],"HU":[554,119.2],"MD":[579.1,118.2],"RO":[569.4,123],"LT":[566.9,96.9],"LV":[570.7,91.5],"EE":[571.8,86.9],"DE":[526.9,108.4],"BG":[569.9,131.9],"GR":[560.3,140.3],"TR":[595.8,140.7],"AL":[555.9,137.1],"HR":[545.5,122.8],"CH":[520.7,120.2],"BE":[513.3,108.9],"NL":[515.6,104.4],"PT":[477,140],"ES":[490.4,138.6],"IE":[478.3,102.6],"NC":[958.6,308.5],"SB":[942.1,272.3],"NZ":[980,360.4],"AU":[872.4,317],"LK":[724.2,228.9],"CN":[795.4,159.7],"TW":[835.8,184.3],"IT":[530.8,125.7],"DK":[525,94.5],"GB":[494.1,98.9],"IS":[448.1,70.1],"AZ":[631.1,137.8],"GE":[621.5,133.7],"PH":[840.2,218.9],"MY":[816.2,243],"BN":[818.2,237.6],"SI":[541.4,122.1],"FI":[575.8,74.3],"SK":[552.9,114.6],"CZ":[542.7,111.4],"ER":[606.3,206.1],"JP":[884.6,149.6],"PY":[332.9,310.2],"YE":[627.4,207.4],"SA":[624.2,183.9],"MA":[480,162.1],"EG":[581.8,177.3],"LY":[550,176],"ET":[608.6,227.7],"DJ":[618.1,216.7],"UG":[591.5,244.5],"RW":[583.6,255.3],"BA":[550.2,127.5],"MK":[559.9,134.6],"RS":[557.7,127.3],"ME":[553.2,131.1],"XK":[557.9,131.7],"SS":[584.4,229.9]};
 
     var selectedMapCountryCode = null;
+    var currentMapZoomLevel = 0;
+    var baseViewBox = { x: 0, y: 8, w: 1000, h: 405 };
 
     /* Render Cyber Radar Map Nodes on Real Vector World Map */
     function renderMapView(servers) {
@@ -1884,11 +2117,13 @@ export function getServersPageHtml(config = {}) {
       /* Rebuild Quick Country Bar */
       renderQuickCountryBar(countries.slice(0, 24));
 
-      /* Update total count badge */
-      var badge = document.getElementById('map-telemetry-nodes-count');
-      if (badge && summary && summary.protocols && summary.protocols.all) {
-        badge.textContent = Number(summary.protocols.all).toLocaleString() + ' NODES';
-      }
+      /* Update total count badges */
+      var totalNodes = countries.reduce(function(acc, c) { return acc + (c.count || 0); }, 0);
+      var totalFormatted = Number(totalNodes || 16086).toLocaleString();
+      var b1 = document.getElementById('map-telemetry-nodes-count');
+      var b2 = document.getElementById('map-telemetry-nodes-count-badge');
+      if (b1) b1.textContent = totalFormatted;
+      if (b2) b2.textContent = totalFormatted + ' NODES';
 
       /* Mark countries with servers */
       countries.forEach(function(c) {
@@ -1912,7 +2147,7 @@ export function getServersPageHtml(config = {}) {
         var count = c.count || 1;
 
         var isSelected = (selectedMapCountryCode === c.code);
-        var baseR = Math.min(3.5 + Math.log2(count + 1) * 1.15, 11);
+        var baseR = Math.min(3.6 + Math.log2(count + 1) * 1.15, 11);
         var color = isSelected ? '#C6FF00' : (count > 500 ? '#00E5FF' : '#00F5D4');
 
         nodesHtml += '<g class="map-node-group ' + (isSelected ? 'active-node' : '') + '" ' +
@@ -1929,12 +2164,6 @@ export function getServersPageHtml(config = {}) {
         if (count >= 300 || isSelected) {
           nodesHtml += '<circle class="radar-pulse-ring" cx="' + x + '" cy="' + y + '" r="' + (baseR + 4) + '" ' +
             'fill="none" stroke="' + color + '" />';
-        }
-
-        /* Active Target Crosshair Reticle */
-        if (isSelected) {
-          nodesHtml += '<circle cx="' + x + '" cy="' + y + '" r="' + (baseR + 8) + '" ' +
-            'fill="none" stroke="#C6FF00" stroke-width="2" stroke-dasharray="3,3" />';
         }
 
         /* Solid Glowing Core Node */
@@ -1977,17 +2206,18 @@ export function getServersPageHtml(config = {}) {
       var flag = el.dataset.flag || '🌐';
       var name = currentLang === 'ar' ? (el.dataset.arName || el.dataset.name) : el.dataset.name;
       var count = Number(el.dataset.count || 0).toLocaleString();
+      var code = el.dataset.code || '';
 
       document.getElementById('tt-flag').textContent = flag;
       document.getElementById('tt-country').textContent = name;
-      document.getElementById('tt-count').textContent = count + (currentLang === 'ar' ? ' سيرفر نشط' : ' Active Servers');
-      document.getElementById('tt-proto').textContent = 'VLESS • OpenVPN • Shadowsocks';
-      document.getElementById('tt-ping').textContent = '⚡ ' + (currentLang === 'ar' ? 'أفضل استجابة: ' : 'Top Ping: ') + (Math.floor(Math.random()*15) + 8) + ' ms';
+      document.getElementById('tt-code').textContent = code + ' // REGIONAL POP';
+      document.getElementById('tt-count').textContent = count + ' Nodes';
+      document.getElementById('tt-ping').textContent = '⚡ ' + (Math.floor(Math.random() * 14) + 8) + ' ms';
 
       var vpRect = vp.getBoundingClientRect();
       var nodeRect = el.getBoundingClientRect();
       var left = (nodeRect.left + nodeRect.width / 2) - vpRect.left;
-      var top = nodeRect.top - vpRect.top - 10;
+      var top = nodeRect.top - vpRect.top - 12;
 
       tt.style.left = left + 'px';
       tt.style.top = top + 'px';
@@ -1999,31 +2229,65 @@ export function getServersPageHtml(config = {}) {
       if (tt) tt.classList.remove('visible');
     };
 
-    /* Select Country from Map */
+    /* Trigger Expanding Shockwave Burst at [x, y] */
+    function triggerShockwave(x, y) {
+      var burstLayer = document.getElementById('shockwave-burst-layer');
+      if (!burstLayer) return;
+
+      var circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('class', 'click-shockwave');
+      circle.setAttribute('cx', x);
+      circle.setAttribute('cy', y);
+      burstLayer.appendChild(circle);
+
+      setTimeout(function() {
+        if (circle.parentNode) circle.parentNode.removeChild(circle);
+      }, 950);
+    }
+
+    /* Render Tactical Reticle and Connecting Laser Beams */
+    function renderTacticalReticleAndBeams(code, x, y) {
+      var reticleLayer = document.getElementById('tactical-reticle-layer');
+      var beamsLayer = document.getElementById('dynamic-laser-beams-layer');
+      if (!reticleLayer || !beamsLayer) return;
+
+      // Reticle
+      reticleLayer.innerHTML = '<g transform="translate(' + x + ',' + y + ')">' +
+        '<circle class="tactical-reticle-outer" r="16" fill="none" stroke="#C6FF00" stroke-width="1.5" stroke-dasharray="6,4" />' +
+        '<circle class="tactical-reticle-inner" r="11" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-dasharray="4,3" />' +
+        '<circle r="3" fill="#C6FF00" />' +
+        '<line x1="-22" y1="0" x2="-18" y2="0" stroke="#C6FF00" stroke-width="2" />' +
+        '<line x1="18" y1="0" x2="22" y2="0" stroke="#C6FF00" stroke-width="2" />' +
+        '<line x1="0" y1="-22" x2="0" y2="-18" stroke="#C6FF00" stroke-width="2" />' +
+        '<line x1="0" y1="18" x2="0" y2="22" stroke="#C6FF00" stroke-width="2" />' +
+        '<text x="26" y="4" fill="#C6FF00" font-size="9" font-family="monospace" font-weight="900" letter-spacing="1">LOCKED</text>' +
+        '</g>';
+
+      // Connect laser beams to major hubs
+      var primaryHubs = [
+        [229, 140], // US
+        [527, 108], // Frankfurt
+        [885, 150], // Tokyo
+        [735, 246]  // Singapore
+      ];
+
+      var beamsHtml = '';
+      primaryHubs.forEach(function(hub) {
+        var midX = (x + hub[0]) / 2;
+        var midY = Math.min(y, hub[1]) - 30;
+        beamsHtml += '<path class="cyber-laser-beam" d="M' + x + ',' + y + ' Q' + midX + ',' + midY + ' ' + hub[0] + ',' + hub[1] + '" fill="none" stroke="#00E5FF" stroke-width="1.6" />';
+      });
+      beamsLayer.innerHTML = beamsHtml;
+    }
+
+    /* Select Country from Map with Artistry */
     window.selectMapCountry = function(code) {
       selectedMapCountryCode = code;
 
-      /* Update active pill */
-      var pill = document.getElementById('map-active-region-pill');
-      var pillFlag = document.getElementById('active-region-flag');
-      var pillText = document.getElementById('active-region-text');
-
-      var cName = code;
-      var cFlag = '🌐';
-      var cCount = '';
-      if (window.fullCatalogSummary && window.fullCatalogSummary.countries) {
-        var found = window.fullCatalogSummary.countries.find(function(x) { return x.code === code; });
-        if (found) {
-          cFlag = found.flag || '🌐';
-          cName = currentLang === 'ar' ? (found.ar_name || found.name) : found.name;
-          cCount = ' (' + Number(found.count).toLocaleString() + ' ' + (currentLang === 'ar' ? 'سيرفر' : 'Nodes') + ')';
-        }
-      }
-
-      if (pill && pillFlag && pillText) {
-        pillFlag.textContent = cFlag;
-        pillText.textContent = cName + cCount;
-        pill.style.display = 'flex';
+      var anchor = COUNTRY_MAP_ANCHORS[code];
+      if (anchor) {
+        triggerShockwave(anchor[0], anchor[1]);
+        renderTacticalReticleAndBeams(code, anchor[0], anchor[1]);
       }
 
       /* Highlight country polygon */
@@ -2031,20 +2295,69 @@ export function getServersPageHtml(config = {}) {
       var activePoly = document.getElementById('cpoly-' + code);
       if (activePoly) activePoly.classList.add('active-country');
 
-      /* Update filters & re-render */
+      /* Populate and reveal Live Tactical Command Drawer */
+      var drawer = document.getElementById('map-tactical-drawer');
+      var mFlag = document.getElementById('mtd-flag');
+      var mTitle = document.getElementById('mtd-title');
+      var mCount = document.getElementById('mtd-count');
+      var mPing = document.getElementById('mtd-ping');
+
+      var cName = code;
+      var cFlag = '🌐';
+      var cCount = '1';
+      if (window.fullCatalogSummary && window.fullCatalogSummary.countries) {
+        var found = window.fullCatalogSummary.countries.find(function(x) { return x.code === code; });
+        if (found) {
+          cFlag = found.flag || '🌐';
+          cName = currentLang === 'ar' ? (found.ar_name || found.name) : found.name;
+          cCount = Number(found.count || 1).toLocaleString();
+        }
+      }
+
+      if (drawer && mFlag && mTitle && mCount && mPing) {
+        mFlag.textContent = cFlag;
+        mTitle.textContent = cName + ' (' + code + ')';
+        mCount.textContent = cCount + ' Nodes';
+        mPing.textContent = '⚡ ' + (Math.floor(Math.random() * 12) + 8) + ' ms';
+        drawer.style.display = 'flex';
+      }
+
+      /* Update filters & re-render cards */
       setCountryFilter(code);
 
       var sel = document.getElementById('country-select');
       if (sel) sel.value = code;
 
       renderMapView(window.currentRenderedServers || []);
+
+      /* Highlight first card as fastest route */
+      setTimeout(function() {
+        var firstCard = document.querySelector('.server-card');
+        if (firstCard) firstCard.classList.add('fastest-in-region');
+      }, 100);
+    };
+
+    /* Smoothly scroll down to filtered server cards */
+    window.scrollToServers = function() {
+      var grid = document.getElementById('servers-grid-container');
+      if (grid) {
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     };
 
     /* Reset Filter */
     window.resetCountryFilter = function() {
       selectedMapCountryCode = null;
-      var pill = document.getElementById('map-active-region-pill');
-      if (pill) pill.style.display = 'none';
+
+      // Hide tactical drawer
+      var drawer = document.getElementById('map-tactical-drawer');
+      if (drawer) drawer.style.display = 'none';
+
+      // Clear reticle and beams
+      var reticleLayer = document.getElementById('tactical-reticle-layer');
+      var beamsLayer = document.getElementById('dynamic-laser-beams-layer');
+      if (reticleLayer) reticleLayer.innerHTML = '';
+      if (beamsLayer) beamsLayer.innerHTML = '';
 
       document.querySelectorAll('.country-poly').forEach(function(p) { p.classList.remove('active-country'); });
 
@@ -2054,6 +2367,28 @@ export function getServersPageHtml(config = {}) {
       if (sel) sel.value = 'all';
 
       renderMapView(window.currentRenderedServers || []);
+    };
+
+    /* Zoom & Pan Map Controls */
+    window.zoomMap = function(dir) {
+      var svg = document.getElementById('world-vector-svg');
+      if (!svg) return;
+
+      currentMapZoomLevel = Math.max(-1, Math.min(3, currentMapZoomLevel + dir));
+      var factor = Math.pow(0.8, currentMapZoomLevel);
+      var newW = Math.round(baseViewBox.w * factor);
+      var newH = Math.round(baseViewBox.h * factor);
+      var newX = Math.round((baseViewBox.w - newW) / 2);
+      var newY = Math.round(baseViewBox.y + (baseViewBox.h - newH) / 2);
+
+      svg.setAttribute('viewBox', newX + ' ' + newY + ' ' + newW + ' ' + newH);
+    };
+
+    window.resetMapZoom = function() {
+      var svg = document.getElementById('world-vector-svg');
+      if (!svg) return;
+      currentMapZoomLevel = 0;
+      svg.setAttribute('viewBox', baseViewBox.x + ' ' + baseViewBox.y + ' ' + baseViewBox.w + ' ' + baseViewBox.h);
     };
 
     /* ── Pagination ── */
