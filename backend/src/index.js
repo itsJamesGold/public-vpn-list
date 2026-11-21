@@ -477,10 +477,12 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
 
       // 3. Web Landing Page & Dedicated Server Hub (Fast Edge-Cached HTML)
       const acceptHeader = request.headers.get('accept') || '';
-      const wantsJson = url.searchParams.get('format') === 'json' || (acceptHeader.includes('application/json') && !acceptHeader.includes('text/html'));
+      const userAgent = (request.headers.get('user-agent') || '').toLowerCase();
+      const isAppClient = userAgent.includes('sfa') || userAgent.includes('v2ray') || userAgent.includes('sing-box') || userAgent.includes('zvpn') || userAgent.includes('okhttp') || userAgent.includes('dart') || userAgent.includes('ktor');
+      const wantsJson = url.searchParams.get('format') === 'json' || isAppClient || (acceptHeader.includes('application/json') && !acceptHeader.includes('text/html')) || !acceptHeader.includes('text/html');
       const isRootPage = pathname === '/' || pathname === '/index.html';
       const isServersPage = pathname === '/servers' || pathname === '/servers-hub' || pathname === '/configs' || pathname === '/nodes';
-      const isHtmlRequest = acceptHeader.includes('text/html') || (!wantsJson && !url.searchParams.has('limit'));
+      const isHtmlRequest = !isAppClient && !wantsJson && acceptHeader.includes('text/html');
 
       // Dedicated Standalone Server Hub Page (16,000+ Nodes)
       if (isServersPage && isHtmlRequest) {
