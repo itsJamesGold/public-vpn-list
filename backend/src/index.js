@@ -285,9 +285,17 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
       });
     }
 
-    // Edge cache only for static assets; do NOT cache /servers so dynamic tier classifications are immediate
+    // Edge cache only for static assets; do NOT collide HTML pages with JSON API responses
     const cache = caches.default;
-    const cacheKey = new Request(url.toString(), request);
+    const acceptHeader = request.headers.get('accept') || '';
+    const isHtmlReq = acceptHeader.includes('text/html');
+    const cacheUrl = new URL(url.toString());
+    if (isHtmlReq) {
+      cacheUrl.searchParams.set('__format', 'html');
+    } else {
+      cacheUrl.searchParams.set('__format', 'data');
+    }
+    const cacheKey = new Request(cacheUrl.toString(), request);
 
     // High-Scale Edge CDN Caching for millions of users:
     // Dynamic endpoints (auth, user points, checkout) bypass cache;
