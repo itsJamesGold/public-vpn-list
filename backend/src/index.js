@@ -891,6 +891,7 @@ self.addEventListener('fetch', (e) => {
           return jsonResponse({ success: false, servers: [] }, 200, corsHeaders);
         }
 
+        const limit = Math.min(Math.max(1, parseInt(url.searchParams.get('limit') || '5')), 36);
         const allServers = processed.data.servers;
         const targetCountries = ['US', 'DE', 'GB', 'JP', 'SG', 'CA', 'FR', 'NL', 'CH', 'SE', 'AE', 'TR', 'KR', 'AU'];
         const countryMap = new Map();
@@ -908,7 +909,7 @@ self.addEventListener('fetch', (e) => {
         for (const s of validCandidates) {
           const code = (s.country_code || 'XX').toUpperCase();
           const currentCount = countryMap.get(code) || 0;
-          if (currentCount < 3) {
+          if (currentCount < 2) {
             countryMap.set(code, currentCount + 1);
             featured.push({
               id: s.id,
@@ -924,7 +925,7 @@ self.addEventListener('fetch', (e) => {
               cost_points: 5
             });
           }
-          if (featured.length >= 36) break;
+          if (featured.length >= limit) break;
         }
 
         return jsonResponse({

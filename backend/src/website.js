@@ -1834,6 +1834,15 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <p style="margin-top: 14px; font-weight: 600;">Loading high-speed server profiles from Cloudflare Edge...</p>
         </div>
       </div>
+
+      <!-- Jump to Full Hub (16,000+ Servers) -->
+      <div style="text-align: center; margin-top: 2.2rem;">
+        <a href="/servers" class="btn" style="padding: 13px 32px; font-size: 1rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(198,255,0,0.18)); border: 1.5px solid #00E5FF; color: #fff; border-radius: 12px; box-shadow: 0 0 30px rgba(0,229,255,0.22); transition: all 0.3s ease;">
+          <svg class="cyber-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-t="hub_open_all">Explore All 16,000+ Servers in Server Hub →</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -2828,6 +2837,7 @@ const I18N = {
     "hub_badge": "⚡ DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)",
     "hub_title": "Download High-Speed Server Configs",
     "hub_sub": "Download standalone profiles for OpenVPN, WireGuard, and VLESS clients. Unlock instantly using 5 reward points or watch a quick sponsor ad.",
+    "hub_open_all": "Explore All 16,000+ Servers in Dedicated Server Hub →",
     "modal_cfg_desc": "Choose how you want to unlock this high-speed encrypted configuration file:",
     "btn_get_zvpn": "Get ZVPN",
     "hero_badge": "${serversFormatted}+ Edge Nodes Active",
@@ -2978,6 +2988,7 @@ const I18N = {
     "hub_badge": "<svg class='cyber-svg-icon' width='13' height='13' viewBox='0 0 24 24' fill='currentColor'><polygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/></svg> تحميل ملفات السيرفرات المباشرة (.OVPN / WIREGUARD)",
     "hub_title": "تحميل ملفات تكوين وإعدادات السيرفرات فائقة السرعة",
     "hub_sub": "حمّل ملفات وإعدادات جاهزة لبرامج OpenVPN و WireGuard و VLESS. فك القفل فوراً برصيد 5 نقاط أو بمشاهدة إعلان راعي سريع.",
+    "hub_open_all": "تصفح جميع السيرفرات (أكثر من 16,000 سيرفر) في منصة الخوادم ←",
     "modal_cfg_desc": "اختر طريقة فك قفل وتحميل ملف التكوين المشفر فائق السرعة:",
     "btn_get_zvpn": "ابدأ الآن",
     "hero_badge": "أكثر من ${serversFormatted} خادم نشط",
@@ -5013,16 +5024,13 @@ function copyCliCommand() {
 window.selectCliTab = selectCliTab;
 window.copyCliCommand = copyCliCommand;
 
-// ── Server Configs Hub & Monetized Downloads ──
+// ── Server Configs Hub & Monetized Downloads (Strict Top 5 Showcase) ──
 let allFeaturedConfigs = [
   { id: 'vpngate_164.70.136.183_1671_1823', name: 'Japan Ultra #1823', country: 'Japan', country_code: 'JP', flag: '🇯🇵', protocol: 'openvpn', speed_mbps: 928, latency_ms: 2, cost_points: 5 },
   { id: 'vpngate_70.184.69.178_1505_536', name: 'United States High-Speed #536', country: 'United States', country_code: 'US', flag: '🇺🇸', protocol: 'openvpn', speed_mbps: 324, latency_ms: 7, cost_points: 5 },
-  { id: 'vpngate_211.224.33.64_995_1431', name: 'South Korea Gigabit #1431', country: 'South Korea', country_code: 'KR', flag: '🇰🇷', protocol: 'openvpn', speed_mbps: 654, latency_ms: 24, cost_points: 5 },
-  { id: 'omgvpn_omgvip_DE01.GIAMPING.COM_185.220.101.5_10', name: '🇩🇪 Germany Frankfurt #10', country: 'Germany', country_code: 'DE', flag: '🇩🇪', protocol: 'openvpn', speed_mbps: 450, latency_ms: 28, cost_points: 5 },
-  { id: 'omgvpn_omgvip_GB01.GIAMPING.COM_185.220.102.5_15', name: '🇬🇧 United Kingdom London #15', country: 'United Kingdom', country_code: 'GB', flag: '🇬🇧', protocol: 'openvpn', speed_mbps: 380, latency_ms: 32, cost_points: 5 },
-  { id: 'omgvpn_omgvip_SG01.GIAMPING.COM_185.220.103.5_20', name: '🇸🇬 Singapore SuperNode #20', country: 'Singapore', country_code: 'SG', flag: '🇸🇬', protocol: 'openvpn', speed_mbps: 520, latency_ms: 18, cost_points: 5 },
-  { id: 'publicvpnlist_pvl_45aac3cd402fac6a15dab04d_7', name: '🇫🇷 France Paris #7', country: 'France', country_code: 'FR', flag: '🇫🇷', protocol: 'openvpn', speed_mbps: 280, latency_ms: 35, cost_points: 5 },
-  { id: 'publicvpnlist_pvl_fed8a4c8957a52e8a954f6fa_46', name: '🇳🇱 Netherlands Amsterdam #46', country: 'Netherlands', country_code: 'NL', flag: '🇳🇱', protocol: 'openvpn', speed_mbps: 350, latency_ms: 29, cost_points: 5 }
+  { id: 'omgvpn_omgvip_DE01.GIAMPING.COM_185.220.101.5_10', name: 'Germany Frankfurt #10', country: 'Germany', country_code: 'DE', flag: '🇩🇪', protocol: 'openvpn', speed_mbps: 450, latency_ms: 28, cost_points: 5 },
+  { id: 'omgvpn_omgvip_GB01.GIAMPING.COM_185.220.102.5_15', name: 'United Kingdom London #15', country: 'United Kingdom', country_code: 'GB', flag: '🇬🇧', protocol: 'openvpn', speed_mbps: 380, latency_ms: 32, cost_points: 5 },
+  { id: 'omgvpn_omgvip_SG01.GIAMPING.COM_185.220.103.5_20', name: 'Singapore SuperNode #20', country: 'Singapore', country_code: 'SG', flag: '🇸🇬', protocol: 'openvpn', speed_mbps: 520, latency_ms: 18, cost_points: 5 }
 ];
 let currentSelectedConfig = null;
 let adCountdownInterval = null;
@@ -5030,15 +5038,15 @@ let adCountdownInterval = null;
 async function loadFeaturedConfigs() {
   const container = document.getElementById('configs-grid-container');
   if (!container) return;
-  // Render initial instant servers if container is empty or showing spinner
+  // Render initial top 5 servers instantly
   if (allFeaturedConfigs && allFeaturedConfigs.length > 0) {
     renderConfigCards(allFeaturedConfigs);
   }
   try {
-    const res = await fetch('/api/v1/servers/featured-configs');
+    const res = await fetch('/api/v1/servers/featured-configs?limit=5');
     const data = await res.json();
     if (data.success && Array.isArray(data.servers) && data.servers.length > 0) {
-      allFeaturedConfigs = data.servers;
+      allFeaturedConfigs = data.servers.slice(0, 5);
       renderConfigCards(allFeaturedConfigs);
     }
   } catch (err) {
@@ -5050,14 +5058,15 @@ async function loadFeaturedConfigs() {
 function renderConfigCards(servers) {
   const container = document.getElementById('configs-grid-container');
   if (!container) return;
-  if (!servers || servers.length === 0) {
+  const displayServers = (servers || []).slice(0, 5);
+  if (!displayServers || displayServers.length === 0) {
     container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">' +
       (currentLang === 'ar' ? 'لا توجد سيرفرات مطابقة لهذا الفلتر حالياً.' : 'No matching server configs found for this filter.') +
       '</p>';
     return;
   }
 
-  container.innerHTML = servers.map(function(s) {
+  container.innerHTML = displayServers.map(function(s) {
     const pingClass = s.latency_ms < 50 ? 'ping-good' : '';
     const protoLabel = (s.protocol || 'OPENVPN').toUpperCase();
     const btnText = currentLang === 'ar' ? 'تحميل السيرفر' : 'Download Config';
