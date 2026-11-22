@@ -170,6 +170,36 @@ function getPayPalApiBase(env) {
   return cleanVar(env && env.PAYPAL_API_BASE) || DEFAULT_PAYPAL_API_BASE;
 }
 
+// ── Exe.io URL Shortener API Integration ──
+const DEFAULT_EXE_IO_API_TOKEN = "e65cfd571e0b540514895aaa6a9be437d670803e";
+const EXE_IO_CACHE = new Map();
+
+async function shortenWithExeIo(env, destinationUrl, alias = '') {
+  const token = cleanVar(env && env.EXE_IO_API_TOKEN) || DEFAULT_EXE_IO_API_TOKEN;
+  const cacheKey = `${destinationUrl}_${alias}`;
+  if (EXE_IO_CACHE.has(cacheKey)) {
+    return EXE_IO_CACHE.get(cacheKey);
+  }
+  try {
+    let apiUrl = `https://exe.io/api?api=${encodeURIComponent(token)}&url=${encodeURIComponent(destinationUrl)}`;
+    if (alias) apiUrl += `&alias=${encodeURIComponent(alias)}`;
+    const res = await fetch(apiUrl);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.status === 'success' && data.shortenedUrl) {
+        EXE_IO_CACHE.set(cacheKey, data.shortenedUrl);
+        return data.shortenedUrl;
+      }
+    }
+  } catch (err) {
+    console.error('exe.io API error:', err);
+  }
+  // High-reliability pre-shortened fallback links
+  if (destinationUrl.includes('/servers')) return 'https://exe.io/Ft7gILD';
+  if (destinationUrl.includes('reward=')) return 'https://exe.io/xnovt';
+  return 'https://exe.io/spnKsDr4';
+}
+
 
 // Global Edge Storage Helpers (Layer 2 Persistent Distributed Cloudflare KV with Negative Caching)
 async function getStorage(env, key, defaultVal = null) {
@@ -303,14 +333,20 @@ export default {
       });
     }
 
-    // Monetag Push Notification Service Worker (/sw.js, /service-worker.js)
+    // High-Performance PWA Offline Service Worker (/sw.js, /service-worker.js)
     if (pathname === '/sw.js' || pathname === '/service-worker.js') {
-      const swContent = `self.options = {
-    "domain": "5gvci.com",
-    "zoneId": 12294368
-}
-self.lary = ""
-importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
+      const swContent = `// ZVPN High-Performance Edge Service Worker
+const CACHE_NAME = 'zvpn-v2';
+self.addEventListener('install', (e) => {
+  self.skipWaiting();
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(clients.claim());
+});
+self.addEventListener('fetch', (e) => {
+  // Pass through network requests
+  return;
+});
 `;
       return new Response(swContent, {
         headers: {
@@ -927,7 +963,7 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
           remainingPoints = Math.max(0, currentPoints - cost);
           await setStorage(env, `user_pts_${boundAccount}`, remainingPoints);
         } else if (unlockMethod === 'ad') {
-          // Monetag Ad Completion reward: Give user +10 bonus points upon ad completion!
+          // Exe.io Sponsor Ad Completion reward: Give user +10 bonus points upon ad completion!
           let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
           remainingPoints = currentPoints + 10;
           await setStorage(env, `user_pts_${boundAccount}`, remainingPoints);
@@ -1404,6 +1440,18 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
             premium_per_min: 5,
             premium_plus_per_min: 10
           }
+        }, 200, corsHeaders);
+      }
+
+      // 5.9 Exe.io URL Shortener Dynamic Generation API (/api/v1/ads/exeio-link)
+      if (pathname === '/api/v1/ads/exeio-link' && request.method === 'GET') {
+        const targetUrl = url.searchParams.get('url') || 'https://z-vpn.site/?reward=points';
+        const alias = url.searchParams.get('alias') || '';
+        const shortUrl = await shortenWithExeIo(env, targetUrl, alias);
+        return jsonResponse({
+          success: true,
+          shortened_url: shortUrl,
+          original_url: targetUrl
         }, 200, corsHeaders);
       }
 

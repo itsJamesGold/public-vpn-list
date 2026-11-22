@@ -29,7 +29,6 @@ export function getWebsiteHtml(config = {}) {
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://quge5.com/88/tag.min.js" data-zone="312177" async data-cfasync="false"></script>
 <style>
 /* Anti-Copy, Anti-Theft & UI Protection */
 html, body {
@@ -4399,9 +4398,9 @@ window.watchAdForPointsWeb = async function() {
     btn.innerHTML = '<span style="display:inline-block;animation:spin 1s linear infinite;">⏳</span> ' + (currentLang === 'ar' ? 'جارٍ تحميل الإعلان...' : 'Loading Ad...');
   }
 
-  // Open the Monetag Direct Link in a new tab
+  // Open the exe.io Sponsor Link in a new tab
   try {
-    window.open('https://uplcm.com/4/12319668', '_blank', 'noopener');
+    window.open('https://exe.io/xnovt', '_blank', 'noopener');
   } catch (_) {}
 
   // Create an engaging Cyberpunk Reward Modal
@@ -4418,16 +4417,16 @@ window.watchAdForPointsWeb = async function() {
   adModal.innerHTML = 
     '<div style="background:#0c101d;border:1px solid #00E5FF;border-radius:18px;width:100%;max-width:440px;padding:24px;box-shadow:0 0 40px rgba(0,229,255,0.25);text-align:center;position:relative;direction:' + (isAr ? 'rtl' : 'ltr') + ';">' +
       '<div style="font-size:2rem;margin-bottom:8px;">🎁</div>' +
-      '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'إعلان الراعي الرسمي' : 'Official Sponsor Ad') + '</h3>' +
-      '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 14px;">' + (isAr ? 'تم فتح إعلان الراعي الرسمي. تصفح الإعلان لمدة <b style="color:#C6FF00;">10 ثوانٍ</b> لتحصل فوراً على <b style="color:#C6FF00;">+10 نقاط مجانية</b>!' : 'Sponsor ad opened. View it for <b style="color:#C6FF00;">10 seconds</b> to earn <b style="color:#C6FF00;">+10 Free Reward Points</b>!') + '</p>' +
-      '<a href="https://uplcm.com/4/12319668" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:8px 16px;border-radius:8px;background:rgba(0,229,255,0.12);border:1px solid #00E5FF;color:#00E5FF;font-size:0.8rem;font-weight:700;text-decoration:none;">' +
+      '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'رابط الراعي الرسمي (exe.io)' : 'Official Sponsor Link (exe.io)') + '</h3>' +
+      '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 14px;">' + (isAr ? 'تم فتح رابط الراعي الرسمي. تصفح الرابط لمدة <b style="color:#C6FF00;">10 ثوانٍ</b> لتحصل فوراً على <b style="color:#C6FF00;">+10 نقاط مجانية</b>!' : 'Sponsor link opened via exe.io. View it for <b style="color:#C6FF00;">10 seconds</b> to earn <b style="color:#C6FF00;">+10 Free Reward Points</b>!') + '</p>' +
+      '<a href="https://exe.io/xnovt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:8px 16px;border-radius:8px;background:rgba(0,229,255,0.12);border:1px solid #00E5FF;color:#00E5FF;font-size:0.8rem;font-weight:700;text-decoration:none;">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ' +
-        (isAr ? '🔗 فتح الإعلان مجدداً إذا لم يفتح تلقائياً' : '🔗 Reopen Sponsor Ad') +
+        (isAr ? '🔗 فتح رابط الراعي (exe.io) مجدداً إذا لم يفتح تلقائياً' : '🔗 Reopen Sponsor Link (exe.io)') +
       '</a>' +
       '<div style="background:#060913;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;margin-bottom:16px;position:relative;overflow:hidden;">' +
         '<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;">' +
           '<div style="width:10px;height:10px;border-radius:50%;background:#C6FF00;animation:pulse 1.5s infinite;"></div>' +
-          '<span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'التحقق من مشاهدة إعلان الراعي...' : 'VERIFYING SPONSOR AD STREAM...') + '</span>' +
+          '<span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'التحقق من رابط الراعي (exe.io)...' : 'VERIFYING SPONSOR STREAM (exe.io)...') + '</span>' +
         '</div>' +
         '<div style="width:100%;height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;">' +
           '<div id="ad-progress-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#00E5FF,#C6FF00);transition:width 0.2s linear;"></div>' +
@@ -4778,6 +4777,44 @@ function copyLicenseKey() {
     } catch (e) {
       issuedKeyEl.textContent = 'Verification error: ' + e.message;
     }
+  }
+})();
+
+// Check if user returned from exe.io Sponsor Shortlink redirect
+(async function checkExeIoReturn() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const rewardParam = urlParams.get('reward');
+  const rewardClaimed = urlParams.get('reward_claimed');
+
+  if (rewardParam === 'points' || rewardClaimed === '1' || urlParams.has('exeio_done')) {
+    try {
+      const cleanUrl = window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+    } catch (_) {}
+
+    setTimeout(async () => {
+      try {
+        const nonce = 'exeio_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        const res = await fetch('/api/v1/user/ad-reward', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            reward_points: 15,
+            nonce: nonce,
+            timestamp: Date.now()
+          })
+        });
+        const data = await res.json();
+        if (data && data.success) {
+          if (typeof refreshAccountData === 'function') refreshAccountData(false);
+          const toast = document.createElement('div');
+          toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#050608;border:1px solid #C6FF00;border-radius:12px;padding:16px 24px;color:#fff;z-index:999999;box-shadow:0 0 30px rgba(198,255,0,0.3);display:flex;align-items:center;gap:12px;font-weight:700;';
+          toast.innerHTML = '<span style="font-size:1.5rem;">🎉</span> <div><div style="color:#C6FF00;font-size:0.95rem;">' + (currentLang === 'ar' ? 'تم تأكيد رابط الراعي بنجاح!' : 'Sponsor Link Verified!') + '</div><div style="color:#aaa;font-size:0.8rem;">' + (currentLang === 'ar' ? 'تمت إضافة +15 نقطة مجانية إلى رصيدك.' : '+15 Free Points added to your balance.') + '</div></div>';
+          document.body.appendChild(toast);
+          setTimeout(() => { toast.remove(); }, 6000);
+        }
+      } catch (_) {}
+    }, 1000);
   }
 })();
 
@@ -5142,7 +5179,7 @@ async function confirmConfigUnlock(method) {
   if (method === 'ad') {
     if (btnAd) btnAd.disabled = true;
     if (btnPts) btnPts.disabled = true;
-    try { window.open('https://uplcm.com/4/12319668', '_blank', 'noopener'); } catch (_) {}
+    try { window.open('https://exe.io/Ft7gILD', '_blank', 'noopener'); } catch (_) {}
 
     if (statusEl) {
       statusEl.style.display = 'block';
@@ -5155,11 +5192,11 @@ async function confirmConfigUnlock(method) {
     const renderTimer = function() {
       if (statusEl) {
         statusEl.innerHTML = currentLang === 'ar'
-          ? '🎬 <b>جاري عرض إعلان الراعي...</b> يرجى الانتظار <span style="font-size:1.1rem; font-weight:800; color:#fff;">(' + seconds + ' ثوانٍ)</span> لفك القفل مجاناً وربح +10 نقاط.'
-          : '🎬 <b>Watching Sponsor Ad...</b> Please wait <span style="font-size:1.1rem; font-weight:800; color:#fff;">(' + seconds + 's)</span> to unlock free & claim +10 bonus pts.';
+          ? '🎬 <b>جاري عرض رابط الراعي (exe.io)...</b> يرجى الانتظار <span style="font-size:1.1rem; font-weight:800; color:#fff;">(' + seconds + ' ثوانٍ)</span> لفك القفل مجاناً وربح +10 نقاط.'
+          : '🎬 <b>Viewing Sponsor Link (exe.io)...</b> Please wait <span style="font-size:1.1rem; font-weight:800; color:#fff;">(' + seconds + 's)</span> to unlock free & claim +10 bonus pts.';
       }
       if (btnAd) {
-        btnAd.textContent = currentLang === 'ar' ? 'جاري التحقق من الإعلان (' + seconds + 's)...' : 'Verifying Ad (' + seconds + 's)...';
+        btnAd.textContent = currentLang === 'ar' ? 'جاري التحقق من الرابط (' + seconds + 's)...' : 'Verifying Link (' + seconds + 's)...';
       }
     };
     renderTimer();

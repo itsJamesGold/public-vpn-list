@@ -27,8 +27,7 @@ export function getServersPageHtml(config = {}) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <!-- Monetag Multitag Script -->
-  <script src="https://quge5.com/88/tag.min.js" data-zone="312177" async data-cfasync="false"><\/script>
+
 
   <style>
     :root {
@@ -2625,9 +2624,7 @@ export function getServersPageHtml(config = {}) {
       document.body.appendChild(bait);
       var baitBlocked = (bait.offsetParent === null || bait.offsetHeight === 0 || bait.offsetLeft === 0 || window.getComputedStyle(bait).display === 'none');
       try { document.body.removeChild(bait); } catch(_) {}
-      var networkBlocked = false;
-      try { await fetch('https://quge5.com/88/tag.min.js', { mode: 'no-cors', cache: 'no-store' }); } catch(e) { networkBlocked = true; }
-      isAdBlockDetected = baitBlocked || networkBlocked;
+      isAdBlockDetected = baitBlocked;
       return isAdBlockDetected;
     }
 
@@ -2744,7 +2741,7 @@ export function getServersPageHtml(config = {}) {
           statusMsg.style.border = '1px solid rgba(198, 255, 0, 0.3)';
         }
 
-        try { window.open('https://uplcm.com/4/12319668', '_blank', 'noopener'); } catch (_) {}
+        try { window.open('https://exe.io/Ft7gILD', '_blank', 'noopener'); } catch (_) {}
 
         var totalSeconds = 8, seconds = totalSeconds;
 
@@ -2753,11 +2750,11 @@ export function getServersPageHtml(config = {}) {
           if (progressBar) progressBar.style.width = pct + '%';
           if (statusMsg) {
             statusMsg.innerHTML = currentLang === 'ar'
-              ? '🎬 <b>جاري عرض إعلان الراعي...</b> يرجى الانتظار <span style="font-size:1.15rem;color:#fff;font-weight:800;">(' + seconds + ' ثوانٍ)</span> لفك القفل.'
-              : '🎬 <b>Viewing Sponsor Ad...</b> Please wait <span style="font-size:1.15rem;color:#fff;font-weight:800;">(' + seconds + 's)</span> to unlock free.';
+              ? '🎬 <b>جاري عرض رابط الراعي (exe.io)...</b> يرجى الانتظار <span style="font-size:1.15rem;color:#fff;font-weight:800;">(' + seconds + ' ثوانٍ)</span> لفك القفل مجاناً.'
+              : '🎬 <b>Viewing Sponsor Link (exe.io)...</b> Please wait <span style="font-size:1.15rem;color:#fff;font-weight:800;">(' + seconds + 's)</span> to unlock free.';
           }
           var btnText = document.getElementById('modal-btn-ad-text');
-          if (btnText) btnText.textContent = 'Verifying Ad (' + seconds + 's)...';
+          if (btnText) btnText.textContent = 'Verifying Sponsor Link (' + seconds + 's)...';
         };
         renderCountdown();
 
