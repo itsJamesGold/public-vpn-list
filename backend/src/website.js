@@ -5256,7 +5256,6 @@ async function executeDownloadProcess(method) {
 }
 
 window.loadFeaturedConfigs = loadFeaturedConfigs;
-window.filterConfigs = filterConfigs;
 window.openConfigUnlockModal = openConfigUnlockModal;
 window.closeConfigUnlockModal = closeConfigUnlockModal;
 window.confirmConfigUnlock = confirmConfigUnlock;
