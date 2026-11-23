@@ -1781,7 +1781,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   <!-- ════ Server Configs Hub & Monetized Downloads ════ -->
   <section class="server-hub-section" id="server-configs">
     <div class="container">
-      <div class="section-head" style="text-align: center; margin-bottom: 2rem;">
+      <div class="section-head" style="text-align: center; margin-bottom: 2.5rem;">
         <div class="badge" style="background: rgba(0, 229, 255, 0.12); border-color: var(--accent-cyan); color: var(--accent-cyan);" data-t="hub_badge">
           <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)
         </div>
@@ -1791,43 +1791,9 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <p style="color: var(--text-muted); font-size: 1.15rem; max-width: 680px; margin: 0 auto;" data-t="hub_sub">
           Download standalone profiles to use in official OpenVPN, WireGuard, and VLESS clients. Unlock any server instantly using 5 reward points or watch a quick sponsor ad.
         </p>
-        <div style="margin-top: 1.5rem;">
-          <a href="/servers" class="btn" style="padding: 11px 24px; font-size: 0.95rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-            <svg class="cyber-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span>Open Dedicated Server Hub (16,000+ Nodes)</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
       </div>
 
-      <!-- Filter Categories -->
-      <div class="config-filter-tabs">
-        <button class="config-tab-btn active" onclick="filterConfigs('all')" id="cfg-filter-all">
-          <svg class="cyber-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span>All Servers</span>
-        </button>
-        <button class="config-tab-btn" onclick="filterConfigs('gaming')" id="cfg-filter-gaming">
-          <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span>Low Ping Gaming (&lt;50ms)</span>
-        </button>
-        <button class="config-tab-btn" onclick="filterConfigs('US')" id="cfg-filter-US">
-          <img class="cyber-flag-img" src="https://flagcdn.com/w40/us.png" srcset="https://flagcdn.com/w80/us.png 2x" width="20" height="14" alt="US" /> <span>United States</span>
-        </button>
-        <button class="config-tab-btn" onclick="filterConfigs('DE')" id="cfg-filter-DE">
-          <img class="cyber-flag-img" src="https://flagcdn.com/w40/de.png" srcset="https://flagcdn.com/w80/de.png 2x" width="20" height="14" alt="DE" /> <span>Germany</span>
-        </button>
-        <button class="config-tab-btn" onclick="filterConfigs('JP')" id="cfg-filter-JP">
-          <img class="cyber-flag-img" src="https://flagcdn.com/w40/jp.png" srcset="https://flagcdn.com/w80/jp.png 2x" width="20" height="14" alt="JP" /> <span>Japan</span>
-        </button>
-        <button class="config-tab-btn" onclick="filterConfigs('GB')" id="cfg-filter-GB">
-          <img class="cyber-flag-img" src="https://flagcdn.com/w40/gb.png" srcset="https://flagcdn.com/w80/gb.png 2x" width="20" height="14" alt="GB" /> <span>United Kingdom</span>
-        </button>
-        <button class="config-tab-btn" onclick="filterConfigs('SG')" id="cfg-filter-SG">
-          <img class="cyber-flag-img" src="https://flagcdn.com/w40/sg.png" srcset="https://flagcdn.com/w80/sg.png 2x" width="20" height="14" alt="SG" /> <span>Singapore</span>
-        </button>
-        <button class="config-tab-btn" onclick="filterConfigs('FR')" id="cfg-filter-FR">
-          <img class="cyber-flag-img" src="https://flagcdn.com/w40/fr.png" srcset="https://flagcdn.com/w80/fr.png 2x" width="20" height="14" alt="FR" /> <span>France</span>
-        </button>
-      </div>
-
-      <!-- Live Configs Grid -->
+      <!-- Live Configs Grid (Top 6 Only) -->
       <div id="configs-grid-container" class="config-grid">
         <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
           <div style="display: inline-block; width: 32px; height: 32px; border: 3px solid rgba(198, 255, 0, 0.2); border-top-color: #C6FF00; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
@@ -1836,9 +1802,9 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       </div>
 
       <!-- Jump to Full Hub (16,000+ Servers) -->
-      <div style="text-align: center; margin-top: 2.2rem;">
-        <a href="/servers" class="btn" style="padding: 13px 32px; font-size: 1rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(198,255,0,0.18)); border: 1.5px solid #00E5FF; color: #fff; border-radius: 12px; box-shadow: 0 0 30px rgba(0,229,255,0.22); transition: all 0.3s ease;">
-          <svg class="cyber-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="/servers" style="padding: 15px 36px; font-size: 1.05rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(198,255,0,0.18)); border: 1.5px solid #00E5FF; color: #fff; border-radius: 14px; box-shadow: 0 0 32px rgba(0,229,255,0.25); transition: all 0.3s ease;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span data-t="hub_open_all">Explore All 16,000+ Servers in Server Hub →</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -5024,13 +4990,14 @@ function copyCliCommand() {
 window.selectCliTab = selectCliTab;
 window.copyCliCommand = copyCliCommand;
 
-// ── Server Configs Hub & Monetized Downloads (Strict Top 5 Showcase) ──
+// ── Server Configs Hub & Monetized Downloads (Top 6 Showcase) ──
 let allFeaturedConfigs = [
   { id: 'vpngate_164.70.136.183_1671_1823', name: 'Japan Ultra #1823', country: 'Japan', country_code: 'JP', flag: '🇯🇵', protocol: 'openvpn', speed_mbps: 928, latency_ms: 2, cost_points: 5 },
   { id: 'vpngate_70.184.69.178_1505_536', name: 'United States High-Speed #536', country: 'United States', country_code: 'US', flag: '🇺🇸', protocol: 'openvpn', speed_mbps: 324, latency_ms: 7, cost_points: 5 },
   { id: 'omgvpn_omgvip_DE01.GIAMPING.COM_185.220.101.5_10', name: 'Germany Frankfurt #10', country: 'Germany', country_code: 'DE', flag: '🇩🇪', protocol: 'openvpn', speed_mbps: 450, latency_ms: 28, cost_points: 5 },
   { id: 'omgvpn_omgvip_GB01.GIAMPING.COM_185.220.102.5_15', name: 'United Kingdom London #15', country: 'United Kingdom', country_code: 'GB', flag: '🇬🇧', protocol: 'openvpn', speed_mbps: 380, latency_ms: 32, cost_points: 5 },
-  { id: 'omgvpn_omgvip_SG01.GIAMPING.COM_185.220.103.5_20', name: 'Singapore SuperNode #20', country: 'Singapore', country_code: 'SG', flag: '🇸🇬', protocol: 'openvpn', speed_mbps: 520, latency_ms: 18, cost_points: 5 }
+  { id: 'omgvpn_omgvip_SG01.GIAMPING.COM_185.220.103.5_20', name: 'Singapore SuperNode #20', country: 'Singapore', country_code: 'SG', flag: '🇸🇬', protocol: 'openvpn', speed_mbps: 520, latency_ms: 18, cost_points: 5 },
+  { id: 'publicvpnlist_pvl_45aac3cd402fac6a15dab04d_7', name: 'France Paris #7', country: 'France', country_code: 'FR', flag: '🇫🇷', protocol: 'openvpn', speed_mbps: 280, latency_ms: 35, cost_points: 5 }
 ];
 let currentSelectedConfig = null;
 let adCountdownInterval = null;
@@ -5038,19 +5005,18 @@ let adCountdownInterval = null;
 async function loadFeaturedConfigs() {
   const container = document.getElementById('configs-grid-container');
   if (!container) return;
-  // Render initial top 5 servers instantly
+  // Render initial top 6 servers instantly
   if (allFeaturedConfigs && allFeaturedConfigs.length > 0) {
     renderConfigCards(allFeaturedConfigs);
   }
   try {
-    const res = await fetch('/api/v1/servers/featured-configs?limit=5');
+    const res = await fetch('/api/v1/servers/featured-configs?limit=6');
     const data = await res.json();
     if (data.success && Array.isArray(data.servers) && data.servers.length > 0) {
-      allFeaturedConfigs = data.servers.slice(0, 5);
+      allFeaturedConfigs = data.servers.slice(0, 6);
       renderConfigCards(allFeaturedConfigs);
     }
   } catch (err) {
-    // If fetch fails, the initial instant servers remain visible
     console.warn('Featured configs dynamic refresh:', err);
   }
 }
@@ -5058,7 +5024,7 @@ async function loadFeaturedConfigs() {
 function renderConfigCards(servers) {
   const container = document.getElementById('configs-grid-container');
   if (!container) return;
-  const displayServers = (servers || []).slice(0, 5);
+  const displayServers = (servers || []).slice(0, 6);
   if (!displayServers || displayServers.length === 0) {
     container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">' +
       (currentLang === 'ar' ? 'لا توجد سيرفرات مطابقة لهذا الفلتر حالياً.' : 'No matching server configs found for this filter.') +
@@ -5100,21 +5066,6 @@ function renderConfigCards(servers) {
       '</div>' +
     '</div>';
   }).join('');
-}
-
-function filterConfigs(filter) {
-  const buttons = document.querySelectorAll('.config-tab-btn');
-  buttons.forEach(function(b) { b.classList.remove('active'); });
-  const activeBtn = document.getElementById('cfg-filter-' + filter);
-  if (activeBtn) activeBtn.classList.add('active');
-
-  if (filter === 'all') {
-    renderConfigCards(allFeaturedConfigs);
-  } else if (filter === 'gaming') {
-    renderConfigCards(allFeaturedConfigs.filter(function(s) { return s.latency_ms <= 60; }));
-  } else {
-    renderConfigCards(allFeaturedConfigs.filter(function(s) { return s.country_code === filter; }));
-  }
 }
 
 function openConfigUnlockModal(serverId) {

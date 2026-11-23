@@ -891,7 +891,7 @@ self.addEventListener('fetch', (e) => {
           return jsonResponse({ success: false, servers: [] }, 200, corsHeaders);
         }
 
-        const limit = Math.min(Math.max(1, parseInt(url.searchParams.get('limit') || '5')), 36);
+        const limit = Math.min(Math.max(1, parseInt(url.searchParams.get('limit') || '6')), 36);
         const allServers = processed.data.servers;
         const targetCountries = ['US', 'DE', 'GB', 'JP', 'SG', 'CA', 'FR', 'NL', 'CH', 'SE', 'AE', 'TR', 'KR', 'AU'];
         const countryMap = new Map();
