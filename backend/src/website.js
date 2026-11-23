@@ -648,10 +648,15 @@ nav {
 .modal-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
 .modal-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
 
-.modal-methods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
-@media (max-width: 680px) {
+.modal-methods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 1.5rem; }
+@media (max-width: 850px) {
+  .modal-methods { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 520px) {
   .modal-methods { grid-template-columns: repeat(2, 1fr); }
 }
+.method-choice#method-vfcash.active { border-color: #E60000; background: rgba(230, 0, 0, 0.08); box-shadow: 0 0 15px rgba(230,0,0,0.25); }
+.method-choice#method-orcash.active { border-color: #FF7900; background: rgba(255, 121, 0, 0.08); box-shadow: 0 0 15px rgba(255,121,0,0.25); }
 .method-choice {
   background: var(--bg-elevated); border: 2px solid var(--border); border-radius: 14px;
   padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.2s;
@@ -1667,6 +1672,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <div class="price-title" data-t="plan_w_title">Weekly Pro</div>
             <div class="price-desc" data-t="plan_w_desc">Short-term high speed trial. Ideal for travel or events.</div>
             <div class="price-amount">$2.99<small>/wk</small></div>
+            <div class="price-egp-tag" data-usd="2.99" style="font-size:0.78rem; font-weight:700; color:#00E5FF; margin-top:2px;">≈ 162 EGP</div>
             <div class="price-period" data-t="plan_w_sub">Billed every 7 days</div>
             <ul class="price-features">
               <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
@@ -1684,6 +1690,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <div class="price-title" data-t="plan_m_title">Monthly VIP</div>
             <div class="price-desc" data-t="plan_m_desc">Full flexibility without long-term commitment.</div>
             <div class="price-amount">$7.99<small>/mo</small></div>
+            <div class="price-egp-tag" data-usd="7.99" style="font-size:0.78rem; font-weight:700; color:#00E5FF; margin-top:2px;">≈ 433 EGP</div>
             <div class="price-period" data-t="plan_m_sub">Was <s style="opacity:0.6;">$9.99</s> — Save 20%</div>
             <ul class="price-features">
               <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
@@ -1702,6 +1709,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <div class="price-title" data-t="plan_y_title">Yearly Ultimate</div>
             <div class="price-desc" data-t="plan_y_desc">Our flagship tier for serious privacy &amp; pro esports.</div>
             <div class="price-amount">$39.99<small>/yr</small></div>
+            <div class="price-egp-tag" data-usd="39.99" style="font-size:0.78rem; font-weight:700; color:#00E5FF; margin-top:2px;">≈ 2,166 EGP</div>
             <div class="price-period" data-t="plan_y_sub">Equivalent to just $3.33/month</div>
             <ul class="price-features">
               <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
@@ -1720,6 +1728,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <div class="price-title" data-t="plan_yp_title">Yearly Plus (Family)</div>
             <div class="price-desc" data-t="plan_yp_desc">Designed for entire families and power users.</div>
             <div class="price-amount">$59.99<small>/yr</small></div>
+            <div class="price-egp-tag" data-usd="59.99" style="font-size:0.78rem; font-weight:700; color:#00E5FF; margin-top:2px;">≈ 3,250 EGP</div>
             <div class="price-period" data-t="plan_yp_sub">Includes 5 Dedicated License Keys</div>
             <ul class="price-features">
               <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
@@ -2017,43 +2026,52 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <p class="modal-sub" data-t="modal_sub">Select your preferred payment gateway to receive your license key instantly.</p>
 
     <div class="modal-methods">
+      <!-- 1. Stripe -->
       <div class="method-choice active" id="method-stripe" onclick="selectPaymentMethod('stripe')">
-        <div class="method-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M2 10h20" stroke="#C6FF00" stroke-width="1.5"/><rect x="5" y="14" width="6" height="2" rx="1" fill="#C6FF00" opacity="0.5"/></svg></div>
+        <div class="method-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M2 10h20" stroke="#C6FF00" stroke-width="1.5"/><rect x="5" y="14" width="6" height="2" rx="1" fill="#C6FF00" opacity="0.5"/></svg></div>
         <div class="method-title" data-t="method_stripe_title">Bank Card / Pay</div>
         <div class="method-sub" data-t="method_stripe_sub">Stripe Gateway</div>
       </div>
+      <!-- 2. PayPal -->
       <div class="method-choice" id="method-paypal" onclick="selectPaymentMethod('paypal')">
         <div class="method-icon">🅿️</div>
         <div class="method-title" data-t="method_paypal_title">PayPal</div>
         <div class="method-sub" data-t="method_paypal_sub">Official Checkout</div>
       </div>
+      <!-- 3. Crypto -->
       <div class="method-choice" id="method-crypto" onclick="selectPaymentMethod('crypto')">
-        <div class="method-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M6 3h12l4 7-10 12L2 10l4-7z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M2 10h20M12 22L6 10 9 3M12 22l6-12-3-7M12 3v19" stroke="#C6FF00" stroke-width="0.8" opacity="0.5"/></svg></div>
+        <div class="method-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M6 3h12l4 7-10 12L2 10l4-7z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M2 10h20M12 22L6 10 9 3M12 22l6-12-3-7M12 3v19" stroke="#C6FF00" stroke-width="0.8" opacity="0.5"/></svg></div>
         <div class="method-title" data-t="method_crypto_title">USDT / Crypto</div>
         <div class="method-sub" data-t="method_crypto_sub">NOWPayments (Instant)</div>
       </div>
-      <div class="method-choice" id="method-sha7nawy" onclick="selectPaymentMethod('sha7nawy')">
-        <div class="method-icon" style="display:inline-flex; align-items:center; justify-content:center; gap:3px;">
-          <!-- Authentic Vodafone Cash Symbol -->
-          <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 4. Vodafone Cash -->
+      <div class="method-choice" id="method-vfcash" onclick="selectPaymentMethod('vfcash')">
+        <div class="method-icon" style="display:inline-flex; align-items:center; justify-content:center;">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="16" cy="16" r="15" fill="#E60000"/>
             <path d="M16 6.5C11.3 6.5 7.5 10.3 7.5 15c0 2.9 1.5 5.5 3.8 7l-1 2.9 3.5-1.2c.7.2 1.5.3 2.2.3 4.7 0 8.5-3.8 8.5-8.5S20.7 6.5 16 6.5zm-1.2 11.2c-1.1 0-2-.9-2-2 0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7c0 1.1-.9 2-3.4 2z" fill="#ffffff"/>
           </svg>
-          <!-- Authentic Orange Cash Square -->
-          <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="28" height="28" rx="5" fill="#FF7900"/>
-            <text x="16" y="19" font-family="'Helvetica Neue', Arial, sans-serif" font-size="7.5" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-0.3">orange</text>
+        </div>
+        <div class="method-title" data-t="method_vfcash_title">Vodafone Cash</div>
+        <div class="method-sub" data-t="method_vfcash_sub">010 Wallet (EGP)</div>
+      </div>
+      <!-- 5. Orange Cash -->
+      <div class="method-choice" id="method-orcash" onclick="selectPaymentMethod('orcash')">
+        <div class="method-icon" style="display:inline-flex; align-items:center; justify-content:center;">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="28" height="28" rx="6" fill="#FF7900"/>
+            <text x="16" y="20" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-0.3">orange</text>
           </svg>
         </div>
-        <div class="method-title" data-t="method_wallets_title">Vodafone &amp; Orange Cash</div>
-        <div class="method-sub" data-t="method_wallets_sub">Direct Mobile Wallets (EGP)</div>
+        <div class="method-title" data-t="method_orcash_title">Orange Cash</div>
+        <div class="method-sub" data-t="method_orcash_sub">012 Wallet (EGP)</div>
       </div>
     </div>
 
     <div class="form-group" id="group-wallet-phone" style="display: none;">
-      <label class="form-label" data-t="lbl_wallet_phone">Mobile Wallet Number (Vodafone 010 / Orange 012):</label>
-      <input type="tel" id="checkout-wallet-phone" class="form-input" data-t-placeholder="ph_wallet_phone" placeholder="010xxxxxxxx or 012xxxxxxxx (or leave blank for unified link)">
-      <small id="wallet-phone-hint" style="color: #00E5FF; display: block; margin-top: 5px; font-size: 0.82rem;" data-t="hint_wallet_phone">Direct live debit: Vodafone Cash dial *9*1# to approve, or tap notification in Orange Cash app.</small>
+      <label class="form-label" id="lbl-wallet-phone" data-t="lbl_wallet_phone_vf">Vodafone Cash Number (010xxxxxxxx):</label>
+      <input type="tel" id="checkout-wallet-phone" class="form-input" data-t-placeholder="ph_wallet_phone_vf" placeholder="010xxxxxxxx (or leave blank for payment link)">
+      <small id="wallet-phone-hint" style="color: #00E5FF; display: block; margin-top: 5px; font-size: 0.82rem;" data-t="hint_wallet_phone_vf">Direct debit: dial *9*1# on your phone and enter your PIN to approve.</small>
     </div>
 
     <div class="form-group">
@@ -2980,6 +2998,16 @@ const I18N = {
     "footer_col_feat": "Features",
     "footer_col_legal": "Legal & Trust",
     "footer_accepted_pay": "Accepted Secure Payment Methods & Cryptocurrencies",
+    "method_vfcash_title": "Vodafone Cash",
+    "method_vfcash_sub": "010 Mobile Wallet (EGP)",
+    "method_orcash_title": "Orange Cash",
+    "method_orcash_sub": "012 Mobile Wallet (EGP)",
+    "lbl_wallet_phone_vf": "Vodafone Cash Number (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (or leave blank for unified link)",
+    "hint_wallet_phone_vf": "Direct live debit: dial *9*1# on your phone and enter your PIN to approve.",
+    "lbl_wallet_phone_or": "Orange Cash Number (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (or leave blank for unified link)",
+    "hint_wallet_phone_or": "Direct live debit: open Orange Cash app and approve the pending debit request.",
     "nav_signin": "Sign In",
     "login_title": "Sign in with Google",
     "login_sub": "Sign in to sync points across Android and PC, view active licenses, claim daily login bonuses, and manage your subscriptions.",
@@ -3150,6 +3178,16 @@ const I18N = {
     "footer_col_feat": "المميزات المتقدمة",
     "footer_col_legal": "القانونية والموثوقية",
     "footer_accepted_pay": "وسائل الدفع الآمنة والعملات الرقمية المقبولة",
+    "method_vfcash_title": "فودافون كاش",
+    "method_vfcash_sub": "محفظة 010 الفورية (ج.م)",
+    "method_orcash_title": "أورنج كاش",
+    "method_orcash_sub": "محفظة 012 الفورية (ج.م)",
+    "lbl_wallet_phone_vf": "رقم محفظة فودافون كاش (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (أو اتركه فارغاً لفتح رابط الدفع الموحد)",
+    "hint_wallet_phone_vf": "سحب فوري مباشر: اطلب كود *9*1# من خط فودافون وأدخل الرقم السري لتأكيد المعاملة.",
+    "lbl_wallet_phone_or": "رقم محفظة أورنج كاش (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (أو اتركه فارغاً لفتح رابط الدفع الموحد)",
+    "hint_wallet_phone_or": "سحب فوري مباشر: افتح تطبيق Orange Cash على هاتفك وقم بتأكيد طلب السحب المعلق.",
     "nav_signin": "تسجيل الدخول",
     "login_title": "تسجيل الدخول باستخدام جوجل",
     "login_sub": "سجل دخولك لمزامنة نقاطك بين الأندرويد والكمبيوتر، وعرض مفاتيح اشتراكاتك، والحصول على مكافآت الدخول اليومي.",
@@ -3315,6 +3353,16 @@ const I18N = {
     "footer_col_feat": "Características",
     "footer_col_legal": "Legal y Confianza",
     "footer_accepted_pay": "Métodos de Pago Seguros Aceptados",
+    "method_vfcash_title": "Vodafone Cash",
+    "method_vfcash_sub": "Billetera 010 (EGP)",
+    "method_orcash_title": "Orange Cash",
+    "method_orcash_sub": "Billetera 012 (EGP)",
+    "lbl_wallet_phone_vf": "Número de Vodafone Cash (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (o déjalo en blanco)",
+    "hint_wallet_phone_vf": "Débito directo: marca *9*1# e ingresa tu PIN para autorizar.",
+    "lbl_wallet_phone_or": "Número de Orange Cash (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (o déjalo en blanco)",
+    "hint_wallet_phone_or": "Débito directo: abre la app de Orange Cash y aprueba la solicitud.",
     "nav_signin": "Iniciar Sesión",
     "login_title": "Accede a Tu Cuenta ZVPN",
     "login_sub": "Sincroniza tus licencias, puntos y favoritos en todos tus dispositivos.",
@@ -3480,6 +3528,16 @@ const I18N = {
     "footer_col_feat": "Fonctionnalités",
     "footer_col_legal": "Légal et Sécurité",
     "footer_accepted_pay": "Moyens de Paiement Sécurisés Acceptés",
+    "method_vfcash_title": "Vodafone Cash",
+    "method_vfcash_sub": "Portefeuille 010 (EGP)",
+    "method_orcash_title": "Orange Cash",
+    "method_orcash_sub": "Portefeuille 012 (EGP)",
+    "lbl_wallet_phone_vf": "Numéro Vodafone Cash (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (ou laisser vide)",
+    "hint_wallet_phone_vf": "Débit direct: composez *9*1# et entrez votre code PIN.",
+    "lbl_wallet_phone_or": "Numéro Orange Cash (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (ou laisser vide)",
+    "hint_wallet_phone_or": "Débit direct: ouvrez l'app Orange Cash et confirmez la demande.",
     "nav_signin": "Connexion",
     "login_title": "Accédez à Votre Compte ZVPN",
     "login_sub": "Synchronisez vos licences, points et favoris sur tous vos appareils.",
@@ -3645,6 +3703,16 @@ const I18N = {
     "footer_col_feat": "Funktionen",
     "footer_col_legal": "Rechtliches & Sicherheit",
     "footer_accepted_pay": "Akzeptierte sichere Zahlungsmethoden",
+    "method_vfcash_title": "Vodafone Cash",
+    "method_vfcash_sub": "010 Mobile Wallet (EGP)",
+    "method_orcash_title": "Orange Cash",
+    "method_orcash_sub": "012 Mobile Wallet (EGP)",
+    "lbl_wallet_phone_vf": "Vodafone Cash Nummer (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (oder leer lassen)",
+    "hint_wallet_phone_vf": "Direkte Abbuchung: *9*1# wählen und PIN eingeben.",
+    "lbl_wallet_phone_or": "Orange Cash Nummer (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (oder leer lassen)",
+    "hint_wallet_phone_or": "Direkte Abbuchung: Orange Cash App öffnen und bestätigen.",
     "nav_signin": "Anmelden",
     "login_title": "Bei ZVPN anmelden",
     "login_sub": "Synchronisieren Sie Lizenzen, Punkte und Favoriten auf allen Geräten.",
@@ -3810,6 +3878,16 @@ const I18N = {
     "footer_col_feat": "Возможности",
     "footer_col_legal": "Правовая информация",
     "footer_accepted_pay": "Принимаемые способы оплаты и криптовалюты",
+    "method_vfcash_title": "Vodafone Cash",
+    "method_vfcash_sub": "Кошелек 010 (EGP)",
+    "method_orcash_title": "Orange Cash",
+    "method_orcash_sub": "Кошелек 012 (EGP)",
+    "lbl_wallet_phone_vf": "Номер Vodafone Cash (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (или оставьте пустым)",
+    "hint_wallet_phone_vf": "Прямое списание: наберите *9*1# и введите PIN-код.",
+    "lbl_wallet_phone_or": "Номер Orange Cash (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (или оставьте пустым)",
+    "hint_wallet_phone_or": "Прямое списание: откройте приложение Orange Cash и подтвердите.",
     "nav_signin": "Войти",
     "login_title": "Вход в аккаунт ZVPN",
     "login_sub": "Синхронизируйте лицензии, баллы и избранные серверы на всех устройствах.",
@@ -3975,6 +4053,16 @@ const I18N = {
     "footer_col_feat": "功能特性",
     "footer_col_legal": "法律条款与信任",
     "footer_accepted_pay": "支持的安全支付方式及加密货币",
+    "method_vfcash_title": "沃达丰钱包 (Vodafone Cash)",
+    "method_vfcash_sub": "010 手机钱包直付 (EGP)",
+    "method_orcash_title": "Orange 钱包 (Orange Cash)",
+    "method_orcash_sub": "012 手机钱包直付 (EGP)",
+    "lbl_wallet_phone_vf": "沃达丰手机钱包号码 (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (或留空使用统一链接)",
+    "hint_wallet_phone_vf": "实时借记：手机拨打 *9*1# 并输入密码授权扣款。",
+    "lbl_wallet_phone_or": "Orange 手机钱包号码 (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (或留空使用统一链接)",
+    "hint_wallet_phone_or": "实时借记：打开 Orange Cash 应用确认待处理扣款。",
     "nav_signin": "登录",
     "login_title": "登录您的 ZVPN 账户",
     "login_sub": "在所有设备间跨端同步您的授权、积分余额与收藏节点列表。",
@@ -4140,6 +4228,16 @@ const I18N = {
     "footer_col_feat": "قابلیت‌ها",
     "footer_col_legal": "حقوقی و اعتماد",
     "footer_accepted_pay": "روش‌های پرداخت امن و ارزهای دیجیتال پذیرفته‌شده",
+    "method_vfcash_title": "ودافون کش (Vodafone Cash)",
+    "method_vfcash_sub": "کیف پول 010 مصر (EGP)",
+    "method_orcash_title": "اورنج کش (Orange Cash)",
+    "method_orcash_sub": "کیف پول 012 مصر (EGP)",
+    "lbl_wallet_phone_vf": "شماره ودافون کش (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (یا خالی بگذارید)",
+    "hint_wallet_phone_vf": "برداشت مستقیم آنی: کد *9*1# را گرفته و رمز عبور خود را وارد کنید.",
+    "lbl_wallet_phone_or": "شماره اورنج کش (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (یا خالی بگذارید)",
+    "hint_wallet_phone_or": "برداشت مستقیم آنی: اپلیکیشن Orange Cash را باز کرده و تایید نمایید.",
     "nav_signin": "ورود",
     "login_title": "ورود به حساب کاربری ZVPN",
     "login_sub": "همگام‌سازی لایسنس‌ها، امتیازات و سرورهای برگزیده در تمام دستگاه‌ها.",
@@ -4228,6 +4326,9 @@ function applyLanguage(lang) {
 
   if (typeof updateCheckoutSummaryPrice === 'function') {
     updateCheckoutSummaryPrice();
+  }
+  if (typeof updateAllPricesWithLiveRate === 'function') {
+    updateAllPricesWithLiveRate();
   }
 
   const heroTitle = document.getElementById('hero-title');
@@ -4823,6 +4924,7 @@ async function fetchLiveEgpRate() {
       if (data && data.rate) {
         liveUsdToEgpRate = data.rate;
         updateCheckoutSummaryPrice();
+        updateAllPricesWithLiveRate();
       }
     }
   } catch (_) {}
@@ -4835,7 +4937,8 @@ function updateCheckoutSummaryPrice() {
   const rateText = document.getElementById('checkout-egp-rate-text');
   if (!priceEl) return;
 
-  if (currentPaymentMethod === 'sha7nawy') {
+  const isWallet = (currentPaymentMethod === 'vfcash' || currentPaymentMethod === 'orcash' || currentPaymentMethod === 'sha7nawy');
+  if (isWallet) {
     const egpAmount = Math.max(5, Math.round(currentPlanPrice * liveUsdToEgpRate));
     if (currentLang === 'ar') {
       priceEl.textContent = egpAmount.toLocaleString() + ' ج.م';
@@ -4878,18 +4981,53 @@ function closeCheckout() {
   document.getElementById('checkout-modal').classList.remove('open');
 }
 
+function updateAllPricesWithLiveRate() {
+  document.querySelectorAll('.price-egp-tag').forEach(function(el) {
+    const usd = parseFloat(el.getAttribute('data-usd') || 0);
+    if (usd > 0) {
+      const egp = Math.round(usd * liveUsdToEgpRate);
+      if (currentLang === 'ar') {
+        el.textContent = '≈ ' + egp.toLocaleString() + ' ج.م (سعر البنك)';
+      } else {
+        el.textContent = '≈ ' + egp.toLocaleString() + ' EGP (Bank Rate)';
+      }
+    }
+  });
+}
+
 function selectPaymentMethod(method) {
   currentPaymentMethod = method;
   document.getElementById('method-stripe')?.classList.toggle('active', method === 'stripe');
   document.getElementById('method-paypal')?.classList.toggle('active', method === 'paypal');
   const cryptoEl = document.getElementById('method-crypto') || document.getElementById('method-cryptomus');
   if (cryptoEl) cryptoEl.classList.toggle('active', method === 'crypto' || method === 'cryptomus' || method === 'nowpayments');
-  const sha7nawyEl = document.getElementById('method-sha7nawy');
-  if (sha7nawyEl) sha7nawyEl.classList.toggle('active', method === 'sha7nawy');
+  
+  const vfEl = document.getElementById('method-vfcash');
+  const orEl = document.getElementById('method-orcash');
+  if (vfEl) vfEl.classList.toggle('active', method === 'vfcash');
+  if (orEl) orEl.classList.toggle('active', method === 'orcash');
 
   const phoneGroup = document.getElementById('group-wallet-phone');
+  const lblPhone = document.getElementById('lbl-wallet-phone');
+  const inputPhone = document.getElementById('checkout-wallet-phone');
+  const hintPhone = document.getElementById('wallet-phone-hint');
+  const dict = I18N[currentLang] || I18N.en;
+
+  const isWallet = (method === 'vfcash' || method === 'orcash' || method === 'sha7nawy');
   if (phoneGroup) {
-    phoneGroup.style.display = (method === 'sha7nawy') ? 'block' : 'none';
+    phoneGroup.style.display = isWallet ? 'block' : 'none';
+  }
+
+  if (isWallet && lblPhone && inputPhone && hintPhone) {
+    if (method === 'orcash') {
+      lblPhone.textContent = dict.lbl_wallet_phone_or || 'Orange Cash Number (012xxxxxxxx):';
+      inputPhone.placeholder = dict.ph_wallet_phone_or || '012xxxxxxxx (or leave blank for payment link)';
+      hintPhone.textContent = dict.hint_wallet_phone_or || 'Direct debit: open your Orange Cash app and approve the request.';
+    } else {
+      lblPhone.textContent = dict.lbl_wallet_phone_vf || 'Vodafone Cash Number (010xxxxxxxx):';
+      inputPhone.placeholder = dict.ph_wallet_phone_vf || '010xxxxxxxx (or leave blank for payment link)';
+      hintPhone.textContent = dict.hint_wallet_phone_vf || 'Direct debit: dial *9*1# on your phone and enter your PIN to approve.';
+    }
   }
 
   updateCheckoutSummaryPrice();
@@ -4906,13 +5044,14 @@ async function processCheckout() {
     return;
   }
 
-  // Validate Egyptian mobile wallets: Only Vodafone Cash (010) and Orange Cash (012)
-  if (currentPaymentMethod === 'sha7nawy' && walletPhone) {
-    if (!walletPhone.startsWith('010') && !walletPhone.startsWith('012')) {
-      const msg = (currentLang === 'ar')
-        ? 'المحافظ المتاحة حالياً هي فودافون كاش (010) وأورنج كاش (012) فقط.'
-        : 'Available wallets are exclusively Vodafone Cash (010) and Orange Cash (012).';
-      alert(msg);
+  const isWallet = (currentPaymentMethod === 'vfcash' || currentPaymentMethod === 'orcash' || currentPaymentMethod === 'sha7nawy');
+  if (isWallet && walletPhone) {
+    if (currentPaymentMethod === 'vfcash' && !walletPhone.startsWith('010')) {
+      alert(currentLang === 'ar' ? 'رقم محفظة فودافون كاش يجب أن يبدأ بـ 010 ومكون من 11 رقم.' : 'Vodafone Cash number must start with 010 and be 11 digits.');
+      return;
+    }
+    if (currentPaymentMethod === 'orcash' && !walletPhone.startsWith('012')) {
+      alert(currentLang === 'ar' ? 'رقم محفظة أورنج كاش يجب أن يبدأ بـ 012 ومكون من 11 رقم.' : 'Orange Cash number must start with 012 and be 11 digits.');
       return;
     }
   }
@@ -4923,9 +5062,10 @@ async function processCheckout() {
   try {
     let endpoint = '/api/v1/checkout/stripe';
     if (currentPaymentMethod === 'paypal') endpoint = '/api/v1/checkout/paypal';
-    else if (currentPaymentMethod === 'sha7nawy') endpoint = '/api/v1/checkout/sha7nawy';
+    else if (isWallet) endpoint = '/api/v1/checkout/sha7nawy';
     else if (currentPaymentMethod === 'crypto' || currentPaymentMethod === 'cryptomus' || currentPaymentMethod === 'nowpayments') endpoint = '/api/v1/checkout/nowpayments';
 
+    const walletMethod = currentPaymentMethod === 'orcash' ? 'or_cash' : 'vf_cash';
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -4935,7 +5075,8 @@ async function processCheckout() {
         amount: currentPlanPrice,
         email: email,
         account_id: accountId,
-        number: walletPhone
+        number: walletPhone,
+        method: walletMethod
       })
     });
 
@@ -5594,6 +5735,7 @@ window.verifyLicenseKey = verifyLicenseKey;
 window.copyLicenseKey = copyLicenseKey;
 window.copyLicenseFromAccount = copyLicenseFromAccount;
 window.updateCheckoutSummaryPrice = updateCheckoutSummaryPrice;
+window.updateAllPricesWithLiveRate = updateAllPricesWithLiveRate;
 window.fetchLiveEgpRate = fetchLiveEgpRate;
 
 syncLiveServerStats();
