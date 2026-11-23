@@ -2012,7 +2012,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 <div class="modal-backdrop" id="checkout-modal">
   <div class="modal-card">
     <button class="modal-close" onclick="closeCheckout()">&times;</button>
-    <div class="badge" id="modal-plan-badge">PLAN CHECKOUT</div>
+    <div class="badge" id="modal-plan-badge" data-t="modal_plan_badge">PLAN CHECKOUT</div>
     <h3 class="modal-title" id="modal-plan-title">Selected Plan</h3>
     <p class="modal-sub" data-t="modal_sub">Select your preferred payment gateway to receive your license key instantly.</p>
 
@@ -2076,7 +2076,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       </div>
     </div>
 
-    <button class="btn" style="width: 100%; padding: 14px;" id="checkout-submit-btn" onclick="processCheckout()">
+    <button class="btn" style="width: 100%; padding: 14px;" id="checkout-submit-btn" onclick="processCheckout()" data-t="btn_proceed_payment">
       Proceed to Secure Payment
     </button>
     <p style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 10px;" data-t="modal_security_notice">
@@ -2496,7 +2496,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </p>
       </div>
       <div class="footer-col">
-        <h5>Protocols</h5>
+        <h5 data-t="footer_col_proto">Protocols</h5>
         <ul class="footer-links">
           <li><a href="#protocols">VLESS Reality &amp; Vision</a></li>
           <li><a href="#protocols">Hysteria 2 &amp; TUIC</a></li>
@@ -2509,7 +2509,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Features</h5>
+        <h5 data-t="footer_col_feat">Features</h5>
         <ul class="footer-links">
           <li><a href="#gaming">Pro Gaming Mode</a></li>
           <li><a href="#economy">Free Points System</a></li>
@@ -2520,7 +2520,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Legal &amp; Trust</h5>
+        <h5 data-t="footer_col_legal">Legal &amp; Trust</h5>
         <ul class="footer-links">
           <li><a href="javascript:void(0)" onclick="document.getElementById('legal-dialog').showModal()">Zero-Logs Policy</a></li>
           <li><a href="javascript:void(0)" onclick="document.getElementById('legal-dialog').showModal()">Terms of Service</a></li>
@@ -2531,7 +2531,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     </div>
     <!-- All Accepted Payment Methods & Security Standards — Professional SVG Logos -->
     <div style="border-top: 1px solid var(--border); padding-top: 2.5rem; margin-top: 2rem; text-align: center;">
-      <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 1.5rem; letter-spacing: 1.5px; text-transform: uppercase;">
+      <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 1.5rem; letter-spacing: 1.5px; text-transform: uppercase;" data-t="footer_accepted_pay">
         Accepted Secure Payment Methods &amp; Cryptocurrencies
       </div>
 
@@ -2974,6 +2974,12 @@ const I18N = {
     "hint_wallet_phone": "Direct live debit: Vodafone Cash dial *9*1# to approve, or tap notification in Orange Cash app.",
     "footer_vodafone_cash": "Vodafone Cash",
     "footer_orange_cash": "Orange Cash",
+    "modal_plan_badge": "PLAN CHECKOUT",
+    "btn_proceed_payment": "Proceed to Secure Payment",
+    "footer_col_proto": "Protocols",
+    "footer_col_feat": "Features",
+    "footer_col_legal": "Legal & Trust",
+    "footer_accepted_pay": "Accepted Secure Payment Methods & Cryptocurrencies",
     "nav_signin": "Sign In",
     "login_title": "Sign in with Google",
     "login_sub": "Sign in to sync points across Android and PC, view active licenses, claim daily login bonuses, and manage your subscriptions.",
@@ -3138,6 +3144,12 @@ const I18N = {
     "hint_wallet_phone": "سحب فوري مباشر: تأكيد بطلب كود *9*1# لفودافون كاش، أو إشعار تطبيق أورنج كاش.",
     "footer_vodafone_cash": "فودافون كاش",
     "footer_orange_cash": "أورنج كاش",
+    "modal_plan_badge": "إتمام الاشتراك والدفع",
+    "btn_proceed_payment": "متابعة الدفع الآمن",
+    "footer_col_proto": "البروتوكولات المدعومة",
+    "footer_col_feat": "المميزات المتقدمة",
+    "footer_col_legal": "القانونية والموثوقية",
+    "footer_accepted_pay": "وسائل الدفع الآمنة والعملات الرقمية المقبولة",
     "nav_signin": "تسجيل الدخول",
     "login_title": "تسجيل الدخول باستخدام جوجل",
     "login_sub": "سجل دخولك لمزامنة نقاطك بين الأندرويد والكمبيوتر، وعرض مفاتيح اشتراكاتك، والحصول على مكافآت الدخول اليومي.",
@@ -3297,6 +3309,12 @@ const I18N = {
     "hint_wallet_phone": "Débito directo: Vodafone marca *9*1#, o confirma en la app de Orange Cash.",
     "footer_vodafone_cash": "Vodafone Cash",
     "footer_orange_cash": "Orange Cash",
+    "modal_plan_badge": "PAGO DE SUSCRIPCIÓN",
+    "btn_proceed_payment": "Proceder al Pago Seguro",
+    "footer_col_proto": "Protocolos",
+    "footer_col_feat": "Características",
+    "footer_col_legal": "Legal y Confianza",
+    "footer_accepted_pay": "Métodos de Pago Seguros Aceptados",
     "nav_signin": "Iniciar Sesión",
     "login_title": "Accede a Tu Cuenta ZVPN",
     "login_sub": "Sincroniza tus licencias, puntos y favoritos en todos tus dispositivos.",
@@ -3456,6 +3474,12 @@ const I18N = {
     "hint_wallet_phone": "Débit direct: Vodafone composez *9*1#, ou confirmez dans l'application Orange Cash.",
     "footer_vodafone_cash": "Vodafone Cash",
     "footer_orange_cash": "Orange Cash",
+    "modal_plan_badge": "VALIDATION DU FORFAIT",
+    "btn_proceed_payment": "Procéder au Paiement Sécurisé",
+    "footer_col_proto": "Protocoles",
+    "footer_col_feat": "Fonctionnalités",
+    "footer_col_legal": "Légal et Sécurité",
+    "footer_accepted_pay": "Moyens de Paiement Sécurisés Acceptés",
     "nav_signin": "Connexion",
     "login_title": "Accédez à Votre Compte ZVPN",
     "login_sub": "Synchronisez vos licences, points et favoris sur tous vos appareils.",
@@ -3615,6 +3639,12 @@ const I18N = {
     "hint_wallet_phone": "Direkte Abbuchung: Vodafone *9*1# anrufen, oder in der Orange Cash App bestätigen.",
     "footer_vodafone_cash": "Vodafone Cash",
     "footer_orange_cash": "Orange Cash",
+    "modal_plan_badge": "PLAN-KASSE",
+    "btn_proceed_payment": "Zur sicheren Zahlung",
+    "footer_col_proto": "Protokolle",
+    "footer_col_feat": "Funktionen",
+    "footer_col_legal": "Rechtliches & Sicherheit",
+    "footer_accepted_pay": "Akzeptierte sichere Zahlungsmethoden",
     "nav_signin": "Anmelden",
     "login_title": "Bei ZVPN anmelden",
     "login_sub": "Synchronisieren Sie Lizenzen, Punkte und Favoriten auf allen Geräten.",
@@ -3774,6 +3804,12 @@ const I18N = {
     "hint_wallet_phone": "Прямое списание: Vodafone наберите *9*1#, или подтвердите в приложении Orange Cash.",
     "footer_vodafone_cash": "Vodafone Cash",
     "footer_orange_cash": "Orange Cash",
+    "modal_plan_badge": "ОФОРМЛЕНИЕ ПОДПИСКИ",
+    "btn_proceed_payment": "Перейти к безопасной оплате",
+    "footer_col_proto": "Протоколы",
+    "footer_col_feat": "Возможности",
+    "footer_col_legal": "Правовая информация",
+    "footer_accepted_pay": "Принимаемые способы оплаты и криптовалюты",
     "nav_signin": "Войти",
     "login_title": "Вход в аккаунт ZVPN",
     "login_sub": "Синхронизируйте лицензии, баллы и избранные серверы на всех устройствах.",
@@ -3933,6 +3969,12 @@ const I18N = {
     "hint_wallet_phone": "实时借记：沃达丰拨打 *9*1# 授权，或在 Orange Cash 应用中确认通知。",
     "footer_vodafone_cash": "沃达丰钱包",
     "footer_orange_cash": "Orange 钱包",
+    "modal_plan_badge": "订阅结账",
+    "btn_proceed_payment": "前往安全支付",
+    "footer_col_proto": "传输协议",
+    "footer_col_feat": "功能特性",
+    "footer_col_legal": "法律条款与信任",
+    "footer_accepted_pay": "支持的安全支付方式及加密货币",
     "nav_signin": "登录",
     "login_title": "登录您的 ZVPN 账户",
     "login_sub": "在所有设备间跨端同步您的授权、积分余额与收藏节点列表。",
@@ -4092,6 +4134,12 @@ const I18N = {
     "hint_wallet_phone": "برداشت مستقیم آنی: تایید با کد *9*1# برای ودافون، یا اعلان اپلیکیشن اورنج کش.",
     "footer_vodafone_cash": "ودافون کش",
     "footer_orange_cash": "اورنج کش",
+    "modal_plan_badge": "تکمیل اشتراک و پرداخت",
+    "btn_proceed_payment": "ادامه جهت پرداخت امن",
+    "footer_col_proto": "پروتکل‌ها",
+    "footer_col_feat": "قابلیت‌ها",
+    "footer_col_legal": "حقوقی و اعتماد",
+    "footer_accepted_pay": "روش‌های پرداخت امن و ارزهای دیجیتال پذیرفته‌شده",
     "nav_signin": "ورود",
     "login_title": "ورود به حساب کاربری ZVPN",
     "login_sub": "همگام‌سازی لایسنس‌ها، امتیازات و سرورهای برگزیده در تمام دستگاه‌ها.",
@@ -5545,6 +5593,8 @@ window.copyQrAddr = copyQrAddr;
 window.verifyLicenseKey = verifyLicenseKey;
 window.copyLicenseKey = copyLicenseKey;
 window.copyLicenseFromAccount = copyLicenseFromAccount;
+window.updateCheckoutSummaryPrice = updateCheckoutSummaryPrice;
+window.fetchLiveEgpRate = fetchLiveEgpRate;
 
 syncLiveServerStats();
 loadFeaturedConfigs();

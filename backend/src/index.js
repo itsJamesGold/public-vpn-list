@@ -437,12 +437,14 @@ self.addEventListener('fetch', (e) => {
     const cacheKey = new Request(cacheUrl.toString(), request);
 
     // High-Scale Edge CDN Caching for millions of users:
-    // Dynamic endpoints (auth, user points, checkout) bypass cache;
+    // Dynamic endpoints (auth, user points, checkout, rates, HTML pages) bypass cache;
     // Server lists, hierarchy, health, and static files are served directly from Edge CDN cache.
     const isDynamic = pathname.startsWith('/api/v1/user') ||
                       pathname.startsWith('/api/v1/auth') ||
                       pathname.startsWith('/api/v1/checkout') ||
-                      pathname.startsWith('/api/v1/license');
+                      pathname.startsWith('/api/v1/rates') ||
+                      pathname.startsWith('/api/v1/license') ||
+                      isHtmlReq;
 
     if (request.method === 'GET' && !isDynamic) {
       const cachedResponse = await cache.match(cacheKey);
@@ -637,7 +639,7 @@ self.addEventListener('fetch', (e) => {
 
         const securityHeaders = {
           'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
           'X-Frame-Options': 'DENY',
           'X-Content-Type-Options': 'nosniff',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -649,9 +651,7 @@ self.addEventListener('fetch', (e) => {
           totalServers,
           totalCountries
         });
-        const htmlRes = new Response(html, { headers: securityHeaders });
-        ctx.waitUntil(cache.put(cacheKey, htmlRes.clone()));
-        return htmlRes;
+        return new Response(html, { headers: securityHeaders });
       }
 
       if (isRootPage && !wantsJson) {
@@ -663,7 +663,7 @@ self.addEventListener('fetch', (e) => {
 
         const securityHeaders = {
           'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
           'X-Frame-Options': 'DENY',
           'X-Content-Type-Options': 'nosniff',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -676,9 +676,7 @@ self.addEventListener('fetch', (e) => {
           totalServers,
           totalCountries
         });
-        const htmlRes = new Response(html, { headers: securityHeaders });
-        ctx.waitUntil(cache.put(cacheKey, htmlRes.clone()));
-        return htmlRes;
+        return new Response(html, { headers: securityHeaders });
       }
 
       // 4. Enterprise High-Scale Flat Servers Endpoint (/servers, /api/v1/servers, or /?format=json)
