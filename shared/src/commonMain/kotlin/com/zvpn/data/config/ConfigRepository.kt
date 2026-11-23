@@ -1306,10 +1306,23 @@ class ConfigRepository(private val store: KeyValueStore) {
             return Result.success(systemCount)
         }
 
-        val url = SystemBackendConfig.getBackendUrl()
+        val primaryUrl = SystemBackendConfig.getBackendUrl()
+        val backupUrl = "https://zvpn-backend.itsbaask.workers.dev/servers"
+        val urls = listOf(primaryUrl, backupUrl)
+
         return runCatching {
-            val response = fetch(url, userAgent = SING_BOX_UA)
-            val json = response.body
+            var json = ""
+            for (url in urls) {
+                try {
+                    val response = fetch(url, userAgent = SING_BOX_UA)
+                    if (response.body.isNotBlank()) {
+                        json = response.body
+                        break
+                    }
+                } catch (_: Throwable) {
+                    continue
+                }
+            }
             require(json.isNotBlank()) { "Backend response empty" }
 
             val imported = importServerJson(json, subscriptionId = SystemBackendConfig.SYSTEM_BACKEND_SUB_ID) ?: 0

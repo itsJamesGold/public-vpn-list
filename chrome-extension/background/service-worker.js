@@ -75,7 +75,8 @@ function getLocalizedCountry(code, name, lang) {
 
 const BACKENDS = [
   'https://z-vpn.site',
-  'https://zvpn-backend.xocqoc.workers.dev'
+  'https://zvpn-backend.xocqoc.workers.dev',
+  'https://zvpn-backend.itsbaask.workers.dev'
 ];
 const CONNECT_ALARM = 'zvpn_session_tick';
 const STREAK_ALARM  = 'zvpn_daily_streak';
