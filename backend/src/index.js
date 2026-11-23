@@ -182,22 +182,51 @@ function getSha7nawySecretKey(env) {
   return cleanVar(env && env.SHA7NAWY_SECRET_KEY) || DEFAULT_SHA7NAWY_SECRET_KEY;
 }
 
-const EGP_PLAN_PRICES = {
-  'pts_500': 50,
-  'pts_1200': 100,
-  'pts_3000': 200,
-  'pts_10000': 500,
-  'monthly': 250,
-  'premium_monthly': 250,
-  'premium_plus_monthly': 500,
-  'yearly': 2000,
-  'yearly_plus': 2500,
-  'lifetime': 4500
-};
+// ── Real-Time Dynamic Bank USD -> EGP Exchange Rate Engine ──
+let CACHED_USD_EGP_RATE = 54.17;
+let LAST_RATE_FETCH_TIME = 0;
 
-function getPlanAmountEgp(planId, usdAmount) {
-  if (EGP_PLAN_PRICES[planId]) return EGP_PLAN_PRICES[planId];
-  return Math.max(50, Math.round((usdAmount || 5) * 50));
+async function getLiveUsdToEgpRate() {
+  const now = Date.now();
+  // Cache in-memory for 30 minutes to provide instant edge response with zero latency
+  if (now - LAST_RATE_FETCH_TIME < 1800000 && CACHED_USD_EGP_RATE > 0) {
+    return CACHED_USD_EGP_RATE;
+  }
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/USD', {
+      headers: { 'Accept': 'application/json' },
+      cf: { cacheTtl: 1800, cacheEverything: true }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.rates && data.rates.EGP) {
+        CACHED_USD_EGP_RATE = Math.round(data.rates.EGP * 100) / 100;
+        LAST_RATE_FETCH_TIME = now;
+        return CACHED_USD_EGP_RATE;
+      }
+    }
+  } catch (_) {}
+
+  try {
+    const res2 = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+    if (res2.ok) {
+      const data2 = await res2.json();
+      if (data2 && data2.rates && data2.rates.EGP) {
+        CACHED_USD_EGP_RATE = Math.round(data2.rates.EGP * 100) / 100;
+        LAST_RATE_FETCH_TIME = now;
+        return CACHED_USD_EGP_RATE;
+      }
+    }
+  } catch (_) {}
+
+  return CACHED_USD_EGP_RATE || 54.17;
+}
+
+function calculateDynamicPlanAmountEgp(usdAmount, rate) {
+  const usd = parseFloat(usdAmount) || 4.99;
+  const currentRate = rate || CACHED_USD_EGP_RATE || 54.17;
+  // Calculate dynamic EGP rounded to nearest whole integer, minimum 5 EGP
+  return Math.max(5, Math.round(usd * currentRate));
 }
 
 // ── Exe.io URL Shortener API Integration ──
@@ -311,6 +340,13 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname.toLowerCase();
+    const hostname = url.hostname.toLowerCase();
+
+    // ── Enforce Official Canonical Domain (https://z-vpn.site) ──
+    // Any request to *.workers.dev is permanently 301-redirected to z-vpn.site
+    if (hostname.includes('workers.dev')) {
+      return Response.redirect(`https://z-vpn.site${url.pathname}${url.search}`, 301);
+    }
 
     // ── Anti-Scraping / Offline Site Mirror Bot Defense ──
     const userAgent = (request.headers.get('user-agent') || '').toLowerCase();
@@ -2080,6 +2116,18 @@ fi
         }
       }
 
+      // 12.5. Live Exchange Rate API (/api/v1/rates/egp)
+      if (pathname === '/api/v1/rates/egp' && request.method === 'GET') {
+        const rate = await getLiveUsdToEgpRate();
+        return jsonResponse({
+          success: true,
+          currency: 'EGP',
+          base: 'USD',
+          rate: rate,
+          timestamp: Date.now()
+        }, 200, { ...corsHeaders, 'Cache-Control': 'public, max-age=600' });
+      }
+
       // 13. Create Sha7nawy Egyptian Mobile Wallets Payment (/api/v1/checkout/sha7nawy)
       if (pathname === '/api/v1/checkout/sha7nawy' && request.method === 'POST') {
         const body = await request.json().catch(() => ({}));
@@ -2090,9 +2138,20 @@ fi
         const account_id = body.account_id || masterDeviceId || 'dev_guest';
         const email = (body.email && body.email.includes('@')) ? body.email : `${account_id}@client.zvpn.net`;
         const phone = (body.number || body.phone || '').trim();
-        const method = body.method || (phone.startsWith('010') ? 'vf_cash' : phone.startsWith('012') ? 'or_cash' : phone.startsWith('011') ? 'et_cash' : null);
+        
+        // Available wallets are exclusively Vodafone Cash (010) and Orange Cash (012)
+        const method = body.method || (phone.startsWith('010') ? 'vf_cash' : phone.startsWith('012') ? 'or_cash' : null);
+        if (phone && phone.length === 11 && !method) {
+          return jsonResponse({
+            error: 'المحافظ المتاحة حالياً هي فودافون كاش (010) وأورنج كاش (012) فقط.',
+            error_en: 'Available wallets are exclusively Vodafone Cash (010) and Orange Cash (012).'
+          }, 400, corsHeaders);
+        }
 
-        const amountEgp = body.amount_egp ? parseFloat(body.amount_egp) : getPlanAmountEgp(plan_id, planMeta.amount);
+        // Live Real-Time Bank Rate Calculation
+        const liveRate = await getLiveUsdToEgpRate();
+        const usdAmount = parseFloat(body.amount || planMeta.amount || 4.99);
+        const amountEgp = body.amount_egp ? parseFloat(body.amount_egp) : calculateDynamicPlanAmountEgp(usdAmount, liveRate);
         const orderId = `zvpn_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
         const pubKey = getSha7nawyPublicKey(env);
 

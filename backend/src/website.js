@@ -2019,35 +2019,41 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div class="modal-methods">
       <div class="method-choice active" id="method-stripe" onclick="selectPaymentMethod('stripe')">
         <div class="method-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M2 10h20" stroke="#C6FF00" stroke-width="1.5"/><rect x="5" y="14" width="6" height="2" rx="1" fill="#C6FF00" opacity="0.5"/></svg></div>
-        <div class="method-title">Bank Card / Pay</div>
-        <div class="method-sub">Stripe Gateway</div>
+        <div class="method-title" data-t="method_stripe_title">Bank Card / Pay</div>
+        <div class="method-sub" data-t="method_stripe_sub">Stripe Gateway</div>
       </div>
       <div class="method-choice" id="method-paypal" onclick="selectPaymentMethod('paypal')">
         <div class="method-icon">🅿️</div>
-        <div class="method-title">PayPal</div>
-        <div class="method-sub">Official Checkout</div>
+        <div class="method-title" data-t="method_paypal_title">PayPal</div>
+        <div class="method-sub" data-t="method_paypal_sub">Official Checkout</div>
       </div>
       <div class="method-choice" id="method-crypto" onclick="selectPaymentMethod('crypto')">
         <div class="method-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M6 3h12l4 7-10 12L2 10l4-7z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M2 10h20M12 22L6 10 9 3M12 22l6-12-3-7M12 3v19" stroke="#C6FF00" stroke-width="0.8" opacity="0.5"/></svg></div>
-        <div class="method-title">USDT / Crypto</div>
-        <div class="method-sub">NOWPayments (Instant)</div>
+        <div class="method-title" data-t="method_crypto_title">USDT / Crypto</div>
+        <div class="method-sub" data-t="method_crypto_sub">NOWPayments (Instant)</div>
       </div>
       <div class="method-choice" id="method-sha7nawy" onclick="selectPaymentMethod('sha7nawy')">
-        <div class="method-icon" style="display:inline-flex; align-items:center; justify-content:center;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="12" r="10.5" fill="#E60000"/>
-            <path d="M12 5.2C8.6 5.2 5.8 8 5.8 11.4c0 2.1 1.1 4 2.8 5.1l-.8 2.1 2.6-.9c.5.2 1.1.3 1.6.3 3.4 0 6.2-2.8 6.2-6.2S15.4 5.2 12 5.2zm0 8.3c-.8 0-1.4-.6-1.4-1.4 0-.8.6-1.4 1.4-1.4s1.4.6 1.4 1.4c0 .8-.6 1.4-1.4 1.4z" fill="#ffffff"/>
+        <div class="method-icon" style="display:inline-flex; align-items:center; justify-content:center; gap:3px;">
+          <!-- Authentic Vodafone Cash Symbol -->
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="15" fill="#E60000"/>
+            <path d="M16 6.5C11.3 6.5 7.5 10.3 7.5 15c0 2.9 1.5 5.5 3.8 7l-1 2.9 3.5-1.2c.7.2 1.5.3 2.2.3 4.7 0 8.5-3.8 8.5-8.5S20.7 6.5 16 6.5zm-1.2 11.2c-1.1 0-2-.9-2-2 0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7c0 1.1-.9 2-3.4 2z" fill="#ffffff"/>
+          </svg>
+          <!-- Authentic Orange Cash Square -->
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="28" height="28" rx="5" fill="#FF7900"/>
+            <text x="16" y="19" font-family="'Helvetica Neue', Arial, sans-serif" font-size="7.5" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-0.3">orange</text>
           </svg>
         </div>
-        <div class="method-title">فودافون كاش / المحافظ</div>
-        <div class="method-sub">Vodafone / Wallets (EGP)</div>
+        <div class="method-title" data-t="method_wallets_title">Vodafone &amp; Orange Cash</div>
+        <div class="method-sub" data-t="method_wallets_sub">Direct Mobile Wallets (EGP)</div>
       </div>
     </div>
 
     <div class="form-group" id="group-wallet-phone" style="display: none;">
-      <label class="form-label">رقم محفظة كاش (اختياري للدفع الفوري 010 / 012 / 011):</label>
-      <input type="tel" id="checkout-wallet-phone" class="form-input" placeholder="010xxxxxxxx (أو اتركه فارغاً لفتح رابط الدفع الموحد)">
-      <small style="color: #00E5FF; display: block; margin-top: 5px; font-size: 0.82rem;">عند إدخال رقمك يظهر لك إشعار السحب المباشر (كود *9*1# لفودافون كاش)</small>
+      <label class="form-label" data-t="lbl_wallet_phone">Mobile Wallet Number (Vodafone 010 / Orange 012):</label>
+      <input type="tel" id="checkout-wallet-phone" class="form-input" data-t-placeholder="ph_wallet_phone" placeholder="010xxxxxxxx or 012xxxxxxxx (or leave blank for unified link)">
+      <small id="wallet-phone-hint" style="color: #00E5FF; display: block; margin-top: 5px; font-size: 0.82rem;" data-t="hint_wallet_phone">Direct live debit: Vodafone Cash dial *9*1# to approve, or tap notification in Orange Cash app.</small>
     </div>
 
     <div class="form-group">
@@ -2060,9 +2066,14 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <input type="text" id="checkout-account" class="form-input" placeholder="e.g. dev_xxxx or leave blank">
     </div>
 
-    <div class="modal-summary">
-      <span data-t="summary_total">Total Due:</span>
-      <b id="modal-total-price">$0.00</b>
+    <div class="modal-summary" style="flex-direction: column; align-items: stretch; gap: 6px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span data-t="summary_total">Total Due:</span>
+        <b id="modal-total-price" style="font-size: 1.3rem; color: #C6FF00;">$0.00</b>
+      </div>
+      <div id="checkout-egp-rate-row" style="display: none; font-size: 0.82rem; color: #00E5FF; background: rgba(0,229,255,0.08); padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(0,229,255,0.25); text-align: center;">
+        <span id="checkout-egp-rate-text">Live Bank Rate: $1 ≈ 54.17 EGP</span>
+      </div>
     </div>
 
     <button class="btn" style="width: 100%; padding: 14px;" id="checkout-submit-btn" onclick="processCheckout()">
@@ -2592,22 +2603,21 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </div>
 
         <!-- VODAFONE CASH -->
-        <div class="pay-badge" title="Vodafone Cash (فودافون كاش)" style="background:#220505; border-color:rgba(230,0,0,0.45);">
-          <svg viewBox="0 0 24 24" height="20" width="20" xmlns="http://www.w3.org/2000/svg" aria-label="Vodafone Cash">
-            <circle cx="12" cy="12" r="10.5" fill="#E60000"/>
-            <path d="M12 5.2C8.6 5.2 5.8 8 5.8 11.4c0 2.1 1.1 4 2.8 5.1l-.8 2.1 2.6-.9c.5.2 1.1.3 1.6.3 3.4 0 6.2-2.8 6.2-6.2S15.4 5.2 12 5.2zm0 8.3c-.8 0-1.4-.6-1.4-1.4 0-.8.6-1.4 1.4-1.4s1.4.6 1.4 1.4c0 .8-.6 1.4-1.4 1.4z" fill="#ffffff"/>
+        <div class="pay-badge" title="Vodafone Cash (فودافون كاش)" style="background:#200202; border-color:rgba(230,0,0,0.5);">
+          <svg viewBox="0 0 32 32" height="20" width="20" xmlns="http://www.w3.org/2000/svg" aria-label="Vodafone Cash">
+            <circle cx="16" cy="16" r="15" fill="#E60000"/>
+            <path d="M16 6.5C11.3 6.5 7.5 10.3 7.5 15c0 2.9 1.5 5.5 3.8 7l-1 2.9 3.5-1.2c.7.2 1.5.3 2.2.3 4.7 0 8.5-3.8 8.5-8.5S20.7 6.5 16 6.5zm-1.2 11.2c-1.1 0-2-.9-2-2 0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7c0 1.1-.9 2-3.4 2z" fill="#ffffff"/>
           </svg>
-          <span style="font-size:0.75rem; font-weight:800; color:#ff4d4d; margin-left:3px;">فودافون كاش</span>
+          <span style="font-size:0.75rem; font-weight:800; color:#ff4d4d; margin-left:3px;" data-t="footer_vodafone_cash">Vodafone Cash</span>
         </div>
 
-        <!-- EGYPTIAN WALLETS / ORANGE / ETISALAT CASH -->
-        <div class="pay-badge" title="Egyptian Wallets (أورنج / اتصالات / وي كاش)" style="background:#001a18; border-color:rgba(0,229,255,0.45);">
-          <svg viewBox="0 0 24 24" height="20" width="20" xmlns="http://www.w3.org/2000/svg" aria-label="Egyptian Wallets">
-            <rect x="2" y="4" width="20" height="16" rx="4" fill="#00E5FF" fill-opacity="0.15" stroke="#00E5FF" stroke-width="1.5"/>
-            <path d="M6 9h12M6 13h7" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="17.5" cy="14" r="2" fill="#00E5FF"/>
+        <!-- ORANGE CASH -->
+        <div class="pay-badge" title="Orange Cash (أورنج كاش)" style="background:#261200; border-color:rgba(255,121,0,0.5);">
+          <svg viewBox="0 0 32 32" height="20" width="20" xmlns="http://www.w3.org/2000/svg" aria-label="Orange Cash">
+            <rect x="2" y="2" width="28" height="28" rx="5" fill="#FF7900"/>
+            <text x="16" y="19" font-family="'Helvetica Neue', Arial, sans-serif" font-size="7.5" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-0.3">orange</text>
           </svg>
-          <span style="font-size:0.75rem; font-weight:800; color:#00E5FF; margin-left:3px;">المحافظ المصرية</span>
+          <span style="font-size:0.75rem; font-weight:800; color:#ff9f43; margin-left:3px;" data-t="footer_orange_cash">Orange Cash</span>
         </div>
 
         <!-- BITCOIN -->
@@ -2681,6 +2691,10 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 </footer>
 
 <script>
+// Always enforce official canonical domain (z-vpn.site) - never reveal workers.dev to users
+if (window.location.hostname && window.location.hostname.includes('workers.dev')) {
+  window.location.replace('https://z-vpn.site' + window.location.pathname + window.location.search + window.location.hash);
+}
 var currentUser = null;
 
 // ── ZVPN Autonomous Shield: Anti-Copy, Anti-DevTools & Stealth Download Engine ──
@@ -2947,6 +2961,19 @@ const I18N = {
     "form_account_lbl": "ZVPN Account ID or Device ID (Optional):",
     "summary_total": "Total Due:",
     "modal_security_notice": "256-bit SSL encrypted checkout. No sensitive card data touches our servers.",
+    "method_stripe_title": "Bank Card / Pay",
+    "method_stripe_sub": "Stripe Gateway",
+    "method_paypal_title": "PayPal",
+    "method_paypal_sub": "Official Checkout",
+    "method_crypto_title": "USDT / Crypto",
+    "method_crypto_sub": "NOWPayments (Instant)",
+    "method_wallets_title": "Vodafone & Orange Cash",
+    "method_wallets_sub": "Direct Mobile Wallets (EGP)",
+    "lbl_wallet_phone": "Mobile Wallet Number (Vodafone 010 / Orange 012):",
+    "ph_wallet_phone": "010xxxxxxxx or 012xxxxxxxx (or leave blank for unified link)",
+    "hint_wallet_phone": "Direct live debit: Vodafone Cash dial *9*1# to approve, or tap notification in Orange Cash app.",
+    "footer_vodafone_cash": "Vodafone Cash",
+    "footer_orange_cash": "Orange Cash",
     "nav_signin": "Sign In",
     "login_title": "Sign in with Google",
     "login_sub": "Sign in to sync points across Android and PC, view active licenses, claim daily login bonuses, and manage your subscriptions.",
@@ -3098,6 +3125,19 @@ const I18N = {
     "form_account_lbl": "معرف الحساب أو الجهاز في تطبيق ZVPN (اختياري):",
     "summary_total": "الإجمالي المستحق:",
     "modal_security_notice": "اتصال مشفر 256-bit SSL آمن بالكامل. لا نقوم بتخزين أي بيانات بنكية.",
+    "method_stripe_title": "بطاقة بنكية / Pay",
+    "method_stripe_sub": "بوابة سترايب العالمية",
+    "method_paypal_title": "PayPal",
+    "method_paypal_sub": "الدفع الرسمي الآمن",
+    "method_crypto_title": "USDT / عملات رقمية",
+    "method_crypto_sub": "دفع فوري تلقائي",
+    "method_wallets_title": "فودافون كاش & أورنج كاش",
+    "method_wallets_sub": "محافظ مصر الإلكترونية (ج.م)",
+    "lbl_wallet_phone": "رقم محفظة كاش (فودافون 010 أو أورنج 012):",
+    "ph_wallet_phone": "010xxxxxxxx أو 012xxxxxxxx (أو اتركه فارغاً لفتح رابط الدفع الموحد)",
+    "hint_wallet_phone": "سحب فوري مباشر: تأكيد بطلب كود *9*1# لفودافون كاش، أو إشعار تطبيق أورنج كاش.",
+    "footer_vodafone_cash": "فودافون كاش",
+    "footer_orange_cash": "أورنج كاش",
     "nav_signin": "تسجيل الدخول",
     "login_title": "تسجيل الدخول باستخدام جوجل",
     "login_sub": "سجل دخولك لمزامنة نقاطك بين الأندرويد والكمبيوتر، وعرض مفاتيح اشتراكاتك، والحصول على مكافآت الدخول اليومي.",
@@ -3244,6 +3284,19 @@ const I18N = {
     "summary_total": "Total a Pagar:",
     "Due": "Pago inmediato",
     "modal_security_notice": "Cifrado SSL de 256 bits. Licencia generada al instante tras la confirmación.",
+    "method_stripe_title": "Tarjeta Bancaria / Pay",
+    "method_stripe_sub": "Pasarela Stripe",
+    "method_paypal_title": "PayPal",
+    "method_paypal_sub": "Pago Oficial",
+    "method_crypto_title": "USDT / Crypto",
+    "method_crypto_sub": "NOWPayments (Instantáneo)",
+    "method_wallets_title": "Vodafone & Orange Cash",
+    "method_wallets_sub": "Billeteras Móviles de Egipto (EGP)",
+    "lbl_wallet_phone": "Número de Billetera Móvil (Vodafone 010 / Orange 012):",
+    "ph_wallet_phone": "010xxxxxxxx o 012xxxxxxxx (o déjalo en blanco)",
+    "hint_wallet_phone": "Débito directo: Vodafone marca *9*1#, o confirma en la app de Orange Cash.",
+    "footer_vodafone_cash": "Vodafone Cash",
+    "footer_orange_cash": "Orange Cash",
     "nav_signin": "Iniciar Sesión",
     "login_title": "Accede a Tu Cuenta ZVPN",
     "login_sub": "Sincroniza tus licencias, puntos y favoritos en todos tus dispositivos.",
@@ -3390,6 +3443,19 @@ const I18N = {
     "summary_total": "Total à Payer :",
     "Due": "Paiement immédiat",
     "modal_security_notice": "Chiffrement SSL 256 bits. Clé de licence émise automatiquement après confirmation.",
+    "method_stripe_title": "Carte Bancaire / Pay",
+    "method_stripe_sub": "Passerelle Stripe",
+    "method_paypal_title": "PayPal",
+    "method_paypal_sub": "Paiement Officiel",
+    "method_crypto_title": "USDT / Crypto",
+    "method_crypto_sub": "NOWPayments (Instantané)",
+    "method_wallets_title": "Vodafone & Orange Cash",
+    "method_wallets_sub": "Portefeuilles Mobiles Égypte (EGP)",
+    "lbl_wallet_phone": "Numéro de Portefeuille Mobile (Vodafone 010 / Orange 012):",
+    "ph_wallet_phone": "010xxxxxxxx ou 012xxxxxxxx (ou laisser vide)",
+    "hint_wallet_phone": "Débit direct: Vodafone composez *9*1#, ou confirmez dans l'application Orange Cash.",
+    "footer_vodafone_cash": "Vodafone Cash",
+    "footer_orange_cash": "Orange Cash",
     "nav_signin": "Connexion",
     "login_title": "Accédez à Votre Compte ZVPN",
     "login_sub": "Synchronisez vos licences, points et favoris sur tous vos appareils.",
@@ -3536,6 +3602,19 @@ const I18N = {
     "summary_total": "Gesamtbetrag:",
     "Due": "Sofort fällig",
     "modal_security_notice": "256-Bit SSL-Verschlüsselung. Lizenz wird sofort nach Bestätigung generiert.",
+    "method_stripe_title": "Bankkarte / Pay",
+    "method_stripe_sub": "Stripe-Gateway",
+    "method_paypal_title": "PayPal",
+    "method_paypal_sub": "Offizielle Kasse",
+    "method_crypto_title": "USDT / Krypto",
+    "method_crypto_sub": "NOWPayments (Sofort)",
+    "method_wallets_title": "Vodafone & Orange Cash",
+    "method_wallets_sub": "Ägyptische Mobile Wallets (EGP)",
+    "lbl_wallet_phone": "Mobile-Wallet-Nummer (Vodafone 010 / Orange 012):",
+    "ph_wallet_phone": "010xxxxxxxx oder 012xxxxxxxx (oder leer lassen)",
+    "hint_wallet_phone": "Direkte Abbuchung: Vodafone *9*1# anrufen, oder in der Orange Cash App bestätigen.",
+    "footer_vodafone_cash": "Vodafone Cash",
+    "footer_orange_cash": "Orange Cash",
     "nav_signin": "Anmelden",
     "login_title": "Bei ZVPN anmelden",
     "login_sub": "Synchronisieren Sie Lizenzen, Punkte und Favoriten auf allen Geräten.",
@@ -3682,6 +3761,19 @@ const I18N = {
     "summary_total": "К оплате:",
     "Due": "Оплата сейчас",
     "modal_security_notice": "Шифрование SSL 256 бит. Ключ генерируется моментально после подтверждения.",
+    "method_stripe_title": "Банковская карта / Pay",
+    "method_stripe_sub": "Шлюз Stripe",
+    "method_paypal_title": "PayPal",
+    "method_paypal_sub": "Официальная оплата",
+    "method_crypto_title": "USDT / Крипта",
+    "method_crypto_sub": "NOWPayments (Мгновенно)",
+    "method_wallets_title": "Vodafone & Orange Cash",
+    "method_wallets_sub": "Египетские кошельки (EGP)",
+    "lbl_wallet_phone": "Номер мобильного кошелька (Vodafone 010 / Orange 012):",
+    "ph_wallet_phone": "010xxxxxxxx или 012xxxxxxxx (или оставьте пустым)",
+    "hint_wallet_phone": "Прямое списание: Vodafone наберите *9*1#, или подтвердите в приложении Orange Cash.",
+    "footer_vodafone_cash": "Vodafone Cash",
+    "footer_orange_cash": "Orange Cash",
     "nav_signin": "Войти",
     "login_title": "Вход в аккаунт ZVPN",
     "login_sub": "Синхронизируйте лицензии, баллы и избранные серверы на всех устройствах.",
@@ -3828,6 +3920,19 @@ const I18N = {
     "summary_total": "应付金额：",
     "Due": "立即结算",
     "modal_security_notice": "采用 256 位银行级 SSL 加密通道。确认支付后系统将全自动分发授权码。",
+    "method_stripe_title": "银行卡 / Pay",
+    "method_stripe_sub": "Stripe 官方网关",
+    "method_paypal_title": "PayPal",
+    "method_paypal_sub": "官方安全付款",
+    "method_crypto_title": "USDT / 加密货币",
+    "method_crypto_sub": "NOWPayments (即时到账)",
+    "method_wallets_title": "沃达丰 & Orange 钱包",
+    "method_wallets_sub": "埃及手机钱包直付 (EGP)",
+    "lbl_wallet_phone": "手机钱包号码 (沃达丰 010 / Orange 012):",
+    "ph_wallet_phone": "010xxxxxxxx 或 012xxxxxxxx (或留空使用统一链接)",
+    "hint_wallet_phone": "实时借记：沃达丰拨打 *9*1# 授权，或在 Orange Cash 应用中确认通知。",
+    "footer_vodafone_cash": "沃达丰钱包",
+    "footer_orange_cash": "Orange 钱包",
     "nav_signin": "登录",
     "login_title": "登录您的 ZVPN 账户",
     "login_sub": "在所有设备间跨端同步您的授权、积分余额与收藏节点列表。",
@@ -3974,6 +4079,19 @@ const I18N = {
     "summary_total": "مبلغ کل قابل پرداخت:",
     "Due": "سررسید فوری",
     "modal_security_notice": "رمزنگاری 256 بیتی SSL. لایسنس بلافاصله پس از تایید تراکنش صادر می‌شود.",
+    "method_stripe_title": "کارت بانکی / Pay",
+    "method_stripe_sub": "درگاه استرایپ",
+    "method_paypal_title": "پی‌پال (PayPal)",
+    "method_paypal_sub": "پرداخت رسمی",
+    "method_crypto_title": "USDT / کریپتو",
+    "method_crypto_sub": "پرداخت آنی NOWPayments",
+    "method_wallets_title": "ودافون و اورنج کش",
+    "method_wallets_sub": "کیف پول‌های موبایلی مصر (EGP)",
+    "lbl_wallet_phone": "شماره کیف پول موبایل (ودافون 010 / اورنج 012):",
+    "ph_wallet_phone": "010xxxxxxxx یا 012xxxxxxxx (یا خالی بگذارید)",
+    "hint_wallet_phone": "برداشت مستقیم آنی: تایید با کد *9*1# برای ودافون، یا اعلان اپلیکیشن اورنج کش.",
+    "footer_vodafone_cash": "ودافون کش",
+    "footer_orange_cash": "اورنج کش",
     "nav_signin": "ورود",
     "login_title": "ورود به حساب کاربری ZVPN",
     "login_sub": "همگام‌سازی لایسنس‌ها، امتیازات و سرورهای برگزیده در تمام دستگاه‌ها.",
@@ -4052,6 +4170,17 @@ function applyLanguage(lang) {
       el.innerHTML = dict[key];
     }
   });
+
+  document.querySelectorAll('[data-t-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-t-placeholder');
+    if (dict[key]) {
+      el.placeholder = dict[key];
+    }
+  });
+
+  if (typeof updateCheckoutSummaryPrice === 'function') {
+    updateCheckoutSummaryPrice();
+  }
 
   const heroTitle = document.getElementById('hero-title');
   if (heroTitle && dict.hero_title) {
@@ -4349,10 +4478,10 @@ function renderAccountModalUI(user) {
     expEl.textContent = currentLang === 'ar' ? 'صلاحية دائمة / حساب مجاني' : 'Lifetime / Free Account';
   }
 
-  // Referral code & share link
+  // Referral code & official canonical share link
   const refCode = user.referral_code || ('ZVPN-' + (user.uid ? user.uid.slice(-6).toUpperCase() : 'VIP'));
   document.getElementById('acc-ref-code').textContent = refCode;
-  document.getElementById('acc-ref-link').value = window.location.origin + '/#ref=' + refCode;
+  document.getElementById('acc-ref-link').value = 'https://z-vpn.site/#ref=' + refCode;
 
   // Render licenses list
   const licContainer = document.getElementById('acc-licenses-container');
@@ -4636,13 +4765,55 @@ let currentPlanId = 'yearly';
 let currentPlanTitle = 'Yearly Ultimate';
 let currentPlanPrice = 39.99;
 let currentPaymentMethod = 'stripe';
+let liveUsdToEgpRate = 54.17;
+
+async function fetchLiveEgpRate() {
+  try {
+    const res = await fetch('/api/v1/rates/egp');
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.rate) {
+        liveUsdToEgpRate = data.rate;
+        updateCheckoutSummaryPrice();
+      }
+    }
+  } catch (_) {}
+}
+fetchLiveEgpRate();
+
+function updateCheckoutSummaryPrice() {
+  const priceEl = document.getElementById('modal-total-price');
+  const rateRow = document.getElementById('checkout-egp-rate-row');
+  const rateText = document.getElementById('checkout-egp-rate-text');
+  if (!priceEl) return;
+
+  if (currentPaymentMethod === 'sha7nawy') {
+    const egpAmount = Math.max(5, Math.round(currentPlanPrice * liveUsdToEgpRate));
+    if (currentLang === 'ar') {
+      priceEl.textContent = egpAmount.toLocaleString() + ' ج.م';
+      if (rateRow && rateText) {
+        rateRow.style.display = 'block';
+        rateText.innerHTML = '🏦 سعر الصرف البنكي اللحظي: <b>$1 = ' + liveUsdToEgpRate.toFixed(2) + ' ج.م</b> (~$' + currentPlanPrice.toFixed(2) + ')';
+      }
+    } else {
+      priceEl.textContent = egpAmount.toLocaleString() + ' EGP';
+      if (rateRow && rateText) {
+        rateRow.style.display = 'block';
+        rateText.innerHTML = '🏦 Live Central Bank Rate: <b>$1 = ' + liveUsdToEgpRate.toFixed(2) + ' EGP</b> (~$' + currentPlanPrice.toFixed(2) + ')';
+      }
+    }
+  } else {
+    priceEl.textContent = '$' + currentPlanPrice.toFixed(2);
+    if (rateRow) rateRow.style.display = 'none';
+  }
+}
 
 function openCheckout(planId, title, price) {
   currentPlanId = planId;
   currentPlanTitle = title;
   currentPlanPrice = price;
   document.getElementById('modal-plan-title').textContent = title;
-  document.getElementById('modal-total-price').textContent = '$' + price.toFixed(2);
+  updateCheckoutSummaryPrice();
 
   // If user is logged in, auto-fill email and account id
   if (currentUser) {
@@ -4672,6 +4843,8 @@ function selectPaymentMethod(method) {
   if (phoneGroup) {
     phoneGroup.style.display = (method === 'sha7nawy') ? 'block' : 'none';
   }
+
+  updateCheckoutSummaryPrice();
 }
 
 async function processCheckout() {
@@ -4683,6 +4856,17 @@ async function processCheckout() {
   if (!email || !email.includes('@')) {
     alert(currentLang === 'ar' ? 'يرجى إدخال بريد إلكتروني صالح.' : 'Please enter a valid email address.');
     return;
+  }
+
+  // Validate Egyptian mobile wallets: Only Vodafone Cash (010) and Orange Cash (012)
+  if (currentPaymentMethod === 'sha7nawy' && walletPhone) {
+    if (!walletPhone.startsWith('010') && !walletPhone.startsWith('012')) {
+      const msg = (currentLang === 'ar')
+        ? 'المحافظ المتاحة حالياً هي فودافون كاش (010) وأورنج كاش (012) فقط.'
+        : 'Available wallets are exclusively Vodafone Cash (010) and Orange Cash (012).';
+      alert(msg);
+      return;
+    }
   }
 
   submitBtn.disabled = true;
@@ -4709,8 +4893,16 @@ async function processCheckout() {
 
     const data = await res.json();
     if (data.mode === 'direct' && data.reference) {
-      submitBtn.textContent = (currentLang === 'ar' ? 'تأكيد السحب بعد الهاتف...' : 'Confirming on Phone...');
-      const userConfirm = confirm((data.instructions || 'يرجى تأكيد السحب على هاتفك') + '\\n\\nاضغط OK بعد إدخال الرقم السري لتأكيد المعاملة فوراً.');
+      submitBtn.textContent = (currentLang === 'ar' ? 'تأكيد السحب على الهاتف...' : 'Confirming on Phone...');
+      const phoneInstruct = (currentLang === 'ar'
+        ? (walletPhone.startsWith('010') ? 'يرجى طلب كود *9*1# وإدخال الرقم السري لمحفظة فودافون كاش.' : 'يرجى فتح تطبيق Orange Cash وتأكيد طلب السحب المعلق.')
+        : (walletPhone.startsWith('010') ? 'Please dial *9*1# on Vodafone Cash and enter your PIN.' : 'Please open Orange Cash app and approve the pending debit request.'));
+      
+      const confirmMsg = phoneInstruct + '\\n\\n' + (currentLang === 'ar'
+        ? 'اضغط OK بعد إدخال الرقم السري لتأكيد المعاملة فوراً.'
+        : 'Click OK after entering your PIN on your phone to finalize immediately.');
+
+      const userConfirm = confirm(confirmMsg);
       if (userConfirm) {
         submitBtn.textContent = (currentLang === 'ar' ? 'جارٍ تأكيد السحب وإصدار التفعيل...' : 'Issuing license...');
         const confRes = await fetch('/api/v1/checkout/sha7nawy/confirm', {
@@ -4727,19 +4919,19 @@ async function processCheckout() {
         }
       }
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Proceed to Secure Payment';
+      submitBtn.textContent = (currentLang === 'ar' ? 'متابعة الدفع الآمن' : 'Proceed to Secure Payment');
       return;
     } else if (data.url) {
       window.location.href = data.url;
     } else if (data.error) {
-      alert('Checkout error: ' + data.error);
+      alert((currentLang === 'ar' ? 'خطأ في عملية الدفع: ' : 'Checkout error: ') + data.error);
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Proceed to Secure Payment';
+      submitBtn.textContent = (currentLang === 'ar' ? 'متابعة الدفع الآمن' : 'Proceed to Secure Payment');
     }
   } catch (err) {
-    alert('Payment gateway request failed: ' + err.message);
+    alert((currentLang === 'ar' ? 'فشل الاتصال ببوابة الدفع: ' : 'Payment gateway request failed: ') + err.message);
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Proceed to Secure Payment';
+    submitBtn.textContent = (currentLang === 'ar' ? 'متابعة الدفع الآمن' : 'Proceed to Secure Payment');
   }
 }
 
