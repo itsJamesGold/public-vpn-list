@@ -138,11 +138,11 @@ function isRateLimitedInMemory(ip, maxPerMinute = 60) {
   return count > maxPerMinute;
 }
 
-// Fallback Payment Gateway Credentials (loaded from production vault)
-const DEFAULT_STRIPE_SECRET_KEY = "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";
+// Payment Gateway Configuration (Securely loaded via Cloudflare Environment Secrets)
+const DEFAULT_STRIPE_SECRET_KEY = "";
 const DEFAULT_STRIPE_PUBLISHABLE_KEY = "pk_live_51T42L0CeFh2ZrqnHFgfABZC4Q9cJoYIZlRdokXuDr72E0Fc7MLMPlg3En9YeXkNMxqWV9YLefQgHpNsUAdegcWX700BXxNhHmk";
 const DEFAULT_PAYPAL_CLIENT_ID = "BAAHxEis0Hvz9QfF7z795dVipA6RbUQcCzbKcDEogRQaRsy5tlq-zyltYBpI_bjeOFesGDKwTpaGx8DxNM";
-const DEFAULT_PAYPAL_CLIENT_SECRET = "EJL9nsl7FvBJKTXUzaF_PM4g83R2LR4_owGuM1J6YbJN6DFPG5Wexb8td1Vi7XLh29NxE5XCWgKwt7Am";
+const DEFAULT_PAYPAL_CLIENT_SECRET = "";
 const DEFAULT_PAYPAL_API_BASE = "https://api-m.paypal.com";
 
 function cleanVar(val) {
