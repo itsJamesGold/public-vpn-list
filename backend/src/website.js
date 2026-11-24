@@ -632,7 +632,7 @@ nav {
 .modal-backdrop.open { display: flex; }
 .modal-card {
   background: var(--bg-card); border: 1px solid var(--border-active); border-radius: 24px;
-  width: 100%; max-width: 520px; padding: 2.2rem; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  width: 100%; max-width: 580px; padding: 2.2rem; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
   position: relative; animation: modalPop 0.25s ease-out;
 }
 @keyframes modalPop {
@@ -648,141 +648,165 @@ nav {
 .modal-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
 .modal-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
 
+.modal-methods-container {
+  margin-bottom: 1.4rem;
+}
 .modal-methods {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (max-width: 600px) {
+  .modal-methods {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-methods .method-choice {
+    flex: 0 0 calc(33.333% - 6px);
+    scroll-snap-align: start;
+    min-width: 90px;
+  }
 }
 .method-choice {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(255, 255, 255, 0.03);
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 12px 16px;
+  border-radius: 16px;
+  padding: 14px 6px 10px;
+  text-align: center;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
   user-select: none;
 }
 .method-choice:hover {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-1px);
-}
-.method-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  transform: translateY(-2px);
 }
 .method-brand-badge {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 12px;
+  margin: 0 auto 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s ease;
 }
-.method-text {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-}
-[dir="rtl"] .method-text {
-  text-align: right;
+.method-choice:hover .method-brand-badge {
+  transform: scale(1.06);
 }
 .method-title {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 800;
   color: #ffffff;
-  line-height: 1.25;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.2px;
 }
 .method-sub {
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
   margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.method-radio {
+.method-indicator {
   width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-}
-.method-radio::after {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: transparent;
-  transition: all 0.2s ease;
-}
-.method-choice.active {
-  background: rgba(255, 255, 255, 0.06);
-}
-.method-choice#method-stripe.active {
-  border-color: #635BFF;
-  background: rgba(99, 91, 255, 0.08);
-  box-shadow: 0 4px 20px rgba(99, 91, 255, 0.18);
-}
-.method-choice#method-stripe.active .method-radio {
-  border-color: #635BFF;
-}
-.method-choice#method-stripe.active .method-radio::after {
-  background: #635BFF;
-}
-.method-choice#method-paypal.active {
-  border-color: #0079C1;
-  background: rgba(0, 121, 193, 0.08);
-  box-shadow: 0 4px 20px rgba(0, 121, 193, 0.18);
-}
-.method-choice#method-paypal.active .method-radio {
-  border-color: #0079C1;
-}
-.method-choice#method-paypal.active .method-radio::after {
-  background: #0079C1;
-}
-.method-choice#method-crypto.active {
-  border-color: #26A17B;
-  background: rgba(38, 161, 123, 0.08);
-  box-shadow: 0 4px 20px rgba(38, 161, 123, 0.18);
-}
-.method-choice#method-crypto.active .method-radio {
-  border-color: #26A17B;
-}
-.method-choice#method-crypto.active .method-radio::after {
-  background: #26A17B;
-}
-.method-choice#method-vfcash.active {
-  border-color: #E60000;
-  background: rgba(230, 0, 0, 0.08);
-  box-shadow: 0 4px 20px rgba(230, 0, 0, 0.18);
-}
-.method-choice#method-vfcash.active .method-radio {
-  border-color: #E60000;
-}
-.method-choice#method-vfcash.active .method-radio::after {
-  background: #E60000;
-}
-.method-choice#method-orcash.active {
-  border-color: #FF7900;
-  background: rgba(255, 121, 0, 0.08);
-  box-shadow: 0 4px 20px rgba(255, 121, 0, 0.18);
-}
-.method-choice#method-orcash.active .method-radio {
-  border-color: #FF7900;
-}
-.method-choice#method-orcash.active .method-radio::after {
-  background: #FF7900;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 8px auto 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Active Glowing Cyber Themes */
+.method-choice#method-stripe.active {
+  border-color: #635BFF;
+  background: radial-gradient(circle at 50% 0%, rgba(99, 91, 255, 0.25) 0%, rgba(99, 91, 255, 0.04) 75%, transparent 100%);
+  box-shadow: 0 8px 24px -4px rgba(99, 91, 255, 0.35), inset 0 0 12px rgba(99, 91, 255, 0.15);
+  transform: translateY(-3px);
+}
+.method-choice#method-stripe.active .method-indicator {
+  width: 38px;
+  background: #635BFF;
+  box-shadow: 0 0 10px #635BFF;
+}
+
+.method-choice#method-paypal.active {
+  border-color: #0079C1;
+  background: radial-gradient(circle at 50% 0%, rgba(0, 121, 193, 0.25) 0%, rgba(0, 121, 193, 0.04) 75%, transparent 100%);
+  box-shadow: 0 8px 24px -4px rgba(0, 121, 193, 0.35), inset 0 0 12px rgba(0, 121, 193, 0.15);
+  transform: translateY(-3px);
+}
+.method-choice#method-paypal.active .method-indicator {
+  width: 38px;
+  background: #0079C1;
+  box-shadow: 0 0 10px #0079C1;
+}
+
+.method-choice#method-crypto.active {
+  border-color: #26A17B;
+  background: radial-gradient(circle at 50% 0%, rgba(38, 161, 123, 0.25) 0%, rgba(38, 161, 123, 0.04) 75%, transparent 100%);
+  box-shadow: 0 8px 24px -4px rgba(38, 161, 123, 0.35), inset 0 0 12px rgba(38, 161, 123, 0.15);
+  transform: translateY(-3px);
+}
+.method-choice#method-crypto.active .method-indicator {
+  width: 38px;
+  background: #26A17B;
+  box-shadow: 0 0 10px #26A17B;
+}
+
+.method-choice#method-vfcash.active {
+  border-color: #E60000;
+  background: radial-gradient(circle at 50% 0%, rgba(230, 0, 0, 0.25) 0%, rgba(230, 0, 0, 0.04) 75%, transparent 100%);
+  box-shadow: 0 8px 24px -4px rgba(230, 0, 0, 0.35), inset 0 0 12px rgba(230, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+.method-choice#method-vfcash.active .method-indicator {
+  width: 38px;
+  background: #E60000;
+  box-shadow: 0 0 10px #E60000;
+}
+
+.method-choice#method-orcash.active {
+  border-color: #FF7900;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 121, 0, 0.25) 0%, rgba(255, 121, 0, 0.04) 75%, transparent 100%);
+  box-shadow: 0 8px 24px -4px rgba(255, 121, 0, 0.35), inset 0 0 12px rgba(255, 121, 0, 0.15);
+  transform: translateY(-3px);
+}
+.method-choice#method-orcash.active .method-indicator {
+  width: 38px;
+  background: #FF7900;
+  box-shadow: 0 0 10px #FF7900;
+}
+
+/* Creative Spotlight Ribbon */
+.method-spotlight {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 8px 14px;
+  transition: all 0.3s ease;
+  min-height: 40px;
+}
+[dir="rtl"] .method-spotlight {
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+  border-right: 3px solid var(--accent);
+}
 .form-group { margin-bottom: 1.2rem; text-align: left; }
 [dir="rtl"] .form-group { text-align: right; }
 .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
@@ -1184,7 +1208,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   transform: scale(1.02);
 }
 .unlock-modal-card {
-  max-width: 520px;
+  max-width: 580px;
   width: 95%;
   background: #0b0c13;
   border: 1px solid rgba(198, 255, 0, 0.35);
@@ -2138,30 +2162,26 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <h3 class="modal-title" id="modal-plan-title">Selected Plan</h3>
     <p class="modal-sub" data-t="modal_sub">Select your preferred payment gateway to receive your license key instantly.</p>
 
-    <div class="modal-methods">
-      <!-- 1. Stripe -->
-      <div class="method-choice active" id="method-stripe" onclick="selectPaymentMethod('stripe')">
-        <div class="method-left">
-          <div class="method-brand-badge" style="background: #171536; border: 1px solid rgba(99, 91, 255, 0.35);">
-            <svg width="36" height="16" viewBox="0 0 512 214" version="1.1" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
+    <div class="modal-methods-container">
+      <div class="modal-methods">
+        <!-- 1. Stripe -->
+        <div class="method-choice active" id="method-stripe" onclick="selectPaymentMethod('stripe')">
+          <div class="method-brand-badge" style="background: #171536; border: 1px solid rgba(99, 91, 255, 0.4);">
+            <svg width="34" height="15" viewBox="0 0 512 214" version="1.1" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
     <title>Stripe</title>
     <g>
         <path d="M512,110.08 C512,73.6711111 494.364444,44.9422222 460.657778,44.9422222 C426.808889,44.9422222 406.328889,73.6711111 406.328889,109.795556 C406.328889,152.604444 430.506667,174.222222 465.208889,174.222222 C482.133333,174.222222 494.933333,170.382222 504.604444,164.977778 L504.604444,136.533333 C494.933333,141.368889 483.84,144.355556 469.76,144.355556 C455.964444,144.355556 443.733333,139.52 442.168889,122.737778 L511.715556,122.737778 C511.715556,120.888889 512,113.493333 512,110.08 L512,110.08 Z M441.742222,96.5688889 C441.742222,80.4977778 451.555556,73.8133333 460.515556,73.8133333 C469.191111,73.8133333 478.435556,80.4977778 478.435556,96.5688889 L441.742222,96.5688889 Z M351.431111,44.9422222 C337.493333,44.9422222 328.533333,51.4844444 323.555556,56.0355556 L321.706667,47.2177778 L290.417778,47.2177778 L290.417778,213.048889 L325.973333,205.511111 L326.115556,165.262222 C331.235556,168.96 338.773333,174.222222 351.288889,174.222222 C376.746667,174.222222 399.928889,153.742222 399.928889,108.657778 C399.786667,67.4133333 376.32,44.9422222 351.431111,44.9422222 L351.431111,44.9422222 Z M342.897778,142.933333 C334.506667,142.933333 329.528889,139.946667 326.115556,136.248889 L325.973333,83.4844444 C329.671111,79.36 334.791111,76.5155556 342.897778,76.5155556 C355.84,76.5155556 364.8,91.0222222 364.8,109.653333 C364.8,128.711111 355.982222,142.933333 342.897778,142.933333 L342.897778,142.933333 Z M241.493333,36.5511111 L277.191111,28.8711111 L277.191111,1.42108547e-14 L241.493333,7.53777778 L241.493333,36.5511111 Z M241.493333,47.36 L277.191111,47.36 L277.191111,171.804444 L241.493333,171.804444 L241.493333,47.36 Z M203.235556,57.8844444 L200.96,47.36 L170.24,47.36 L170.24,171.804444 L205.795556,171.804444 L205.795556,87.4666667 C214.186667,76.5155556 228.408889,78.5066667 232.817778,80.0711111 L232.817778,47.36 C228.266667,45.6533333 211.626667,42.5244444 203.235556,57.8844444 Z M132.124444,16.4977778 L97.4222222,23.8933333 L97.28,137.813333 C97.28,158.862222 113.066667,174.364444 134.115556,174.364444 C145.777778,174.364444 154.311111,172.231111 159.004444,169.671111 L159.004444,140.8 C154.453333,142.648889 131.982222,149.191111 131.982222,128.142222 L131.982222,77.6533333 L159.004444,77.6533333 L159.004444,47.36 L131.982222,47.36 L132.124444,16.4977778 Z M35.9822222,83.4844444 C35.9822222,77.9377778 40.5333333,75.8044444 48.0711111,75.8044444 C58.88,75.8044444 72.5333333,79.0755556 83.3422222,84.9066667 L83.3422222,51.4844444 C71.5377778,46.7911111 59.8755556,44.9422222 48.0711111,44.9422222 C19.2,44.9422222 0,60.0177778 0,85.1911111 C0,124.444444 54.0444444,118.186667 54.0444444,135.111111 C54.0444444,141.653333 48.3555556,143.786667 40.3911111,143.786667 C28.5866667,143.786667 13.5111111,138.951111 1.56444444,132.408889 L1.56444444,166.257778 C14.7911111,171.946667 28.16,174.364444 40.3911111,174.364444 C69.9733333,174.364444 90.3111111,159.715556 90.3111111,134.257778 C90.1688889,91.8755556 35.9822222,99.4133333 35.9822222,83.4844444 Z" fill="#635BFF"></path>
     </g>
 </svg>
           </div>
-          <div class="method-text">
-            <div class="method-title" data-t="method_stripe_title">Credit / Debit Card (Stripe)</div>
-            <div class="method-sub" data-t="method_stripe_sub">Visa, Mastercard, Apple Pay, Google Pay</div>
-          </div>
+          <div class="method-title" data-t="method_stripe_title">Credit Card</div>
+          <div class="method-sub" data-t="method_stripe_sub">Visa/MC/Apple</div>
+          <div class="method-indicator"></div>
         </div>
-        <div class="method-radio"></div>
-      </div>
 
-      <!-- 2. PayPal -->
-      <div class="method-choice" id="method-paypal" onclick="selectPaymentMethod('paypal')">
-        <div class="method-left">
-          <div class="method-brand-badge" style="background: #001633; border: 1px solid rgba(0, 121, 193, 0.35);">
+        <!-- 2. PayPal -->
+        <div class="method-choice" id="method-paypal" onclick="selectPaymentMethod('paypal')">
+          <div class="method-brand-badge" style="background: #001633; border: 1px solid rgba(0, 121, 193, 0.4);">
             <svg width="20" height="24" viewBox="0 0 256 302" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
 	<g>
 		<path d="M217.168476,23.5070146 C203.234077,7.62479651 178.045612,0.815753338 145.823355,0.815753338 L52.3030619,0.815753338 C45.7104431,0.815753338 40.1083819,5.6103852 39.0762042,12.1114399 L0.136468302,259.076601 C-0.637664968,263.946149 3.13311322,268.357876 8.06925331,268.357876 L65.804612,268.357876 L80.3050438,176.385849 L79.8555471,179.265958 C80.8877248,172.764903 86.4481659,167.970272 93.0324607,167.970272 L120.46841,167.970272 C174.366398,167.970272 216.569147,146.078116 228.897012,82.7490197 C229.263268,80.8761167 229.579581,79.0531577 229.854273,77.2718188 C228.297683,76.4477414 228.297683,76.4477414 229.854273,77.2718188 C233.525163,53.8646924 229.829301,37.9325302 217.168476,23.5070146" fill="#27346A"></path>
@@ -2171,55 +2191,48 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 	</g>
 </svg>
           </div>
-          <div class="method-text">
-            <div class="method-title" data-t="method_paypal_title">PayPal</div>
-            <div class="method-sub" data-t="method_paypal_sub">Instant &amp; Buyer-Protected Checkout</div>
-          </div>
+          <div class="method-title" data-t="method_paypal_title">PayPal</div>
+          <div class="method-sub" data-t="method_paypal_sub">Buyer Protect</div>
+          <div class="method-indicator"></div>
         </div>
-        <div class="method-radio"></div>
-      </div>
 
-      <!-- 3. Crypto / USDT -->
-      <div class="method-choice" id="method-crypto" onclick="selectPaymentMethod('crypto')">
-        <div class="method-left">
-          <div class="method-brand-badge" style="background: #08241d; border: 1px solid rgba(38, 161, 123, 0.35);">
+        <!-- 3. Crypto / USDT -->
+        <div class="method-choice" id="method-crypto" onclick="selectPaymentMethod('crypto')">
+          <div class="method-brand-badge" style="background: #08241d; border: 1px solid rgba(38, 161, 123, 0.4);">
             <svg role="img" fill="#26A17B" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Tether</title><path d="M18.7538 10.5176c0 .6251-2.2379 1.1483-5.2381 1.2812l.0028.0007c-.0848.0064-.5233.0325-1.5012.0325-.7778 0-1.33-.0233-1.5237-.0325-3.0059-.1322-5.2495-.6555-5.2495-1.2819s2.2436-1.149 5.2495-1.2834v2.0442c.1965.0142.7594.0474 1.5372.0474.9334 0 1.4008-.0389 1.4849-.0466V9.2356c2.9994.1337 5.2381.657 5.2381 1.282zm5.19.5466L12.1248 22.389a.1803.1803 0 0 1-.2496 0L.0562 11.0635a.1781.1781 0 0 1-.0382-.2079l4.3762-9.1921a.1767.1767 0 0 1 .1626-.1026h14.8878a.1768.1768 0 0 1 .1612.1032l4.3762 9.1922a.1782.1782 0 0 1-.0382.2079zm-4.478-.4038c0-.8068-2.5515-1.4799-5.9473-1.6369V7.195h4.186V4.4055H6.3076V7.195h4.1852v1.8286c-3.4018.1562-5.9601.83-5.9601 1.6376 0 .8075 2.5583 1.4806 5.9601 1.6376v5.8618h3.025v-5.8639c3.394-.1563 5.948-.8295 5.948-1.6363z"/></svg>
           </div>
-          <div class="method-text">
-            <div class="method-title" data-t="method_crypto_title">USDT &amp; Crypto (NOWPayments)</div>
-            <div class="method-sub" data-t="method_crypto_sub">USDT (TRC20/TON), Bitcoin, Ethereum</div>
-          </div>
+          <div class="method-title" data-t="method_crypto_title">Crypto / USDT</div>
+          <div class="method-sub" data-t="method_crypto_sub">TRC20 / TON</div>
+          <div class="method-indicator"></div>
         </div>
-        <div class="method-radio"></div>
-      </div>
 
-      <!-- 4. Vodafone Cash -->
-      <div class="method-choice" id="method-vfcash" onclick="selectPaymentMethod('vfcash')">
-        <div class="method-left">
-          <div class="method-brand-badge" style="background: #240101; border: 1px solid rgba(230, 0, 0, 0.35);">
+        <!-- 4. Vodafone Cash -->
+        <div class="method-choice" id="method-vfcash" onclick="selectPaymentMethod('vfcash')">
+          <div class="method-brand-badge" style="background: #240101; border: 1px solid rgba(230, 0, 0, 0.4);">
             <img src="data:image/png;base64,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" alt="Vodafone Cash" style="width:26px; height:26px; object-fit:contain; display:block;" />
           </div>
-          <div class="method-text">
-            <div class="method-title" data-t="method_vfcash_title">Vodafone Cash</div>
-            <div class="method-sub" data-t="method_vfcash_sub">010 Mobile Wallet • Instant EGP Direct Debit</div>
-          </div>
+          <div class="method-title" data-t="method_vfcash_title">Vodafone</div>
+          <div class="method-sub" data-t="method_vfcash_sub">010 EGP</div>
+          <div class="method-indicator"></div>
         </div>
-        <div class="method-radio"></div>
+
+        <!-- 5. Orange Cash -->
+        <div class="method-choice" id="method-orcash" onclick="selectPaymentMethod('orcash')">
+          <div class="method-brand-badge" style="background: #241100; border: 1px solid rgba(255, 121, 0, 0.4);">
+            <img src="data:image/png;base64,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" alt="Orange Cash" style="width:26px; height:26px; border-radius:5px; object-fit:cover; display:block;" />
+          </div>
+          <div class="method-title" data-t="method_orcash_title">Orange</div>
+          <div class="method-sub" data-t="method_orcash_sub">012 EGP</div>
+          <div class="method-indicator"></div>
+        </div>
       </div>
 
-      <!-- 5. Orange Cash -->
-      <div class="method-choice" id="method-orcash" onclick="selectPaymentMethod('orcash')">
-        <div class="method-left">
-          <div class="method-brand-badge" style="background: #241100; border: 1px solid rgba(255, 121, 0, 0.35);">
-            <img src="data:image/png;base64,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" alt="Orange Cash" style="width:26px; height:26px; border-radius:6px; object-fit:cover; display:block;" />
-          </div>
-          <div class="method-text">
-            <div class="method-title" data-t="method_orcash_title">Orange Cash</div>
-            <div class="method-sub" data-t="method_orcash_sub">012 Mobile Wallet • Instant EGP Direct Debit</div>
-          </div>
-        </div>
-        <div class="method-radio"></div>
-      </div></div>
+      <!-- Creative Dynamic Spotlight Ribbon -->
+      <div id="checkout-method-spotlight" class="method-spotlight">
+        <span id="spotlight-icon" style="font-size: 1.15rem; margin-right: 8px; margin-left: 8px;">💳</span>
+        <span id="spotlight-text" style="font-size: 0.82rem; font-weight: 600; color: #e2e8f0;">Global Credit/Debit Cards (Visa, Mastercard, Apple Pay) secured with Stripe 256-bit SSL</span>
+      </div>
+    </div></div>
 
     <div class="form-group" id="group-wallet-phone" style="display: none;">
       <label class="form-label" id="lbl-wallet-phone" data-t="lbl_wallet_phone_vf">Vodafone Cash Number (010xxxxxxxx):</label>
@@ -5134,6 +5147,7 @@ function openCheckout(planId, title, price) {
     if (accInput) accInput.value = currentUser.account_key || ('user_' + currentUser.uid);
   }
 
+  selectPaymentMethod(currentPaymentMethod || 'stripe');
   document.getElementById('checkout-modal').classList.add('open');
 }
 
@@ -5190,6 +5204,57 @@ function selectPaymentMethod(method) {
       inputPhone.placeholder = dict.ph_wallet_phone_vf || '010xxxxxxxx (or leave blank for payment link)';
       hintPhone.textContent = dict.hint_wallet_phone_vf || 'Direct debit: dial *9*1# on your phone and enter your PIN to approve.';
     }
+  }
+
+  
+  var spotlightEl = document.getElementById('checkout-method-spotlight');
+  var spotTextEl = document.getElementById('spotlight-text');
+  var spotIconEl = document.getElementById('spotlight-icon');
+  
+  var spotMap = {
+    stripe: {
+      color: '#635BFF',
+      icon: '💳',
+      ar: 'بطاقة بنكية معتمدة دولياً (Visa, Mastercard, Apple Pay, Google Pay) مشفرة ومؤمنة عبر بوابة Stripe العالمية',
+      en: 'Global Credit/Debit Cards (Visa, Mastercard, Apple Pay, Google Pay) secured with Stripe 256-bit SSL'
+    },
+    paypal: {
+      color: '#0079C1',
+      icon: '🛡️',
+      ar: 'دفع فوري سريع وآمن عبر حساب بايبال (PayPal) بضمان وحماية المشتري الكاملة',
+      en: 'Instant 1-click checkout with official PayPal Buyer Protection guarantee'
+    },
+    crypto: {
+      color: '#26A17B',
+      icon: '⚡',
+      ar: 'دفع مباشر بالعملات الرقمية (USDT TRC20/TON, Bitcoin, ETH) عبر NOWPayments بدون قيود بنكية',
+      en: 'Direct crypto checkout with USDT (TRC20/TON), Bitcoin & ETH via NOWPayments'
+    },
+    vfcash: {
+      color: '#E60000',
+      icon: '🔴',
+      ar: 'محفظة فودافون كاش (010) • سحب فوري مباشر بالجنيه المصري بسعر البنك اللحظي (تأكيد بكود *9*1#)',
+      en: 'Vodafone Cash (010) • Instant direct debit in EGP at live bank rate (Authorize via *9*1#)'
+    },
+    orcash: {
+      color: '#FF7900',
+      icon: '🟠',
+      ar: 'محفظة أورنج كاش (012) • سحب فوري مباشر بالجنيه المصري بسعر البنك اللحظي (تأكيد عبر تطبيق Orange Cash)',
+      en: 'Orange Cash (012) • Instant direct debit in EGP at live bank rate (Authorize in Orange app)'
+    }
+  };
+
+  var curSpot = spotMap[method] || spotMap.stripe;
+  if (spotlightEl && spotTextEl && spotIconEl) {
+    if (document.documentElement.dir === 'rtl') {
+      spotlightEl.style.borderRightColor = curSpot.color;
+      spotlightEl.style.borderLeftColor = 'rgba(255, 255, 255, 0.07)';
+    } else {
+      spotlightEl.style.borderLeftColor = curSpot.color;
+      spotlightEl.style.borderRightColor = 'rgba(255, 255, 255, 0.07)';
+    }
+    spotIconEl.textContent = curSpot.icon;
+    spotTextEl.textContent = (currentLang === 'ar' ? curSpot.ar : curSpot.en);
   }
 
   updateCheckoutSummaryPrice();
