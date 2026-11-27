@@ -332,10 +332,12 @@ nav {
   .nav-actions .btn { padding: 0 14px; font-size: 0.82rem; }
 }
 @media (max-width: 1200px) {
-  .nav-links { gap: 0.55rem; }
-  .nav-links a { font-size: 0.8rem; }
+  .nav-links { gap: 0.35rem; }
+  .nav-links a { font-size: 0.78rem; padding: 4px 5px; }
   .nav-links li.nav-secondary { display: none; }
   .nav-actions { gap: 6px; }
+  .nav-actions .btn { padding: 0 11px; font-size: 0.79rem; }
+  .lang-btn { padding: 0 9px; font-size: 0.79rem; }
 }
 @media (max-width: 960px) {
   .nav-links { display: none; }
