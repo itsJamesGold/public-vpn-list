@@ -331,10 +331,11 @@ nav {
   .user-pill-name { max-width: 70px; }
   .nav-actions .btn { padding: 0 14px; font-size: 0.82rem; }
 }
-@media (max-width: 1100px) {
-  .nav-links { gap: 0.6rem; }
+@media (max-width: 1200px) {
+  .nav-links { gap: 0.55rem; }
   .nav-links a { font-size: 0.8rem; }
   .nav-links li.nav-secondary { display: none; }
+  .nav-actions { gap: 6px; }
 }
 @media (max-width: 960px) {
   .nav-links { display: none; }
@@ -3225,7 +3226,7 @@ const I18N = {
     "spot_vfcash_desc": "Vodafone Cash (010) • Instant direct debit in EGP at live bank rate (Authorize via *9*1#)",
     "spot_orcash_desc": "Orange Cash (012) • Instant direct debit in EGP at live bank rate (Authorize in Orange app)",
     "spot_egp_rate_prefix": "🏦 Live Central Bank Rate:",
-    "ph_email": "your-email@example.com (for license key)",
+    "ph_email": "you@example.com",
     "ph_account": "e.g. dev_xxxx or leave blank",
     "footer_link_gaming": "Pro Gaming Mode",
     "footer_link_economy": "Free Points System",
@@ -3500,7 +3501,7 @@ const I18N = {
     "spot_vfcash_desc": "محفظة فودافون كاش (010) • سحب فوري مباشر بالجنيه المصري بسعر البنك اللحظي (تأكيد بكود *9*1#)",
     "spot_orcash_desc": "محفظة أورنج كاش (012) • سحب فوري مباشر بالجنيه المصري بسعر البنك اللحظي (تأكيد عبر تطبيق Orange Cash)",
     "spot_egp_rate_prefix": "🏦 سعر الصرف البنكي اللحظي:",
-    "ph_email": "your-email@example.com (لاستلام التفعيل)",
+    "ph_email": "name@example.com",
     "ph_account": "dev_xxxx أو اتركه فارغاً",
     "footer_link_gaming": "وضع الألعاب الاحترافي",
     "footer_link_economy": "نظام النقاط المجانية",
@@ -3779,7 +3780,7 @@ const I18N = {
     "spot_vfcash_desc": "Vodafone Cash (010) • Débito directo en EGP a tasa bancaria en vivo (Confirmar con *9*1#)",
     "spot_orcash_desc": "Orange Cash (012) • Débito directo en EGP a tasa bancaria en vivo (Confirmar en app Orange Cash)",
     "spot_egp_rate_prefix": "🏦 Tasa oficial en vivo:",
-    "ph_email": "tu-correo@ejemplo.com (para la clave)",
+    "ph_email": "tu@ejemplo.com",
     "ph_account": "ej. dev_xxxx o dejar en blanco",
     "footer_link_gaming": "Modo Gaming Pro",
     "footer_link_economy": "Sistema de Puntos Gratis",
@@ -4058,7 +4059,7 @@ const I18N = {
     "spot_vfcash_desc": "Vodafone Cash (010) • Débit immédiat en EGP au taux bancaire direct (Confirmer via *9*1#)",
     "spot_orcash_desc": "Orange Cash (012) • Débit immédiat en EGP au taux bancaire direct (Confirmer sur l'app Orange Cash)",
     "spot_egp_rate_prefix": "🏦 Taux bancaire en direct :",
-    "ph_email": "votre-email@exemple.com (pour la clé)",
+    "ph_email": "vous@exemple.com",
     "ph_account": "ex. dev_xxxx ou laisser vide",
     "footer_link_gaming": "Mode Gaming Pro",
     "footer_link_economy": "Système de Points Gratuits",
@@ -4337,7 +4338,7 @@ const I18N = {
     "spot_vfcash_desc": "Vodafone Cash (010) • Sofortige EGP-Abbuchung zum Live-Bankkurs (Bestätigung via *9*1#)",
     "spot_orcash_desc": "Orange Cash (012) • Sofortige EGP-Abbuchung zum Live-Bankkurs (Bestätigung in der Orange Cash App)",
     "spot_egp_rate_prefix": "🏦 Live-Bankwechselkurs:",
-    "ph_email": "ihre-email@beispiel.de (für Lizenzschlüssel)",
+    "ph_email": "name@beispiel.de",
     "ph_account": "z.B. dev_xxxx oder leer lassen",
     "footer_link_gaming": "Pro Gaming-Modus",
     "footer_link_economy": "Kostenloses Punktesystem",
@@ -4616,7 +4617,7 @@ const I18N = {
     "spot_vfcash_desc": "Vodafone Cash (010) • Списание в EGP по официальному курсу ЦБ (Подтверждение *9*1#)",
     "spot_orcash_desc": "Orange Cash (012) • Списание в EGP по официальному курсу ЦБ (Подтверждение в приложении Orange)",
     "spot_egp_rate_prefix": "🏦 Официальный курс ЦБ:",
-    "ph_email": "vash-email@example.com (для ключа)",
+    "ph_email": "name@example.com",
     "ph_account": "напр. dev_xxxx или оставьте пустым",
     "footer_link_gaming": "Игровой режим Pro",
     "footer_link_economy": "Система бесплатных баллов",
@@ -4895,7 +4896,7 @@ const I18N = {
     "spot_vfcash_desc": "Vodafone Cash (010) • 按银行实时汇率以埃及镑(EGP)直接扣款（拨打 *9*1# 确认）",
     "spot_orcash_desc": "Orange Cash (012) • 按银行实时汇率以埃及镑(EGP)直接扣款（在 Orange Cash 应用中确认）",
     "spot_egp_rate_prefix": "🏦 实时银行官方汇率:",
-    "ph_email": "your-email@example.com (接收激活码)",
+    "ph_email": "name@example.com",
     "ph_account": "例如 dev_xxxx 或留空",
     "footer_link_gaming": "电竞低延迟模式",
     "footer_link_economy": "免费积分系统",
@@ -5174,7 +5175,7 @@ const I18N = {
     "spot_vfcash_desc": "کیف پول ودافون کش (010) • کسر مستقیم به پوند مصر با نرخ لحظه‌ای بانک (تایید با کد *9*1#)",
     "spot_orcash_desc": "کیف پول اورنج کش (012) • کسر مستقیم به پوند مصر با نرخ لحظه‌ای بانک (تایید در اپلیکیشن اورنج)",
     "spot_egp_rate_prefix": "🏦 نرخ لحظه‌ای بانک مرکزی:",
-    "ph_email": "your-email@example.com (جهت دریافت کلید)",
+    "ph_email": "name@example.com",
     "ph_account": "مانند dev_xxxx یا خالی بگذارید",
     "footer_link_gaming": "حالت گیمینگ فوق‌حرفه‌ای",
     "footer_link_economy": "سیستم امتیازدهی رایگان",
