@@ -2579,7 +2579,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
               <!-- 3 Outer Segments -->
               <path d="M24 12h20.781A23.994 23.994 0 0 0 3.217 12.003L13.608 30l.009-.002A11.985 11.985 0 0 1 24 12z" fill="url(#ch-icon-red)"/>
               <path d="M34.391 30.003L24.001 48A23.994 23.994 0 0 0 44.78 12.003H23.999l-.003.009A11.985 11.985 0 0 1 34.391 30.003z" fill="url(#ch-icon-yellow)"/>
-              <path d="M13.609 30.003L3.218 12.006A23.994 23.994 0 0 0 24.001 48l-.002-11.992A11.985 11.985 0 0 1 13.609 30.003z" fill="url(#ch-icon-green)"/>
+              <path d="M13.609 30.003L3.218 12.006A23.994 23.994 0 0 0 24.003 48l10.39-17.997-.007-.007a11.985 11.985 0 0 1-20.377.007z" fill="url(#ch-icon-green)"/>
               <!-- Pure White Ring -->
               <circle cx="24" cy="24" r="12" fill="#FFFFFF"/>
               <!-- Vibrant Center Core -->
