@@ -632,7 +632,7 @@ nav {
 .modal-backdrop.open { display: flex; }
 .modal-card {
   background: #0d0f17; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px;
-  width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; padding: 2.2rem;
+  width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; padding: 1.6rem 1.8rem;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85); position: relative; animation: modalPop 0.25s ease-out;
 }
 .modal-card::-webkit-scrollbar { width: 6px; }
@@ -649,14 +649,14 @@ nav {
 [dir="rtl"] .modal-close { right: auto; left: 20px; }
 .modal-close:hover { color: #fff; }
 .modal-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
-.modal-sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.3rem; }
+.modal-sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem; }
 
 /* Payment Methods Grid */
 .payment-methods-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 .method-choice {
   position: relative;
@@ -839,8 +839,9 @@ nav {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 16px;
-  font-size: 0.83rem;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  padding: 8px 12px;
   transition: all 0.25s ease;
 }
 
@@ -858,7 +859,7 @@ nav {
     grid-column: span 2;
   }
 }
-.form-group { margin-bottom: 1.2rem; text-align: left; }
+.form-group { margin-bottom: 0.9rem; text-align: left; }
 [dir="rtl"] .form-group { text-align: right; }
 .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
 .form-input {
@@ -867,8 +868,8 @@ nav {
 }
 .form-input:focus { border-color: var(--accent); }
 .modal-summary {
-  background: var(--bg-elevated); border-radius: 12px; padding: 12px 16px;
-  display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;
+  background: var(--bg-elevated); border-radius: 12px; padding: 10px 14px;
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;
 }
 .modal-summary span { font-weight: 600; font-size: 0.95rem; }
 .modal-summary b { color: var(--accent); font-size: 1.3rem; }
@@ -5234,15 +5235,14 @@ function updateAllPricesWithLiveRate() {
 
 function selectPaymentMethod(method) {
   currentPaymentMethod = method;
-  document.getElementById('method-stripe')?.classList.toggle('active', method === 'stripe');
-  document.getElementById('method-paypal')?.classList.toggle('active', method === 'paypal');
-  const cryptoEl = document.getElementById('method-crypto') || document.getElementById('method-cryptomus');
-  if (cryptoEl) cryptoEl.classList.toggle('active', method === 'crypto' || method === 'cryptomus' || method === 'nowpayments');
-  
-  const vfEl = document.getElementById('method-vfcash');
-  const orEl = document.getElementById('method-orcash');
-  if (vfEl) vfEl.classList.toggle('active', method === 'vfcash');
-  if (orEl) orEl.classList.toggle('active', method === 'orcash');
+  document.querySelectorAll('.method-choice').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  if (method === 'crypto' || method === 'cryptomus' || method === 'nowpayments') {
+    document.getElementById('method-crypto')?.classList.add('active');
+  } else {
+    document.getElementById('method-' + method)?.classList.add('active');
+  }
 
   const phoneGroup = document.getElementById('group-wallet-phone');
   const lblPhone = document.getElementById('lbl-wallet-phone');
