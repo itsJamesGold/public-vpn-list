@@ -75,7 +75,7 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
         }
     }
 
-    private suspend fun queryProducts() {
+    private suspend fun queryProducts() = runCatching {
         val subsProductIds = listOf(
             BillingConfig.PRODUCT_PREMIUM_WEEKLY,
             BillingConfig.PRODUCT_PREMIUM_MONTHLY,
@@ -89,14 +89,26 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
             BillingConfig.PRODUCT_PACK_3000_PTS,
         ).map { QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(BillingClient.ProductType.INAPP).build() }
 
-        val allParams = QueryProductDetailsParams.newBuilder().setProductList(subsProductIds + inAppProductIds).build()
-        val result = billingClient.queryProductDetails(allParams)
-        if (result.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-            _products.value = result.productDetailsList ?: emptyList()
+        val fetchedProducts = mutableListOf<ProductDetails>()
+
+        val subsParams = QueryProductDetailsParams.newBuilder().setProductList(subsProductIds).build()
+        val subsResult = billingClient.queryProductDetails(subsParams)
+        if (subsResult.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+            subsResult.productDetailsList?.let { fetchedProducts.addAll(it) }
         }
+
+        val inAppParams = QueryProductDetailsParams.newBuilder().setProductList(inAppProductIds).build()
+        val inAppResult = billingClient.queryProductDetails(inAppParams)
+        if (inAppResult.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+            inAppResult.productDetailsList?.let { fetchedProducts.addAll(it) }
+        }
+
+        _products.value = fetchedProducts
+    }.onFailure {
+        Log.w(TAG, "queryProducts failed gracefully: ${it.message}")
     }
 
-    private suspend fun queryActivePurchases() {
+    private suspend fun queryActivePurchases() = runCatching {
         val result = billingClient.queryPurchasesAsync(
             QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
         )
@@ -139,6 +151,8 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
                 }
             }
         }
+    }.onFailure {
+        Log.w(TAG, "queryActivePurchases failed gracefully: ${it.message}")
     }
 
     fun launchBilling(activity: Activity, productDetails: ProductDetails) {
