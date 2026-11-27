@@ -1791,24 +1791,24 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
         <div class="radar-box">
           <div class="radar-head">
-            <h4>Live Game Cluster Latency</h4>
-            <span class="badge" style="font-size: 0.72rem;">Live TCP Ping</span>
+            <h4 data-t="game_cluster_title">Live Game Cluster Latency</h4>
+            <span class="badge" style="font-size: 0.72rem;" data-t="game_ping_badge">Live TCP Ping</span>
           </div>
           <div class="radar-list">
             <div class="radar-item">
-              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-de"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-de)"><rect width="32" height="11" fill="#000"/><rect y="11" width="32" height="10" fill="#DD0000"/><rect y="21" width="32" height="11" fill="#FFCE00"/></g></svg> Frankfurt EU Central</div>
+              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-de"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-de)"><rect width="32" height="11" fill="#000"/><rect y="11" width="32" height="10" fill="#DD0000"/><rect y="21" width="32" height="11" fill="#FFCE00"/></g></svg> <span data-t="cluster_frankfurt">Frankfurt EU Central</span></div>
               <div class="radar-ping">18 ms</div>
             </div>
             <div class="radar-item">
-              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-ae"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-ae)"><rect width="32" height="11" fill="#00732f"/><rect y="11" width="32" height="10" fill="#fff"/><rect y="21" width="32" height="11" fill="#000"/><rect width="9" height="32" fill="#ff0000"/></g></svg> Dubai MENA Gaming Hub</div>
+              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-ae"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-ae)"><rect width="32" height="11" fill="#00732f"/><rect y="11" width="32" height="10" fill="#fff"/><rect y="21" width="32" height="11" fill="#000"/><rect width="9" height="32" fill="#ff0000"/></g></svg> <span data-t="cluster_dubai">Dubai MENA Gaming Hub</span></div>
               <div class="radar-ping">12 ms</div>
             </div>
             <div class="radar-item">
-              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-sg"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-sg)"><rect width="32" height="16" fill="#ED2939"/><rect y="16" width="32" height="16" fill="#fff"/><circle cx="9" cy="8" r="4.5" fill="#fff"/><circle cx="10.5" cy="8" r="4" fill="#ED2939"/></g></svg> Singapore SEA Cluster</div>
+              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-sg"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-sg)"><rect width="32" height="16" fill="#ED2939"/><rect y="16" width="32" height="16" fill="#fff"/><circle cx="9" cy="8" r="4.5" fill="#fff"/><circle cx="10.5" cy="8" r="4" fill="#ED2939"/></g></svg> <span data-t="cluster_singapore">Singapore SEA Cluster</span></div>
               <div class="radar-ping">24 ms</div>
             </div>
             <div class="radar-item">
-              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-us"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-us)"><rect width="32" height="32" fill="#B22234"/><rect y="4.5" width="32" height="4.5" fill="#fff"/><rect y="13.5" width="32" height="4.5" fill="#fff"/><rect y="22.5" width="32" height="4.5" fill="#fff"/><rect width="14" height="16" fill="#3C3B6E"/><circle cx="7" cy="8" r="3" fill="#fff"/></g></svg> US East (Virginia)</div>
+              <div class="radar-name"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-us"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-us)"><rect width="32" height="32" fill="#B22234"/><rect y="4.5" width="32" height="4.5" fill="#fff"/><rect y="13.5" width="32" height="4.5" fill="#fff"/><rect y="22.5" width="32" height="4.5" fill="#fff"/><rect width="14" height="16" fill="#3C3B6E"/><circle cx="7" cy="8" r="3" fill="#fff"/></g></svg> <span data-t="cluster_useast">US East (Virginia)</span></div>
               <div class="radar-ping">29 ms</div>
             </div>
           </div>
@@ -1938,19 +1938,19 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </p>
         <div class="packs-grid">
           <div class="pack-card">
-            <div style="font-size: 1.1rem; font-weight: 700;">Starter Pack</div>
+            <div style="font-size: 1.1rem; font-weight: 700;" data-t="pack_starter_title">Starter Pack</div>
             <div class="pack-pts">500 PTS</div>
             <div class="pack-price">$1.99</div>
             <button class="btn outline" style="width: 100%;" onclick="openCheckout('pts_500', '500 Points Pack', 1.99)" data-t="btn_buy_pts">Buy 500 Pts</button>
           </div>
           <div class="pack-card" style="border-color: var(--accent);">
-            <div style="font-size: 1.1rem; font-weight: 700;">Pro Booster</div>
+            <div style="font-size: 1.1rem; font-weight: 700;" data-t="pack_pro_title">Pro Booster</div>
             <div class="pack-pts">1,200 PTS</div>
             <div class="pack-price">$3.99</div>
             <button class="btn" style="width: 100%;" onclick="openCheckout('pts_1200', '1,200 Points Pack', 3.99)" data-t="btn_buy_pts">Buy 1,200 Pts</button>
           </div>
           <div class="pack-card">
-            <div style="font-size: 1.1rem; font-weight: 700;">Ultra Vault</div>
+            <div style="font-size: 1.1rem; font-weight: 700;" data-t="pack_ultra_title">Ultra Vault</div>
             <div class="pack-pts">3,000 PTS</div>
             <div class="pack-price">$7.99</div>
             <button class="btn outline" style="width: 100%;" onclick="openCheckout('pts_3000', '3,000 Points Pack', 7.99)" data-t="btn_buy_pts">Buy 3,000 Pts</button>
@@ -2023,7 +2023,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#3DDC84" d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg> Download Android (APK)
         </a>
         <button type="button" onclick="triggerDownload('windows')" class="btn outline" style="padding: 14px 24px; cursor: pointer;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#0078D4" d="M3 5l7-1v7H3zM11 4l9-2v9h-9zM3 13h7v7l-7-1zM11 13h9v9l-9-2z"/></svg> Windows (MSI Installer)
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#0078D4" d="M3 5l7-1v7H3zM11 4l9-2v9h-9zM3 13h7v7l-7-1zM11 13h9v9l-9-2z"/></svg> <span data-t="dl_btn_win_msi">Windows (MSI Installer)</span>
         </a>
         <button type="button" onclick="triggerDownload('chrome')" class="btn outline" style="padding: 14px 24px; cursor: pointer;">
           <svg width="15" height="15" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px; flex-shrink:0;">
@@ -2032,13 +2032,13 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   <circle cx="24" cy="24" r="9.5" fill="#1A73E8"/>
   <path d="M34.391 30.003L24 48a23.994 23.994 0 0 0 20.78-35.997H23.999l-.003.009A11.985 11.985 0 0 1 34.391 30.003z" fill="#FBBC04"/>
   <path d="M13.609 30.003L3.218 12.006A23.994 23.994 0 0 0 24.003 48l10.39-17.997-.007-.007a11.985 11.985 0 0 1-20.377.007z" fill="#34A853"/>
-</svg> Chrome Web Extension
+</svg> <span data-t="dl_btn_chrome_ext">Chrome Web Extension</span>
         </a>
         <button type="button" onclick="triggerDownload('mac')" class="btn outline" style="padding: 14px 24px; cursor: pointer;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#c8c8d2" d="M18.7 10.6c-.1.1-2.5 1.4-2.5 4.4 0 3.4 3 4.6 3.1 4.6-.1 0-.4 1.6-1.6 3.3-1 1.4-2 2.8-3.6 2.8s-2-1-3.8-1c-1.7 0-2.4.9-3.8.9s-2.4-.9-3.6-2.9c-1-1.9-1.8-4.8-1.8-7.6 0-4.5 2.9-6.9 5.8-6.9 1.5 0 2.8 1 3.7 1 .9 0 2.3-1.1 4.1-1.1.7 0 3 .1 4.6 2.3zm-5.4-4.2c.7-.9 1.2-2 1.2-3.2 0-.2 0-.3-.1-.5-1.2 0-2.6.8-3.4 1.7-.6.7-1.3 1.9-1.3 3.1 0 .2 0 .3.1.4h.3c1 0 2.4-.7 3.1-1.6z"/></svg> macOS (DMG Package)
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path fill="#c8c8d2" d="M18.7 10.6c-.1.1-2.5 1.4-2.5 4.4 0 3.4 3 4.6 3.1 4.6-.1 0-.4 1.6-1.6 3.3-1 1.4-2 2.8-3.6 2.8s-2-1-3.8-1c-1.7 0-2.4.9-3.8.9s-2.4-.9-3.6-2.9c-1-1.9-1.8-4.8-1.8-7.6 0-4.5 2.9-6.9 5.8-6.9 1.5 0 2.8 1 3.7 1 .9 0 2.3-1.1 4.1-1.1.7 0 3 .1 4.6 2.3zm-5.4-4.2c.7-.9 1.2-2 1.2-3.2 0-.2 0-.3-.1-.5-1.2 0-2.6.8-3.4 1.7-.6.7-1.3 1.9-1.3 3.1 0 .2 0 .3.1.4h.3c1 0 2.4-.7 3.1-1.6z"/></svg> <span data-t="dl_btn_mac_dmg">macOS (DMG Package)</span>
         </a>
         <button type="button" onclick="triggerDownload('linux')" class="btn outline" style="padding: 14px 24px; cursor: pointer;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="8" r="6" fill="#f5a623" opacity="0.9"/><circle cx="10" cy="7" r="1.3" fill="#111"/><circle cx="14" cy="7" r="1.3" fill="#111"/><ellipse cx="12" cy="10" rx="2.5" ry="1.2" fill="#fff" opacity="0.8"/><ellipse cx="12" cy="17" rx="7" ry="6" fill="#f5a623"/><ellipse cx="12" cy="17" rx="4.5" ry="5" fill="#fff" opacity="0.7"/></svg> Linux (DEB Package)
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="8" r="6" fill="#f5a623" opacity="0.9"/><circle cx="10" cy="7" r="1.3" fill="#111"/><circle cx="14" cy="7" r="1.3" fill="#111"/><ellipse cx="12" cy="10" rx="2.5" ry="1.2" fill="#fff" opacity="0.8"/><ellipse cx="12" cy="17" rx="7" ry="6" fill="#f5a623"/><ellipse cx="12" cy="17" rx="4.5" ry="5" fill="#fff" opacity="0.7"/></svg> <span data-t="dl_btn_linux_pkg">Linux (DEB Package)</span>
         </a>
       </div>
 
@@ -2047,9 +2047,9 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #C6FF00; box-shadow: 0 0 10px #C6FF00;"></span>
-            <span style="font-weight: 700; font-size: 0.95rem; color: #fff;">Terminal Quick Install (CMD / PowerShell / Bash)</span>
+            <span style="font-weight: 700; font-size: 0.95rem; color: #fff;" data-t="cli_quick_install_title">Terminal Quick Install (CMD / PowerShell / Bash)</span>
           </div>
-          <span style="font-size: 0.78rem; color: var(--text-muted); background: rgba(255,255,255,0.06); padding: 4px 10px; border-radius: 20px;">No browser download required</span>
+          <span style="font-size: 0.78rem; color: var(--text-muted); background: rgba(255,255,255,0.06); padding: 4px 10px; border-radius: 20px;" data-t="cli_no_browser">No browser download required</span>
         </div>
 
         <div style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; flex-wrap: wrap;">
@@ -2078,7 +2078,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </button>
         </div>
         <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
-          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M9 21h6M12 2a7 7 0 00-4 12.7V17a1 1 0 001 1h6a1 1 0 001-1v-2.3A7 7 0 0012 2z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M10 21h4" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round"/></svg></span> <span>Downloads, verifies checksums, and launches ZVPN automatically via Cloudflare Edge Network.</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M9 21h6M12 2a7 7 0 00-4 12.7V17a1 1 0 001 1h6a1 1 0 001-1v-2.3A7 7 0 0012 2z" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M10 21h4" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round"/></svg></span> <span data-t="cli_desc">Downloads, verifies checksums, and launches ZVPN automatically via Cloudflare Edge Network.</span>
         </div>
       </div>
     </div>
@@ -2339,7 +2339,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 16px;">
       <span id="modal-cfg-flag" style="font-size: 2.4rem; line-height: 1;">🌐</span>
       <div>
-        <h3 id="modal-cfg-name" style="font-size: 1.2rem; font-weight: 800; color: #fff; margin: 0 0 4px;">Server Profile</h3>
+        <h3 id="modal-cfg-name" style="font-size: 1.2rem; font-weight: 800; color: #fff; margin: 0 0 4px;" data-t="cfg_profile_title">Server Profile</h3>
         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
           <span id="modal-cfg-proto" class="config-proto-badge">OPENVPN</span>
           <span id="modal-cfg-ping" style="font-size: 0.78rem; color: #2ed573; font-weight: 700; font-family: var(--font-mono);">⚡ 20 ms</span>
@@ -2356,16 +2356,16 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div style="background: rgba(198, 255, 0, 0.05); border: 1px solid rgba(198, 255, 0, 0.3); border-radius: 14px; padding: 16px; margin-bottom: 14px; position: relative;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
         <span style="font-weight: 800; font-size: 0.92rem; color: #C6FF00; display: flex; align-items: center; gap: 6px;">
-          <svg class="cyber-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Free Unlock via Sponsor Ad
+          <svg class="cyber-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> <span data-t="cfg_unlock_ad_title">Free Unlock via Sponsor Ad</span>
         </span>
-        <span style="font-size: 0.7rem; background: #C6FF00; color: #000; font-weight: 800; padding: 2px 8px; border-radius: 999px;">
+        <span style="font-size: 0.7rem; background: #C6FF00; color: #000; font-weight: 800; padding: 2px 8px; border-radius: 999px;" data-t="cfg_unlock_ad_bonus">
           +10 BONUS POINTS
         </span>
       </div>
-      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;" data-t="cfg_unlock_ad_desc">
         Watch a short sponsor ad to immediately unlock and download this server config and receive +10 bonus points.
       </p>
-      <button id="btn-unlock-ad" onclick="confirmConfigUnlock('ad')" class="btn" style="width: 100%; justify-content: center; padding: 12px; font-weight: 800; font-size: 0.88rem; cursor: pointer;">
+      <button id="btn-unlock-ad" onclick="confirmConfigUnlock('ad')" class="btn" style="width: 100%; justify-content: center; padding: 12px; font-weight: 800; font-size: 0.88rem; cursor: pointer;" data-t="btn_unlock_ad">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         Watch Sponsor Ad &amp; Download Free
       </button>
@@ -2375,16 +2375,16 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 16px; margin-bottom: 14px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
         <span style="font-weight: 700; font-size: 0.9rem; color: #fff;">
-          <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Instant Points Unlock
+          <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span data-t="cfg_unlock_pts_title">Instant Points Unlock</span>
         </span>
         <span id="modal-cfg-user-pts" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 700;">
           Your Balance: 0 pts
         </span>
       </div>
-      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;" data-t="cfg_unlock_pts_desc">
         Deduct 5 points from your ZVPN account balance to download without waiting.
       </p>
-      <button id="btn-unlock-pts" onclick="confirmConfigUnlock('points')" class="btn outline" style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer;">
+      <button id="btn-unlock-pts" onclick="confirmConfigUnlock('points')" class="btn outline" style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer;" data-t="btn_unlock_pts">
         Deduct 5 Points &amp; Download Now
       </button>
     </div>
@@ -2398,7 +2398,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 <div class="modal-backdrop" id="login-modal">
   <div class="modal-card" style="max-width: 440px; text-align: center;">
     <button class="modal-close" onclick="closeLoginModal()">&times;</button>
-    <div class="badge" style="margin-bottom: 12px;">GOOGLE IDENTITY</div>
+    <div class="badge" style="margin-bottom: 12px;" data-t="login_google_badge">GOOGLE IDENTITY</div>
     <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;" data-t="login_title">Sign in with Google</h3>
     <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.8rem;" data-t="login_sub">
       Sign in to sync points across Android and PC, view active licenses, claim daily login bonuses, and manage your subscriptions.
@@ -2434,7 +2434,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <div class="acc-info" style="flex: 1;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <h3 id="acc-name" style="margin: 0; font-size: 1.25rem; font-weight: 800;">User Name</h3>
-          <span class="badge" style="background: rgba(66, 133, 244, 0.15); color: #4285F4; border-color: #4285F4; font-size: 0.72rem;">Google Linked</span>
+          <span class="badge" style="background: rgba(66, 133, 244, 0.15); color: #4285F4; border-color: #4285F4; font-size: 0.72rem;" data-t="acc_google_linked">Google Linked</span>
         </div>
         <div id="acc-email" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 3px;">user@example.com</div>
         <div style="margin-top: 6px; font-family: var(--font-mono); font-size: 0.8rem; color: #a0a0b8; display: flex; align-items: center; gap: 8px;">
@@ -2463,7 +2463,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <div class="acc-stat-box">
         <div class="stat-lbl" data-t="acc_tier_lbl">Active Tier</div>
         <div class="stat-val" id="acc-tier" style="color: var(--accent-cyan); font-size: 0.95rem;">FREE TIER</div>
-        <div id="acc-tier-exp" style="font-size: 0.72rem; color: var(--text-muted);">No Expiration</div>
+        <div id="acc-tier-exp" style="font-size: 0.72rem; color: var(--text-muted);" data-t="acc_tier_no_exp">No Expiration</div>
       </div>
     </div>
 
@@ -2483,10 +2483,10 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div style="margin-top: 1.4rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
         <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700;" data-t="acc_my_keys_title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.8 7.8 5.5 5.5 0 017.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> My License Keys (for Desktop &amp; Android)</h4>
-        <button class="btn-sm outline" onclick="refreshAccountData()" style="padding: 3px 8px; font-size: 0.72rem;">↻ Refresh</button>
+        <button class="btn-sm outline" onclick="refreshAccountData()" style="padding: 3px 8px; font-size: 0.72rem;" data-t="acc_btn_refresh">↻ Refresh</button>
       </div>
       <div id="acc-licenses-container" style="max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
-        <div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 12px;">No purchased license keys yet.</div>
+        <div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 12px;" data-t="acc_keys_empty">No purchased license keys yet.</div>
       </div>
     </div>
 
@@ -2512,27 +2512,27 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 <dialog id="legal-dialog" style="max-width: 680px; width: 90%; background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; margin: auto;">
   <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem;" data-t="legal_title">ZVPN Strict Privacy Policy &amp; Terms</h2>
   <div style="max-height: 60vh; overflow-y: auto; font-size: 0.95rem; color: #b0b0c2; line-height: 1.7; padding-inline-end: 10px;">
-    <h4 style="color: #fff; margin: 16px 0 6px;">1. Absolute Zero-Logs Guarantee</h4>
-    <p>ZVPN operates purely on RAM-based edge servers. We do NOT record, log, or store: source IP addresses, destination IP addresses, browsing queries, DNS traffic, metadata, or bandwidth volume.</p>
+    <h4 style="color: #fff; margin: 16px 0 6px;" data-t="legal_sec1_title">1. Absolute Zero-Logs Guarantee</h4>
+    <p data-t="legal_sec1_desc">ZVPN operates purely on RAM-based edge servers. We do NOT record, log, or store: source IP addresses, destination IP addresses, browsing queries, DNS traffic, metadata, or bandwidth volume.</p>
     
-    <h4 style="color: #fff; margin: 16px 0 6px;">2. Cryptographic Security Standards</h4>
-    <p>All connections are protected by authenticated ciphers including ChaCha20-Poly1305 and AES-256-GCM with perfect forward secrecy.</p>
+    <h4 style="color: #fff; margin: 16px 0 6px;" data-t="legal_sec2_title">2. Cryptographic Security Standards</h4>
+    <p data-t="legal_sec2_desc">All connections are protected by authenticated ciphers including ChaCha20-Poly1305 and AES-256-GCM with perfect forward secrecy.</p>
 
-    <h4 style="color: #fff; margin: 16px 0 6px;">3. 30-Day Money-Back Guarantee</h4>
-    <p>If you are not 100% satisfied with our global speeds, gaming latency, or security, contact our 24/7 billing desk at <a href="mailto:itsbaask@gmail.com" style="color:var(--accent); font-weight:700;">itsbaask@gmail.com</a> within 30 days for a full refund.</p>
+    <h4 style="color: #fff; margin: 16px 0 6px;" data-t="legal_sec3_title">3. 30-Day Money-Back Guarantee</h4>
+    <p data-t="legal_sec3_desc">If you are not 100% satisfied with our global speeds, gaming latency, or security, contact our 24/7 billing desk at itsbaask@gmail.com within 30 days for a full refund.</p>
 
-    <h4 style="color: #fff; margin: 16px 0 6px;">4. Acceptable Use Policy</h4>
-    <p>Users must not engage in distributed denial-of-service (DDoS) attacks, automated spam relays, or illegal intrusions.</p>
+    <h4 style="color: #fff; margin: 16px 0 6px;" data-t="legal_sec4_title">4. Acceptable Use Policy</h4>
+    <p data-t="legal_sec4_desc">Users must not engage in distributed denial-of-service (DDoS) attacks, automated spam relays, or illegal intrusions.</p>
   </div>
-  <button class="btn" style="margin-top: 1.5rem; width: 100%;" onclick="document.getElementById('legal-dialog').close()">Close</button>
+  <button class="btn" style="margin-top: 1.5rem; width: 100%;" onclick="document.getElementById('legal-dialog').close()" data-t="btn_close">Close</button>
 </dialog>
 
   <!-- Downloads Section -->
   <section class="downloads-section" id="downloads">
     <div class="container">
       <div class="section-head">
-        <div class="badge">Free Download</div>
-        <h2 id="dl-title">Download Z VPN</h2>
+        <div class="badge" data-t="dl_badge">Free Download</div>
+        <h2 id="dl-title" data-t="dl_title">Download Z VPN</h2>
         <p id="dl-sub">Available on all major platforms. Version <span id="dl-version-badge" style="color:var(--accent);font-family:var(--font-mono)">loading...</span></p>
       </div>
 
@@ -2550,12 +2550,12 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">Windows</div>
-          <div class="dl-formats">Windows 10 / 11 — 64-bit</div>
+          <div class="dl-formats" data-t="dl_win_desc">Windows 10 / 11 — 64-bit</div>
           <div class="dl-version" id="dl-ver-win">v1.0.4</div>
           <div class="dl-btns">
             <button type="button" id="dl-link-win" onclick="triggerDownload('windows')" class="dl-btn" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download .MSI Installer
+              <span data-t="dl_btn_win_msi">Download .MSI Installer</span>
             </button>
             <div style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 4px; line-height: 1.3;" data-t="win_smartscreen_tip">
               🛡️ Windows SmartScreen? Click <b>More info</b> ➔ <b>Run anyway</b>
@@ -2581,16 +2581,16 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">Linux</div>
-          <div class="dl-formats">Ubuntu · Debian · Fedora · Universal</div>
+          <div class="dl-formats" data-t="dl_linux_desc">Ubuntu · Debian · Fedora · Universal</div>
           <div class="dl-version" id="dl-ver-linux">v1.0.4</div>
           <div class="dl-btns">
             <button type="button" id="dl-link-deb" onclick="triggerDownload('deb')" class="dl-btn" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download .DEB
+              <span data-t="dl_btn_linux_deb">Download .DEB</span>
             </button>
             <button type="button" id="dl-link-appimage" onclick="triggerDownload('appimage')" class="dl-btn ghost" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Portable (.tar.gz)
+              <span data-t="dl_btn_linux_tar">Portable (.tar.gz)</span>
             </button>
           </div>
         </div>
@@ -2604,12 +2604,12 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">macOS</div>
-          <div class="dl-formats">macOS 12 Monterey and later</div>
-          <div class="dl-soon-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="10" fill="none" stroke="#C6FF00" stroke-width="1.5" opacity="0.6"/><path d="M12 6v6l4 2" stroke="#C6FF00" stroke-width="1.8" stroke-linecap="round"/></svg> Coming Soon</div>
+          <div class="dl-formats" data-t="dl_mac_desc">macOS 12 Monterey and later</div>
+          <div class="dl-soon-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="10" fill="none" stroke="#C6FF00" stroke-width="1.5" opacity="0.6"/><path d="M12 6v6l4 2" stroke="#C6FF00" stroke-width="1.8" stroke-linecap="round"/></svg> <span data-t="badge_coming_soon">Coming Soon</span></div>
           <div class="dl-btns">
-            <a id="dl-link-mac" href="javascript:void(0);" onclick="alert('ZVPN for macOS is undergoing final packaging. Available very soon!')" class="dl-btn ghost" style="opacity:0.65; cursor:not-allowed;">
+            <a id="dl-link-mac" href="javascript:void(0);" onclick="alert(getI18nMsg('msg_macos_soon', 'ZVPN for macOS is undergoing final packaging. Available very soon!'))" class="dl-btn ghost" style="opacity:0.65; cursor:not-allowed;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Notify Me When Ready
+              <span data-t="btn_notify_ready">Notify Me When Ready</span>
             </a>
           </div>
         </div>
@@ -2623,12 +2623,12 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">Android</div>
-          <div class="dl-formats">Android 8.0+ · ARM64 / x86_64</div>
+          <div class="dl-formats" data-t="dl_android_desc">Android 8.0+ · ARM64 / x86_64</div>
           <div class="dl-version" id="dl-ver-apk">v1.0.4</div>
           <div class="dl-btns">
             <button type="button" id="dl-link-apk" onclick="triggerDownload('apk')" class="dl-btn" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download APK (Sideload)
+              <span data-t="btn_dl_apk">Download APK (Sideload)</span>
             </button>
             <button type="button" onclick="openExternalLink('gplay')" class="dl-btn store-gplay" style="cursor:pointer;">
               <!-- Google Play icon -->
@@ -2660,10 +2660,10 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">iOS / iPadOS</div>
-          <div class="dl-formats">iPhone · iPad · iOS 15+</div>
-          <div class="dl-soon-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M15 2H9v0a3 3 0 013 3v13a3 3 0 01-6 0V7M9 2h0a3 3 0 00-3 3v13a5 5 0 0010 0V5a3 3 0 00-3-3z" fill="none" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round"/></svg> App Store Review</div>
+          <div class="dl-formats" data-t="dl_ios_desc">iPhone · iPad · iOS 15+</div>
+          <div class="dl-soon-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M15 2H9v0a3 3 0 013 3v13a3 3 0 01-6 0V7M9 2h0a3 3 0 00-3 3v13a5 5 0 0010 0V5a3 3 0 00-3-3z" fill="none" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round"/></svg> <span data-t="badge_app_store_review">App Store Review</span></div>
           <div class="dl-btns">
-            <a id="dl-link-ios" href="javascript:void(0);" onclick="alert('ZVPN iOS is undergoing Apple App Store review. Coming very soon!')" class="dl-btn store-astore" style="opacity:0.65; cursor:not-allowed;">
+            <a id="dl-link-ios" href="javascript:void(0);" onclick="alert(getI18nMsg('msg_ios_soon', 'ZVPN for iOS is undergoing Apple App Store review. Available very soon!'))" class="dl-btn store-astore" style="opacity:0.65; cursor:not-allowed;">
               <!-- Apple logo mini -->
               <svg width="15" height="15" viewBox="0 0 814 1000" xmlns="http://www.w3.org/2000/svg" fill="#fff">
                 <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76.5 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-127.5c-43-82-77.5-209.4-77.5-330.6 0-194.3 126.4-297.5 250.8-297.5 66.1 0 121.2 43.4 162.7 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/>
@@ -2703,12 +2703,12 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">Chrome Extension</div>
-          <div class="dl-formats">Chrome · Edge · Brave — MV3</div>
+          <div class="dl-formats" data-t="dl_chrome_desc">Chrome · Edge · Brave — MV3</div>
           <div class="dl-version" id="dl-ver-ext">v1.0.4</div>
           <div class="dl-btns">
             <button type="button" id="dl-link-ext" onclick="triggerDownload('chrome')" class="dl-btn" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v14M5 17l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download Extension (.zip)
+              <span data-t="dl_btn_chrome_zip">Download Extension (.zip)</span>
             </button>
             <button type="button" onclick="openExternalLink('cstore')" class="dl-btn store-chrome" style="cursor:pointer;">
               <!-- Chrome Web Store puzzle icon -->
@@ -2737,8 +2737,8 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </svg>
           <span class="logo-text">VPN</span>
         </div>
-        <p style="font-size: 0.92rem; line-height: 1.6; max-width: 320px;">
-          The ultimate privacy, Tor onion, and esports VPN infrastructure. Built for defenders of the open internet.
+        <p style="font-size: 0.92rem; line-height: 1.6; max-width: 320px;" data-t="footer_brand_desc">
+          The ultimate privacy, Tor onion, and esports VPN infrastructure. Built on zero-knowledge edge networking and censorship-proof cryptographic tunnels.
         </p>
       </div>
       <div class="footer-col">
@@ -2925,7 +2925,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
     <div class="footer-bottom">
       <div>© 2026 ZVPN Network. All rights reserved. &bull; 24/7 Support: <a href="mailto:itsbaask@gmail.com" style="color:var(--accent); font-weight:700;">itsbaask@gmail.com</a></div>
-      <div>Edge Protected by Cloudflare · Encrypted by WebCrypto</div>
+      <div data-t="footer_cloudflare_edge">Edge Protected by Cloudflare · Encrypted by WebCrypto</div>
     </div>
   </div>
 </footer>
@@ -3091,7 +3091,7 @@ const I18N = {
     "nav_donate": "Support",
     "hub_badge": "⚡ DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)",
     "hub_title": "Download High-Speed Server Configs",
-    "hub_sub": "Download standalone profiles for OpenVPN, WireGuard, and VLESS clients. Unlock instantly using 5 reward points or watch a quick sponsor ad.",
+    "hub_sub": "Download standalone profiles for OpenVPN, WireGuard, and VLESS clients. Unlock any server instantly using 5 reward points or watch a quick sponsor ad.",
     "hub_open_all": "Explore All 16,000+ Servers in Dedicated Server Hub →",
     "modal_cfg_desc": "Choose how you want to unlock this high-speed encrypted configuration file:",
     "btn_get_zvpn": "Get ZVPN",
@@ -3258,22 +3258,101 @@ const I18N = {
     "btn_copy_addr": "Copy Address",
     "btn_show_qr": "QR Code",
     "donate_footer_note": "All crypto donations directly fund server uplinks and censorship-proof tunneling infrastructure. Thank you for your support!",
-    "legal_title": "ZVPN Strict Privacy Policy & Terms"
+    "legal_title": "ZVPN Strict Privacy Policy & Terms",
+    "dl_sub_platforms": "Available on all major platforms. Version",
+    "dl_win_desc": "Windows 10 / 11 — 64-bit",
+    "dl_btn_win_msi": "Download .MSI Installer",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · Universal",
+    "dl_btn_linux_deb": "Download .DEB",
+    "dl_btn_linux_tar": "Portable (.tar.gz)",
+    "dl_mac_desc": "macOS 12 Monterey and later",
+    "badge_coming_soon": "Coming Soon",
+    "btn_notify_ready": "Notify Me When Ready",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
+    "btn_dl_apk": "Download APK (Sideload)",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
+    "badge_app_store_review": "App Store Review",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3",
+    "dl_btn_chrome_zip": "Download Extension (.zip)",
+    "dl_btn_chrome_ext": "Chrome Web Extension",
+    "dl_btn_mac_dmg": "macOS (DMG Package)",
+    "dl_btn_linux_pkg": "Linux (DEB Package)",
+    "cli_quick_install_title": "Terminal Quick Install (CMD / PowerShell / Bash)",
+    "cli_no_browser": "No browser download required",
+    "cli_desc": "Downloads, verifies checksums, and launches ZVPN automatically via Cloudflare Edge Network.",
+    "pack_starter_title": "Starter Pack",
+    "pack_pro_title": "Pro Booster",
+    "pack_ultra_title": "Ultra Vault",
+    "cfg_profile_title": "Server Profile",
+    "cfg_unlock_ad_title": "Free Unlock via Sponsor Ad",
+    "cfg_unlock_ad_bonus": "+10 BONUS POINTS",
+    "cfg_unlock_ad_desc": "Watch a short sponsor ad to immediately unlock and download this server config and receive +10 bonus points.",
+    "btn_unlock_ad": "Watch Sponsor Ad & Download Free",
+    "cfg_unlock_pts_title": "Instant Points Unlock",
+    "cfg_unlock_pts_balance": "Your Balance: 0 pts",
+    "cfg_unlock_pts_desc": "Deduct 5 points from your ZVPN account balance to download without waiting.",
+    "btn_unlock_pts": "Deduct 5 Points & Download Now",
+    "legal_sec1_title": "1. Absolute Zero-Logs Guarantee",
+    "legal_sec1_desc": "ZVPN operates purely on RAM-based edge servers. We do NOT record, log, or store: source IP addresses, destination IP addresses, browsing queries, DNS traffic, metadata, or bandwidth volume.",
+    "legal_sec2_title": "2. Cryptographic Security Standards",
+    "legal_sec2_desc": "All connections are protected by authenticated ciphers including ChaCha20-Poly1305 and AES-256-GCM with perfect forward secrecy.",
+    "legal_sec3_title": "3. 30-Day Money-Back Guarantee",
+    "legal_sec3_desc": "If you are not 100% satisfied with our global speeds, gaming latency, or security, contact our 24/7 billing desk at itsbaask@gmail.com within 30 days for a full refund.",
+    "legal_sec4_title": "4. Acceptable Use Policy",
+    "legal_sec4_desc": "Users must not engage in distributed denial-of-service (DDoS) attacks, automated spam relays, or illegal intrusions.",
+    "btn_close": "Close",
+    "game_cluster_title": "Live Game Cluster Latency",
+    "game_ping_badge": "Live TCP Ping",
+    "cluster_frankfurt": "Frankfurt EU Central",
+    "cluster_dubai": "Dubai MENA Gaming Hub",
+    "cluster_singapore": "Singapore SEA Cluster",
+    "cluster_useast": "US East (Virginia)",
+    "login_google_badge": "GOOGLE IDENTITY",
+    "acc_google_linked": "Google Linked",
+    "acc_keys_empty": "No purchased license keys yet.",
+    "acc_tier_free": "FREE TIER",
+    "acc_tier_no_exp": "No Expiration",
+    "acc_btn_refresh": "↻ Refresh",
+    "footer_brand_desc": "The ultimate privacy, Tor onion, and esports VPN infrastructure. Built on zero-knowledge edge networking and censorship-proof cryptographic tunnels.",
+    "footer_cloudflare_edge": "Edge Protected by Cloudflare · Encrypted by WebCrypto",
+    "footer_link_zerologs": "Zero-Logs Policy",
+    "footer_link_terms": "Terms of Service",
+    "footer_link_refund": "Refund Policy",
+    "msg_key_copied": "Key copied to clipboard!",
+    "msg_acc_refreshed": "Account data refreshed!",
+    "msg_ad_pts_success": "🎉 Congratulations! +10 Points added to your balance!",
+    "msg_streak_success": "🎉 Congratulations! Daily streak bonus claimed!",
+    "msg_streak_already": "Streak already claimed today. Check back tomorrow!",
+    "msg_enter_license": "Please enter a license key.",
+    "msg_acc_id_copied": "Account ID copied to clipboard!",
+    "msg_ref_copied": "Referral link copied to clipboard!",
+    "msg_signed_out": "Signed out successfully.",
+    "msg_invalid_email": "Please enter a valid email address.",
+    "msg_vf_invalid": "Vodafone Cash number must start with 010 and be 11 digits.",
+    "msg_or_invalid": "Orange Cash number must start with 012 and be 11 digits.",
+    "msg_wallet_pending": "Payment submitted! Transaction will be confirmed automatically within minutes.",
+    "msg_checkout_err": "Checkout error: ",
+    "msg_gateway_err": "Payment gateway request failed: ",
+    "msg_addr_copied": "Wallet address copied to clipboard!",
+    "msg_macos_soon": "ZVPN for macOS is undergoing final packaging. Available very soon!",
+    "msg_ios_soon": "ZVPN for iOS is undergoing Apple App Store review. Available very soon!",
+    "doc_title": "Z VPN – Next-Gen Privacy, Tor, Gaming & Enterprise Encryption",
+    "pay_verified_badge": "✓ Payment Verified Successfully"
   },
   "ar": {
     "nav_protocols": "البروتوكولات",
     "nav_gaming": "الألعاب",
-    "nav_configs": "منصة السيرفرات (16 ألف+)",
+    "nav_configs": "مركز السيرفرات (16k+)",
     "nav_economy": "نقاط مجانية",
     "nav_pricing": "الأسعار",
     "nav_downloads": "التحميل",
     "nav_activate": "تفعيل الترخيص",
     "nav_donate": "دعم وتبرع",
-    "hub_badge": "<svg class='cyber-svg-icon' width='13' height='13' viewBox='0 0 24 24' fill='currentColor'><polygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/></svg> تحميل ملفات السيرفرات المباشرة (.OVPN / WIREGUARD)",
-    "hub_title": "تحميل ملفات تكوين وإعدادات السيرفرات فائقة السرعة",
-    "hub_sub": "حمّل ملفات وإعدادات جاهزة لبرامج OpenVPN و WireGuard و VLESS. فك القفل فوراً برصيد 5 نقاط أو بمشاهدة إعلان راعي سريع.",
-    "hub_open_all": "تصفح جميع السيرفرات (أكثر من 16,000 سيرفر) في منصة الخوادم ←",
-    "modal_cfg_desc": "اختر طريقة فك قفل وتحميل ملف التكوين المشفر فائق السرعة:",
+    "hub_badge": "⚡ ملفات التكوين المباشرة (.OVPN / WIREGUARD)",
+    "hub_title": "تحميل ملفات تكوين السيرفرات فائقة السرعة",
+    "hub_sub": "قم بتحميل ملفات مستقلة للاستخدام في تطبيقات OpenVPN وWireGuard وVLESS الرسمية. افتح أي سيرفر فورياً بنقاط المكافأة أو شاهد إعلاناً قصيراً.",
+    "hub_open_all": "استكشف أكثر من 16,000+ سيرفر في مركز السيرفرات المخصص ←",
+    "modal_cfg_desc": "اختر طريقة فتح وتحميل ملف التكوين المشفر فائق السرعة:",
     "btn_get_zvpn": "ابدأ الآن",
     "hero_badge": "أكثر من ${serversFormatted} خادم نشط",
     "hero_title": "حصانة رقمية مطلقة. <br><span class='highlight'>بدون سجلات إطلاقاً.</span>",
@@ -3419,7 +3498,7 @@ const I18N = {
     "acc_pts_note": "صلاحية دائمة لا تنتهي",
     "btn_watch_ad_pts": "مشاهدة إعلان (+10 نقاط)",
     "watch_ad_pts_txt": "مشاهدة إعلان (+10 نقاط)",
-    "win_smartscreen_tip": "🛡️ تنبيه الحماية من ويندوز؟ اضغط <b>More info</b> ثم <b>Run anyway</b>",
+    "win_smartscreen_tip": "🛡️ ظهرت نافذة حماية ويندوز؟ اضغط <b>More info</b> ثم <b>Run anyway</b>",
     "acc_streak_lbl": "تسجيل الدخول المتتالي",
     "acc_tier_lbl": "الباقة النشطة",
     "acc_ref_lbl": "كود الإحالة الخاص بك (+50 نقطة لكل صديق):",
@@ -3438,7 +3517,86 @@ const I18N = {
     "btn_copy_addr": "نسخ العنوان",
     "btn_show_qr": "رمز الباركود (QR)",
     "donate_footer_note": "جميع التبرعات بالعملات الرقمية تذهب مباشرة لتغطية تكاليف الخوادم وتطوير شبكة التخفي ضد الرقابة. شكراً لدعمكم المستمر!",
-    "legal_title": "سياسة الخصوصية الصارمة والشروط لـ ZVPN"
+    "legal_title": "سياسة الخصوصية الصارمة والشروط لـ ZVPN",
+    "dl_sub_platforms": "متوفر على جميع المنصات الرئيسية. الإصدار",
+    "dl_win_desc": "ويندوز 10 / 11 — 64 بت",
+    "dl_btn_win_msi": "تحميل مثبت ويندوز (.MSI)",
+    "dl_linux_desc": "أوبونتو · دبيان · فيدورا · شامل",
+    "dl_btn_linux_deb": "تحميل حزمة (.DEB)",
+    "dl_btn_linux_tar": "نسخة محمولة (.tar.gz)",
+    "dl_mac_desc": "ماك macOS 12 Monterey والإصدارات الأحدث",
+    "badge_coming_soon": "قريباً",
+    "btn_notify_ready": "أبلغني عند التوفر",
+    "dl_android_desc": "أندرويد 8.0 فما فوق · ARM64 / x86_64",
+    "btn_dl_apk": "تحميل ملف APK مباشر",
+    "dl_ios_desc": "آيفون · آيباد · iOS 15+",
+    "badge_app_store_review": "قيد مراجعة آبل",
+    "dl_chrome_desc": "كروم · إيدج · بريف — تقنية MV3",
+    "dl_btn_chrome_zip": "تحميل الإضافة (.zip)",
+    "dl_btn_chrome_ext": "إضافة متصفح كروم",
+    "dl_btn_mac_dmg": "نسخة الماك (DMG)",
+    "dl_btn_linux_pkg": "نسخة لينكس (DEB)",
+    "cli_quick_install_title": "التثبيت السريع عبر الطرفية (CMD / PowerShell / Bash)",
+    "cli_no_browser": "بدون الحاجة لفتح المتصفح",
+    "cli_desc": "يقوم بالتحميل التلقائي والتحقق من التوقيع الرقمي وتشغيل ZVPN فوراً عبر شبكة Cloudflare.",
+    "pack_starter_title": "باقة المبتدئين",
+    "pack_pro_title": "باقة المحترفين",
+    "pack_ultra_title": "الخزنة الفائقة",
+    "cfg_profile_title": "ملف السيرفر",
+    "cfg_unlock_ad_title": "فتح مجاني عبر إعلان راعي",
+    "cfg_unlock_ad_bonus": "+10 نقاط بونص",
+    "cfg_unlock_ad_desc": "شاهد إعلاناً قصيراً لفتح وتحميل ملف تكوين السيرفر فوراً والحصول على 10 نقاط مكافأة.",
+    "btn_unlock_ad": "مشاهدة الإعلان والتحميل مجاناً",
+    "cfg_unlock_pts_title": "فتح فوري بالنقاط",
+    "cfg_unlock_pts_balance": "رصيدك الحالي: 0 نقطة",
+    "cfg_unlock_pts_desc": "خصم 5 نقاط فقط من رصيدك في ZVPN للتحميل المباشر بدون أي انتظار.",
+    "btn_unlock_pts": "خصم 5 نقاط والتحميل الآن",
+    "legal_sec1_title": "1. ضمان انعدام السجلات المطلق (Zero-Logs)",
+    "legal_sec1_desc": "تعمل ZVPN بالكامل عبر سيرفرات طرفية تعتمد على الذاكرة العشوائية (RAM). نحن لا نسجل ولا نخزن: عناوين IP، طلبات التصفح، استعلامات DNS، أو كمية البيانات.",
+    "legal_sec2_title": "2. معايير الأمان والتشفير العسكري",
+    "legal_sec2_desc": "تتم حماية جميع الاتصالات بأقوى شفرات المصادقة بما في ذلك ChaCha20-Poly1305 و AES-256-GCM مع السرية الأمامية التامة (PFS).",
+    "legal_sec3_title": "3. ضمان استرداد الأموال لمدة 30 يوماً",
+    "legal_sec3_desc": "إذا لم تكن راضياً بنسبة 100% عن السرعة أو الحماية، تواصل مع فريق الدعم لدينا عبر itsbaask@gmail.com خلال 30 يوماً لاسترداد أموالك بالكامل.",
+    "legal_sec4_title": "4. سياسة الاستخدام العادل",
+    "legal_sec4_desc": "يُحظر استخدام الخدمة في هجمات حجب الخدمة الموزعة (DDoS)، إرسال البريد العشوائي التلقائي، أو أي أنشطة اختراق غير قانونية.",
+    "btn_close": "إغلاق",
+    "game_cluster_title": "زمن استجابة مجمعات الألعاب اللحظي",
+    "game_ping_badge": "بينج TCP مباشر",
+    "cluster_frankfurt": "فرانكفورت (وسط أوروبا)",
+    "cluster_dubai": "دبي (مركز الشرق الأوسط)",
+    "cluster_singapore": "سنغافورة (جنوب شرق آسيا)",
+    "cluster_useast": "شرق الولايات المتحدة (فيرجينيا)",
+    "login_google_badge": "هوية جوجل المعتمدة",
+    "acc_google_linked": "مرتبط بحساب جوجل",
+    "acc_keys_empty": "لا توجد مفاتيح اشتراك مشتراة حتى الآن.",
+    "acc_tier_free": "الباقة المجانية",
+    "acc_tier_no_exp": "بدون تاريخ انتهاء",
+    "acc_btn_refresh": "↻ تحديث البيانات",
+    "footer_brand_desc": "البنية التحتية الأقوى لحماية الخصوصية، شبكات Tor، وألعاب الرياضات الإلكترونية. مبنية على شبكة طرفية بدون سجلات وتشفير عصي على الحجب.",
+    "footer_cloudflare_edge": "محمي عبر شبكة Cloudflare الطرفية · مشفر بتقنية WebCrypto",
+    "footer_link_zerologs": "سياسة عدم الاحتفاظ بالسجلات",
+    "footer_link_terms": "شروط الخدمة",
+    "footer_link_refund": "سياسة الاسترجاع",
+    "msg_key_copied": "تم نسخ مفتاح الترخيص بنجاح!",
+    "msg_acc_refreshed": "تم تحديث بيانات الحساب بنجاح!",
+    "msg_ad_pts_success": "🎉 مبروك! تمت إضافة +10 نقاط لرصيدك بنجاح!",
+    "msg_streak_success": "🎉 تهانينا! حصلت على مكافأة الدخول المتتالي!",
+    "msg_streak_already": "تمت المطالبة بمكافأة اليوم بالفعل. عُد غداً!",
+    "msg_enter_license": "يرجى إدخال مفتاح الترخيص.",
+    "msg_acc_id_copied": "تم نسخ معرف الحساب بنجاح!",
+    "msg_ref_copied": "تم نسخ رابط الإحالة الخاص بك بنجاح!",
+    "msg_signed_out": "تم تسجيل الخروج بنجاح.",
+    "msg_invalid_email": "يرجى إدخال بريد إلكتروني صالح.",
+    "msg_vf_invalid": "رقم محفظة فودافون كاش يجب أن يبدأ بـ 010 ومكون من 11 رقماً.",
+    "msg_or_invalid": "رقم محفظة أورنج كاش يجب أن يبدأ بـ 012 ومكون من 11 رقماً.",
+    "msg_wallet_pending": "تم إرسال الطلب! سيتم تأكيد المعاملة تلقائياً خلال دقائق بمجرد خصم المبلغ.",
+    "msg_checkout_err": "خطأ في عملية الدفع: ",
+    "msg_gateway_err": "فشل الاتصال ببوابة الدفع: ",
+    "msg_addr_copied": "تم نسخ عنوان المحفظة بنجاح!",
+    "msg_macos_soon": "تطبيق ZVPN لنظام ماك في مرحلة التجهيز النهائي. سيتوفر قريباً جداً!",
+    "msg_ios_soon": "تطبيق ZVPN لنظام iOS قيد مراجعة متجر آبل. سيتوفر قريباً جداً!",
+    "doc_title": "زد في بي إن – خصوصية فائقة، شبكات Tor، وألعاب الرياضات الإلكترونية",
+    "pay_verified_badge": "✓ تم تأكيد عملية الدفع بنجاح"
   },
   "es": {
     "nav_protocols": "Protocolos",
@@ -3613,7 +3771,95 @@ const I18N = {
     "btn_copy_addr": "Copiar Dirección",
     "btn_show_qr": "Código QR",
     "donate_footer_note": "Todas las donaciones en criptomonedas se destinan al mantenimiento de la infraestructura.",
-    "legal_title": "Política de Privacidad Estricta y Términos"
+    "legal_title": "Política de Privacidad Estricta y Términos",
+    "hub_badge": "⚡ PERFILES DE CONFIGURACIÓN DIRECTOS (.OVPN / WIREGUARD)",
+    "hub_title": "Descargar Configuraciones de Servidores de Alta Velocidad",
+    "hub_sub": "Descargue perfiles independientes para OpenVPN, WireGuard y clientes VLESS. Desbloquee cualquier servidor con puntos o viendo un anuncio.",
+    "hub_open_all": "Explorar los más de 16,000 servidores en el Hub Dedicado →",
+    "nav_configs": "Servidores (16k+)",
+    "modal_cfg_desc": "Elija cómo desea desbloquear este archivo de configuración cifrado:",
+    "watch_ad_pts_txt": "Ver Anuncio (+10 Pts)",
+    "btn_watch_ad_pts": "Ver Anuncio (+10 Pts)",
+    "win_smartscreen_tip": "🛡️ ¿Aparece Windows SmartScreen? Haga clic en <b>Más información</b> ➔ <b>Ejecutar de todas formas</b>",
+    "dl_sub_platforms": "Disponible en todas las plataformas principales. Versión",
+    "dl_win_desc": "Windows 10 / 11 — 64 bits",
+    "dl_btn_win_msi": "Descargar Instalador .MSI",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · Universal",
+    "dl_btn_linux_deb": "Descargar .DEB",
+    "dl_btn_linux_tar": "Portable (.tar.gz)",
+    "dl_mac_desc": "macOS 12 Monterey y posterior",
+    "badge_coming_soon": "Próximamente",
+    "btn_notify_ready": "Avisarme cuando esté listo",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
+    "btn_dl_apk": "Descargar APK Directo",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
+    "badge_app_store_review": "En Revisión de App Store",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3",
+    "dl_btn_chrome_zip": "Descargar Extensión (.zip)",
+    "dl_btn_chrome_ext": "Extensión Web de Chrome",
+    "dl_btn_mac_dmg": "macOS (Paquete DMG)",
+    "dl_btn_linux_pkg": "Linux (Paquete DEB)",
+    "cli_quick_install_title": "Instalación Rápida por Terminal (CMD / PowerShell / Bash)",
+    "cli_no_browser": "Sin necesidad de navegador",
+    "cli_desc": "Descarga, verifica sumas de comprobación e inicia ZVPN automáticamente mediante Cloudflare.",
+    "pack_starter_title": "Paquete Inicial",
+    "pack_pro_title": "Impulso Pro",
+    "pack_ultra_title": "Bóveda Ultra",
+    "cfg_profile_title": "Perfil de Servidor",
+    "cfg_unlock_ad_title": "Desbloqueo Gratis con Anuncio",
+    "cfg_unlock_ad_bonus": "+10 PUNTOS DE BONO",
+    "cfg_unlock_ad_desc": "Mire un breve anuncio para desbloquear de inmediato este servidor y recibir 10 puntos extra.",
+    "btn_unlock_ad": "Ver Anuncio y Descargar Gratis",
+    "cfg_unlock_pts_title": "Desbloqueo Instantáneo con Puntos",
+    "cfg_unlock_pts_balance": "Su Saldo: 0 pts",
+    "cfg_unlock_pts_desc": "Deduce 5 puntos de su saldo ZVPN para descargar sin esperas.",
+    "btn_unlock_pts": "Deducir 5 Puntos y Descargar",
+    "legal_sec1_title": "1. Garantía Absoluta de Cero Registros",
+    "legal_sec1_desc": "ZVPN opera puramente en servidores RAM. NO registramos ni guardamos direcciones IP, consultas DNS ni tráfico.",
+    "legal_sec2_title": "2. Estándares de Seguridad Criptográfica",
+    "legal_sec2_desc": "Todas las conexiones están protegidas por ChaCha20-Poly1305 y AES-256-GCM con confidencialidad directa perfecta.",
+    "legal_sec3_title": "3. Garantía de Devolución de 30 Días",
+    "legal_sec3_desc": "Si no está 100% satisfecho, contacte a itsbaask@gmail.com dentro de los 30 días para un reembolso total.",
+    "legal_sec4_title": "4. Política de Uso Aceptable",
+    "legal_sec4_desc": "Los usuarios no deben participar en ataques DDoS, envío de spam o intrusiones no autorizadas.",
+    "btn_close": "Cerrar",
+    "game_cluster_title": "Latencia en Vivo de Servidores de Juegos",
+    "game_ping_badge": "Ping TCP en Vivo",
+    "cluster_frankfurt": "Fráncfort (Europa Central)",
+    "cluster_dubai": "Dubái (Centro MENA)",
+    "cluster_singapore": "Singapur (Sudeste Asiático)",
+    "cluster_useast": "Este de EE.UU. (Virginia)",
+    "login_google_badge": "IDENTIDAD GOOGLE",
+    "acc_google_linked": "Vinculado con Google",
+    "acc_keys_empty": "Aún no hay licencias compradas.",
+    "acc_tier_free": "NIVEL GRATIS",
+    "acc_tier_no_exp": "Sin Caducidad",
+    "acc_btn_refresh": "↻ Actualizar",
+    "footer_brand_desc": "La infraestructura definitiva para privacidad, Tor y deportes electrónicos. Red sin registros y túneles resistentes a la censura.",
+    "footer_cloudflare_edge": "Protegido por Cloudflare Edge · Cifrado por WebCrypto",
+    "footer_link_zerologs": "Política de Cero Registros",
+    "footer_link_terms": "Términos de Servicio",
+    "footer_link_refund": "Política de Reembolso",
+    "msg_key_copied": "¡Clave copiada al portapapeles!",
+    "msg_acc_refreshed": "¡Datos de la cuenta actualizados!",
+    "msg_ad_pts_success": "🎉 ¡Felicidades! ¡Se han añadido +10 puntos a su saldo!",
+    "msg_streak_success": "🎉 ¡Felicidades! ¡Bono de racha diaria reclamado!",
+    "msg_streak_already": "Ya reclamado hoy. ¡Vuelve mañana!",
+    "msg_enter_license": "Por favor, introduzca una clave de licencia.",
+    "msg_acc_id_copied": "¡ID de cuenta copiado al portapapeles!",
+    "msg_ref_copied": "¡Enlace de referido copiado!",
+    "msg_signed_out": "Sesión cerrada correctamente.",
+    "msg_invalid_email": "Por favor, introduzca un correo electrónico válido.",
+    "msg_vf_invalid": "El número de Vodafone Cash debe comenzar con 010 y tener 11 dígitos.",
+    "msg_or_invalid": "El número de Orange Cash debe comenzar con 012 y tener 11 dígitos.",
+    "msg_wallet_pending": "¡Pago enviado! La transacción se confirmará automáticamente en unos minutos.",
+    "msg_checkout_err": "Error en el pago: ",
+    "msg_gateway_err": "Fallo en la pasarela de pago: ",
+    "msg_addr_copied": "¡Dirección de billetera copiada!",
+    "msg_macos_soon": "ZVPN para macOS está en fase final de empaquetado. ¡Disponible muy pronto!",
+    "msg_ios_soon": "ZVPN para iOS está en revisión de Apple App Store. ¡Disponible muy pronto!",
+    "doc_title": "Z VPN – Privacidad de Próxima Generación, Tor y Gaming",
+    "pay_verified_badge": "✓ Pago Verificado Exitosamente"
   },
   "fr": {
     "nav_protocols": "Protocoles",
@@ -3788,7 +4034,95 @@ const I18N = {
     "btn_copy_addr": "Copier l'Adresse",
     "btn_show_qr": "Afficher le QR Code",
     "donate_footer_note": "Tous les dons en crypto soutiennent directement l'expansion de l'infrastructure.",
-    "legal_title": "Politique de Confidentialité Stricte & Conditions"
+    "legal_title": "Politique de Confidentialité Stricte & Conditions",
+    "hub_badge": "⚡ PROFILS DE CONFIGURATION DIRECTS (.OVPN / WIREGUARD)",
+    "hub_title": "Télécharger les Configurations de Serveurs Haute Vitesse",
+    "hub_sub": "Téléchargez des profils autonomes pour OpenVPN, WireGuard et VLESS. Débloquez instantanément avec des points ou une courte annonce.",
+    "hub_open_all": "Explorer plus de 16 000 serveurs dans le Hub Dédié →",
+    "nav_configs": "Serveurs (16k+)",
+    "modal_cfg_desc": "Choisissez comment débloquer ce fichier de configuration chiffré :",
+    "watch_ad_pts_txt": "Voir Pub (+10 Pts)",
+    "btn_watch_ad_pts": "Voir Pub (+10 Pts)",
+    "win_smartscreen_tip": "🛡️ Alerte Windows SmartScreen ? Cliquez sur <b>Informations complémentaires</b> ➔ <b>Exécuter quand même</b>",
+    "dl_sub_platforms": "Disponible sur toutes les plateformes majeures. Version",
+    "dl_win_desc": "Windows 10 / 11 — 64 bits",
+    "dl_btn_win_msi": "Télécharger l'installateur .MSI",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · Universel",
+    "dl_btn_linux_deb": "Télécharger .DEB",
+    "dl_btn_linux_tar": "Portable (.tar.gz)",
+    "dl_mac_desc": "macOS 12 Monterey et ultérieur",
+    "badge_coming_soon": "Bientôt disponible",
+    "btn_notify_ready": "M'avertir quand c'est prêt",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
+    "btn_dl_apk": "Télécharger l'APK Direct",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
+    "badge_app_store_review": "En cours de validation App Store",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3",
+    "dl_btn_chrome_zip": "Télécharger l'Extension (.zip)",
+    "dl_btn_chrome_ext": "Extension Web Chrome",
+    "dl_btn_mac_dmg": "macOS (Paquet DMG)",
+    "dl_btn_linux_pkg": "Linux (Paquet DEB)",
+    "cli_quick_install_title": "Installation Rapide via Terminal (CMD / PowerShell / Bash)",
+    "cli_no_browser": "Sans navigateur requis",
+    "cli_desc": "Télécharge, vérifie et lance ZVPN automatiquement via Cloudflare Edge.",
+    "pack_starter_title": "Pack Démarrage",
+    "pack_pro_title": "Booster Pro",
+    "pack_ultra_title": "Coffre Ultra",
+    "cfg_profile_title": "Profil Serveur",
+    "cfg_unlock_ad_title": "Déblocage Gratuit avec Pub",
+    "cfg_unlock_ad_bonus": "+10 POINTS BONUS",
+    "cfg_unlock_ad_desc": "Regardez une courte vidéo pour débloquer immédiatement ce profil et recevoir 10 points bonus.",
+    "btn_unlock_ad": "Regarder la Pub & Télécharger Gratuitement",
+    "cfg_unlock_pts_title": "Déblocage Instantané avec Points",
+    "cfg_unlock_pts_balance": "Votre Solde : 0 pts",
+    "cfg_unlock_pts_desc": "Déduisez 5 points de votre compte ZVPN pour télécharger sans attente.",
+    "btn_unlock_pts": "Déduire 5 Points & Télécharger",
+    "legal_sec1_title": "1. Garantie Absolue Zéro Journalisation",
+    "legal_sec1_desc": "ZVPN fonctionne exclusivement sur des serveurs en mémoire vive (RAM). Nous ne conservons aucun journal d'adresses IP ou d'activité.",
+    "legal_sec2_title": "2. Normes Cryptographiques de Sécurité",
+    "legal_sec2_desc": "Toutes les connexions sont protégées par ChaCha20-Poly1305 et AES-256-GCM avec confidentialité persistante.",
+    "legal_sec3_title": "3. Garantie Satisfait ou Remboursé 30 Jours",
+    "legal_sec3_desc": "Si vous n'êtes pas satisfait à 100%, contactez itsbaask@gmail.com sous 30 jours pour un remboursement complet.",
+    "legal_sec4_title": "4. Politique d'Utilisation Acceptable",
+    "legal_sec4_desc": "Les attaques DDoS, le spam automatisé et les intrusions illégales sont formellement interdits.",
+    "btn_close": "Fermer",
+    "game_cluster_title": "Latence en Direct des Pôles Gaming",
+    "game_ping_badge": "Ping TCP Direct",
+    "cluster_frankfurt": "Francfort (Europe Centrale)",
+    "cluster_dubai": "Dubaï (Moyen-Orient)",
+    "cluster_singapore": "Singapour (Asie du Sud-Est)",
+    "cluster_useast": "Est des États-Unis (Virginie)",
+    "login_google_badge": "IDENTITÉ GOOGLE",
+    "acc_google_linked": "Compte Google Lié",
+    "acc_keys_empty": "Aucune clé de licence achetée pour le moment.",
+    "acc_tier_free": "OFFRE GRATUITE",
+    "acc_tier_no_exp": "Sans Expiration",
+    "acc_btn_refresh": "↻ Actualiser",
+    "footer_brand_desc": "L'infrastructure ultime pour la vie privée, le réseau Tor et l'e-sport. Réseau sans journaux et tunnels indétectables.",
+    "footer_cloudflare_edge": "Protégé par Cloudflare Edge · Chiffré par WebCrypto",
+    "footer_link_zerologs": "Politique Zéro Journal",
+    "footer_link_terms": "Conditions d'Utilisation",
+    "footer_link_refund": "Politique de Remboursement",
+    "msg_key_copied": "Clé copiée dans le presse-papiers !",
+    "msg_acc_refreshed": "Données du compte actualisées !",
+    "msg_ad_pts_success": "🎉 Félicitations ! +10 points ajoutés à votre solde !",
+    "msg_streak_success": "🎉 Félicitations ! Bonus quotidien réclamé !",
+    "msg_streak_already": "Déjà réclamé aujourd'hui. Revenez demain !",
+    "msg_enter_license": "Veuillez saisir une clé de licence.",
+    "msg_acc_id_copied": "Identifiant de compte copié !",
+    "msg_ref_copied": "Lien de parrainage copié !",
+    "msg_signed_out": "Déconnexion réussie.",
+    "msg_invalid_email": "Veuillez saisir une adresse e-mail valide.",
+    "msg_vf_invalid": "Le numéro Vodafone Cash doit commencer par 010 et comporter 11 chiffres.",
+    "msg_or_invalid": "Le numéro Orange Cash doit commencer par 012 et comporter 11 chiffres.",
+    "msg_wallet_pending": "Paiement envoyé ! La transaction sera confirmée automatiquement dans quelques minutes.",
+    "msg_checkout_err": "Erreur de paiement : ",
+    "msg_gateway_err": "Échec de connexion à la passerelle : ",
+    "msg_addr_copied": "Adresse du portefeuille copiée !",
+    "msg_macos_soon": "ZVPN pour macOS est en cours d'emballage final. Disponible très bientôt !",
+    "msg_ios_soon": "ZVPN pour iOS est en cours de validation sur l'App Store. Disponible très bientôt !",
+    "doc_title": "Z VPN – Confidentialité Nouvelle Génération, Tor et E-sport",
+    "pay_verified_badge": "✓ Paiement Vérifié avec Succès"
   },
   "de": {
     "nav_protocols": "Protokolle",
@@ -3963,7 +4297,95 @@ const I18N = {
     "btn_copy_addr": "Adresse kopieren",
     "btn_show_qr": "QR-Code anzeigen",
     "donate_footer_note": "Alle Krypto-Spenden fließen direkt in den Ausbau der Infrastruktur.",
-    "legal_title": "Strikte Datenschutzrichtlinie & AGB"
+    "legal_title": "Strikte Datenschutzrichtlinie & AGB",
+    "hub_badge": "⚡ DIREKTE KONFIGURATIONSPROFILE (.OVPN / WIREGUARD)",
+    "hub_title": "Hochgeschwindigkeits-Serverprofile Herunterladen",
+    "hub_sub": "Laden Sie eigenständige Profile für OpenVPN, WireGuard und VLESS herunter. Sofort mit Punkten oder kurzer Werbung freischalten.",
+    "hub_open_all": "Alle 16.000+ Server im Server-Hub entdecken →",
+    "nav_configs": "Server-Hub (16k+)",
+    "modal_cfg_desc": "Wählen Sie, wie Sie diese verschlüsselte Konfigurationsdatei freischalten möchten:",
+    "watch_ad_pts_txt": "Werbung ansehen (+10 Pkt)",
+    "btn_watch_ad_pts": "Werbung ansehen (+10 Pkt)",
+    "win_smartscreen_tip": "🛡️ Windows SmartScreen? Klicken Sie auf <b>Weitere Informationen</b> ➔ <b>Trotzdem ausführen</b>",
+    "dl_sub_platforms": "Verfügbar für alle gängigen Plattformen. Version",
+    "dl_win_desc": "Windows 10 / 11 — 64-Bit",
+    "dl_btn_win_msi": ".MSI-Installationsprogramm herunterladen",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · Universell",
+    "dl_btn_linux_deb": ".DEB herunterladen",
+    "dl_btn_linux_tar": "Portabel (.tar.gz)",
+    "dl_mac_desc": "macOS 12 Monterey und neuer",
+    "badge_coming_soon": "Demnächst verfügbar",
+    "btn_notify_ready": "Benachrichtigen, wenn bereit",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
+    "btn_dl_apk": "Direkte APK herunterladen",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
+    "badge_app_store_review": "In Prüfung im App Store",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3",
+    "dl_btn_chrome_zip": "Erweiterung herunterladen (.zip)",
+    "dl_btn_chrome_ext": "Chrome Web-Erweiterung",
+    "dl_btn_mac_dmg": "macOS (DMG-Paket)",
+    "dl_btn_linux_pkg": "Linux (DEB-Paket)",
+    "cli_quick_install_title": "Schnellinstallation über Terminal (CMD / PowerShell / Bash)",
+    "cli_no_browser": "Kein Browser erforderlich",
+    "cli_desc": "Lädt, verifiziert und startet ZVPN automatisch über das Cloudflare Edge-Netzwerk.",
+    "pack_starter_title": "Starter-Paket",
+    "pack_pro_title": "Pro-Booster",
+    "pack_ultra_title": "Ultra-Tresor",
+    "cfg_profile_title": "Server-Profil",
+    "cfg_unlock_ad_title": "Kostenlos mit Werbung freischalten",
+    "cfg_unlock_ad_bonus": "+10 BONUS-PUNKTE",
+    "cfg_unlock_ad_desc": "Sehen Sie einen kurzen Werbespot, um das Profil sofort freizuschalten und 10 Bonuspunkte zu erhalten.",
+    "btn_unlock_ad": "Werbung ansehen & Kostenlos herunterladen",
+    "cfg_unlock_pts_title": "Sofortige Freischaltung mit Punkten",
+    "cfg_unlock_pts_balance": "Ihr Punktestand: 0 Pkt",
+    "cfg_unlock_pts_desc": "5 Punkte von Ihrem Guthaben abziehen, um ohne Wartezeit herunterzuladen.",
+    "btn_unlock_pts": "5 Punkte abziehen & Jetzt herunterladen",
+    "legal_sec1_title": "1. Absolute Keine-Protokolle-Garantie",
+    "legal_sec1_desc": "ZVPN läuft rein auf RAM-basierten Edge-Servern. Wir speichern KEINE IP-Adressen, DNS-Abfragen oder Verkehrsdaten.",
+    "legal_sec2_title": "2. Kryptografische Sicherheitsstandards",
+    "legal_sec2_desc": "Alle Verbindungen sind durch ChaCha20-Poly1305 und AES-256-GCM mit Perfect Forward Secrecy geschützt.",
+    "legal_sec3_title": "3. 30 Tage Geld-zurück-Garantie",
+    "legal_sec3_desc": "Sollten Sie nicht zu 100% zufrieden sein, kontaktieren Sie itsbaask@gmail.com innerhalb von 30 Tagen.",
+    "legal_sec4_title": "4. Richtlinie für akzeptable Nutzung",
+    "legal_sec4_desc": "DDoS-Angriffe, automatisierter Spam und unbefugte Angriffe sind strengstens untersagt.",
+    "btn_close": "Schließen",
+    "game_cluster_title": "Echtzeit-Latenz der Gaming-Cluster",
+    "game_ping_badge": "Live-TCP-Ping",
+    "cluster_frankfurt": "Frankfurt (Mitteleuropa)",
+    "cluster_dubai": "Dubai (Nahost-Hub)",
+    "cluster_singapore": "Singapur (Südostasien)",
+    "cluster_useast": "US-Ostküste (Virginia)",
+    "login_google_badge": "GOOGLE-IDENTITÄT",
+    "acc_google_linked": "Mit Google verknüpft",
+    "acc_keys_empty": "Bisher keine gekauften Lizenzschlüssel vorhanden.",
+    "acc_tier_free": "KOSTENLOSE STUFE",
+    "acc_tier_no_exp": "Kein Ablaufdatum",
+    "acc_btn_refresh": "↻ Aktualisieren",
+    "footer_brand_desc": "Die ultimative Infrastruktur für Privatsphäre, Tor und E-Sport. Edge-Netzwerk ohne Protokolle und unblockierbare Tunnel.",
+    "footer_cloudflare_edge": "Geschützt durch Cloudflare Edge · Verschlüsselt mit WebCrypto",
+    "footer_link_zerologs": "Keine-Protokolle-Richtlinie",
+    "footer_link_terms": "Nutzungsbedingungen",
+    "footer_link_refund": "Rückerstattungsrichtlinie",
+    "msg_key_copied": "Schlüssel in die Zwischenablage kopiert!",
+    "msg_acc_refreshed": "Kontodaten aktualisiert!",
+    "msg_ad_pts_success": "🎉 Glückwunsch! +10 Punkte wurden Ihrem Guthaben gutgeschrieben!",
+    "msg_streak_success": "🎉 Glückwunsch! Täglicher Bonus beansprucht!",
+    "msg_streak_already": "Heute bereits beansprucht. Schauen Sie morgen wieder vorbei!",
+    "msg_enter_license": "Bitte geben Sie einen Lizenzschlüssel ein.",
+    "msg_acc_id_copied": "Konto-ID in die Zwischenablage kopiert!",
+    "msg_ref_copied": "Empfehlungslink kopiert!",
+    "msg_signed_out": "Erfolgreich abgemeldet.",
+    "msg_invalid_email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "msg_vf_invalid": "Die Vodafone Cash Nummer muss mit 010 beginnen und 11 Ziffern lang sein.",
+    "msg_or_invalid": "Die Orange Cash Nummer muss mit 012 beginnen und 11 Ziffern lang sein.",
+    "msg_wallet_pending": "Zahlung übermittelt! Die Transaktion wird in wenigen Minuten automatisch bestätigt.",
+    "msg_checkout_err": "Kaufabwicklungsfehler: ",
+    "msg_gateway_err": "Anfrage an Zahlungs-Gateway fehlgeschlagen: ",
+    "msg_addr_copied": "Wallet-Adresse in die Zwischenablage kopiert!",
+    "msg_macos_soon": "ZVPN für macOS befindet sich in der finalen Paketierung. Sehr bald verfügbar!",
+    "msg_ios_soon": "ZVPN für iOS befindet sich in der Apple App Store Prüfung. Sehr bald verfügbar!",
+    "doc_title": "Z VPN – Privatsphäre der nächsten Generation, Tor & Gaming",
+    "pay_verified_badge": "✓ Zahlung erfolgreich verifiziert"
   },
   "ru": {
     "nav_protocols": "Протоколы",
@@ -4138,7 +4560,95 @@ const I18N = {
     "btn_copy_addr": "Скопировать адрес",
     "btn_show_qr": "Показать QR-код",
     "donate_footer_note": "Крипто-пожертвования напрямую финансируют расширение инфраструктуры.",
-    "legal_title": "Политика конфиденциальности и условия"
+    "legal_title": "Политика конфиденциальности и условия",
+    "hub_badge": "⚡ ПРЯМЫЕ КОНФИГУРАЦИОННЫЕ ПРОФИЛИ (.OVPN / WIREGUARD)",
+    "hub_title": "Скачать Высокоскоростные Конфигурации Серверов",
+    "hub_sub": "Скачивайте автономные профили для OpenVPN, WireGuard и VLESS. Разблокируйте сервер за баллы или просмотр рекламы.",
+    "hub_open_all": "Смотреть все 16,000+ серверов в Центре Серверов →",
+    "nav_configs": "Серверы (16k+)",
+    "modal_cfg_desc": "Выберите способ разблокировки зашифрованного файла конфигурации:",
+    "watch_ad_pts_txt": "Смотреть рекламу (+10 баллов)",
+    "btn_watch_ad_pts": "Смотреть рекламу (+10 баллов)",
+    "win_smartscreen_tip": "🛡️ Появился Windows SmartScreen? Нажмите <b>Подробнее</b> ➔ <b>Выполнить в любом случае</b>",
+    "dl_sub_platforms": "Доступно на всех основных платформах. Версия",
+    "dl_win_desc": "Windows 10 / 11 — 64-бит",
+    "dl_btn_win_msi": "Скачать установщик .MSI",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · Универсальный",
+    "dl_btn_linux_deb": "Скачать .DEB",
+    "dl_btn_linux_tar": "Портативный (.tar.gz)",
+    "dl_mac_desc": "macOS 12 Monterey и новее",
+    "badge_coming_soon": "Скоро появится",
+    "btn_notify_ready": "Уведомить о готовности",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
+    "btn_dl_apk": "Скачать прямой APK",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
+    "badge_app_store_review": "На проверке в App Store",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3",
+    "dl_btn_chrome_zip": "Скачать расширение (.zip)",
+    "dl_btn_chrome_ext": "Веб-расширение Chrome",
+    "dl_btn_mac_dmg": "macOS (Пакет DMG)",
+    "dl_btn_linux_pkg": "Linux (Пакет DEB)",
+    "cli_quick_install_title": "Быстрая установка через терминал (CMD / PowerShell / Bash)",
+    "cli_no_browser": "Браузер не требуется",
+    "cli_desc": "Автоматически скачивает, проверяет контрольные суммы и запускает ZVPN через сеть Cloudflare.",
+    "pack_starter_title": "Стартовый набор",
+    "pack_pro_title": "Про Бустер",
+    "pack_ultra_title": "Ультра Хранилище",
+    "cfg_profile_title": "Профиль сервера",
+    "cfg_unlock_ad_title": "Бесплатная разблокировка за рекламу",
+    "cfg_unlock_ad_bonus": "+10 БОНУСНЫХ БАЛЛОВ",
+    "cfg_unlock_ad_desc": "Посмотрите короткий ролик, чтобы мгновенно скачать конфигурацию и получить 10 баллов.",
+    "btn_unlock_ad": "Посмотреть рекламу и скачать бесплатно",
+    "cfg_unlock_pts_title": "Мгновенная разблокировка за баллы",
+    "cfg_unlock_pts_balance": "Ваш баланс: 0 баллов",
+    "cfg_unlock_pts_desc": "Списать 5 баллов с баланса ZVPN для скачивания без ожидания.",
+    "btn_unlock_pts": "Списать 5 баллов и скачать",
+    "legal_sec1_title": "1. Абсолютная гарантия отсутствия логов (Zero-Logs)",
+    "legal_sec1_desc": "ZVPN работает исключительно на RAM-серверах. Мы НЕ сохраняем IP-адреса, DNS-запросы и сетевой трафик.",
+    "legal_sec2_title": "2. Криптографические стандарты безопасности",
+    "legal_sec2_desc": "Все соединения защищены шифрами ChaCha20-Poly1305 и AES-256-GCM с совершенной прямой секретностью.",
+    "legal_sec3_title": "3. 30-дневная гарантия возврата денег",
+    "legal_sec3_desc": "Если вы не удовлетворены на 100%, напишите на itsbaask@gmail.com в течение 30 дней для полного возврата средств.",
+    "legal_sec4_title": "4. Правила допустимого использования",
+    "legal_sec4_desc": "Запрещены DDoS-атаки, массовая рассылка спама и несанкционированные проникновения.",
+    "btn_close": "Закрыть",
+    "game_cluster_title": "Пинг игровых кластеров в реальном времени",
+    "game_ping_badge": "Живой TCP пинг",
+    "cluster_frankfurt": "Франкфурт (Центральная Европа)",
+    "cluster_dubai": "Дубай (Ближний Восток)",
+    "cluster_singapore": "Сингапур (ЮВА)",
+    "cluster_useast": "Восток США (Вирджиния)",
+    "login_google_badge": "АККАУНТ GOOGLE",
+    "acc_google_linked": "Связано с Google",
+    "acc_keys_empty": "Купленных ключей лицензий пока нет.",
+    "acc_tier_free": "БЕСПЛАТНЫЙ ТАРИФ",
+    "acc_tier_no_exp": "Без срока окончания",
+    "acc_btn_refresh": "↻ Обновить",
+    "footer_brand_desc": "Ультимативная инфраструктура для приватности, Tor и киберспорта. Сеть без логов и устойчивые к блокировкам туннели.",
+    "footer_cloudflare_edge": "Защищено сетью Cloudflare Edge · Шифрование WebCrypto",
+    "footer_link_zerologs": "Политика отсутствия логов",
+    "footer_link_terms": "Условия обслуживания",
+    "footer_link_refund": "Политика возврата",
+    "msg_key_copied": "Ключ скопирован в буфер обмена!",
+    "msg_acc_refreshed": "Данные аккаунта обновлены!",
+    "msg_ad_pts_success": "🎉 Поздравляем! +10 баллов зачислено на ваш баланс!",
+    "msg_streak_success": "🎉 Поздравляем! Ежедневный бонус получен!",
+    "msg_streak_already": "Бонус сегодня уже получен. Заходите завтра!",
+    "msg_enter_license": "Пожалуйста, введите лицензионный ключ.",
+    "msg_acc_id_copied": "ID аккаунта скопирован в буфер обмена!",
+    "msg_ref_copied": "Реферальная ссылка скопирована!",
+    "msg_signed_out": "Вы успешно вышли из системы.",
+    "msg_invalid_email": "Пожалуйста, введите корректный адрес электронной почты.",
+    "msg_vf_invalid": "Номер Vodafone Cash должен начинаться с 010 и содержать 11 цифр.",
+    "msg_or_invalid": "Номер Orange Cash должен начинаться с 012 и содержать 11 цифр.",
+    "msg_wallet_pending": "Платеж отправлен! Транзакция подтвердится автоматически через несколько минут.",
+    "msg_checkout_err": "Ошибка оплаты: ",
+    "msg_gateway_err": "Сбой шлюза оплаты: ",
+    "msg_addr_copied": "Адрес кошелька скопирован!",
+    "msg_macos_soon": "ZVPN для macOS на финальной стадии сборки. Будет доступен совсем скоро!",
+    "msg_ios_soon": "ZVPN для iOS проходит модерацию в App Store. Будет доступен совсем скоро!",
+    "doc_title": "Z VPN – Приватность нового поколения, Tor и Гейминг",
+    "pay_verified_badge": "✓ Платеж успешно подтвержден"
   },
   "zh": {
     "nav_protocols": "协议",
@@ -4313,7 +4823,95 @@ const I18N = {
     "btn_copy_addr": "复制钱包地址",
     "btn_show_qr": "查看二维码",
     "donate_footer_note": "所有加密货币捐款均直接投入于全球节点拓扑扩容与技术反审查研发。",
-    "legal_title": "严格零日志隐私保护政策及服务条款"
+    "legal_title": "严格零日志隐私保护政策及服务条款",
+    "hub_badge": "⚡ 直接配置文件 (.OVPN / WIREGUARD)",
+    "hub_title": "下载高速节点服务器配置",
+    "hub_sub": "下载用于 OpenVPN、WireGuard 和 VLESS 客户端的独立配置文件。使用奖励积分或观看广告即刻解锁任意服务器。",
+    "hub_open_all": "在专用节点中心浏览全部 16,000+ 服务器 →",
+    "nav_configs": "服务器中心 (16k+)",
+    "modal_cfg_desc": "请选择解锁并下载该高速加密配置文件的方式：",
+    "watch_ad_pts_txt": "观看广告 (+10 积分)",
+    "btn_watch_ad_pts": "观看广告 (+10 积分)",
+    "win_smartscreen_tip": "🛡️ 弹出 Windows SmartScreen？请点击 <b>更多信息</b> ➔ <b>仍要运行</b>",
+    "dl_sub_platforms": "支持所有主流平台。当前版本",
+    "dl_win_desc": "Windows 10 / 11 — 64 位",
+    "dl_btn_win_msi": "下载 .MSI 安装程序",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · 通用版本",
+    "dl_btn_linux_deb": "下载 .DEB 软件包",
+    "dl_btn_linux_tar": "便携版 (.tar.gz)",
+    "dl_mac_desc": "macOS 12 Monterey 及更高版本",
+    "badge_coming_soon": "即将推出",
+    "btn_notify_ready": "就绪时通知我",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
+    "btn_dl_apk": "直接下载 APK",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
+    "badge_app_store_review": "App Store 审核中",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3 标准",
+    "dl_btn_chrome_zip": "下载扩展程序 (.zip)",
+    "dl_btn_chrome_ext": "Chrome 浏览器扩展",
+    "dl_btn_mac_dmg": "macOS (DMG 安装包)",
+    "dl_btn_linux_pkg": "Linux (DEB 软件包)",
+    "cli_quick_install_title": "终端一键快捷安装 (CMD / PowerShell / Bash)",
+    "cli_no_browser": "无需打开浏览器下载",
+    "cli_desc": "通过 Cloudflare 边缘网络自动下载、校验安全签名并启动 ZVPN。",
+    "pack_starter_title": "入门礼包",
+    "pack_pro_title": "专业助推包",
+    "pack_ultra_title": "终极宝库",
+    "cfg_profile_title": "服务器配置",
+    "cfg_unlock_ad_title": "通过广告免费解锁",
+    "cfg_unlock_ad_bonus": "+10 额外奖励积分",
+    "cfg_unlock_ad_desc": "观看一段简短赞助广告，即可立即下载该配置并额外获得 10 奖励积分。",
+    "btn_unlock_ad": "观看广告并免费下载",
+    "cfg_unlock_pts_title": "使用积分秒速解锁",
+    "cfg_unlock_pts_balance": "您的积分余额: 0 pts",
+    "cfg_unlock_pts_desc": "仅扣除 5 积分，无需任何等待直接下载。",
+    "btn_unlock_pts": "扣除 5 积分并立即下载",
+    "legal_sec1_title": "1. 绝对无日志承诺 (Zero-Logs)",
+    "legal_sec1_desc": "ZVPN 完全运行在纯内存边缘服务器上。我们绝不记录或存储 IP 地址、浏览历史、DNS 查询或流量数据。",
+    "legal_sec2_title": "2. 顶级密码学加密标准",
+    "legal_sec2_desc": "所有连接均受到 ChaCha20-Poly1305 和 AES-256-GCM 算法保护，并具备完全前向保密性。",
+    "legal_sec3_title": "3. 30 天无条件全额退款保障",
+    "legal_sec3_desc": "如果您对速度或安全性有任何不满，可在 30 天内联系 itsbaask@gmail.com 获取全额退款。",
+    "legal_sec4_title": "4. 合理使用准则",
+    "legal_sec4_desc": "严禁进行分布式拒绝服务攻击 (DDoS)、自动化垃圾邮件中继或非法入侵行为。",
+    "btn_close": "关闭",
+    "game_cluster_title": "电竞游戏专线实时延迟",
+    "game_ping_badge": "实时 TCP Ping",
+    "cluster_frankfurt": "法兰克福 (欧洲中心)",
+    "cluster_dubai": "迪拜 (中东枢纽)",
+    "cluster_singapore": "新加坡 (东南亚集群)",
+    "cluster_useast": "美东 (弗吉尼亚)",
+    "login_google_badge": "GOOGLE 官方认证",
+    "acc_google_linked": "已关联 Google 账号",
+    "acc_keys_empty": "目前尚无已购买的授权密钥。",
+    "acc_tier_free": "免费层级",
+    "acc_tier_no_exp": "永久有效",
+    "acc_btn_refresh": "↻ 刷新数据",
+    "footer_brand_desc": "终极隐私保护、Tor 洋葱路由及电竞加速网络基础设施。完全零日志边缘网格，防封锁抗审查加密隧道。",
+    "footer_cloudflare_edge": "受 Cloudflare 边缘网络保护 · WebCrypto 原生加密",
+    "footer_link_zerologs": "零日志隐私政策",
+    "footer_link_terms": "服务条款",
+    "footer_link_refund": "退款政策",
+    "msg_key_copied": "授权密钥已成功复制到剪贴板！",
+    "msg_acc_refreshed": "账户数据已成功刷新！",
+    "msg_ad_pts_success": "🎉 恭喜！+10 积分已成功充入您的账户！",
+    "msg_streak_success": "🎉 恭喜！每日连续签到奖励已成功领取！",
+    "msg_streak_already": "今日签到奖励已领取，请明天再来！",
+    "msg_enter_license": "请输入有效的授权密钥。",
+    "msg_acc_id_copied": "账户 ID 已成功复制到剪贴板！",
+    "msg_ref_copied": "专属推荐链接已成功复制！",
+    "msg_signed_out": "已成功退出登录。",
+    "msg_invalid_email": "请输入有效的电子邮件地址。",
+    "msg_vf_invalid": "Vodafone Cash 手机号必须以 010 开头且为 11 位数字。",
+    "msg_or_invalid": "Orange Cash 手机号必须以 012 开头且为 11 位数字。",
+    "msg_wallet_pending": "付款请求已提交！系统将在扣款后几分钟内自动确认并激活。",
+    "msg_checkout_err": "结算错误: ",
+    "msg_gateway_err": "支付网关连接失败: ",
+    "msg_addr_copied": "收款钱包地址已成功复制！",
+    "msg_macos_soon": "ZVPN macOS 版本正在进行最终封装，很快正式上线！",
+    "msg_ios_soon": "ZVPN iOS 版本正在 Apple App Store 审核中，很快正式发布！",
+    "doc_title": "Z VPN – 下一代隐私保护、Tor洋葱路由与电竞加速",
+    "pay_verified_badge": "✓ 付款验证成功"
   },
   "fa": {
     "nav_protocols": "پروتکل‌ها",
@@ -4488,7 +5086,95 @@ const I18N = {
     "btn_copy_addr": "کپی آدرس کیف پول",
     "btn_show_qr": "نمایش QR کد",
     "donate_footer_note": "تمام مبالغ اهدایی صرف گسترش زیرساخت‌ها و توسعه ابزارهای مقابله با سانسور می‌گردد.",
-    "legal_title": "قوانین شرایط استفاده و حفظ حریم خصوصی"
+    "legal_title": "قوانین شرایط استفاده و حفظ حریم خصوصی",
+    "hub_badge": "⚡ فایل‌های کانفیگ مستقیم (.OVPN / WIREGUARD)",
+    "hub_title": "دانلود کانفیگ‌های پرسرعت سرور",
+    "hub_sub": "دانلود پروفایل‌های مستقل برای کلاینت‌های OpenVPN، WireGuard و VLESS. بازگشایی فوری با امتیاز یا تماشای تبلیغ.",
+    "hub_open_all": "مشاهده تمام ۱۶٬۰۰۰+ سرور در هاب اختصاصی سرورها ←",
+    "nav_configs": "هاب سرورها (16k+)",
+    "modal_cfg_desc": "نحوه بازگشایی و دانلود این فایل کانفیگ رمزگذاری‌شده را انتخاب کنید:",
+    "watch_ad_pts_txt": "تماشای تبلیغ (+۱۰ امتیاز)",
+    "btn_watch_ad_pts": "تماشای تبلیغ (+۱۰ امتیاز)",
+    "win_smartscreen_tip": "🛡️ اخطار ویندوز اسمارت‌اسکرین؟ روی <b>More info</b> و سپس <b>Run anyway</b> کلیک کنید",
+    "dl_sub_platforms": "موجود برای تمامی سیستم‌عامل‌های اصلی. نسخه",
+    "dl_win_desc": "ویندوز ۱۰ / ۱۱ — ۶۴ بیتی",
+    "dl_btn_win_msi": "دانلود نصب‌کننده .MSI",
+    "dl_linux_desc": "اوبونتو · دبیان · فدورا · عمومی",
+    "dl_btn_linux_deb": "دانلود بسته .DEB",
+    "dl_btn_linux_tar": "نسخه پرتابل (.tar.gz)",
+    "dl_mac_desc": "مک macOS 12 Monterey به بعد",
+    "badge_coming_soon": "به‌زودی",
+    "btn_notify_ready": "پس از انتشار به من اطلاع بده",
+    "dl_android_desc": "اندروید ۸.۰ به بالا · ARM64 / x86_64",
+    "btn_dl_apk": "دانلود مستقیم فایل APK",
+    "dl_ios_desc": "آیفون · آیپد · iOS 15+",
+    "badge_app_store_review": "در حال بررسی در اپ استور",
+    "dl_chrome_desc": "کروم · اج · بریو — استاندارد MV3",
+    "dl_btn_chrome_zip": "دانلود افزونه (.zip)",
+    "dl_btn_chrome_ext": "افزونه مرورگر کروم",
+    "dl_btn_mac_dmg": "مک (بسته DMG)",
+    "dl_btn_linux_pkg": "لینوکس (بسته DEB)",
+    "cli_quick_install_title": "نصب سریع از طریق ترمینال (CMD / PowerShell / Bash)",
+    "cli_no_browser": "بدون نیاز به باز کردن مرورگر",
+    "cli_desc": "دانلود خودکار، بررسی امضای امنیتی و اجرای ZVPN از طریق شبکه لبه کلودفلر.",
+    "pack_starter_title": "بسته استارتر",
+    "pack_pro_title": "تقویت‌کننده پرو",
+    "pack_ultra_title": "صندوقچه الترا",
+    "cfg_profile_title": "پروفایل سرور",
+    "cfg_unlock_ad_title": "بازگشایی رایگان با تماشای تبلیغ",
+    "cfg_unlock_ad_bonus": "+۱۰ امتیاز جایزه",
+    "cfg_unlock_ad_desc": "یک ویدیو کوتاه تماشا کنید تا این پروفایل فوراً باز شده و ۱۰ امتیاز جایزه دریافت کنید.",
+    "btn_unlock_ad": "تماشای تبلیغ و دانلود رایگان",
+    "cfg_unlock_pts_title": "بازگشایی فوری با امتیاز",
+    "cfg_unlock_pts_balance": "موجودی شما: ۰ امتیاز",
+    "cfg_unlock_pts_desc": "کسر ۵ امتیاز از حساب برای دانلود بدون معطلی.",
+    "btn_unlock_pts": "کسر ۵ امتیاز و دانلود آنی",
+    "legal_sec1_title": "۱. تضمین مطلق عدم ذخیره گزارش (Zero-Logs)",
+    "legal_sec1_desc": "زد وی‌پی‌ان کاملاً بر روی حافظه موقت (RAM) کار می‌کند. ما هیچ آی‌پی، درخواست وب یا ترافیکی را ذخیره نمی‌کنیم.",
+    "legal_sec2_title": "۲. استانداردهای امنیتی رمزنگاری",
+    "legal_sec2_desc": "تمامی ارتباطات توسط الگوریتم‌های ChaCha20-Poly1305 و AES-256-GCM محافظت می‌شوند.",
+    "legal_sec3_title": "۳. ضمانت بازگشت وجه ۳۰ روزه",
+    "legal_sec3_desc": "در صورت عدم رضایت کامل، تا ۳۰ روز با itsbaask@gmail.com تماس بگیرید تا کل وجه بازگردانده شود.",
+    "legal_sec4_title": "۴. سیاست استفاده منصفانه",
+    "legal_sec4_desc": "استفاده از سرویس برای حملات دیداس، ارسال هرزنامه یا نفوذهای غیرقانونی کاملاً ممنوع است.",
+    "btn_close": "بستن",
+    "game_cluster_title": "پینگ زنده کلاسترهای گیمینگ",
+    "game_ping_badge": "پینگ زنده TCP",
+    "cluster_frankfurt": "فرانکفورت (مرکز اروپا)",
+    "cluster_dubai": "دبی (خاورمیانه)",
+    "cluster_singapore": "سنگاپور (جنوب شرق آسیا)",
+    "cluster_useast": "شرق آمریکا (ویرجینیا)",
+    "login_google_badge": "هویت تایید شده گوگل",
+    "acc_google_linked": "متصل به حساب گوگل",
+    "acc_keys_empty": "هنوز هیچ کلید لایسنسی خریداری نشده است.",
+    "acc_tier_free": "سطح رایگان",
+    "acc_tier_no_exp": "بدون انقضا",
+    "acc_btn_refresh": "↻ بروزرسانی",
+    "footer_brand_desc": "زیرساخت قدرتمند برای حفظ حریم خصوصی، شبکه تور و بازی‌های آنلاین. شبکه بدون گزارش و تونل‌های ضد فیلتر.",
+    "footer_cloudflare_edge": "محافظت شده با کلودفلر · رمزنگاری پیشرفته وب‌کریپتو",
+    "footer_link_zerologs": "سیاست عدم ذخیره گزارش",
+    "footer_link_terms": "شرایط استفاده از خدمات",
+    "footer_link_refund": "سیاست بازپرداخت وجه",
+    "msg_key_copied": "کلید لایسنس در حافظه موقت کپی شد!",
+    "msg_acc_refreshed": "اطلاعات حساب با موفقیت بروزرسانی شد!",
+    "msg_ad_pts_success": "🎉 تبریک! +۱۰ امتیاز به موجودی شما اضافه شد!",
+    "msg_streak_success": "🎉 تبریک! پاداش ورود متوالی روزانه دریافت شد!",
+    "msg_streak_already": "پاداش امروز قبلاً دریافت شده است. فردا مراجعه کنید!",
+    "msg_enter_license": "لطفاً کلید لایسنس را وارد کنید.",
+    "msg_acc_id_copied": "شناسه حساب در حافظه کپی شد!",
+    "msg_ref_copied": "لینک دعوت اختصاصی شما کپی شد!",
+    "msg_signed_out": "با موفقیت از حساب خارج شدید.",
+    "msg_invalid_email": "لطفاً یک ایمیل معتبر وارد کنید.",
+    "msg_vf_invalid": "شماره ودافون کش باید با 010 شروع شده و ۱۱ رقم باشد.",
+    "msg_or_invalid": "شماره اورنج کش باید با 012 شروع شده و ۱۱ رقم باشد.",
+    "msg_wallet_pending": "درخواست ارسال شد! تراکنش ظرف چند دقیقه پس از کسر وجه تایید خواهد شد.",
+    "msg_checkout_err": "خطا در فرآیند پرداخت: ",
+    "msg_gateway_err": "خطا در اتصال به درگاه پرداخت: ",
+    "msg_addr_copied": "آدرس کیف پول کپی شد!",
+    "msg_macos_soon": "اپلیکیشن ZVPN برای مک در مرحله بسته‌بندی نهایی است و به‌زودی منتشر می‌شود!",
+    "msg_ios_soon": "اپلیکیشن ZVPN برای iOS در مرحله بررسی اپ استور اپل است و به‌زودی منتشر می‌شود!",
+    "doc_title": "زد وی‌پی‌ان – حریم خصوصی نسل جدید، تور و گیمینگ",
+    "pay_verified_badge": "✓ پرداخت با موفقیت تایید شد"
   }
 };
 
@@ -4520,6 +5206,14 @@ let currentLang = localStorage.getItem('zvpn_lang') ||
    navigator.language && navigator.language.startsWith('zh') ? 'zh' :
    navigator.language && navigator.language.startsWith('fa') ? 'fa' : 'en');
 
+function getI18nMsg(key, fallback) {
+  try {
+    const dict = (typeof I18N !== 'undefined' && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== 'undefined' ? I18N.en : null);
+    if (dict && dict[key]) return dict[key];
+  } catch (e) {}
+  return fallback || key;
+}
+
 function applyLanguage(lang) {
   if (!I18N[lang]) lang = 'en';
   currentLang = lang;
@@ -4540,6 +5234,9 @@ function applyLanguage(lang) {
   });
 
   const dict = I18N[lang] || I18N.en;
+  if (dict.doc_title) {
+    document.title = dict.doc_title;
+  }
   document.querySelectorAll('[data-t]').forEach(el => {
     const key = el.getAttribute('data-t');
     if (dict[key]) {
@@ -4885,7 +5582,7 @@ function renderAccountModalUI(user) {
 function copyLicenseFromAccount(key) {
   if (!key) return;
   navigator.clipboard.writeText(key).then(() => {
-    alert(currentLang === 'ar' ? 'تم نسخ المفتاح بنجاح!' : 'Key copied to clipboard!');
+    alert(getI18nMsg('msg_key_copied', 'Key copied to clipboard!'));
   });
 }
 
@@ -4904,7 +5601,7 @@ async function refreshAccountData(showAlert = true) {
       localStorage.setItem('zvpn_web_user', JSON.stringify(currentUser));
       updateUserNavUI(currentUser);
       renderAccountModalUI(currentUser);
-      if (showAlert) alert(currentLang === 'ar' ? 'تم تحديث بيانات الحساب!' : 'Account data refreshed!');
+      if (showAlert) alert(getI18nMsg('msg_acc_refreshed', 'Account data refreshed!'));
     }
   } catch (e) {
     if (showAlert) alert('Refresh error: ' + e.message);
@@ -5069,7 +5766,7 @@ async function redeemKeyToAccount() {
   const key = input.value.trim().toUpperCase();
 
   if (!key) {
-    alert(currentLang === 'ar' ? 'يرجى إدخال مفتاح الترخيص.' : 'Please enter a license key.');
+    alert(getI18nMsg('msg_enter_license', 'Please enter a license key.'));
     return;
   }
 
@@ -5116,14 +5813,14 @@ function copyAccountId() {
   if (!currentUser) return;
   const accId = currentUser.account_key || ('user_' + currentUser.uid);
   navigator.clipboard.writeText(accId).then(() => {
-    alert(currentLang === 'ar' ? 'تم نسخ معرف الحساب: ' + accId : 'Account ID copied: ' + accId);
+    alert(getI18nMsg('msg_acc_id_copied', 'Account ID copied: ') + ' ' + accId);
   });
 }
 
 function copyReferralLink() {
   const link = document.getElementById('acc-ref-link').value;
   navigator.clipboard.writeText(link).then(() => {
-    alert(currentLang === 'ar' ? 'تم نسخ رابط الإحالة الخاص بك!' : 'Referral link copied to clipboard!');
+    alert(getI18nMsg('msg_ref_copied', 'Referral link copied to clipboard!'));
   });
 }
 
@@ -5136,7 +5833,7 @@ function signOutWeb() {
   }
   updateUserNavUI(null);
   closeAccountModal();
-  alert(currentLang === 'ar' ? 'تم تسجيل الخروج بنجاح.' : 'Signed out successfully.');
+  alert(getI18nMsg('msg_signed_out', 'Signed out successfully.'));
 }
 
 // Checkout Modal State & Engine
@@ -5321,18 +6018,18 @@ async function processCheckout() {
   const submitBtn = document.getElementById('checkout-submit-btn');
 
   if (!email || !email.includes('@')) {
-    alert(currentLang === 'ar' ? 'يرجى إدخال بريد إلكتروني صالح.' : 'Please enter a valid email address.');
+    alert(getI18nMsg('msg_invalid_email', 'Please enter a valid email address.'));
     return;
   }
 
   const isWallet = (currentPaymentMethod === 'vfcash' || currentPaymentMethod === 'orcash' || currentPaymentMethod === 'sha7nawy');
   if (isWallet && walletPhone) {
     if (currentPaymentMethod === 'vfcash' && !walletPhone.startsWith('010')) {
-      alert(currentLang === 'ar' ? 'رقم محفظة فودافون كاش يجب أن يبدأ بـ 010 ومكون من 11 رقم.' : 'Vodafone Cash number must start with 010 and be 11 digits.');
+      alert(getI18nMsg('msg_vf_invalid', 'Vodafone Cash number must start with 010 and be 11 digits.'));
       return;
     }
     if (currentPaymentMethod === 'orcash' && !walletPhone.startsWith('012')) {
-      alert(currentLang === 'ar' ? 'رقم محفظة أورنج كاش يجب أن يبدأ بـ 012 ومكون من 11 رقم.' : 'Orange Cash number must start with 012 and be 11 digits.');
+      alert(getI18nMsg('msg_or_invalid', 'Orange Cash number must start with 012 and be 11 digits.'));
       return;
     }
   }
@@ -5412,7 +6109,7 @@ async function verifyLicenseKey() {
   const resultDiv = document.getElementById('license-result');
 
   if (!key) {
-    alert(currentLang === 'ar' ? 'يرجى إدخال مفتاح الترخيص.' : 'Please enter a license key.');
+    alert(getI18nMsg('msg_enter_license', 'Please enter a license key.'));
     return;
   }
 
@@ -5444,7 +6141,7 @@ async function verifyLicenseKey() {
 function copyLicenseKey() {
   const key = document.getElementById('issued-key').textContent;
   navigator.clipboard.writeText(key).then(() => {
-    alert(currentLang === 'ar' ? 'تم نسخ مفتاح الترخيص بنجاح!' : 'License key copied to clipboard!');
+    alert(getI18nMsg('msg_key_copied', 'License key copied to clipboard!'));
   });
 }
 
@@ -5659,7 +6356,7 @@ function closeQrModal() {
 function copyQrAddr() {
   if (!currentQrAddress) return;
   navigator.clipboard.writeText(currentQrAddress).then(() => {
-    alert(currentLang === 'ar' ? 'تم نسخ العنوان بنجاح!' : 'Wallet address copied to clipboard!');
+    alert(getI18nMsg('msg_addr_copied', 'Wallet address copied to clipboard!'));
   });
 }
 
