@@ -49,6 +49,8 @@ target_link_libraries(
   PRIVATE mbedtls mbedx509 mbedcrypto log dl
 )
 
+target_link_options(tunnel_engine PRIVATE "-Wl,-z,max-page-size=16384")
+
 option(TUNNEL_FORGE_ESP_INNER_UDP_NO_CHECKSUM "Use inner UDP checksum 0 (interop)" ON)
 if(TUNNEL_FORGE_ESP_INNER_UDP_NO_CHECKSUM)
   target_compile_definitions(tunnel_engine PRIVATE TUNNEL_FORGE_ESP_INNER_UDP_NO_CHECKSUM=1)
