@@ -632,10 +632,10 @@ nav {
 .modal-backdrop.open { display: flex; }
 .modal-card {
   background: #0d0f17; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px;
-  width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; padding: 1.6rem 1.8rem;
+  width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; padding: 1.35rem 1.6rem 1.4rem;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85); position: relative; animation: modalPop 0.25s ease-out;
 }
-.modal-card::-webkit-scrollbar { width: 6px; }
+.modal-card::-webkit-scrollbar { width: 5px; }
 .modal-card::-webkit-scrollbar-track { background: transparent; }
 .modal-card::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 3px; }
 @keyframes modalPop {
@@ -643,27 +643,27 @@ nav {
   100% { transform: scale(1); opacity: 1; }
 }
 .modal-close {
-  position: absolute; top: 18px; right: 20px; background: none; border: none;
-  color: var(--text-muted); font-size: 1.6rem; cursor: pointer; transition: color 0.2s; z-index: 10;
+  position: absolute; top: 16px; right: 18px; background: none; border: none;
+  color: var(--text-muted); font-size: 1.5rem; cursor: pointer; transition: color 0.2s; z-index: 10;
 }
-[dir="rtl"] .modal-close { right: auto; left: 20px; }
+[dir="rtl"] .modal-close { right: auto; left: 18px; }
 .modal-close:hover { color: #fff; }
-.modal-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
-.modal-sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem; }
+.modal-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; color: #fff; }
+.modal-sub { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.85rem; line-height: 1.35; }
 
-/* Payment Methods Grid */
+/* 5-Column Horizontal Payment Gateway Deck */
 .payment-methods-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px;
-  margin-bottom: 10px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
 }
 .method-choice {
   position: relative;
   background: rgba(255, 255, 255, 0.025);
   border: 1.5px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 14px 10px 12px;
+  border-radius: 12px;
+  padding: 9px 4px 8px;
   text-align: center;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -672,132 +672,92 @@ nav {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-height: 78px;
 }
 .method-choice:hover {
   background: rgba(255, 255, 255, 0.05);
   border-color: rgba(255, 255, 255, 0.22);
   transform: translateY(-2px);
 }
-.method-choice#method-stripe,
-.method-choice#method-paypal,
-.method-choice#method-crypto {
-  grid-column: span 2;
-}
-.method-choice.wallet-choice {
-  grid-column: span 3;
-  flex-direction: row;
-  justify-content: flex-start;
-  text-align: left;
-  padding: 12px 14px;
-  gap: 12px;
-}
-[dir="rtl"] .method-choice.wallet-choice {
-  text-align: right;
-}
-.wallet-text-group {
-  flex: 1;
-  min-width: 0;
-}
-.wallet-pill-tag {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
 .method-brand-badge {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  margin-bottom: 8px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  height: 26px;
+  width: 38px;
   transition: transform 0.2s ease;
 }
-.method-choice.wallet-choice .method-brand-badge {
-  margin-bottom: 0;
-  flex-shrink: 0;
-}
 .stripe-badge {
-  width: 48px;
-  height: 32px;
   background: #171536;
   border: 1px solid rgba(99, 91, 255, 0.35);
 }
 .paypal-badge {
-  width: 36px;
-  height: 32px;
   background: #001633;
   border: 1px solid rgba(0, 121, 193, 0.35);
 }
 .crypto-badge {
-  width: 36px;
-  height: 32px;
   background: #08241d;
   border: 1px solid rgba(38, 161, 123, 0.35);
 }
 .vfcash-badge {
-  width: 38px;
-  height: 38px;
   background: #250101;
   border: 1px solid rgba(230, 0, 0, 0.35);
 }
 .vfcash-badge img {
-  width: 28px;
-  height: 28px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
   display: block;
 }
 .orcash-badge {
-  width: 38px;
-  height: 38px;
   background: #251200;
   border: 1px solid rgba(255, 121, 0, 0.35);
 }
 .orcash-badge img {
-  width: 28px;
-  height: 28px;
-  border-radius: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
   object-fit: cover;
   display: block;
 }
 
 .method-title {
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #ffffff;
-  line-height: 1.25;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 .method-sub {
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   color: var(--text-muted);
   margin-top: 2px;
-  line-height: 1.2;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 /* Active Checkmark Pill */
 .method-check {
   position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 17px;
-  height: 17px;
+  top: 5px;
+  right: 5px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: #C6FF00;
   color: #000;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
   display: none;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
 }
 [dir="rtl"] .method-check {
   right: auto;
-  left: 7px;
+  left: 5px;
 }
 .method-choice.active .method-check {
   display: flex;
@@ -833,38 +793,43 @@ nav {
 /* Clean Contextual Info Note */
 .method-info-note {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 8px 12px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-  font-size: 0.82rem;
-  padding: 8px 12px;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
   transition: all 0.25s ease;
 }
 
-@media (max-width: 520px) {
+.checkout-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 0.8rem;
+}
+
+@media (max-width: 540px) {
   .payment-methods-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
-  .method-choice#method-stripe,
-  .method-choice#method-paypal {
+  .payment-methods-grid .method-choice:nth-child(4),
+  .payment-methods-grid .method-choice:nth-child(5) {
     grid-column: span 1;
   }
-  .method-choice#method-crypto,
-  .method-choice#method-vfcash,
-  .method-choice#method-orcash {
-    grid-column: span 2;
+  .checkout-form-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
-.form-group { margin-bottom: 0.9rem; text-align: left; }
+.form-group { margin-bottom: 0.8rem; text-align: left; }
 [dir="rtl"] .form-group { text-align: right; }
-.form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+.form-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
 .form-input {
   width: 100%; background: var(--bg-elevated); border: 1px solid var(--border);
-  color: #fff; padding: 12px 16px; border-radius: 10px; font-size: 1rem; outline: none;
+  color: #fff; padding: 10px 14px; border-radius: 9px; font-size: 0.92rem; outline: none;
 }
 .form-input:focus { border-color: var(--accent); }
 .modal-summary {
@@ -1602,7 +1567,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <span data-t="stat_speed_lbl">Server Port Uplink</span>
         </div>
         <div class="stat-box">
-          <b>&lt; 20 ms</b>
+          <b style="direction: ltr; unicode-bidi: isolate;">&lt; 20 ms</b>
           <span data-t="stat_latency_lbl">Average Gaming Latency</span>
         </div>
       </div>
@@ -2214,35 +2179,35 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <h3 class="modal-title" id="modal-plan-title">Selected Plan</h3>
     <p class="modal-sub" data-t="modal_sub">Select your preferred payment gateway to receive your license key instantly.</p>
 
-    <!-- Payment Methods Grid: Row 1 = Global, Row 2 = Egyptian Wallets -->
+    <!-- 5-Column Horizontal Payment Gateways Deck -->
     <div class="payment-methods-grid">
       <!-- 1. Stripe -->
       <div class="method-choice active" id="method-stripe" onclick="selectPaymentMethod('stripe')">
         <span class="method-check">&#10003;</span>
         <div class="method-brand-badge stripe-badge">
-          <svg width="34" height="15" viewBox="0 0 512 214" version="1.1" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
-    <title>Stripe</title>
-    <g>
-        <path d="M512,110.08 C512,73.6711111 494.364444,44.9422222 460.657778,44.9422222 C426.808889,44.9422222 406.328889,73.6711111 406.328889,109.795556 C406.328889,152.604444 430.506667,174.222222 465.208889,174.222222 C482.133333,174.222222 494.933333,170.382222 504.604444,164.977778 L504.604444,136.533333 C494.933333,141.368889 483.84,144.355556 469.76,144.355556 C455.964444,144.355556 443.733333,139.52 442.168889,122.737778 L511.715556,122.737778 C511.715556,120.888889 512,113.493333 512,110.08 L512,110.08 Z M441.742222,96.5688889 C441.742222,80.4977778 451.555556,73.8133333 460.515556,73.8133333 C469.191111,73.8133333 478.435556,80.4977778 478.435556,96.5688889 L441.742222,96.5688889 Z M351.431111,44.9422222 C337.493333,44.9422222 328.533333,51.4844444 323.555556,56.0355556 L321.706667,47.2177778 L290.417778,47.2177778 L290.417778,213.048889 L325.973333,205.511111 L326.115556,165.262222 C331.235556,168.96 338.773333,174.222222 351.288889,174.222222 C376.746667,174.222222 399.928889,153.742222 399.928889,108.657778 C399.786667,67.4133333 376.32,44.9422222 351.431111,44.9422222 L351.431111,44.9422222 Z M342.897778,142.933333 C334.506667,142.933333 329.528889,139.946667 326.115556,136.248889 L325.973333,83.4844444 C329.671111,79.36 334.791111,76.5155556 342.897778,76.5155556 C355.84,76.5155556 364.8,91.0222222 364.8,109.653333 C364.8,128.711111 355.982222,142.933333 342.897778,142.933333 L342.897778,142.933333 Z M241.493333,36.5511111 L277.191111,28.8711111 L277.191111,1.42108547e-14 L241.493333,7.53777778 L241.493333,36.5511111 Z M241.493333,47.36 L277.191111,47.36 L277.191111,171.804444 L241.493333,171.804444 L241.493333,47.36 Z M203.235556,57.8844444 L200.96,47.36 L170.24,47.36 L170.24,171.804444 L205.795556,171.804444 L205.795556,87.4666667 C214.186667,76.5155556 228.408889,78.5066667 232.817778,80.0711111 L232.817778,47.36 C228.266667,45.6533333 211.626667,42.5244444 203.235556,57.8844444 Z M132.124444,16.4977778 L97.4222222,23.8933333 L97.28,137.813333 C97.28,158.862222 113.066667,174.364444 134.115556,174.364444 C145.777778,174.364444 154.311111,172.231111 159.004444,169.671111 L159.004444,140.8 C154.453333,142.648889 131.982222,149.191111 131.982222,128.142222 L131.982222,77.6533333 L159.004444,77.6533333 L159.004444,47.36 L131.982222,47.36 L132.124444,16.4977778 Z M35.9822222,83.4844444 C35.9822222,77.9377778 40.5333333,75.8044444 48.0711111,75.8044444 C58.88,75.8044444 72.5333333,79.0755556 83.3422222,84.9066667 L83.3422222,51.4844444 C71.5377778,46.7911111 59.8755556,44.9422222 48.0711111,44.9422222 C19.2,44.9422222 0,60.0177778 0,85.1911111 C0,124.444444 54.0444444,118.186667 54.0444444,135.111111 C54.0444444,141.653333 48.3555556,143.786667 40.3911111,143.786667 C28.5866667,143.786667 13.5111111,138.951111 1.56444444,132.408889 L1.56444444,166.257778 C14.7911111,171.946667 28.16,174.364444 40.3911111,174.364444 C69.9733333,174.364444 90.3111111,159.715556 90.3111111,134.257778 C90.1688889,91.8755556 35.9822222,99.4133333 35.9822222,83.4844444 Z" fill="#635BFF"></path>
-    </g>
-</svg>
+          <svg width="28" height="13" viewBox="0 0 512 214" version="1.1" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
+            <title>Stripe</title>
+            <g>
+              <path d="M512,110.08 C512,73.6711111 494.364444,44.9422222 460.657778,44.9422222 C426.808889,44.9422222 406.328889,73.6711111 406.328889,109.795556 C406.328889,152.604444 430.506667,174.222222 465.208889,174.222222 C482.133333,174.222222 494.933333,170.382222 504.604444,164.977778 L504.604444,136.533333 C494.933333,141.368889 483.84,144.355556 469.76,144.355556 C455.964444,144.355556 443.733333,139.52 442.168889,122.737778 L511.715556,122.737778 C511.715556,120.888889 512,113.493333 512,110.08 L512,110.08 Z M441.742222,96.5688889 C441.742222,80.4977778 451.555556,73.8133333 460.515556,73.8133333 C469.191111,73.8133333 478.435556,80.4977778 478.435556,96.5688889 L441.742222,96.5688889 Z M351.431111,44.9422222 C337.493333,44.9422222 328.533333,51.4844444 323.555556,56.0355556 L321.706667,47.2177778 L290.417778,47.2177778 L290.417778,213.048889 L325.973333,205.511111 L326.115556,165.262222 C331.235556,168.96 338.773333,174.222222 351.288889,174.222222 C376.746667,174.222222 399.928889,153.742222 399.928889,108.657778 C399.786667,67.4133333 376.32,44.9422222 351.431111,44.9422222 L351.431111,44.9422222 Z M342.897778,142.933333 C334.506667,142.933333 329.528889,139.946667 326.115556,136.248889 L325.973333,83.4844444 C329.671111,79.36 334.791111,76.5155556 342.897778,76.5155556 C355.84,76.5155556 364.8,91.0222222 364.8,109.653333 C364.8,128.711111 355.982222,142.933333 342.897778,142.933333 L342.897778,142.933333 Z M241.493333,36.5511111 L277.191111,28.8711111 L277.191111,1.42108547e-14 L241.493333,7.53777778 L241.493333,36.5511111 Z M241.493333,47.36 L277.191111,47.36 L277.191111,171.804444 L241.493333,171.804444 L241.493333,47.36 Z M203.235556,57.8844444 L200.96,47.36 L170.24,47.36 L170.24,171.804444 L205.795556,171.804444 L205.795556,87.4666667 C214.186667,76.5155556 228.408889,78.5066667 232.817778,80.0711111 L232.817778,47.36 C228.266667,45.6533333 211.626667,42.5244444 203.235556,57.8844444 Z M132.124444,16.4977778 L97.4222222,23.8933333 L97.28,137.813333 C97.28,158.862222 113.066667,174.364444 134.115556,174.364444 C145.777778,174.364444 154.311111,172.231111 159.004444,169.671111 L159.004444,140.8 C154.453333,142.648889 131.982222,149.191111 131.982222,128.142222 L131.982222,77.6533333 L159.004444,77.6533333 L159.004444,47.36 L131.982222,47.36 L132.124444,16.4977778 Z M35.9822222,83.4844444 C35.9822222,77.9377778 40.5333333,75.8044444 48.0711111,75.8044444 C58.88,75.8044444 72.5333333,79.0755556 83.3422222,84.9066667 L83.3422222,51.4844444 C71.5377778,46.7911111 59.8755556,44.9422222 48.0711111,44.9422222 C19.2,44.9422222 0,60.0177778 0,85.1911111 C0,124.444444 54.0444444,118.186667 54.0444444,135.111111 C54.0444444,141.653333 48.3555556,143.786667 40.3911111,143.786667 C28.5866667,143.786667 13.5111111,138.951111 1.56444444,132.408889 L1.56444444,166.257778 C14.7911111,171.946667 28.16,174.364444 40.3911111,174.364444 C69.9733333,174.364444 90.3111111,159.715556 90.3111111,134.257778 C90.1688889,91.8755556 35.9822222,99.4133333 35.9822222,83.4844444 Z" fill="#635BFF"></path>
+            </g>
+          </svg>
         </div>
         <div class="method-title" data-t="method_stripe_title">Credit Card</div>
-        <div class="method-sub" data-t="method_stripe_sub">Visa, Mastercard, Apple Pay</div>
+        <div class="method-sub" data-t="method_stripe_sub">Visa, Mastercard</div>
       </div>
 
       <!-- 2. PayPal -->
       <div class="method-choice" id="method-paypal" onclick="selectPaymentMethod('paypal')">
         <span class="method-check">&#10003;</span>
         <div class="method-brand-badge paypal-badge">
-          <svg width="20" height="24" viewBox="0 0 256 302" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
-	<g>
-		<path d="M217.168476,23.5070146 C203.234077,7.62479651 178.045612,0.815753338 145.823355,0.815753338 L52.3030619,0.815753338 C45.7104431,0.815753338 40.1083819,5.6103852 39.0762042,12.1114399 L0.136468302,259.076601 C-0.637664968,263.946149 3.13311322,268.357876 8.06925331,268.357876 L65.804612,268.357876 L80.3050438,176.385849 L79.8555471,179.265958 C80.8877248,172.764903 86.4481659,167.970272 93.0324607,167.970272 L120.46841,167.970272 C174.366398,167.970272 216.569147,146.078116 228.897012,82.7490197 C229.263268,80.8761167 229.579581,79.0531577 229.854273,77.2718188 C228.297683,76.4477414 228.297683,76.4477414 229.854273,77.2718188 C233.525163,53.8646924 229.829301,37.9325302 217.168476,23.5070146" fill="#27346A"></path>
-		<path d="M102.396976,68.8395929 C103.936919,68.1070797 105.651665,67.699203 107.449652,67.699203 L180.767565,67.699203 C189.449511,67.699203 197.548776,68.265236 204.948824,69.4555699 C207.071448,69.7968545 209.127479,70.1880831 211.125242,70.6375799 C213.123006,71.0787526 215.062501,71.5781934 216.943728,72.1275783 C217.884341,72.4022708 218.808307,72.6852872 219.715624,72.9849517 C223.353218,74.2002577 226.741092,75.61534 229.854273,77.2718188 C233.525163,53.8563683 229.829301,37.9325302 217.168476,23.5070146 C203.225753,7.62479651 178.045612,0.815753338 145.823355,0.815753338 L52.2947379,0.815753338 C45.7104431,0.815753338 40.1083819,5.6103852 39.0762042,12.1114399 L0.136468302,259.068277 C-0.637664968,263.946149 3.13311322,268.349552 8.0609293,268.349552 L65.804612,268.349552 L95.8875974,77.5798073 C96.5035744,73.6675208 99.0174265,70.4627756 102.396976,68.8395929 Z" fill="#27346A"></path>
-		<path d="M228.897012,82.7490197 C216.569147,146.069792 174.366398,167.970272 120.46841,167.970272 L93.0241367,167.970272 C86.4398419,167.970272 80.8794007,172.764903 79.8555471,179.265958 L61.8174095,293.621258 C61.1431644,297.883153 64.4394738,301.745495 68.7513129,301.745495 L117.421821,301.745495 C123.182038,301.745495 128.084882,297.550192 128.983876,291.864891 L129.458344,289.384335 L138.631407,231.249423 L139.222412,228.036354 C140.121406,222.351053 145.02425,218.15575 150.784467,218.15575 L158.067979,218.15575 C205.215193,218.15575 242.132193,199.002194 252.920115,143.605884 C257.423406,120.456802 255.092683,101.128442 243.181019,87.5519756 C239.568397,83.4399129 235.081754,80.0437153 229.854273,77.2718188 C229.571257,79.0614817 229.263268,80.8761167 228.897012,82.7490197 L228.897012,82.7490197 Z" fill="#2790C3"></path>
-		<path d="M216.952052,72.1275783 C215.070825,71.5781934 213.13133,71.0787526 211.133566,70.6375799 C209.135803,70.1964071 207.071448,69.8051785 204.957148,69.4638939 C197.548776,68.265236 189.457835,67.699203 180.767565,67.699203 L107.457976,67.699203 C105.651665,67.699203 103.936919,68.1070797 102.4053,68.8479169 C99.0174265,70.4710996 96.5118984,73.6675208 95.8959214,77.5881313 L80.3133678,176.385849 L79.8638711,179.265958 C80.8877248,172.764903 86.4481659,167.970272 93.0324607,167.970272 L120.476734,167.970272 C174.374722,167.970272 216.577471,146.078116 228.905336,82.7490197 C229.271592,80.8761167 229.579581,79.0614817 229.862597,77.2718188 C226.741092,75.623664 223.361542,74.2002577 219.723948,72.9932757 C218.816631,72.6936112 217.892665,72.4022708 216.952052,72.1275783" fill="#1F264F"></path>
-	</g>
-</svg>
+          <svg width="16" height="19" viewBox="0 0 256 302" version="1.1" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
+            <g>
+              <path d="M217.168476,23.5070146 C203.234077,7.62479651 178.045612,0.815753338 145.823355,0.815753338 L52.3030619,0.815753338 C45.7104431,0.815753338 40.1083819,5.6103852 39.0762042,12.1114399 L0.136468302,259.076601 C-0.637664968,263.946149 3.13311322,268.357876 8.06925331,268.357876 L65.804612,268.357876 L80.3050438,176.385849 L79.8555471,179.265958 C80.8877248,172.764903 86.4481659,167.970272 93.0324607,167.970272 L120.46841,167.970272 C174.366398,167.970272 216.569147,146.078116 228.897012,82.7490197 C229.263268,80.8761167 229.579581,79.0531577 229.854273,77.2718188 C228.297683,76.4477414 228.297683,76.4477414 229.854273,77.2718188 C233.525163,53.8646924 229.829301,37.9325302 217.168476,23.5070146" fill="#27346A"></path>
+              <path d="M102.396976,68.8395929 C103.936919,68.1070797 105.651665,67.699203 107.449652,67.699203 L180.767565,67.699203 C189.449511,67.699203 197.548776,68.265236 204.948824,69.4555699 C207.071448,69.7968545 209.127479,70.1880831 211.125242,70.6375799 C213.123006,71.0787526 215.062501,71.5781934 216.943728,72.1275783 C217.884341,72.4022708 218.808307,72.6852872 219.715624,72.9849517 C223.353218,74.2002577 226.741092,75.61534 229.854273,77.2718188 C233.525163,53.8563683 229.829301,37.9325302 217.168476,23.5070146 C203.225753,7.62479651 178.045612,0.815753338 145.823355,0.815753338 L52.2947379,0.815753338 C45.7104431,0.815753338 40.1083819,5.6103852 39.0762042,12.1114399 L0.136468302,259.068277 C-0.637664968,263.946149 3.13311322,268.349552 8.0609293,268.349552 L65.804612,268.349552 L95.8875974,77.5798073 C96.5035744,73.6675208 99.0174265,70.4627756 102.396976,68.8395929 Z" fill="#27346A"></path>
+              <path d="M228.897012,82.7490197 C216.569147,146.069792 174.366398,167.970272 120.46841,167.970272 L93.0241367,167.970272 C86.4398419,167.970272 80.8794007,172.764903 79.8555471,179.265958 L61.8174095,293.621258 C61.1431644,297.883153 64.4394738,301.745495 68.7513129,301.745495 L117.421821,301.745495 C123.182038,301.745495 128.084882,297.550192 128.983876,291.864891 L129.458344,289.384335 L138.631407,231.249423 L139.222412,228.036354 C140.121406,222.351053 145.02425,218.15575 150.784467,218.15575 L158.067979,218.15575 C205.215193,218.15575 242.132193,199.002194 252.920115,143.605884 C257.423406,120.456802 255.092683,101.128442 243.181019,87.5519756 C239.568397,83.4399129 235.081754,80.0437153 229.854273,77.2718188 C229.571257,79.0614817 229.263268,80.8761167 228.897012,82.7490197 L228.897012,82.7490197 Z" fill="#2790C3"></path>
+              <path d="M216.952052,72.1275783 C215.070825,71.5781934 213.13133,71.0787526 211.133566,70.6375799 C209.135803,70.1964071 207.071448,69.8051785 204.957148,69.4638939 C197.548776,68.265236 189.457835,67.699203 180.767565,67.699203 L107.457976,67.699203 C105.651665,67.699203 103.936919,68.1070797 102.4053,68.8479169 C99.0174265,70.4710996 96.5118984,73.6675208 95.8959214,77.5881313 L80.3133678,176.385849 L79.8638711,179.265958 C80.8877248,172.764903 86.4481659,167.970272 93.0324607,167.970272 L120.476734,167.970272 C174.374722,167.970272 216.577471,146.078116 228.905336,82.7490197 C229.271592,80.8761167 229.579581,79.0614817 229.862597,77.2718188 C226.741092,75.623664 223.361542,74.2002577 219.723948,72.9932757 C218.816631,72.6936112 217.892665,72.4022708 216.952052,72.1275783" fill="#1F264F"></path>
+            </g>
+          </svg>
         </div>
         <div class="method-title" data-t="method_paypal_title">PayPal</div>
         <div class="method-sub" data-t="method_paypal_sub">Buyer Protection</div>
@@ -2252,81 +2217,78 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <div class="method-choice" id="method-crypto" onclick="selectPaymentMethod('crypto')">
         <span class="method-check">&#10003;</span>
         <div class="method-brand-badge crypto-badge">
-          <svg role="img" fill="#26A17B" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Tether</title><path d="M18.7538 10.5176c0 .6251-2.2379 1.1483-5.2381 1.2812l.0028.0007c-.0848.0064-.5233.0325-1.5012.0325-.7778 0-1.33-.0233-1.5237-.0325-3.0059-.1322-5.2495-.6555-5.2495-1.2819s2.2436-1.149 5.2495-1.2834v2.0442c.1965.0142.7594.0474 1.5372.0474.9334 0 1.4008-.0389 1.4849-.0466V9.2356c2.9994.1337 5.2381.657 5.2381 1.282zm5.19.5466L12.1248 22.389a.1803.1803 0 0 1-.2496 0L.0562 11.0635a.1781.1781 0 0 1-.0382-.2079l4.3762-9.1921a.1767.1767 0 0 1 .1626-.1026h14.8878a.1768.1768 0 0 1 .1612.1032l4.3762 9.1922a.1782.1782 0 0 1-.0382.2079zm-4.478-.4038c0-.8068-2.5515-1.4799-5.9473-1.6369V7.195h4.186V4.4055H6.3076V7.195h4.1852v1.8286c-3.4018.1562-5.9601.83-5.9601 1.6376 0 .8075 2.5583 1.4806 5.9601 1.6376v5.8618h3.025v-5.8639c3.394-.1563 5.948-.8295 5.948-1.6363z"/></svg>
+          <svg role="img" fill="#26A17B" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <title>Tether</title>
+            <path d="M18.7538 10.5176c0 .6251-2.2379 1.1483-5.2381 1.2812l.0028.0007c-.0848.0064-.5233.0325-1.5012.0325-.7778 0-1.33-.0233-1.5237-.0325-3.0059-.1322-5.2495-.6555-5.2495-1.2819s2.2436-1.149 5.2495-1.2834v2.0442c.1965.0142.7594.0474 1.5372.0474.9334 0 1.4008-.0389 1.4849-.0466V9.2356c2.9994.1337 5.2381.657 5.2381 1.282zm5.19.5466L12.1248 22.389a.1803.1803 0 0 1-.2496 0L.0562 11.0635a.1781.1781 0 0 1-.0382-.2079l4.3762-9.1921a.1767.1767 0 0 1 .1626-.1026h14.8878a.1768.1768 0 0 1 .1612.1032l4.3762 9.1922a.1782.1782 0 0 1-.0382.2079zm-4.478-.4038c0-.8068-2.5515-1.4799-5.9473-1.6369V7.195h4.186V4.4055H6.3076V7.195h4.1852v1.8286c-3.4018.1562-5.9601.83-5.9601 1.6376 0 .8075 2.5583 1.4806 5.9601 1.6376v5.8618h3.025v-5.8639c3.394-.1563 5.948-.8295 5.948-1.6363z"/>
+          </svg>
         </div>
         <div class="method-title" data-t="method_crypto_title">Crypto / USDT</div>
         <div class="method-sub" data-t="method_crypto_sub">TRC20, TON, Web3</div>
       </div>
 
       <!-- 4. Vodafone Cash -->
-      <div class="method-choice wallet-choice" id="method-vfcash" onclick="selectPaymentMethod('vfcash')">
+      <div class="method-choice" id="method-vfcash" onclick="selectPaymentMethod('vfcash')">
         <span class="method-check">&#10003;</span>
         <div class="method-brand-badge vfcash-badge">
           <img src="data:image/png;base64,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" alt="Vodafone Cash" />
         </div>
-        <div class="wallet-text-group">
-          <div class="method-title" data-t="method_vfcash_title">Vodafone Cash</div>
-          <div class="method-sub" data-t="method_vfcash_sub">010 Mobile Wallet (EGP)</div>
-        </div>
-        <span class="wallet-pill-tag">010 &bull; EGP</span>
+        <div class="method-title" data-t="method_vfcash_title">Vodafone Cash</div>
+        <div class="method-sub" data-t="method_vfcash_sub">010 Mobile Wallet</div>
       </div>
 
       <!-- 5. Orange Cash -->
-      <div class="method-choice wallet-choice" id="method-orcash" onclick="selectPaymentMethod('orcash')">
+      <div class="method-choice" id="method-orcash" onclick="selectPaymentMethod('orcash')">
         <span class="method-check">&#10003;</span>
         <div class="method-brand-badge orcash-badge">
           <img src="data:image/png;base64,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" alt="Orange Cash" />
         </div>
-        <div class="wallet-text-group">
-          <div class="method-title" data-t="method_orcash_title">Orange Cash</div>
-          <div class="method-sub" data-t="method_orcash_sub">012 Mobile Wallet (EGP)</div>
-        </div>
-        <span class="wallet-pill-tag">012 &bull; EGP</span>
+        <div class="method-title" data-t="method_orcash_title">Orange Cash</div>
+        <div class="method-sub" data-t="method_orcash_sub">012 Mobile Wallet</div>
       </div>
     </div>
 
     <!-- Clean contextual helper note -->
     <div id="checkout-method-spotlight" class="method-info-note">
-      <span id="spotlight-icon" style="font-size: 1.1rem; flex-shrink: 0;">&#128179;</span>
-      <span id="spotlight-text" style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.4;">Global Credit/Debit Cards (Visa, Mastercard, Apple Pay) secured via Stripe 256-bit SSL.</span>
+      <span id="spotlight-icon" style="font-size: 1rem; flex-shrink: 0;">💳</span>
+      <span id="spotlight-text" style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.35;"></span>
     </div>
 
     <!-- Phone input for Vodafone Cash / Orange Cash -->
-    <div class="form-group" id="group-wallet-phone" style="display: none;">
+    <div class="form-group" id="group-wallet-phone" style="display: none; margin-bottom: 0.8rem;">
       <label class="form-label" id="lbl-wallet-phone" data-t="lbl_wallet_phone_vf">Vodafone Cash Number (010xxxxxxxx):</label>
-      <input type="tel" id="checkout-wallet-phone" class="form-input" data-t-placeholder="ph_wallet_phone_vf" placeholder="010xxxxxxxx (or leave blank for payment link)">
-      <small id="wallet-phone-hint" style="color: #00E5FF; display: block; margin-top: 6px; font-size: 0.82rem;" data-t="hint_wallet_phone_vf">Direct debit: dial *9*1# on your phone and enter your PIN to approve.</small>
+      <input type="tel" id="checkout-wallet-phone" class="form-input" data-t-placeholder="ph_wallet_phone_vf" placeholder="010xxxxxxxx (or leave blank for payment link)" style="padding: 10px 12px; font-size: 0.9rem;">
+      <small id="wallet-phone-hint" style="color: #00E5FF; display: block; margin-top: 4px; font-size: 0.8rem;" data-t="hint_wallet_phone_vf">Direct debit: dial *9*1# on your phone and enter your PIN to approve.</small>
     </div>
 
-    <!-- Email -->
-    <div class="form-group">
-      <label class="form-label" data-t="form_email_lbl">Email Address (to receive license receipt):</label>
-      <input type="email" id="checkout-email" class="form-input" placeholder="your-email@example.com" required>
-    </div>
-
-    <!-- Account ID -->
-    <div class="form-group">
-      <label class="form-label" data-t="form_account_lbl">ZVPN Account ID or Device ID (Optional):</label>
-      <input type="text" id="checkout-account" class="form-input" placeholder="e.g. dev_xxxx or leave blank">
+    <!-- 2-Column Inputs: Email & Account ID -->
+    <div class="checkout-form-row">
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" data-t="form_email_lbl">Email Address:</label>
+        <input type="email" id="checkout-email" class="form-input" data-t-placeholder="ph_email" placeholder="your-email@example.com" required style="padding: 10px 12px; font-size: 0.9rem;">
+      </div>
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" data-t="form_account_lbl">Account ID (Optional):</label>
+        <input type="text" id="checkout-account" class="form-input" data-t-placeholder="ph_account" placeholder="e.g. dev_xxxx or blank" style="padding: 10px 12px; font-size: 0.9rem;">
+      </div>
     </div>
 
     <!-- Summary Box -->
-    <div class="modal-summary" style="flex-direction: column; align-items: stretch; gap: 6px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-        <span data-t="summary_total">Total Due:</span>
-        <b id="modal-total-price" style="font-size: 1.35rem; color: #C6FF00;">$0.00</b>
+    <div class="modal-summary" style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 14px; margin-bottom: 0.8rem;">
+      <div>
+        <span style="font-size: 0.85rem; color: var(--text-muted);" data-t="summary_total">Total Due:</span>
+        <b id="modal-total-price" style="font-size: 1.3rem; color: #C6FF00; margin-inline-start: 8px;">$0.00</b>
       </div>
-      <div id="checkout-egp-rate-row" style="display: none; width: 100%; margin-top: 6px; font-size: 0.82rem; color: #00E5FF; background: rgba(0,229,255,0.08); padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(0,229,255,0.25); text-align: center;">
-        <span id="checkout-egp-rate-text">Live Bank Rate: $1 ≈ 54.17 EGP</span>
+      <div id="checkout-egp-rate-row" style="display: none; font-size: 0.8rem; color: #00E5FF; background: rgba(0,229,255,0.08); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(0,229,255,0.2);">
+        <span id="checkout-egp-rate-text">Live Rate: $1 ≈ 54.82 EGP</span>
       </div>
     </div>
 
     <!-- Action Button -->
-    <button class="btn" style="width: 100%; padding: 14px; font-size: 1rem; font-weight: 700;" id="checkout-submit-btn" onclick="processCheckout()" data-t="btn_proceed_payment">
+    <button class="btn" style="width: 100%; padding: 12px; font-size: 0.98rem; font-weight: 800; border-radius: 12px;" id="checkout-submit-btn" onclick="processCheckout()" data-t="btn_proceed_payment">
       Proceed to Secure Payment
     </button>
-    <p style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 10px;" data-t="modal_security_notice">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="6" y="11" width="12" height="10" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="12" cy="16" r="1.5" fill="#C6FF00"/></svg> 256-bit SSL encrypted checkout. No sensitive card data touches our servers.
+    <p style="font-size: 0.76rem; color: var(--text-muted); text-align: center; margin-top: 8px; margin-bottom: 0;" data-t="modal_security_notice">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><rect x="6" y="11" width="12" height="10" rx="2" fill="none" stroke="#C6FF00" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#C6FF00" stroke-width="1.5"/><circle cx="12" cy="16" r="1.5" fill="#C6FF00"/></svg> 256-bit SSL encrypted checkout. No sensitive card data touches our servers.
     </p>
   </div>
 </div>
@@ -2533,7 +2495,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <div class="section-head">
         <div class="badge" data-t="dl_badge">Free Download</div>
         <h2 id="dl-title" data-t="dl_title">Download Z VPN</h2>
-        <p id="dl-sub">Available on all major platforms. Version <span id="dl-version-badge" style="color:var(--accent);font-family:var(--font-mono)">loading...</span></p>
+        <p id="dl-sub"><span data-t="dl_sub_platforms">Available on all major platforms. Version</span> <span id="dl-version-badge" style="color:var(--accent);font-family:var(--font-mono)">loading...</span></p>
       </div>
 
       <div class="downloads-grid">
@@ -2757,19 +2719,19 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <div class="footer-col">
         <h5 data-t="footer_col_feat">Features</h5>
         <ul class="footer-links">
-          <li><a href="#gaming">Pro Gaming Mode</a></li>
-          <li><a href="#economy">Free Points System</a></li>
-          <li><a href="#activate">License Verification</a></li>
-          <li><a href="#pricing">VIP Subscriptions</a></li>
-          <li><a href="#downloads"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> Download App</a></li>
+          <li><a href="#gaming" data-t="footer_link_gaming">Pro Gaming Mode</a></li>
+          <li><a href="#economy" data-t="footer_link_economy">Free Points System</a></li>
+          <li><a href="#activate" data-t="footer_link_activate">License Verification</a></li>
+          <li><a href="#pricing" data-t="footer_link_pricing">VIP Subscriptions</a></li>
+          <li><a href="#downloads"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> <span data-t="footer_link_download">Download App</span></a></li>
           <li><a href="#donate" data-t="nav_donate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M12 21C12 21 3 13 3 8c0-3 2.5-5 5-5 1.7 0 3.4 1 4 2.6C12.6 4 14.3 3 16 3c2.5 0 5 2 5 5 0 5-9 13-9 13z" fill="#ff6b9d"/></svg> Support &amp; Donate</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h5 data-t="footer_col_legal">Legal &amp; Trust</h5>
         <ul class="footer-links">
-          <li><a href="javascript:void(0)" onclick="document.getElementById('legal-dialog').showModal()">Zero-Logs Policy</a></li>
-          <li><a href="javascript:void(0)" onclick="document.getElementById('legal-dialog').showModal()">Terms of Service</a></li>
+          <li><a href="javascript:void(0)" onclick="document.getElementById('legal-dialog').showModal()" data-t="footer_link_zerologs">Zero-Logs Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="document.getElementById('legal-dialog').showModal()" data-t="footer_link_terms">Terms of Service</a></li>
           <li><a href="javascript:void(0)" onclick="document.getElementById('legal-dialog').showModal()">Refund Policy</a></li>
           <li><a href="mailto:itsbaask@gmail.com" style="color:var(--accent); font-weight:700;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> itsbaask@gmail.com</a></li>
         </ul>
@@ -3337,7 +3299,23 @@ const I18N = {
     "msg_macos_soon": "ZVPN for macOS is undergoing final packaging. Available very soon!",
     "msg_ios_soon": "ZVPN for iOS is undergoing Apple App Store review. Available very soon!",
     "doc_title": "Z VPN – Next-Gen Privacy, Tor, Gaming & Enterprise Encryption",
-    "pay_verified_badge": "✓ Payment Verified Successfully"
+    "pay_verified_badge": "✓ Payment Verified Successfully",
+    "spot_stripe_desc": "Global Credit/Debit Cards (Visa, Mastercard, Apple Pay, Google Pay) secured with Stripe 256-bit SSL",
+    "spot_paypal_desc": "Instant 1-click checkout with official PayPal Buyer Protection guarantee",
+    "spot_crypto_desc": "Direct crypto checkout with USDT (TRC20/TON), Bitcoin & ETH via NOWPayments",
+    "spot_vfcash_desc": "Vodafone Cash (010) • Instant direct debit in EGP at live bank rate (Authorize via *9*1#)",
+    "spot_orcash_desc": "Orange Cash (012) • Instant direct debit in EGP at live bank rate (Authorize in Orange app)",
+    "spot_egp_rate_prefix": "🏦 Live Central Bank Rate:",
+    "ph_email": "your-email@example.com (for license key)",
+    "ph_account": "e.g. dev_xxxx or leave blank",
+    "footer_link_gaming": "Pro Gaming Mode",
+    "footer_link_economy": "Free Points System",
+    "footer_link_activate": "License Verification",
+    "footer_link_pricing": "VIP Subscriptions",
+    "footer_link_download": "Download App",
+    "footer_link_privacy": "Privacy Policy",
+    "footer_link_canary": "Warrant Canary",
+    "dl_ios_coming_soon": "App Store — Coming Soon"
   },
   "ar": {
     "nav_protocols": "البروتوكولات",
@@ -3518,7 +3496,7 @@ const I18N = {
     "btn_show_qr": "رمز الباركود (QR)",
     "donate_footer_note": "جميع التبرعات بالعملات الرقمية تذهب مباشرة لتغطية تكاليف الخوادم وتطوير شبكة التخفي ضد الرقابة. شكراً لدعمكم المستمر!",
     "legal_title": "سياسة الخصوصية الصارمة والشروط لـ ZVPN",
-    "dl_sub_platforms": "متوفر على جميع المنصات الرئيسية. الإصدار",
+    "dl_sub_platforms": "متوفر على كافة المنصات الرئيسية. الإصدار",
     "dl_win_desc": "ويندوز 10 / 11 — 64 بت",
     "dl_btn_win_msi": "تحميل مثبت ويندوز (.MSI)",
     "dl_linux_desc": "أوبونتو · دبيان · فيدورا · شامل",
@@ -3596,7 +3574,23 @@ const I18N = {
     "msg_macos_soon": "تطبيق ZVPN لنظام ماك في مرحلة التجهيز النهائي. سيتوفر قريباً جداً!",
     "msg_ios_soon": "تطبيق ZVPN لنظام iOS قيد مراجعة متجر آبل. سيتوفر قريباً جداً!",
     "doc_title": "زد في بي إن – خصوصية فائقة، شبكات Tor، وألعاب الرياضات الإلكترونية",
-    "pay_verified_badge": "✓ تم تأكيد عملية الدفع بنجاح"
+    "pay_verified_badge": "✓ تم تأكيد عملية الدفع بنجاح",
+    "spot_stripe_desc": "بطاقة بنكية معتمدة دولياً (Visa, Mastercard, Apple Pay, Google Pay) مشفرة ومؤمنة عبر بوابة Stripe العالمية",
+    "spot_paypal_desc": "دفع فوري سريع وآمن عبر حساب بايبال (PayPal) بضمان وحماية المشتري الكاملة",
+    "spot_crypto_desc": "دفع مباشر بالعملات الرقمية (USDT TRC20/TON, Bitcoin, ETH) عبر NOWPayments بدون قيود بنكية",
+    "spot_vfcash_desc": "محفظة فودافون كاش (010) • سحب فوري مباشر بالجنيه المصري بسعر البنك اللحظي (تأكيد بكود *9*1#)",
+    "spot_orcash_desc": "محفظة أورنج كاش (012) • سحب فوري مباشر بالجنيه المصري بسعر البنك اللحظي (تأكيد عبر تطبيق Orange Cash)",
+    "spot_egp_rate_prefix": "🏦 سعر الصرف البنكي اللحظي:",
+    "ph_email": "your-email@example.com (لاستلام التفعيل)",
+    "ph_account": "dev_xxxx أو اتركه فارغاً",
+    "footer_link_gaming": "وضع الألعاب الاحترافي",
+    "footer_link_economy": "نظام النقاط المجانية",
+    "footer_link_activate": "التحقق من التراخيص",
+    "footer_link_pricing": "اشتراكات الـ VIP",
+    "footer_link_download": "تحميل التطبيق",
+    "footer_link_privacy": "سياسة الخصوصية",
+    "footer_link_canary": "بيان الشفافية (Warrant Canary)",
+    "dl_ios_coming_soon": "متجر App Store — قريباً"
   },
   "es": {
     "nav_protocols": "Protocolos",
@@ -3681,7 +3675,7 @@ const I18N = {
     "plan_yp_title": "Anual Plus Familiar",
     "plan_yp_desc": "Acceso total para toda la familia con soporte premium 24/7.",
     "plan_yp_sub": "Facturado anualmente ($59.99/año)",
-    "feat_all_servers": "Acceso a 14,000+ Servidores Globales",
+    "feat_all_servers": "Acceso a 16,000+ Servidores Globales",
     "feat_unlimited": "Ancho de Banda y Velocidad Ilimitados",
     "feat_gaming": "Modo Gaming y Aceleración Esports",
     "feat_vless": "Protocolos VLESS, Hysteria 2 y WireGuard",
@@ -3838,7 +3832,7 @@ const I18N = {
     "footer_brand_desc": "La infraestructura definitiva para privacidad, Tor y deportes electrónicos. Red sin registros y túneles resistentes a la censura.",
     "footer_cloudflare_edge": "Protegido por Cloudflare Edge · Cifrado por WebCrypto",
     "footer_link_zerologs": "Política de Cero Registros",
-    "footer_link_terms": "Términos de Servicio",
+    "footer_link_terms": "Términos del Servicio",
     "footer_link_refund": "Política de Reembolso",
     "msg_key_copied": "¡Clave copiada al portapapeles!",
     "msg_acc_refreshed": "¡Datos de la cuenta actualizados!",
@@ -3859,7 +3853,23 @@ const I18N = {
     "msg_macos_soon": "ZVPN para macOS está en fase final de empaquetado. ¡Disponible muy pronto!",
     "msg_ios_soon": "ZVPN para iOS está en revisión de Apple App Store. ¡Disponible muy pronto!",
     "doc_title": "Z VPN – Privacidad de Próxima Generación, Tor y Gaming",
-    "pay_verified_badge": "✓ Pago Verificado Exitosamente"
+    "pay_verified_badge": "✓ Pago Verificado Exitosamente",
+    "spot_stripe_desc": "Tarjetas Globales (Visa, Mastercard, Apple Pay, Google Pay) seguras vía Stripe 256-bit SSL",
+    "spot_paypal_desc": "Pago instantáneo en 1 clic con garantía oficial de Protección al Comprador de PayPal",
+    "spot_crypto_desc": "Pago directo con criptomonedas (USDT TRC20/TON, Bitcoin y ETH) vía NOWPayments",
+    "spot_vfcash_desc": "Vodafone Cash (010) • Débito directo en EGP a tasa bancaria en vivo (Confirmar con *9*1#)",
+    "spot_orcash_desc": "Orange Cash (012) • Débito directo en EGP a tasa bancaria en vivo (Confirmar en app Orange Cash)",
+    "spot_egp_rate_prefix": "🏦 Tasa oficial en vivo:",
+    "ph_email": "tu-correo@ejemplo.com (para la clave)",
+    "ph_account": "ej. dev_xxxx o dejar en blanco",
+    "footer_link_gaming": "Modo Gaming Pro",
+    "footer_link_economy": "Sistema de Puntos Gratis",
+    "footer_link_activate": "Verificación de Licencia",
+    "footer_link_pricing": "Suscripciones VIP",
+    "footer_link_download": "Descargar Aplicación",
+    "footer_link_privacy": "Política de Privacidad",
+    "footer_link_canary": "Declaración de Transparencia",
+    "dl_ios_coming_soon": "App Store — Próximamente"
   },
   "fr": {
     "nav_protocols": "Protocoles",
@@ -3944,7 +3954,7 @@ const I18N = {
     "plan_yp_title": "Annuel Plus Famille",
     "plan_yp_desc": "Accès complet pour toute la famille avec assistance prioritaire 24/7.",
     "plan_yp_sub": "Facturé annuellement (59,99 $/an)",
-    "feat_all_servers": "Accès à 14 000+ Serveurs Mondiaux",
+    "feat_all_servers": "Accès à 16 000+ Serveurs Mondiaux",
     "feat_unlimited": "Bande Passante & Vitesse Illimitées",
     "feat_gaming": "Mode Gaming & Accélération Esports",
     "feat_vless": "Protocoles VLESS, Hysteria 2 & WireGuard",
@@ -4044,7 +4054,7 @@ const I18N = {
     "watch_ad_pts_txt": "Voir Pub (+10 Pts)",
     "btn_watch_ad_pts": "Voir Pub (+10 Pts)",
     "win_smartscreen_tip": "🛡️ Alerte Windows SmartScreen ? Cliquez sur <b>Informations complémentaires</b> ➔ <b>Exécuter quand même</b>",
-    "dl_sub_platforms": "Disponible sur toutes les plateformes majeures. Version",
+    "dl_sub_platforms": "Disponible sur toutes les plateformes principales. Version",
     "dl_win_desc": "Windows 10 / 11 — 64 bits",
     "dl_btn_win_msi": "Télécharger l'installateur .MSI",
     "dl_linux_desc": "Ubuntu · Debian · Fedora · Universel",
@@ -4100,7 +4110,7 @@ const I18N = {
     "acc_btn_refresh": "↻ Actualiser",
     "footer_brand_desc": "L'infrastructure ultime pour la vie privée, le réseau Tor et l'e-sport. Réseau sans journaux et tunnels indétectables.",
     "footer_cloudflare_edge": "Protégé par Cloudflare Edge · Chiffré par WebCrypto",
-    "footer_link_zerologs": "Politique Zéro Journal",
+    "footer_link_zerologs": "Politique Zéro Journalisation",
     "footer_link_terms": "Conditions d'Utilisation",
     "footer_link_refund": "Politique de Remboursement",
     "msg_key_copied": "Clé copiée dans le presse-papiers !",
@@ -4122,7 +4132,23 @@ const I18N = {
     "msg_macos_soon": "ZVPN pour macOS est en cours d'emballage final. Disponible très bientôt !",
     "msg_ios_soon": "ZVPN pour iOS est en cours de validation sur l'App Store. Disponible très bientôt !",
     "doc_title": "Z VPN – Confidentialité Nouvelle Génération, Tor et E-sport",
-    "pay_verified_badge": "✓ Paiement Vérifié avec Succès"
+    "pay_verified_badge": "✓ Paiement Vérifié avec Succès",
+    "spot_stripe_desc": "Cartes bancaires mondiales (Visa, Mastercard, Apple Pay, Google Pay) sécurisées par Stripe SSL 256 bits",
+    "spot_paypal_desc": "Paiement instantané en 1 clic avec protection des acheteurs PayPal officielle",
+    "spot_crypto_desc": "Paiement direct en cryptomonnaie (USDT TRC20/TON, Bitcoin et ETH) via NOWPayments",
+    "spot_vfcash_desc": "Vodafone Cash (010) • Débit immédiat en EGP au taux bancaire direct (Confirmer via *9*1#)",
+    "spot_orcash_desc": "Orange Cash (012) • Débit immédiat en EGP au taux bancaire direct (Confirmer sur l'app Orange Cash)",
+    "spot_egp_rate_prefix": "🏦 Taux bancaire en direct :",
+    "ph_email": "votre-email@exemple.com (pour la clé)",
+    "ph_account": "ex. dev_xxxx ou laisser vide",
+    "footer_link_gaming": "Mode Gaming Pro",
+    "footer_link_economy": "Système de Points Gratuits",
+    "footer_link_activate": "Vérification de Licence",
+    "footer_link_pricing": "Abonnements VIP",
+    "footer_link_download": "Télécharger l'App",
+    "footer_link_privacy": "Politique de Confidentialité",
+    "footer_link_canary": "Déclaration Warrant Canary",
+    "dl_ios_coming_soon": "App Store — Bientôt disponible"
   },
   "de": {
     "nav_protocols": "Protokolle",
@@ -4193,7 +4219,7 @@ const I18N = {
     "eco_ref_desc": "Laden Sie Freunde ein und erhalten Sie 50 Punkte pro Empfehlung.",
     "price_badge": "Flexible Tarife",
     "price_title": "Wählen Sie Ihren VIP-Plan",
-    "price_sub": "14.000+ Server, modernste Protokolle und unbegrenzte Bandbreite mit 30 Tagen Geld-zurück-Garantie.",
+    "price_sub": "16.000+ Server, modernste Protokolle und unbegrenzte Bandbreite mit 30 Tagen Geld-zurück-Garantie.",
     "plan_w_title": "Wöchentlich Pro",
     "plan_w_desc": "Kurzzeit-Highspeed-Test. Perfekt für Reisen oder Events.",
     "plan_w_sub": "Wöchentlich abgerechnet",
@@ -4307,7 +4333,7 @@ const I18N = {
     "watch_ad_pts_txt": "Werbung ansehen (+10 Pkt)",
     "btn_watch_ad_pts": "Werbung ansehen (+10 Pkt)",
     "win_smartscreen_tip": "🛡️ Windows SmartScreen? Klicken Sie auf <b>Weitere Informationen</b> ➔ <b>Trotzdem ausführen</b>",
-    "dl_sub_platforms": "Verfügbar für alle gängigen Plattformen. Version",
+    "dl_sub_platforms": "Verfügbar auf allen wichtigen Plattformen. Version",
     "dl_win_desc": "Windows 10 / 11 — 64-Bit",
     "dl_btn_win_msi": ".MSI-Installationsprogramm herunterladen",
     "dl_linux_desc": "Ubuntu · Debian · Fedora · Universell",
@@ -4385,7 +4411,23 @@ const I18N = {
     "msg_macos_soon": "ZVPN für macOS befindet sich in der finalen Paketierung. Sehr bald verfügbar!",
     "msg_ios_soon": "ZVPN für iOS befindet sich in der Apple App Store Prüfung. Sehr bald verfügbar!",
     "doc_title": "Z VPN – Privatsphäre der nächsten Generation, Tor & Gaming",
-    "pay_verified_badge": "✓ Zahlung erfolgreich verifiziert"
+    "pay_verified_badge": "✓ Zahlung erfolgreich verifiziert",
+    "spot_stripe_desc": "Globale Kredit-/Debitkarten (Visa, Mastercard, Apple Pay, Google Pay) gesichert mit Stripe 256-Bit SSL",
+    "spot_paypal_desc": "Sofortige 1-Klick-Zahlung mit offiziellem PayPal-Käuferschutz",
+    "spot_crypto_desc": "Direkte Krypto-Zahlung mit USDT (TRC20/TON), Bitcoin & ETH über NOWPayments",
+    "spot_vfcash_desc": "Vodafone Cash (010) • Sofortige EGP-Abbuchung zum Live-Bankkurs (Bestätigung via *9*1#)",
+    "spot_orcash_desc": "Orange Cash (012) • Sofortige EGP-Abbuchung zum Live-Bankkurs (Bestätigung in der Orange Cash App)",
+    "spot_egp_rate_prefix": "🏦 Live-Bankwechselkurs:",
+    "ph_email": "ihre-email@beispiel.de (für Lizenzschlüssel)",
+    "ph_account": "z.B. dev_xxxx oder leer lassen",
+    "footer_link_gaming": "Pro Gaming-Modus",
+    "footer_link_economy": "Kostenloses Punktesystem",
+    "footer_link_activate": "Lizenzüberprüfung",
+    "footer_link_pricing": "VIP-Abonnements",
+    "footer_link_download": "App Herunterladen",
+    "footer_link_privacy": "Datenschutzerklärung",
+    "footer_link_canary": "Transparenzerklärung (Canary)",
+    "dl_ios_coming_soon": "App Store — Demnächst verfügbar"
   },
   "ru": {
     "nav_protocols": "Протоколы",
@@ -4456,7 +4498,7 @@ const I18N = {
     "eco_ref_desc": "Приглашайте друзей и получайте по 50 баллов за каждого пользователя.",
     "price_badge": "Выгодные тарифы",
     "price_title": "Выберите VIP-подписку",
-    "price_sub": "14 000+ серверов, передовые протоколы и безлимитная скорость с гарантией возврата 30 дней.",
+    "price_sub": "16 000+ серверов, передовые протоколы и безлимитная скорость с гарантией возврата 30 дней.",
     "plan_w_title": "Недельный Pro",
     "plan_w_desc": "Краткосрочный тест на полной скорости. Идеально для поездок.",
     "plan_w_sub": "Оплата раз в неделю",
@@ -4470,7 +4512,7 @@ const I18N = {
     "plan_yp_title": "Годовой Плюс Семейный",
     "plan_yp_desc": "Полный доступ для всей семьи с премиум-поддержкой 24/7.",
     "plan_yp_sub": "Оплата раз в год ($59.99/год)",
-    "feat_all_servers": "Доступ ко всем 14 000+ серверам",
+    "feat_all_servers": "Доступ ко всем 16 000+ серверам",
     "feat_unlimited": "Безлимитный трафик и скорость",
     "feat_gaming": "Игровой режим и киберспорт-ускорение",
     "feat_vless": "Протоколы VLESS, Hysteria 2 и WireGuard",
@@ -4626,7 +4668,7 @@ const I18N = {
     "acc_btn_refresh": "↻ Обновить",
     "footer_brand_desc": "Ультимативная инфраструктура для приватности, Tor и киберспорта. Сеть без логов и устойчивые к блокировкам туннели.",
     "footer_cloudflare_edge": "Защищено сетью Cloudflare Edge · Шифрование WebCrypto",
-    "footer_link_zerologs": "Политика отсутствия логов",
+    "footer_link_zerologs": "Политика без логов",
     "footer_link_terms": "Условия обслуживания",
     "footer_link_refund": "Политика возврата",
     "msg_key_copied": "Ключ скопирован в буфер обмена!",
@@ -4648,7 +4690,23 @@ const I18N = {
     "msg_macos_soon": "ZVPN для macOS на финальной стадии сборки. Будет доступен совсем скоро!",
     "msg_ios_soon": "ZVPN для iOS проходит модерацию в App Store. Будет доступен совсем скоро!",
     "doc_title": "Z VPN – Приватность нового поколения, Tor и Гейминг",
-    "pay_verified_badge": "✓ Платеж успешно подтвержден"
+    "pay_verified_badge": "✓ Платеж успешно подтвержден",
+    "spot_stripe_desc": "Международные карты (Visa, Mastercard, Apple Pay, Google Pay), защита Stripe 256-бит SSL",
+    "spot_paypal_desc": "Мгновенная оплата в 1 клик с официальной защитой покупателей PayPal",
+    "spot_crypto_desc": "Прямая оплата криптовалютой USDT (TRC20/TON), Bitcoin и ETH через NOWPayments",
+    "spot_vfcash_desc": "Vodafone Cash (010) • Списание в EGP по официальному курсу ЦБ (Подтверждение *9*1#)",
+    "spot_orcash_desc": "Orange Cash (012) • Списание в EGP по официальному курсу ЦБ (Подтверждение в приложении Orange)",
+    "spot_egp_rate_prefix": "🏦 Официальный курс ЦБ:",
+    "ph_email": "vash-email@example.com (для ключа)",
+    "ph_account": "напр. dev_xxxx или оставьте пустым",
+    "footer_link_gaming": "Игровой режим Pro",
+    "footer_link_economy": "Система бесплатных баллов",
+    "footer_link_activate": "Проверка лицензии",
+    "footer_link_pricing": "VIP-подписки",
+    "footer_link_download": "Скачать приложение",
+    "footer_link_privacy": "Политика конфиденциальности",
+    "footer_link_canary": "Свидетельство прозрачности (Canary)",
+    "dl_ios_coming_soon": "App Store — Скоро"
   },
   "zh": {
     "nav_protocols": "协议",
@@ -4719,7 +4777,7 @@ const I18N = {
     "eco_ref_desc": "分享您的专属邀请码，每成功邀请一位好友立享 50 积分奖励。",
     "price_badge": "灵活套餐",
     "price_title": "选择尊享 VIP 套餐",
-    "price_sub": "解锁全部 14,000+ 服务器、次世代协议与无上限极速体验，享有 30 天无忧退款保障。",
+    "price_sub": "解锁全部 16,000+ 服务器、次世代协议与无上限极速体验，享有 30 天无忧退款保障。",
     "plan_w_title": "周度体验 Pro",
     "plan_w_desc": "短期极速体验，非常适合短期差旅或临时海外访问。",
     "plan_w_sub": "按周结算",
@@ -4733,7 +4791,7 @@ const I18N = {
     "plan_yp_title": "年度尊享家庭 Plus",
     "plan_yp_desc": "全功能家庭尊享版，包含 24/7 VIP 专属客服与优先通道支持。",
     "plan_yp_sub": "按年结算 ($59.99/年)",
-    "feat_all_servers": "畅享全球 14,000+ 优质节点",
+    "feat_all_servers": "畅享全球 16,000+ 优质节点",
     "feat_unlimited": "无限制流量与无上限带宽",
     "feat_gaming": "电竞加速与专属游戏优化",
     "feat_vless": "全面支持 VLESS、Hysteria 2 及 WireGuard",
@@ -4833,7 +4891,7 @@ const I18N = {
     "watch_ad_pts_txt": "观看广告 (+10 积分)",
     "btn_watch_ad_pts": "观看广告 (+10 积分)",
     "win_smartscreen_tip": "🛡️ 弹出 Windows SmartScreen？请点击 <b>更多信息</b> ➔ <b>仍要运行</b>",
-    "dl_sub_platforms": "支持所有主流平台。当前版本",
+    "dl_sub_platforms": "全面支持主流操作系统。版本",
     "dl_win_desc": "Windows 10 / 11 — 64 位",
     "dl_btn_win_msi": "下载 .MSI 安装程序",
     "dl_linux_desc": "Ubuntu · Debian · Fedora · 通用版本",
@@ -4889,7 +4947,7 @@ const I18N = {
     "acc_btn_refresh": "↻ 刷新数据",
     "footer_brand_desc": "终极隐私保护、Tor 洋葱路由及电竞加速网络基础设施。完全零日志边缘网格，防封锁抗审查加密隧道。",
     "footer_cloudflare_edge": "受 Cloudflare 边缘网络保护 · WebCrypto 原生加密",
-    "footer_link_zerologs": "零日志隐私政策",
+    "footer_link_zerologs": "零日志隐私策略",
     "footer_link_terms": "服务条款",
     "footer_link_refund": "退款政策",
     "msg_key_copied": "授权密钥已成功复制到剪贴板！",
@@ -4911,7 +4969,23 @@ const I18N = {
     "msg_macos_soon": "ZVPN macOS 版本正在进行最终封装，很快正式上线！",
     "msg_ios_soon": "ZVPN iOS 版本正在 Apple App Store 审核中，很快正式发布！",
     "doc_title": "Z VPN – 下一代隐私保护、Tor洋葱路由与电竞加速",
-    "pay_verified_badge": "✓ 付款验证成功"
+    "pay_verified_badge": "✓ 付款验证成功",
+    "spot_stripe_desc": "全球信用卡/借记卡 (Visa, Mastercard, Apple Pay, Google Pay)，经由 Stripe 256位 SSL 安全加密",
+    "spot_paypal_desc": "支持官方 PayPal 买家保障的一键极速安全结账",
+    "spot_crypto_desc": "通过 NOWPayments 直接进行加密货币支付：USDT (TRC20/TON)、BTC 与 ETH",
+    "spot_vfcash_desc": "Vodafone Cash (010) • 按银行实时汇率以埃及镑(EGP)直接扣款（拨打 *9*1# 确认）",
+    "spot_orcash_desc": "Orange Cash (012) • 按银行实时汇率以埃及镑(EGP)直接扣款（在 Orange Cash 应用中确认）",
+    "spot_egp_rate_prefix": "🏦 实时银行官方汇率:",
+    "ph_email": "your-email@example.com (接收激活码)",
+    "ph_account": "例如 dev_xxxx 或留空",
+    "footer_link_gaming": "电竞低延迟模式",
+    "footer_link_economy": "免费积分系统",
+    "footer_link_activate": "许可证有效性验证",
+    "footer_link_pricing": "VIP 尊享订阅",
+    "footer_link_download": "下载客户端",
+    "footer_link_privacy": "隐私政策",
+    "footer_link_canary": "透明度声明 (Canary)",
+    "dl_ios_coming_soon": "App Store — 即将上线"
   },
   "fa": {
     "nav_protocols": "پروتکل‌ها",
@@ -4982,7 +5056,7 @@ const I18N = {
     "eco_ref_desc": "کد معرف خود را به اشتراک بگذارید و به ازای هر دوست 50 امتیاز هدیه بگیرید.",
     "price_badge": "پلن‌های اشتراک",
     "price_title": "پلن VIP خود را انتخاب کنید",
-    "price_sub": "دسترسی به بیش از 14000 سرور، پروتکل‌های فوق‌پیشرفته و ترافیک نامحدود همراه با 30 روز ضمانت بازگشت وجه.",
+    "price_sub": "دسترسی به بیش از 16000 سرور، پروتکل‌های فوق‌پیشرفته و ترافیک نامحدود همراه با 30 روز ضمانت بازگشت وجه.",
     "plan_w_title": "هفتگی پرو",
     "plan_w_desc": "تست پرسرعت کوتاه‌مدت، ایده‌آل برای سفرها و امور موقت.",
     "plan_w_sub": "پرداخت هفتگی",
@@ -4996,7 +5070,7 @@ const I18N = {
     "plan_yp_title": "سالانه پلاس خانوادگی",
     "plan_yp_desc": "دسترسی نامحدود برای تمام اعضای خانواده با پشتیبانی اختصاصی 24 ساعته.",
     "plan_yp_sub": "پرداخت سالانه (59.99 دلار در سال)",
-    "feat_all_servers": "دسترسی به 14000+ سرور بین‌المللی",
+    "feat_all_servers": "دسترسی به 16000+ سرور بین‌المللی",
     "feat_unlimited": "پهنای باند و حجم ترافیک نامحدود",
     "feat_gaming": "حالت اختصاصی بازی و کاهش پینگ",
     "feat_vless": "پشتیبانی از VLESS، Hysteria 2 و WireGuard",
@@ -5096,7 +5170,7 @@ const I18N = {
     "watch_ad_pts_txt": "تماشای تبلیغ (+۱۰ امتیاز)",
     "btn_watch_ad_pts": "تماشای تبلیغ (+۱۰ امتیاز)",
     "win_smartscreen_tip": "🛡️ اخطار ویندوز اسمارت‌اسکرین؟ روی <b>More info</b> و سپس <b>Run anyway</b> کلیک کنید",
-    "dl_sub_platforms": "موجود برای تمامی سیستم‌عامل‌های اصلی. نسخه",
+    "dl_sub_platforms": "قابل نصب بر روی تمامی پلتفرم‌های اصلی. نسخه",
     "dl_win_desc": "ویندوز ۱۰ / ۱۱ — ۶۴ بیتی",
     "dl_btn_win_msi": "دانلود نصب‌کننده .MSI",
     "dl_linux_desc": "اوبونتو · دبیان · فدورا · عمومی",
@@ -5152,7 +5226,7 @@ const I18N = {
     "acc_btn_refresh": "↻ بروزرسانی",
     "footer_brand_desc": "زیرساخت قدرتمند برای حفظ حریم خصوصی، شبکه تور و بازی‌های آنلاین. شبکه بدون گزارش و تونل‌های ضد فیلتر.",
     "footer_cloudflare_edge": "محافظت شده با کلودفلر · رمزنگاری پیشرفته وب‌کریپتو",
-    "footer_link_zerologs": "سیاست عدم ذخیره گزارش",
+    "footer_link_zerologs": "خط‌مشی عدم ثبت لاگ",
     "footer_link_terms": "شرایط استفاده از خدمات",
     "footer_link_refund": "سیاست بازپرداخت وجه",
     "msg_key_copied": "کلید لایسنس در حافظه موقت کپی شد!",
@@ -5174,7 +5248,23 @@ const I18N = {
     "msg_macos_soon": "اپلیکیشن ZVPN برای مک در مرحله بسته‌بندی نهایی است و به‌زودی منتشر می‌شود!",
     "msg_ios_soon": "اپلیکیشن ZVPN برای iOS در مرحله بررسی اپ استور اپل است و به‌زودی منتشر می‌شود!",
     "doc_title": "زد وی‌پی‌ان – حریم خصوصی نسل جدید، تور و گیمینگ",
-    "pay_verified_badge": "✓ پرداخت با موفقیت تایید شد"
+    "pay_verified_badge": "✓ پرداخت با موفقیت تایید شد",
+    "spot_stripe_desc": "کارت‌های اعتباری بین‌المللی (Visa, Mastercard, Apple Pay, Google Pay) با رمزنگاری 256 بیتی Stripe",
+    "spot_paypal_desc": "پرداخت فوری با یک کلیک همراه با ضمانت رسمی حفاظت از خریدار پی‌پال",
+    "spot_crypto_desc": "پرداخت مستقیم کریپتو با تتر USDT (TRC20/TON)، بیت‌کوین و اتریوم از طریق NOWPayments",
+    "spot_vfcash_desc": "کیف پول ودافون کش (010) • کسر مستقیم به پوند مصر با نرخ لحظه‌ای بانک (تایید با کد *9*1#)",
+    "spot_orcash_desc": "کیف پول اورنج کش (012) • کسر مستقیم به پوند مصر با نرخ لحظه‌ای بانک (تایید در اپلیکیشن اورنج)",
+    "spot_egp_rate_prefix": "🏦 نرخ لحظه‌ای بانک مرکزی:",
+    "ph_email": "your-email@example.com (جهت دریافت کلید)",
+    "ph_account": "مانند dev_xxxx یا خالی بگذارید",
+    "footer_link_gaming": "حالت گیمینگ فوق‌حرفه‌ای",
+    "footer_link_economy": "سیستم امتیازدهی رایگان",
+    "footer_link_activate": "تایید اعتبار لایسنس",
+    "footer_link_pricing": "اشتراک‌های اختصاصی VIP",
+    "footer_link_download": "دانلود اپلیکیشن",
+    "footer_link_privacy": "سیاست حفظ حریم خصوصی",
+    "footer_link_canary": "بیانیه قناری شفافیت",
+    "dl_ios_coming_soon": "اپ استور — به‌زودی"
   }
 };
 
@@ -5868,22 +5958,16 @@ function updateCheckoutSummaryPrice() {
   const isWallet = (method === 'vfcash' || method === 'orcash' || method === 'sha7nawy');
   const price = (typeof currentPlanPrice !== 'undefined' ? currentPlanPrice : 39.99);
   const rate = (typeof liveUsdToEgpRate !== 'undefined' ? liveUsdToEgpRate : 54.17);
-  const lang = (typeof currentLang !== 'undefined' ? currentLang : 'en');
+  const dict = I18N[currentLang] || I18N.en;
 
   if (isWallet) {
     const egpAmount = Math.max(5, Math.round(price * rate));
-    if (lang === 'ar') {
-      priceEl.textContent = egpAmount.toLocaleString() + ' ج.م';
-      if (rateRow && rateText) {
-        rateRow.style.display = 'block';
-        rateText.innerHTML = '🏦 سعر الصرف البنكي اللحظي: <b>$1 = ' + rate.toFixed(2) + ' ج.م</b> (~$' + price.toFixed(2) + ')';
-      }
-    } else {
-      priceEl.textContent = egpAmount.toLocaleString() + ' EGP';
-      if (rateRow && rateText) {
-        rateRow.style.display = 'block';
-        rateText.innerHTML = '🏦 Live Central Bank Rate: <b>$1 = ' + rate.toFixed(2) + ' EGP</b> (~$' + price.toFixed(2) + ')';
-      }
+    const egpUnit = (currentLang === 'ar' || currentLang === 'fa' ? 'ج.م' : 'EGP');
+    priceEl.textContent = egpAmount.toLocaleString() + ' ' + egpUnit;
+    if (rateRow && rateText) {
+      rateRow.style.display = 'block';
+      const prefix = dict.spot_egp_rate_prefix || '🏦 Live Central Bank Rate:';
+      rateText.innerHTML = prefix + ' <b>$1 = ' + rate.toFixed(2) + ' ' + egpUnit + '</b> (~$' + price.toFixed(2) + ')';
     }
   } else {
     priceEl.textContent = '$' + price.toFixed(2);
@@ -5895,7 +5979,20 @@ function openCheckout(planId, title, price) {
   currentPlanId = planId;
   currentPlanTitle = title;
   currentPlanPrice = price;
-  document.getElementById('modal-plan-title').textContent = title;
+  
+  const planKeyMap = {
+    weekly: 'plan_w_title',
+    monthly: 'plan_m_title',
+    yearly: 'plan_y_title',
+    yearly_plus: 'plan_yp_title',
+    pts_500: 'pack_starter_title',
+    pts_1200: 'pack_pro_title',
+    pts_3000: 'pack_ultra_title'
+  };
+  const dict = I18N[currentLang] || I18N.en;
+  const localizedTitle = (planKeyMap[planId] && dict[planKeyMap[planId]]) ? dict[planKeyMap[planId]] : title;
+  document.getElementById('modal-plan-title').textContent = localizedTitle;
+
   updateCheckoutSummaryPrice();
 
   // If user is logged in, auto-fill email and account id
@@ -5955,11 +6052,11 @@ function selectPaymentMethod(method) {
   if (isWallet && lblPhone && inputPhone && hintPhone) {
     if (method === 'orcash') {
       lblPhone.textContent = dict.lbl_wallet_phone_or || 'Orange Cash Number (012xxxxxxxx):';
-      inputPhone.placeholder = dict.ph_wallet_phone_or || '012xxxxxxxx (or leave blank for payment link)';
-      hintPhone.textContent = dict.hint_wallet_phone_or || 'Direct debit: open your Orange Cash app and approve the request.';
+      inputPhone.placeholder = dict.ph_wallet_phone_or || '012xxxxxxxx (or leave blank for link)';
+      hintPhone.textContent = dict.hint_wallet_phone_or || 'Direct debit: open your Orange Cash app and approve request.';
     } else {
       lblPhone.textContent = dict.lbl_wallet_phone_vf || 'Vodafone Cash Number (010xxxxxxxx):';
-      inputPhone.placeholder = dict.ph_wallet_phone_vf || '010xxxxxxxx (or leave blank for payment link)';
+      inputPhone.placeholder = dict.ph_wallet_phone_vf || '010xxxxxxxx (or leave blank for link)';
       hintPhone.textContent = dict.hint_wallet_phone_vf || 'Direct debit: dial *9*1# on your phone and enter your PIN to approve.';
     }
   }
@@ -5968,44 +6065,28 @@ function selectPaymentMethod(method) {
   var spotTextEl = document.getElementById('spotlight-text');
   var spotIconEl = document.getElementById('spotlight-icon');
   
-  var spotMap = {
-    stripe: {
-      color: '#635BFF',
-      icon: '💳',
-      ar: 'بطاقة بنكية معتمدة دولياً (Visa, Mastercard, Apple Pay, Google Pay) مشفرة ومؤمنة عبر بوابة Stripe العالمية',
-      en: 'Global Credit/Debit Cards (Visa, Mastercard, Apple Pay, Google Pay) secured with Stripe 256-bit SSL'
-    },
-    paypal: {
-      color: '#0079C1',
-      icon: '🛡️',
-      ar: 'دفع فوري سريع وآمن عبر حساب بايبال (PayPal) بضمان وحماية المشتري الكاملة',
-      en: 'Instant 1-click checkout with official PayPal Buyer Protection guarantee'
-    },
-    crypto: {
-      color: '#26A17B',
-      icon: '⚡',
-      ar: 'دفع مباشر بالعملات الرقمية (USDT TRC20/TON, Bitcoin, ETH) عبر NOWPayments بدون قيود بنكية',
-      en: 'Direct crypto checkout with USDT (TRC20/TON), Bitcoin & ETH via NOWPayments'
-    },
-    vfcash: {
-      color: '#E60000',
-      icon: '🔴',
-      ar: 'محفظة فودافون كاش (010) • سحب فوري مباشر بالجنيه المصري بسعر البنك اللحظي (تأكيد بكود *9*1#)',
-      en: 'Vodafone Cash (010) • Instant direct debit in EGP at live bank rate (Authorize via *9*1#)'
-    },
-    orcash: {
-      color: '#FF7900',
-      icon: '🟠',
-      ar: 'محفظة أورنج كاش (012) • سحب فوري مباشر بالجنيه المصري بسعر البنك اللحظي (تأكيد عبر تطبيق Orange Cash)',
-      en: 'Orange Cash (012) • Instant direct debit in EGP at live bank rate (Authorize in Orange app)'
-    }
+  var icons = {
+    stripe: '💳',
+    paypal: '🛡️',
+    crypto: '⚡',
+    vfcash: '🔴',
+    orcash: '🟠'
+  };
+  var colors = {
+    stripe: '#635BFF',
+    paypal: '#0079C1',
+    crypto: '#26A17B',
+    vfcash: '#E60000',
+    orcash: '#FF7900'
   };
 
-  var curSpot = spotMap[method] || spotMap.stripe;
+  var key = 'spot_' + method + '_desc';
+  var desc = dict[key] || dict.spot_stripe_desc || '';
+
   if (spotlightEl && spotTextEl && spotIconEl) {
-    spotlightEl.style.borderColor = curSpot.color;
-    spotIconEl.textContent = curSpot.icon;
-    spotTextEl.textContent = (currentLang === 'ar' ? curSpot.ar : curSpot.en);
+    spotlightEl.style.borderColor = colors[method] || '#635BFF';
+    spotIconEl.textContent = icons[method] || '💳';
+    spotTextEl.textContent = desc;
   }
 
   updateCheckoutSummaryPrice();
