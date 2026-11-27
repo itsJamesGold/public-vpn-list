@@ -24,14 +24,15 @@ object ProfileToServerMapper {
     private val PREMIUM_PLUS_PROTOS = setOf("hysteria2", "tuic", "juicity")
 
     fun countryNameFromCode(cc: String, targetLocale: java.util.Locale = java.util.Locale.getDefault()): String {
-        val region = if (cc == "XX" || cc.isBlank()) "US" else cc.uppercase()
+        if (cc == "XX" || cc.isBlank() || cc.equals("GLOBAL", ignoreCase = true)) return "Global Network"
+        val region = cc.uppercase()
         val locale = java.util.Locale.Builder().setRegion(region).build()
         val name = locale.getDisplayCountry(targetLocale)
-        return if (name.isNotBlank() && name != region) name else if (region == "US") "United States" else region
+        return if (name.isNotBlank() && name != region) name else region
     }
 
     fun flagFromCode(cc: String): String {
-        if (cc == "XX" || cc.isBlank()) return "🇺🇸"
+        if (cc == "XX" || cc.isBlank() || cc.equals("GLOBAL", ignoreCase = true)) return "🌐"
         val upper = cc.uppercase()
         if (upper.length != 2) return "🌐"
         val firstChar = Character.codePointAt(upper, 0) - 0x41 + 0x1F1E6
@@ -40,6 +41,7 @@ object ProfileToServerMapper {
     }
 
     fun continentFromCode(cc: String): String {
+        if (cc == "XX" || cc.isBlank() || cc.equals("GLOBAL", ignoreCase = true)) return "Europe"
         val upper = cc.uppercase()
         val europe = setOf("AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "RU", "SE", "SI", "SK", "SM", "TR", "UA", "VA")
         val americas = setOf("AG", "AI", "AR", "AW", "BB", "BL", "BM", "BO", "BQ", "BR", "BS", "BZ", "CA", "CL", "CO", "CR", "CU", "CW", "DM", "DO", "EC", "FK", "GD", "GF", "GL", "GP", "GT", "GY", "HN", "HT", "JM", "KN", "KY", "LC", "MF", "MQ", "MS", "MX", "NI", "PA", "PE", "PM", "PR", "PY", "SR", "SV", "SX", "TC", "TT", "UM", "US", "UY", "VC", "VE", "VG", "VI")
@@ -51,7 +53,7 @@ object ProfileToServerMapper {
             in americas -> "Americas"
             in asia -> "Asia-Pacific"
             in africa -> "ME/Africa"
-            else -> "Americas"
+            else -> "Europe"
         }
     }
 
@@ -59,7 +61,7 @@ object ProfileToServerMapper {
         if (!fallbackCode.isNullOrBlank() && fallbackCode != "XX" && fallbackCode != "NONE") {
             return fallbackCode.uppercase()
         }
-        val clean = hostOrIp.split(":").firstOrNull()?.trim()?.lowercase() ?: return "US"
+        val clean = hostOrIp.split(":").firstOrNull()?.trim()?.lowercase() ?: return "XX"
         // Domain suffix checks
         return when {
             clean.endsWith(".jp") -> "JP"
@@ -80,16 +82,17 @@ object ProfileToServerMapper {
             clean.endsWith(".br") -> "BR"
             clean.endsWith(".se") -> "SE"
             clean.endsWith(".fi") -> "FI"
-            else -> "US"
+            clean.endsWith(".us") -> "US"
+            else -> "XX"
         }
     }
 
     fun map(profile: VpnProfile): PublicServer {
         val rawName = profile.name.trim()
 
-        val cc = profile.countryCode?.takeIf { it.isNotBlank() && it != "XX" } ?: "US"
+        val cc = profile.countryCode?.takeIf { it.isNotBlank() } ?: resolveCountryCode(profile.id, null)
         val countryName = profile.countryName?.takeIf { it.isNotBlank() && it != "Unknown" } ?: countryNameFromCode(cc)
-        val flagEmoji = profile.flag?.takeIf { it.isNotBlank() && it != "🌐" } ?: flagFromCode(cc)
+        val flagEmoji = profile.flag?.takeIf { it.isNotBlank() } ?: flagFromCode(cc)
         val continent = profile.continent?.takeIf { it.isNotBlank() && it != "Other" } ?: continentFromCode(cc)
 
         val proto = profile.protocol.lowercase()

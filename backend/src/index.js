@@ -629,12 +629,19 @@ self.addEventListener('fetch', (e) => {
       const isServersPage = pathname === '/servers' || pathname === '/servers-hub' || pathname === '/configs' || pathname === '/nodes';
       const isHtmlRequest = !isAppClient && !wantsJson && acceptHeader.includes('text/html');
 
-      // Dedicated Standalone Server Hub Page (16,000+ Nodes)
+      // Dedicated Standalone Server Hub Page (Dynamic Live Nodes Count)
       if (isServersPage && isHtmlRequest) {
-        let totalServers = 16086;
-        let totalCountries = 104;
+        let totalServers = 14506;
+        let totalCountries = 82;
+        if (!MEMORY_SERVERS_CACHE) {
+          await getProcessedServers(env);
+        }
         if (MEMORY_SERVERS_CACHE) {
-          totalServers = MEMORY_SERVERS_CACHE.total_servers || 16086;
+          totalServers = MEMORY_SERVERS_CACHE.total_servers || 14506;
+          if (MEMORY_SERVERS_CACHE.servers && Array.isArray(MEMORY_SERVERS_CACHE.servers)) {
+            const uc = new Set(MEMORY_SERVERS_CACHE.servers.map(s => s.country_code || s.country).filter(Boolean));
+            if (uc.size > 0) totalCountries = uc.size;
+          }
         }
 
         const securityHeaders = {
@@ -655,10 +662,17 @@ self.addEventListener('fetch', (e) => {
       }
 
       if (isRootPage && !wantsJson) {
-        let totalServers = 16519;
-        let totalCountries = 104;
+        let totalServers = 14506;
+        let totalCountries = 82;
+        if (!MEMORY_SERVERS_CACHE) {
+          await getProcessedServers(env);
+        }
         if (MEMORY_SERVERS_CACHE) {
-          totalServers = MEMORY_SERVERS_CACHE.total_servers || 16519;
+          totalServers = MEMORY_SERVERS_CACHE.total_servers || 14506;
+          if (MEMORY_SERVERS_CACHE.servers && Array.isArray(MEMORY_SERVERS_CACHE.servers)) {
+            const uc = new Set(MEMORY_SERVERS_CACHE.servers.map(s => s.country_code || s.country).filter(Boolean));
+            if (uc.size > 0) totalCountries = uc.size;
+          }
         }
 
         const securityHeaders = {

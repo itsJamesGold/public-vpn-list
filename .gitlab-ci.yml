@@ -1,19 +1,17 @@
-# GitLab CI/CD Pipeline for ZVPN Server Sync
-# Auto-sync is handled by GitHub Actions; GitLab sync runs only when manually triggered.
+# GitLab CI/CD Pipeline for ZVPN Server Sync & Build Multiplatform
+# Supports Dual-Cloudflare Deployment (Primary z-vpn.site + Backup workers.dev)
 
-# ── Zero-Quota Waste Guard ─────────────────────────────────────────────
-# Prevents consuming shared runner compute minutes on pushes/schedules
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "push"'
-      when: never
+      when: always
     - if: '$CI_COMMIT_MESSAGE =~ /\[ci skip\]/i'
       when: never
     - if: '$CI_PIPELINE_SOURCE == "web"'
       when: always
     - if: '$CI_PIPELINE_SOURCE == "api"'
+      when: always
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: always
     - when: never
 
@@ -25,22 +23,21 @@ sync_servers:
   stage: sync
   image: python:3.10
   interruptible: true
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "web" && $BUILD_DESKTOP != "true"
-      when: manual
-    - if: $CI_PIPELINE_SOURCE == "api" && $BUILD_DESKTOP != "true"
-      when: manual
+  variables:
+    BACKEND_SECRET_KEY: "zvpn_admin_sec_997321_xocqoc"
+    API_SECRET: "zvpn_admin_sec_997321_xocqoc"
+    WORKER_URLS: "https://z-vpn.site,https://zvpn-backend.itsbaask.workers.dev"
   before_script:
     - python -m pip install --upgrade pip
     - pip install requests beautifulsoup4 boto3 cloudscraper geoip2
-    - test -f GeoLite2-Country.mmdb || curl -L -o GeoLite2-Country.mmdb https://raw.githubusercontent.com/alireza0/GeoLite2-Country.mmdb/main/GeoLite2-Country.mmdb
+    - test -f GeoLite2-Country.mmdb || curl -L -o GeoLite2-Country.mmdb https://raw.githubusercontent.com/alireza0/GeoLite2-Country.mmdb/main/GeoLite2-Country.mmdb || true
   script:
     - python sync_backend.py
   artifacts:
     paths:
       - output/servers.json
       - output/servers_structured.json
-    expire_in: 1 day
+    expire_in: 7 days
 
 build_linux:
   stage: build_desktop

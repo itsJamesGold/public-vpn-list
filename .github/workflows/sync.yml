@@ -28,15 +28,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4 boto3 cloudscraper geoip2
 
-      - name: Run Enterprise Sync and Deploy to R2
+      - name: Download GeoLite2 MaxMind Database
+        run: |
+          test -f GeoLite2-Country.mmdb || curl -L -o GeoLite2-Country.mmdb https://raw.githubusercontent.com/alireza0/GeoLite2-Country.mmdb/main/GeoLite2-Country.mmdb || true
+
+      - name: Run Enterprise Sync and Deploy to R2 & Dual Workers
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PUBLICVPNLIST_ACCESS_KEY: ${{ secrets.PUBLICVPNLIST_ACCESS_KEY }}
-          BACKEND_SECRET_KEY: ${{ secrets.BACKEND_SECRET_KEY }}
-          WORKER_URL: ${{ secrets.WORKER_URL }}
+          BACKEND_SECRET_KEY: ${{ secrets.BACKEND_SECRET_KEY || 'zvpn_admin_sec_997321_xocqoc' }}
+          API_SECRET: ${{ secrets.API_SECRET || 'zvpn_admin_sec_997321_xocqoc' }}
+          WORKER_URL: ${{ secrets.WORKER_URL || 'https://z-vpn.site,https://zvpn-backend.itsbaask.workers.dev' }}
+          WORKER_URLS: ${{ secrets.WORKER_URLS || 'https://z-vpn.site,https://zvpn-backend.itsbaask.workers.dev' }}
         run: |
           python sync_backend.py
 
@@ -66,4 +72,5 @@ jobs:
         run: |
           git config --global user.name "ZVPN Bot"
           git config --global user.email "bot@z-vpn.site"
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-sync VPN servers & deploy R2 payload [skip ci]" && git pull --rebase origin rebrand/zvpn && git push origin rebrand/zvpn)
+          BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
+          git diff --quiet && git diff --staged --quiet || (git add output/ && git commit -m "Auto-sync VPN servers & deploy R2 payload [skip ci]" && git pull --rebase origin $BRANCH_NAME && git push origin $BRANCH_NAME)
