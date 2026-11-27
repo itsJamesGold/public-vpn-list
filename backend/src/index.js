@@ -140,8 +140,8 @@ function isRateLimitedInMemory(ip, maxPerMinute = 60) {
 
 // Payment Gateway Configuration (Securely loaded via Cloudflare Environment Secrets)
 const DEFAULT_STRIPE_SECRET_KEY = "";
-const DEFAULT_STRIPE_PUBLISHABLE_KEY = "pk_live_51T42L0CeFh2ZrqnHFgfABZC4Q9cJoYIZlRdokXuDr72E0Fc7MLMPlg3En9YeXkNMxqWV9YLefQgHpNsUAdegcWX700BXxNhHmk";
-const DEFAULT_PAYPAL_CLIENT_ID = "BAAHxEis0Hvz9QfF7z795dVipA6RbUQcCzbKcDEogRQaRsy5tlq-zyltYBpI_bjeOFesGDKwTpaGx8DxNM";
+const DEFAULT_STRIPE_PUBLISHABLE_KEY = "";
+const DEFAULT_PAYPAL_CLIENT_ID = "";
 const DEFAULT_PAYPAL_CLIENT_SECRET = "";
 const DEFAULT_PAYPAL_API_BASE = "https://api-m.paypal.com";
 
