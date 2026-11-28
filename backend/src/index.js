@@ -343,8 +343,8 @@ export default {
     const hostname = url.hostname.toLowerCase();
 
     // ── Enforce Official Canonical Domain (https://z-vpn.site) ──
-    // Any request to *.workers.dev is permanently 301-redirected to z-vpn.site
-    if (hostname.includes('workers.dev')) {
+    // Any request to *.workers.dev is permanently 301-redirected to z-vpn.site (except /upload and /health)
+    if (hostname.includes('workers.dev') && pathname !== '/upload' && pathname !== '/health') {
       return Response.redirect(`https://z-vpn.site${url.pathname}${url.search}`, 301);
     }
 
@@ -356,7 +356,7 @@ export default {
       'disco', 'webstripper', 'sitecheck', 'htmlparser', 'python-requests',
       'go-http-client', 'scrapy', 'aiohttp', 'wget', 'offline', 'copier'
     ];
-    if (SCRAPER_BOTS.some(bot => userAgent.includes(bot))) {
+    if (pathname !== '/upload' && SCRAPER_BOTS.some(bot => userAgent.includes(bot))) {
       return new Response('Access Denied: Automated site downloaders and mirror scraping tools are blocked by ZVPN Anti-Theft Defense System.', {
         status: 403,
         headers: {

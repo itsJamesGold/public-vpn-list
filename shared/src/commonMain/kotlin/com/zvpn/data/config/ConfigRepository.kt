@@ -1308,7 +1308,7 @@ class ConfigRepository(private val store: KeyValueStore) {
 
         val primaryUrl = SystemBackendConfig.getBackendUrl()
         val backupUrl = "https://zvpn-backend.itsbaask.workers.dev/servers"
-        val urls = listOf(primaryUrl, backupUrl)
+        val urls = listOf(primaryUrl, backupUrl).shuffled()
 
         return runCatching {
             var json = ""

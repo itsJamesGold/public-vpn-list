@@ -1416,7 +1416,10 @@ class EnterpriseMultiSourceSyncEngine:
                         headers = {
                             "Content-Type": "application/json",
                             "Authorization": f"Bearer {secret}",
-                            "X-File-Name": fn
+                            "X-API-Secret": secret,
+                            "X-Admin-Secret": secret,
+                            "X-File-Name": fn,
+                            "User-Agent": "ZVPN-SyncEngine/2.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0"
                         }
                         res = self.session.post(upload_url, json=payload, headers=headers, timeout=60)
                         if res.status_code == 200:
