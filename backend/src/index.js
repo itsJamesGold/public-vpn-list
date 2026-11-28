@@ -310,25 +310,27 @@ async function setStorage(env, key, val, ttl = undefined) {
 }
 
 async function getEffectiveAccount(request, body = {}, env, compositeFingerprint, masterDeviceId) {
-  if (body && body.account_id && body.account_id !== 'dev_guest' && body.account_id !== 'undefined') {
-    return body.account_id;
+  let candidate = (body && body.account_id) || request.headers.get('X-Device-ID') || '';
+  if (!candidate || candidate === 'dev_guest' || candidate === 'undefined') {
+    const url = new URL(request.url);
+    candidate = url.searchParams.get('account_id') || url.searchParams.get('device_id') || '';
   }
-  const headerId = request.headers.get('X-Device-ID');
-  if (headerId && headerId !== 'dev_guest' && headerId !== 'undefined') {
-    return headerId;
-  }
-  const url = new URL(request.url);
-  const qId = url.searchParams.get('account_id') || url.searchParams.get('device_id');
-  if (qId && qId !== 'dev_guest' && qId !== 'undefined') {
-    return qId;
+  if (!candidate || candidate === 'dev_guest' || candidate === 'undefined') {
+    const auth = request.headers.get('Authorization') || '';
+    const token = auth.replace('Bearer ', '').trim();
+    if (token && token.startsWith('user_')) candidate = token;
+    else if (token) {
+      candidate = (await getStorage(env, `session_user_${token}`, null)) || '';
+    }
   }
 
-  const auth = request.headers.get('Authorization') || '';
-  const token = auth.replace('Bearer ', '').trim();
-  if (token && token.startsWith('user_')) return token;
-  if (token) {
-    const sessionAcc = await getStorage(env, `session_user_${token}`, null);
-    if (sessionAcc) return sessionAcc;
+  if (candidate && candidate !== 'dev_guest' && candidate !== 'undefined') {
+    if (!candidate.startsWith('user_') && !candidate.startsWith('dev_') && !candidate.startsWith('mac_') && !candidate.startsWith('lic_')) {
+      const userKey = `user_${candidate}`;
+      const hasUserPts = await getStorage(env, `user_pts_${userKey}`, null);
+      if (hasUserPts !== null) return userKey;
+    }
+    return candidate;
   }
 
   const bound = await getStorage(env, `fp_${compositeFingerprint}`, null);
@@ -1499,7 +1501,19 @@ self.addEventListener('fetch', (e) => {
           }
         }
 
-        let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+        let rawUid = boundAccount.startsWith('user_') ? boundAccount.replace('user_', '') : boundAccount;
+        let pts1 = await getStorage(env, `user_pts_${boundAccount}`, 0);
+        let pts2 = await getStorage(env, `user_pts_${rawUid}`, 0);
+        let pts3 = await getStorage(env, `user_pts_user_${rawUid}`, 0);
+
+        let currentPoints = Math.max(pts1 || 0, pts2 || 0, pts3 || 0);
+
+        // Store merged points across all key variants so app and web stay 100% in sync
+        await setStorage(env, `user_pts_${boundAccount}`, currentPoints);
+        if (rawUid !== boundAccount) {
+          await setStorage(env, `user_pts_${rawUid}`, currentPoints);
+          await setStorage(env, `user_pts_user_${rawUid}`, currentPoints);
+        }
 
         const streakData = (await getStorage(env, `user_streak_${boundAccount}`, null)) || { days: 1, lastTime: 0 };
         const now = Date.now();

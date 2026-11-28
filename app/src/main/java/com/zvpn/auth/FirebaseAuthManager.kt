@@ -83,7 +83,8 @@ class FirebaseAuthManager(private val context: Context) {
             conn.readTimeout = 12000
             conn.setRequestProperty("Content-Type", "application/json")
             conn.setRequestProperty("Authorization", "Bearer $idToken")
-            conn.setRequestProperty("X-Device-ID", user.uid)
+            val targetUid = if (user.uid.startsWith("user_")) user.uid else "user_${user.uid}"
+            conn.setRequestProperty("X-Device-ID", targetUid)
             conn.setRequestProperty("X-Device-MAC", PointsManager.getHardwareMac())
             conn.setRequestProperty("X-Network-ID", PointsManager.getNetworkId())
 
@@ -148,7 +149,8 @@ class FirebaseAuthManager(private val context: Context) {
             conn.requestMethod = "GET"
             conn.connectTimeout = 8000
             conn.readTimeout = 8000
-            conn.setRequestProperty("X-Device-ID", user.uid)
+            val targetUid = if (user.uid.startsWith("user_")) user.uid else "user_${user.uid}"
+            conn.setRequestProperty("X-Device-ID", targetUid)
             conn.setRequestProperty("X-Device-MAC", PointsManager.getHardwareMac())
             conn.setRequestProperty("X-Network-ID", PointsManager.getNetworkId())
 
@@ -158,6 +160,17 @@ class FirebaseAuthManager(private val context: Context) {
                 signOut()
                 false
             } else {
+                if (code == 200) {
+                    val respText = conn.inputStream.bufferedReader().use { it.readText() }
+                    val jsonObj = runCatching { JSONObject(respText) }.getOrNull()
+                    if (jsonObj != null) {
+                        val cloudPoints = jsonObj.optInt("total_points", -1)
+                        val referralCode = jsonObj.optString("referral_code", "")
+                        if (cloudPoints >= 0) {
+                            PointsManager.syncCloudPoints(cloudPoints, referralCode)
+                        }
+                    }
+                }
                 true
             }
         } catch (e: Exception) {
