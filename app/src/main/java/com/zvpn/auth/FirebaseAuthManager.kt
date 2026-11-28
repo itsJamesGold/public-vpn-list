@@ -91,6 +91,7 @@ class FirebaseAuthManager(private val context: Context) {
                 put("uid", user.uid)
                 put("email", user.email ?: "")
                 put("name", user.displayName ?: "")
+                put("local_points", PointsManager.totalPoints.value)
             }.toString()
 
             conn.outputStream.use { os ->

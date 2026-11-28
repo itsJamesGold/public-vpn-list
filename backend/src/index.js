@@ -1345,11 +1345,15 @@ self.addEventListener('fetch', (e) => {
           await setStorage(env, `fp_${compositeFingerprint}`, accountKey);
         }
 
-        // Persistent Point Balance
-        let currentPoints = await getStorage(env, `user_pts_${accountKey}`, null);
-        if (currentPoints === null) {
-          currentPoints = 0;
-          await setStorage(env, `user_pts_${accountKey}`, currentPoints);
+        // Persistent Point Balance Merge (Google Account + Local Device + Incoming Local)
+        let accountPoints = await getStorage(env, `user_pts_${accountKey}`, null);
+        let devicePoints = await getStorage(env, `user_pts_fp_${compositeFingerprint}`, 0);
+        let incomingLocalPts = parseInt(body.local_points || 0);
+
+        let currentPoints = Math.max(accountPoints || 0, devicePoints || 0, incomingLocalPts || 0);
+        await setStorage(env, `user_pts_${accountKey}`, currentPoints);
+        if (!isWebClient) {
+          await setStorage(env, `user_pts_fp_${compositeFingerprint}`, currentPoints);
         }
 
         // Persistent Referral Code
@@ -1365,6 +1369,9 @@ self.addEventListener('fetch', (e) => {
         const streakData = (await getStorage(env, `user_streak_${accountKey}`, null)) || { days: 1, lastTime: 0 };
         const now = Date.now();
         const hoursSinceLastStreak = (now - streakData.lastTime) / (1000 * 60 * 60);
+        const deviceStreakTime = await getStorage(env, `dev_streak_${compositeFingerprint}`, 0);
+        const hoursSinceDeviceStreak = (now - deviceStreakTime) / (1000 * 60 * 60);
+        const canClaimStreak = hoursSinceLastStreak >= 24 && hoursSinceDeviceStreak >= 24;
 
         return jsonResponse({
           success: true,
@@ -1379,7 +1386,7 @@ self.addEventListener('fetch', (e) => {
           licenses: licenses,
           streak_info: {
             days: streakData.days,
-            can_claim_streak: hoursSinceLastStreak >= 24
+            can_claim_streak: canClaimStreak
           },
           referral_code: referralCode,
           session_token: sessionToken,
@@ -1631,11 +1638,14 @@ self.addEventListener('fetch', (e) => {
         }
 
         const hoursSinceLastStreak = (now - streakData.lastTime) / (1000 * 60 * 60);
+        const deviceStreakTime = await getStorage(env, `dev_streak_${compositeFingerprint}`, 0);
+        const hoursSinceDeviceStreak = (now - deviceStreakTime) / (1000 * 60 * 60);
 
-        if (hoursSinceLastStreak < 24) {
+        if (hoursSinceLastStreak < 24 || hoursSinceDeviceStreak < 24) {
+          const remainingHours = Math.ceil(24 - Math.min(hoursSinceLastStreak, hoursSinceDeviceStreak));
           return jsonResponse({
-            error: 'Daily streak already claimed today. Try again in 24 hours.',
-            hours_remaining: Math.ceil(24 - hoursSinceLastStreak)
+            error: 'Daily streak already claimed on this device today. Try again in 24 hours.',
+            hours_remaining: Math.max(1, remainingHours)
           }, 400, corsHeaders);
         }
 
@@ -1652,9 +1662,11 @@ self.addEventListener('fetch', (e) => {
         }
         const newTotal = currentPoints + reward;
         await setStorage(env, `user_pts_${boundAccount}`, newTotal);
+        await setStorage(env, `user_pts_fp_${compositeFingerprint}`, newTotal);
 
         const nextDays = streakData.days >= 7 ? 1 : streakData.days + 1;
         await setStorage(env, `user_streak_${boundAccount}`, { days: nextDays, lastTime: now });
+        await setStorage(env, `dev_streak_${compositeFingerprint}`, now);
 
         return jsonResponse({
           success: true,

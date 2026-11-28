@@ -171,8 +171,7 @@ object PointsManager {
     fun getHardwareMac(): String {
         var mac = store?.getString(KEY_HARDWARE_MAC) ?: ""
         if (mac.isBlank()) {
-            val chars = "0123456789ABCDEF"
-            mac = (1..6).map { "${chars.random()}${chars.random()}" }.joinToString(":")
+            mac = com.zvpn.platform.getDeviceHardwareId()
             store?.putString(KEY_HARDWARE_MAC, mac)
         }
         return mac
@@ -181,8 +180,7 @@ object PointsManager {
     fun getNetworkId(): String {
         var netId = store?.getString(KEY_NETWORK_ID) ?: ""
         if (netId.isBlank()) {
-            val chars = "0123456789abcdef"
-            netId = "net_" + (1..8).map { chars.random() }.joinToString("")
+            netId = com.zvpn.platform.getDeviceNetworkId()
             store?.putString(KEY_NETWORK_ID, netId)
         }
         return netId
@@ -241,10 +239,8 @@ object PointsManager {
      * Restores points permanently across device installs and logins.
      */
     fun syncCloudPoints(cloudPoints: Int, cloudReferralCode: String = "") {
-        if (cloudPoints > _totalPoints.value) {
-            _totalPoints.value = cloudPoints
-            store?.putInt(KEY_TOTAL_POINTS, cloudPoints)
-        }
+        _totalPoints.value = cloudPoints
+        store?.putInt(KEY_TOTAL_POINTS, cloudPoints)
         if (cloudReferralCode.isNotBlank()) {
             _referralCode.value = cloudReferralCode
             store?.putString(KEY_REFERRAL_CODE, cloudReferralCode)
