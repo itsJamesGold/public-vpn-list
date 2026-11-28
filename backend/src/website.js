@@ -5364,22 +5364,29 @@ function initGoogleAuth() {
     return;
   }
 
-  google.accounts.id.initialize({
-    client_id: GOOGLE_CLIENT_ID,
-    callback: handleGoogleCredentialResponse,
-    auto_select: false,
-    cancel_on_tap_outside: true
-  });
-
-  const btnBox = document.getElementById('google-signin-btn-box');
-  if (btnBox) {
-    google.accounts.id.renderButton(btnBox, {
-      theme: 'filled_black',
-      size: 'large',
-      shape: 'pill',
-      text: 'continue_with',
-      width: 280
+  try {
+    google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID,
+      callback: handleGoogleCredentialResponse,
+      auto_select: false,
+      cancel_on_tap_outside: true,
+      itp_support: true,
+      context: 'signin'
     });
+
+    const btnBox = document.getElementById('google-signin-btn-box');
+    if (btnBox) {
+      btnBox.innerHTML = '';
+      google.accounts.id.renderButton(btnBox, {
+        theme: 'filled_black',
+        size: 'large',
+        shape: 'pill',
+        text: 'continue_with',
+        width: 280
+      });
+    }
+  } catch (err) {
+    console.warn('Google Auth Init Warning:', err);
   }
 }
 
