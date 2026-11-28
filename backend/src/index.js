@@ -1732,26 +1732,49 @@ self.addEventListener('fetch', (e) => {
       // 8. Redeem Viral Referral Code (/api/v1/user/referral)
       if (pathname === '/api/v1/user/referral' && request.method === 'POST') {
         const body = await request.json().catch(() => ({}));
-        const code = (body.code || '').trim().toUpperCase();
+        let code = (body.code || body.referral_code || '').trim().toUpperCase();
+        if (code.startsWith('ZVPN-')) code = code.replace('ZVPN-', '');
+        const cleanCode = 'ZVPN-' + code;
 
-        const referralBinding = `redeemed_${compositeFingerprint}_${code}`;
-        const alreadyRedeemed = await getStorage(env, referralBinding, null);
+        const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
+        let myOwnRefCode = (await getStorage(env, `user_ref_${boundAccount}`, '')) || ('ZVPN-' + boundAccount.slice(-6).toUpperCase());
 
-        if (!code || alreadyRedeemed) {
-          return jsonResponse({ error: 'Referral code invalid or already redeemed on this device / hardware MAC.' }, 400, corsHeaders);
+        // Prevent self-referral
+        if (cleanCode === myOwnRefCode || code === boundAccount.slice(-6).toUpperCase()) {
+          return jsonResponse({ error: 'You cannot redeem your own referral code.' }, 400, corsHeaders);
         }
 
-        await setStorage(env, referralBinding, '1');
-        const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
-        let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
-        const newTotal = currentPoints + 50; // +50 pts referral bonus
+        const deviceRefKey = `dev_ref_${compositeFingerprint}_${cleanCode}`;
+        const userRefKey = `user_ref_claimed_${boundAccount}_${cleanCode}`;
+        const alreadyRedeemedDev = await getStorage(env, deviceRefKey, null);
+        const alreadyRedeemedUser = await getStorage(env, userRefKey, null);
+
+        if (alreadyRedeemedDev || alreadyRedeemedUser) {
+          return jsonResponse({ error: 'Referral code already redeemed on this device or account.' }, 400, corsHeaders);
+        }
+
+        // Validate code format (ZVPN-XXXXXX or 6+ characters)
+        if (code.length < 4) {
+          return jsonResponse({ error: 'Invalid referral code format. Code must be at least 6 characters.' }, 400, corsHeaders);
+        }
+
+        await setStorage(env, deviceRefKey, '1');
+        await setStorage(env, userRefKey, '1');
+
+        let pts1 = await getStorage(env, `user_pts_${boundAccount}`, 0);
+        let pts2 = await getStorage(env, `user_pts_fp_${compositeFingerprint}`, 0);
+        let currentPoints = Math.max(pts1 || 0, pts2 || 0);
+
+        const reward = 50; // +50 pts referral bonus
+        const newTotal = currentPoints + reward;
         await setStorage(env, `user_pts_${boundAccount}`, newTotal);
+        await setStorage(env, `user_pts_fp_${compositeFingerprint}`, newTotal);
 
         return jsonResponse({
           success: true,
-          reward_granted: 50,
+          reward_granted: reward,
           new_total_points: newTotal,
-          message: 'Referral code redeemed successfully! +50 Points granted.'
+          message: '🎉 Referral code redeemed successfully! +50 Points added to your balance.'
         }, 200, corsHeaders);
       }
 

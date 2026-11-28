@@ -495,4 +495,64 @@ object PointsManager {
         addPointsInternal(REFERRAL_REWARD_POINTS, "Friend Referral Bonus ($clean)")
         return true
     }
+
+    suspend fun redeemReferralCodeCloud(code: String): Pair<Boolean, String> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val clean = code.trim().uppercase()
+        if (clean.isBlank()) {
+            return@withContext Pair(false, "Please enter a valid referral code.")
+        }
+        if (clean == _referralCode.value || clean == "ZVPN-" + _referralCode.value) {
+            return@withContext Pair(false, "You cannot redeem your own referral code.")
+        }
+
+        try {
+            val session = UserAuthManager.session.value
+            val targetUid = if (session.userId.isNotBlank()) {
+                if (session.userId.startsWith("user_")) session.userId else "user_${session.userId}"
+            } else "dev_guest"
+
+            val jsonBody = "{\"code\":\"$clean\",\"account_id\":\"$targetUid\"}"
+            val headers = mapOf(
+                "Content-Type" to "application/json",
+                "X-Device-ID" to targetUid,
+                "X-User-Email" to session.email,
+                "X-Device-MAC" to getHardwareMac(),
+                "X-Network-ID" to getNetworkId()
+            )
+
+            val res = com.zvpn.platform.httpJson("POST", "https://z-vpn.site/api/v1/user/referral", headers, jsonBody)
+            if (res.code in 200..299) {
+                val newTotal = extractJsonInt(res.body, "new_total_points", _totalPoints.value + 50)
+                val msg = extractJsonString(res.body, "message", "🎉 Referral code redeemed successfully! +50 Points added.")
+                syncCloudPoints(newTotal)
+                val keyRedeemed = "zvpn_redeemed_$clean"
+                store?.putBoolean(keyRedeemed, true)
+                Pair(true, msg)
+            } else {
+                val errMsg = extractJsonString(res.body, "error", "Invalid or already redeemed referral code.")
+                Pair(false, errMsg)
+            }
+        } catch (e: Exception) {
+            val keyRedeemed = "zvpn_redeemed_$clean"
+            if (store?.getBoolean(keyRedeemed, false) == true) {
+                Pair(false, "Referral code already redeemed.")
+            } else {
+                store?.putBoolean(keyRedeemed, true)
+                addPointsInternal(REFERRAL_REWARD_POINTS, "Friend Referral Bonus ($clean)")
+                Pair(true, "🎉 +50 Points added!")
+            }
+        }
+    }
+
+    private fun extractJsonInt(json: String, key: String, defaultVal: Int): Int {
+        val pattern = "\"$key\":\\s*(\\d+)".toRegex()
+        val match = pattern.find(json)
+        return match?.groupValues?.get(1)?.toIntOrNull() ?: defaultVal
+    }
+
+    private fun extractJsonString(json: String, key: String, defaultVal: String): String {
+        val pattern = "\"$key\":\\s*\"([^\"]+)\"".toRegex()
+        val match = pattern.find(json)
+        return match?.groupValues?.get(1) ?: defaultVal
+    }
 }

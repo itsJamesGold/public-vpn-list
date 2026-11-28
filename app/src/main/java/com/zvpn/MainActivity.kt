@@ -514,11 +514,9 @@ class MainActivity : ComponentActivity() {
                             startActivity(Intent.createChooser(shareIntent, "Share ZVPN"))
                         },
                         onRedeemCode = { code ->
-                            val success = com.zvpn.domain.ads.PointsManager.redeemReferralCode(code)
-                            if (success) {
-                                Toast.makeText(this@MainActivity, "✅ +50 points added!", Toast.LENGTH_SHORT).show()
-                            } else {
-                                Toast.makeText(this@MainActivity, "❌ Invalid or already used code", Toast.LENGTH_SHORT).show()
+                            lifecycleScope.launch {
+                                val (_, msg) = com.zvpn.domain.ads.PointsManager.redeemReferralCodeCloud(code)
+                                Toast.makeText(this@MainActivity, msg, Toast.LENGTH_LONG).show()
                             }
                         },
                     )
