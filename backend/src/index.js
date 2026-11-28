@@ -1347,13 +1347,29 @@ self.addEventListener('fetch', (e) => {
           await setStorage(env, `fp_${compositeFingerprint}`, accountKey);
         }
 
-        // Persistent Point Balance Merge (Google Account + Local Device + Incoming Local)
-        let accountPoints = await getStorage(env, `user_pts_${accountKey}`, null);
-        let devicePoints = await getStorage(env, `user_pts_fp_${compositeFingerprint}`, 0);
+        // Universal Email & Account Points Linker
+        let emailAccountKey = '';
+        let rawEmailKey = '';
+        if (userEmail && userEmail.includes('@')) {
+          emailAccountKey = 'user_' + userEmail.toLowerCase().trim().replace(/[^a-z0-9]/g, '_');
+          rawEmailKey = 'user_' + userEmail.toLowerCase().trim();
+          // Bind email to account key and vice versa
+          await setStorage(env, `email_user_${userEmail.toLowerCase().trim()}`, accountKey);
+          await setStorage(env, `user_email_${accountKey}`, userEmail.toLowerCase().trim());
+        }
+
+        let ptsUid = await getStorage(env, `user_pts_${accountKey}`, 0);
+        let ptsEmail1 = emailAccountKey ? await getStorage(env, `user_pts_${emailAccountKey}`, 0) : 0;
+        let ptsEmail2 = rawEmailKey ? await getStorage(env, `user_pts_${rawEmailKey}`, 0) : 0;
+        let ptsDevice = await getStorage(env, `user_pts_fp_${compositeFingerprint}`, 0);
         let incomingLocalPts = parseInt(body.local_points || 0);
 
-        let currentPoints = Math.max(accountPoints || 0, devicePoints || 0, incomingLocalPts || 0);
+        let currentPoints = Math.max(ptsUid || 0, ptsEmail1 || 0, ptsEmail2 || 0, ptsDevice || 0, incomingLocalPts || 0);
+
+        // Sync & persist merged balance across ALL user aliases (UID, Email, Device FP)
         await setStorage(env, `user_pts_${accountKey}`, currentPoints);
+        if (emailAccountKey) await setStorage(env, `user_pts_${emailAccountKey}`, currentPoints);
+        if (rawEmailKey) await setStorage(env, `user_pts_${rawEmailKey}`, currentPoints);
         if (!isWebClient) {
           await setStorage(env, `user_pts_fp_${compositeFingerprint}`, currentPoints);
         }
@@ -1501,18 +1517,41 @@ self.addEventListener('fetch', (e) => {
           }
         }
 
-        let rawUid = boundAccount.startsWith('user_') ? boundAccount.replace('user_', '') : boundAccount;
+        let userEmailHeader = (request.headers.get('X-User-Email') || url.searchParams.get('email') || '').toLowerCase().trim();
+        if (!userEmailHeader && typeof boundAccount === 'string') {
+          userEmailHeader = (await getStorage(env, `user_email_${boundAccount}`, '')) || '';
+        }
+
         let pts1 = await getStorage(env, `user_pts_${boundAccount}`, 0);
+        let rawUid = boundAccount.startsWith('user_') ? boundAccount.replace('user_', '') : boundAccount;
         let pts2 = await getStorage(env, `user_pts_${rawUid}`, 0);
         let pts3 = await getStorage(env, `user_pts_user_${rawUid}`, 0);
 
-        let currentPoints = Math.max(pts1 || 0, pts2 || 0, pts3 || 0);
+        let ptsEmail1 = 0;
+        let ptsEmail2 = 0;
+        if (userEmailHeader && userEmailHeader.includes('@')) {
+          const emailAccountKey = 'user_' + userEmailHeader.replace(/[^a-z0-9]/g, '_');
+          const rawEmailKey = 'user_' + userEmailHeader;
+          ptsEmail1 = await getStorage(env, `user_pts_${emailAccountKey}`, 0);
+          ptsEmail2 = await getStorage(env, `user_pts_${rawEmailKey}`, 0);
+          await setStorage(env, `user_email_${boundAccount}`, userEmailHeader);
+        }
+
+        let ptsDevice = await getStorage(env, `user_pts_fp_${compositeFingerprint}`, 0);
+
+        let currentPoints = Math.max(pts1 || 0, pts2 || 0, pts3 || 0, ptsEmail1 || 0, ptsEmail2 || 0, ptsDevice || 0);
 
         // Store merged points across all key variants so app and web stay 100% in sync
         await setStorage(env, `user_pts_${boundAccount}`, currentPoints);
         if (rawUid !== boundAccount) {
           await setStorage(env, `user_pts_${rawUid}`, currentPoints);
           await setStorage(env, `user_pts_user_${rawUid}`, currentPoints);
+        }
+        if (userEmailHeader && userEmailHeader.includes('@')) {
+          const emailAccountKey = 'user_' + userEmailHeader.replace(/[^a-z0-9]/g, '_');
+          const rawEmailKey = 'user_' + userEmailHeader;
+          await setStorage(env, `user_pts_${emailAccountKey}`, currentPoints);
+          await setStorage(env, `user_pts_${rawEmailKey}`, currentPoints);
         }
 
         const streakData = (await getStorage(env, `user_streak_${boundAccount}`, null)) || { days: 1, lastTime: 0 };

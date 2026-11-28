@@ -85,6 +85,7 @@ class FirebaseAuthManager(private val context: Context) {
             conn.setRequestProperty("Authorization", "Bearer $idToken")
             val targetUid = if (user.uid.startsWith("user_")) user.uid else "user_${user.uid}"
             conn.setRequestProperty("X-Device-ID", targetUid)
+            conn.setRequestProperty("X-User-Email", user.email ?: "")
             conn.setRequestProperty("X-Device-MAC", PointsManager.getHardwareMac())
             conn.setRequestProperty("X-Network-ID", PointsManager.getNetworkId())
 
@@ -151,6 +152,7 @@ class FirebaseAuthManager(private val context: Context) {
             conn.readTimeout = 8000
             val targetUid = if (user.uid.startsWith("user_")) user.uid else "user_${user.uid}"
             conn.setRequestProperty("X-Device-ID", targetUid)
+            conn.setRequestProperty("X-User-Email", user.email ?: "")
             conn.setRequestProperty("X-Device-MAC", PointsManager.getHardwareMac())
             conn.setRequestProperty("X-Network-ID", PointsManager.getNetworkId())
 
