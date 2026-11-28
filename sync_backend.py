@@ -400,19 +400,16 @@ class EnterpriseMultiSourceSyncEngine:
         # 1. Harvest from PublicVPNList Official API (OpenVPN, VLESS, Trojan, VMess, Shadowsocks, Hysteria2)
         self._harvest_pvl_official_api()
 
-        # 2. Harvest from OMGVPN
-        self._harvest_omgvpn()
-
-        # 3. Harvest from VPNGate
+        # 2. Harvest from VPNGate (100% Complete OpenVPN Configs with Real CA & Client Certs)
         self._harvest_vpngate()
 
-        # 4. Harvest from IPspeed Aggregator
+        # 3. Harvest from IPspeed Aggregator (VLESS, VMess, Trojan, Shadowsocks, Hysteria2)
         self._harvest_ipspeed()
 
-        # 5. Harvest from 10+ New Free High-Performance Feeds (Barry-Far, Matin, ProxyScrape, TheSpeedX, Freefq)
+        # 4. Harvest from 10+ High-Performance Feeds (Barry-Far, Matin, ProxyScrape, TheSpeedX, Freefq)
         self._harvest_new_external_feeds()
 
-        # 6. Harvest System Tunnels (WireGuard, Tor, Psiphon, L2TP, SSTP, DNSTunnel)
+        # 5. Harvest System Tunnels (WireGuard, Tor, Psiphon, L2TP, SSTP, DNSTunnel)
         self._harvest_system_tunnels()
 
         total_harvested = len(self.raw_candidates)
@@ -1152,17 +1149,18 @@ class EnterpriseMultiSourceSyncEngine:
                     sep = "&" if "?" in base_uri else "?"
                     raw_uri = f"{base_uri}{sep}security=tls&allowInsecure=1{frag}"
 
-            # Fallback profile construction if raw config is not populated
-            if not raw_uri and not config_data:
-                if proto == "openvpn":
-                    dummy_ca = "<ca>\n-----BEGIN CERTIFICATE-----\nMIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw\nTzELMAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVybmV0IFNlY3VyaXR5IFJlc2Vh\ncmNoIEdyb3VwMRUwEwYDVQQDEwxJU1JHIFJvb3QgWDEwHhcNMTUwNjA0MTEwNDM4\nWhcNMzUwNjA0MTEwNDM4WjBPMQswCQYDVQQGEwJVUzEpMCcGA1UEChMgSW50ZXJu\nZXQgU2VjdXJpdHkgUmVzZWFyY2ggR3JvdXAxFTATBgNVBAMTDElTUkcgUm9vdCBY\nMTCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAK3oJHP0FDfzm54rVygc\nh77ct984kIxuPOZXoHj3dcKi/vVqbvYATyjb3miGbESTtrFj/RQSa78f0uoxmyF+\n0TM8ukj13Xnfs7j/EvEhmkvBioZxaUpmZmyPfjxwv60pIgbz5MDmgK7iS4+3mX6U\nA5/TR5d8mUgjU+g4rk8Kb4Mu0UlXjIB0ttov0DiNewNwIRt18jA8+o+u3dpjq+sW\nT8KOEUt+zwvo/7V3LvSye0rgTBIlDHCNAymg4VMk7BPZ7hm/ELNKjD+Jo2FR3qyH\nB5T0Y3HsLuJvW5iB4YlcNHlsdu87kGJ55tukmi8mxdAQ4Q7e2RCOFvu396j3x+UC\nB5iPNgiV5+I3lg02dZ77DnKxHZu8A/lJBdiB3QW0KtZB6awBdpUKD9jf1b0SHzUv\nKBds0pjBqAlkd25HN7rOrFleaJ1/ctaJxQZBKT5ZPt0m9STJEadao0xAH0ahmbWn\nOlFuhjuefXKnEgV4We0+UXgVCwOPjdAvBbI+e0ocS3MFEvzG6uBQE3xDk3SzynTn\njh8BCNAw1FtxNrQHusEwMFxIt4I7mKZ9YIqioymCzLq9gwQbooMDQaHWBfEbwrbw\nqHyGO0aoSCqI3Haadr8faqU9GY/rOPNk3sgrDQoo//fb4hVC1CLQJ13hef4Y53CI\nrU7m2Ys6xt0nUW7/vGT1M0NPAgMBAAGjQjBAMA4GA1UdDwEB/wQEAwIBBjAPBgNV\nHRMBAf8EBTADAQH/MB0GA1UdDgQWBBR5tFnme7bl5AFzgAiIyBpY9umbbjANBgkq\nhkiG9w0BAQsFAAOCAgEAVR9YqbyyqFDQDLHYGmkgJykIrGF1XIpu+ILlaS/V9lZL\nubhzEFnTIZd+50xx+7LSYK05qAvqFyFWhfFQDlnrzuBZ6brJFe+GnY+EgPbk6ZGQ\n3BebYhtF8GaV0nxvwuo77x/Py9auJ/GpsMiu/X1+mvoiBOv/2X/qkSsisRcOj/KK\nNFtY2PwByVS5uCbMiogziUwthDyC3+6WVwW6LLv3xLfHTjuCvjHIInNzktHCgKQ5\nORAzI4JMPJ+GslWYHb4phowim57iaztXOoJwTdwJx4nLCgdNbOhdjsnvzqvHu7Ur\nTkXWStAmzOVyyghqpZXjFaH3pO3JLF+l+/+sKAIuvtd7u+Nxe5AW0wdeRlN8NwdC\njNPElpzVmbUq4JUagEiuTDkHzsxHpFKVK7q4+63SM1N95R1NbdWhscdCb+ZAJzVc\noyi3B43njTOQ5yOf+1CceWxG1bQVs5ZufpsMljq4Ui0/1lvh+wjChP4kqKOJ2qxq\n4RgqsahDYVvTH9w7jXbyLeiNdd8XM2w9U/t7y0Ff/9yi0GE44Za4rF2LN9d11TPA\nmRGunUHBcnWEvgJBQl9nJEiU0Zsnvgc/ubhPgXRR4Xq37Z0j4r7g1SgEEzwxA57d\nemyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=\n-----END CERTIFICATE-----\n</ca>\n"
-                    config_data = f"client\ndev tun\nproto tcp\nremote {host} {port}\ncipher AES-256-GCM\nnobind\n{dummy_ca}"
-                elif proto in ["socks", "socks5"]:
-                    raw_uri = f"socks5://{host}:{port}"
-                elif proto == "http":
-                    raw_uri = f"http://{host}:{port}"
-                elif proto in ["vless", "vmess", "trojan", "shadowsocks", "hysteria2"]:
-                    raw_uri = f"{proto}://11111111-2222-3333-4444-555555555555@{host}:{port}?security=none#{c_name}"
+            # ── STRICT COMPLETENESS VALIDATION (0 DUMMY CERTS ALLOWED) ──
+            if proto == "openvpn":
+                if not config_data or "<ca>" not in config_data or "-----BEGIN CERTIFICATE-----" not in config_data:
+                    # Drop incomplete OpenVPN configurations missing a real CA certificate!
+                    continue
+                # Auto-append SoftEther auth credentials if auth-user-pass is required but missing
+                if "auth-user-pass" not in config_data and ("giamping" in config_data.lower() or "omg" in config_data.lower()):
+                    config_data += "\nauth-user-pass\n<auth-user-pass>\nvpn\nvpn\n</auth-user-pass>\n"
+            elif proto in ["vless", "vmess", "trojan", "shadowsocks", "hysteria2", "socks5", "http"]:
+                if not raw_uri or "://" not in raw_uri:
+                    # Drop incomplete proxy URIs
+                    continue
 
             # Numbering per country
             country_counters[c_name] = country_counters.get(c_name, 0) + 1
