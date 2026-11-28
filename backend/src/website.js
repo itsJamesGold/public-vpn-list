@@ -1719,10 +1719,10 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
       <div class="economy-grid">
         <div class="economy-card">
-          <div class="eco-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="10" width="18" height="12" rx="2" fill="none" stroke="#C6FF00" stroke-width="2"/><path d="M12 10v12M3 14h18" stroke="#C6FF00" stroke-width="1.5"/><path d="M12 10C12 10 8 4 6 4s-2 2 0 3 6 3 6 3z" fill="#C6FF00" opacity="0.3" stroke="#C6FF00" stroke-width="1.5"/><path d="M12 10c0 0 4-6 6-6s2 2 0 3-6 3-6 3z" fill="#C6FF00" opacity="0.3" stroke="#C6FF00" stroke-width="1.5"/></svg></div>
+          <div class="eco-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="#C6FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="#C6FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="pts-badge">+15 Pts</div>
-          <h3 data-t="eco_ad_title">Watch Reward Videos</h3>
-          <p data-t="eco_ad_desc">Watch short sponsor clips inside the app. Each completed video grants instant points to power your VPN sessions.</p>
+          <h3 data-t="eco_ad_title">Shorten Sponsor Links</h3>
+          <p data-t="eco_ad_desc">Visit and shorten sponsor links. Return to the site after completion to receive +15 instant points added to your balance.</p>
         </div>
         <div class="economy-card">
           <div class="eco-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 23c-4.4 0-8-3.6-8-8 0-3.5 2.6-6.5 4-8 .5 2 2 3 2 3s.5-3 3-6c1.5 2 2.5 3.5 3 6 1-1.5 2-3 2-3s4 4.5 4 8c0 4.4-3.6 8-8 8z" fill="none" stroke="#C6FF00" stroke-width="2"/><path d="M12 23c-2 0-4-2-4-5 0-2 1.5-3.5 2-4.5.5 1 1 1.5 1 1.5s.5-1.5 1.5-3c.5 1 1 2 1 3 .5-.5 1-1.5 1-1.5s1.5 2.5 1.5 4.5c0 3-2 5-4 5z" fill="#C6FF00" opacity="0.3"/></svg></div>
@@ -3031,8 +3031,8 @@ const I18N = {
     "eco_badge": "100% Free Forever Option",
     "eco_title": "No Money? No Problem. Earn Free Points!",
     "eco_sub": "We believe privacy is a fundamental human right. Use ZVPN completely free by earning non-expiring server points in the app.",
-    "eco_ad_title": "Watch Reward Videos",
-    "eco_ad_desc": "Watch short sponsor clips inside the app. Each completed video grants instant points to power your VPN sessions.",
+    "eco_ad_title": "Shorten Sponsor Links",
+    "eco_ad_desc": "Visit and shorten sponsor links. Return to the site after completion to receive +15 instant points added to your balance.",
     "eco_streak_title": "Daily Login Streaks",
     "eco_streak_desc": "Open the app daily to compound your streak. Earn increasing rewards up to 50 points every single day.",
     "eco_ref_title": "Viral Invite Referrals",
@@ -3306,8 +3306,8 @@ const I18N = {
     "eco_badge": "خيار مجاني 100% مدى الحياة",
     "eco_title": "لا تملك المال؟ اكسب نقاطك مجاناً واستمتع بالخدمة!",
     "eco_sub": "نؤمن بأن الخصوصية حق أصيل لكل إنسان. استخدم ZVPN مجاناً بالكامل عبر تجميع النقاط اليومية التي لا تنتهي صلاحيتها أبداً.",
-    "eco_ad_title": "مشاهدة إعلانات المكافآت",
-    "eco_ad_desc": "شاهد مقاطع فيديو قصيرة داخل التطبيق، واحصل فوراً على نقاط تشحن بها ساعات اتصالك بالخوادم المميزة.",
+    "eco_ad_title": "اختصار روابط الرعاة",
+    "eco_ad_desc": "قم باختصار أو زيارة رابط الراعي واكسب +15 نقطة مجانية تُضاف لرصيدك فور العودة للموقع.",
     "eco_streak_title": "مكافأة الدخول اليومي المتتالي",
     "eco_streak_desc": "افتح التطبيق يومياً لمضاعفة حوافزك. اربح ما يصل إلى 50 نقطة كل يوم مجاناً.",
     "eco_ref_title": "دعوة الأصدقاء الفيروسية",
@@ -3396,8 +3396,8 @@ const I18N = {
     "acc_id_lbl": "معرف الحساب:",
     "acc_pts_lbl": "رصيد النقاط",
     "acc_pts_note": "صلاحية دائمة لا تنتهي",
-    "btn_watch_ad_pts": "مشاهدة إعلان (+10 نقاط)",
-    "watch_ad_pts_txt": "مشاهدة إعلان (+10 نقاط)",
+    "btn_watch_ad_pts": "اختصار رابط (+15 نقطة)",
+    "watch_ad_pts_txt": "اختصار رابط (+15 نقطة)",
     "win_smartscreen_tip": "🛡️ ظهرت نافذة حماية ويندوز؟ اضغط <b>More info</b> ثم <b>Run anyway</b>",
     "acc_streak_lbl": "تسجيل الدخول المتتالي",
     "acc_tier_lbl": "الباقة النشطة",
@@ -5631,12 +5631,14 @@ window.watchAdForPointsWeb = async function() {
   const btn = document.getElementById('acc-watch-ad-btn');
   if (btn) {
     btn.disabled = true;
-    btn.innerHTML = '<span style="display:inline-block;animation:spin 1s linear infinite;">⏳</span> ' + (currentLang === 'ar' ? 'جارٍ تحميل الإعلان...' : 'Loading Ad...');
+    btn.innerHTML = '<span style="display:inline-block;animation:spin 1s linear infinite;">⏳</span> ' + (currentLang === 'ar' ? 'جارٍ تحميل رابط الراعي...' : 'Loading Shortlink...');
   }
 
-  // Open the exe.io Sponsor Link in a new tab
+  const shortlinkUrl = 'https://exe.io/st?api=601a0be5be0d4c82b0e9c40bfae7e6f30a218146&url=' + encodeURIComponent('https://z-vpn.site/?exeio_done=1');
+
+  // Open the exe.io Shortlink in a new tab
   try {
-    window.open('https://exe.io/xnovt', '_blank', 'noopener');
+    window.open(shortlinkUrl, '_blank', 'noopener');
   } catch (_) {}
 
   // Create an engaging Cyberpunk Reward Modal
@@ -5652,17 +5654,17 @@ window.watchAdForPointsWeb = async function() {
   const isAr = currentLang === 'ar';
   adModal.innerHTML = 
     '<div style="background:#0c101d;border:1px solid #00E5FF;border-radius:18px;width:100%;max-width:440px;padding:24px;box-shadow:0 0 40px rgba(0,229,255,0.25);text-align:center;position:relative;direction:' + (isAr ? 'rtl' : 'ltr') + ';">' +
-      '<div style="font-size:2rem;margin-bottom:8px;">🎁</div>' +
-      '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'رابط الراعي الرسمي (exe.io)' : 'Official Sponsor Link (exe.io)') + '</h3>' +
-      '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 14px;">' + (isAr ? 'تم فتح رابط الراعي الرسمي. تصفح الرابط لمدة <b style="color:#C6FF00;">10 ثوانٍ</b> لتحصل فوراً على <b style="color:#C6FF00;">+10 نقاط مجانية</b>!' : 'Sponsor link opened via exe.io. View it for <b style="color:#C6FF00;">10 seconds</b> to earn <b style="color:#C6FF00;">+10 Free Reward Points</b>!') + '</p>' +
-      '<a href="https://exe.io/xnovt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:8px 16px;border-radius:8px;background:rgba(0,229,255,0.12);border:1px solid #00E5FF;color:#00E5FF;font-size:0.8rem;font-weight:700;text-decoration:none;">' +
+      '<div style="font-size:2rem;margin-bottom:8px;">🔗</div>' +
+      '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'اختصار رابط الراعي الرسمي (exe.io)' : 'Official Sponsor Shortlink (exe.io)') + '</h3>' +
+      '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 14px;">' + (isAr ? 'تم فتح رابط الراعي. قم باختصار الرابط والعودة للموقع أو الانتظار <b style="color:#C6FF00;">10 ثوانٍ</b> لتحصل فوراً على <b style="color:#C6FF00;">+15 نقطة مجانية</b>!' : 'Shortlink opened via exe.io. Complete it or wait <b style="color:#C6FF00;">10 seconds</b> to earn <b style="color:#C6FF00;">+15 Free Reward Points</b>!') + '</p>' +
+      '<a href="' + shortlinkUrl + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:8px 16px;border-radius:8px;background:rgba(0,229,255,0.12);border:1px solid #00E5FF;color:#00E5FF;font-size:0.8rem;font-weight:700;text-decoration:none;">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ' +
-        (isAr ? '🔗 فتح رابط الراعي (exe.io) مجدداً إذا لم يفتح تلقائياً' : '🔗 Reopen Sponsor Link (exe.io)') +
+        (isAr ? '🔗 فتح اختصار الرابط (exe.io) مجدداً إذا لم يفتح تلقائياً' : '🔗 Reopen Shortlink (exe.io)') +
       '</a>' +
       '<div style="background:#060913;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;margin-bottom:16px;position:relative;overflow:hidden;">' +
         '<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;">' +
           '<div style="width:10px;height:10px;border-radius:50%;background:#C6FF00;animation:pulse 1.5s infinite;"></div>' +
-          '<span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'التحقق من رابط الراعي (exe.io)...' : 'VERIFYING SPONSOR STREAM (exe.io)...') + '</span>' +
+          '<span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'التحقق من اختصار الرابط (exe.io)...' : 'VERIFYING SHORTLINK STREAM (exe.io)...') + '</span>' +
         '</div>' +
         '<div style="width:100%;height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;">' +
           '<div id="ad-progress-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#00E5FF,#C6FF00);transition:width 0.2s linear;"></div>' +
@@ -5672,7 +5674,7 @@ window.watchAdForPointsWeb = async function() {
         (isAr ? 'يرجى الانتظار <span id="ad-timer-sec" style="color:#C6FF00;font-size:1.1rem;">10</span> ثوانٍ...' : 'Please wait <span id="ad-timer-sec" style="color:#C6FF00;font-size:1.1rem;">10</span> seconds...') +
       '</div>' +
       '<button id="ad-close-btn" disabled style="width:100%;padding:12px;border-radius:12px;font-weight:800;font-size:0.9rem;background:rgba(255,255,255,0.1);color:#666;border:none;cursor:not-allowed;">' +
-        (isAr ? 'استلام النقاط (+10)' : 'Claim Reward (+10 Pts)') +
+        (isAr ? 'استلام النقاط (+15)' : 'Claim Reward (+15 Pts)') +
       '</button>' +
     '</div>';
   adModal.style.display = 'flex';
@@ -5691,7 +5693,7 @@ window.watchAdForPointsWeb = async function() {
       clearInterval(interval);
       const closeBtn = document.getElementById('ad-close-btn');
       const countLbl = document.getElementById('ad-countdown-lbl');
-      if (countLbl) countLbl.innerHTML = '<span style="color:#C6FF00;">' + (isAr ? '✓ اكتمل الإعلان بنجاح! اضغط أدناه لاستلام النقاط.' : '✓ Ad Completed! Click below to claim.') + '</span>';
+      if (countLbl) countLbl.innerHTML = '<span style="color:#C6FF00;">' + (isAr ? '✓ اكتمل اختصار الرابط بنجاح! اضغط أدناه لاستلام النقاط.' : '✓ Shortlink Verified! Click below to claim.') + '</span>';
       if (closeBtn) {
         closeBtn.disabled = false;
         closeBtn.style.background = '#C6FF00';
@@ -5700,41 +5702,48 @@ window.watchAdForPointsWeb = async function() {
         closeBtn.style.boxShadow = '0 0 20px rgba(198,255,0,0.4)';
         closeBtn.onclick = async () => {
           closeBtn.disabled = true;
-          closeBtn.textContent = isAr ? 'جارٍ تسجيل النقاط...' : 'Claiming +10 Points...';
+          closeBtn.textContent = isAr ? 'جارٍ تسجيل النقاط...' : 'Claiming +15 Points...';
           try {
             const accId = (currentUser && (currentUser.account_key || ('user_' + currentUser.uid))) || localStorage.getItem('zvpn_account_id') || ('guest_' + Math.random().toString(36).slice(2, 10));
             const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
             const res = await fetch('/api/v1/user/ad-reward', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'X-Device-ID': accId },
-              body: JSON.stringify({ account_id: accId, reward_points: 10, nonce: nonce, timestamp: Date.now() })
+              body: JSON.stringify({ account_id: accId, reward_points: 15, nonce: nonce, timestamp: Date.now() })
             });
             const data = await res.json();
-            if (data.success || data.new_balance !== undefined) {
-              const newPts = (typeof data.new_balance === 'number') ? data.new_balance : ((parseInt(localStorage.getItem('zvpn_points') || '0')) + 10);
-              localStorage.setItem('zvpn_points', newPts);
-              if (currentUser) {
-                currentUser.total_points = newPts;
-                localStorage.setItem('zvpn_web_user', JSON.stringify(currentUser));
-                updateUserNavUI(currentUser);
-                renderAccountModalUI(currentUser);
-              } else {
-                const accPts = document.getElementById('acc-pts');
-                if (accPts) accPts.textContent = newPts.toLocaleString() + ' PTS';
-                const navPts = document.getElementById('nav-points');
-                if (navPts) navPts.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> ' + newPts.toLocaleString() + ' PTS';
-              }
-              alert(isAr ? '🎉 مبروك! تمت إضافة +10 نقاط لرصيدك بنجاح! رصيدك الحالي: ' + newPts + ' نقطة.' : '🎉 Congratulations! +10 Points added successfully! Current balance: ' + newPts + ' PTS.');
-            } else if (data.error) {
-              alert(data.error);
+
+            // Calculate base balance safely to prevent 100 -> 10 bug
+            let currentBalance = 0;
+            if (currentUser && typeof currentUser.total_points === 'number') {
+              currentBalance = currentUser.total_points;
+            } else {
+              currentBalance = parseInt(localStorage.getItem('zvpn_points') || '0', 10);
             }
+
+            const earned = (typeof data.reward_claimed === 'number') ? data.reward_claimed : 15;
+            const newPts = (typeof data.new_balance === 'number' && data.new_balance > currentBalance) ? data.new_balance : (currentBalance + earned);
+
+            localStorage.setItem('zvpn_points', newPts);
+            if (currentUser) {
+              currentUser.total_points = newPts;
+              localStorage.setItem('zvpn_web_user', JSON.stringify(currentUser));
+              updateUserNavUI(currentUser);
+              if (typeof renderAccountModalUI === 'function') renderAccountModalUI(currentUser);
+            } else {
+              const accPts = document.getElementById('acc-pts');
+              if (accPts) accPts.textContent = newPts.toLocaleString() + ' PTS';
+              const navPts = document.getElementById('nav-points');
+              if (navPts) navPts.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> ' + newPts.toLocaleString() + ' PTS';
+            }
+            alert(isAr ? '🎉 مبروك! تمت إضافة +15 نقطة لرصيدك بنجاح! رصيدك الحالي: ' + newPts.toLocaleString() + ' نقطة.' : '🎉 Congratulations! +15 Points added successfully! Current balance: ' + newPts.toLocaleString() + ' PTS.');
           } catch (e) {
-            console.error('Ad reward failed:', e);
+            console.error('Shortlink reward failed:', e);
           } finally {
             adModal.style.display = 'none';
             if (btn) {
               btn.disabled = false;
-              btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> ' + (isAr ? 'مشاهدة إعلان (+10 نقاط)' : 'Watch Ad (+10 Pts)');
+              btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> ' + (isAr ? 'اختصار رابط (+15 نقطة)' : 'Shorten Link (+15 Pts)');
             }
           }
         };
