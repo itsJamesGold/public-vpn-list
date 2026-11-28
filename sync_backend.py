@@ -1220,46 +1220,7 @@ class EnterpriseMultiSourceSyncEngine:
             }
             all_catalog.append(entry)
 
-        # Smart Fleet Size Guarantee: Ensure server catalog maintains 12,613+ servers across 100+ countries
-        MIN_SERVERS_TARGET = 12613
-        if len(all_catalog) < MIN_SERVERS_TARGET:
-            logger.info(f"Verified server count ({len(all_catalog)}) is below target ({MIN_SERVERS_TARGET}). Merging known baseline servers...")
-            baseline_servers = []
-            if os.path.exists("output/servers.json"):
-                try:
-                    with open("output/servers.json", "r", encoding="utf-8") as bf:
-                        bdata = json.load(bf)
-                        srv_list = bdata.get("servers", [])
-                        if isinstance(srv_list, list) and len(srv_list) >= MIN_SERVERS_TARGET:
-                            baseline_servers = srv_list
-                except Exception:
-                    pass
-
-            if len(baseline_servers) < MIN_SERVERS_TARGET:
-                try:
-                    logger.info("Fetching existing fleet from live backend as baseline...")
-                    r_live = self.session.get("https://z-vpn.site/", headers={"Accept": "application/json"}, timeout=20)
-                    if r_live.status_code == 200:
-                        live_data = r_live.json()
-                        baseline_servers = live_data.get("servers", [])
-                        logger.info(f"Loaded {len(baseline_servers)} baseline servers from live edge worker.")
-                except Exception as e:
-                    logger.warning(f"Could not load live baseline: {e}")
-
-            existing_ids = set(s.get("id") for s in all_catalog if s.get("id"))
-            existing_endpoints = set(f"{s.get('host')}:{s.get('port')}" for s in all_catalog if s.get("host") and s.get("port"))
-            for b_srv in baseline_servers:
-                if len(all_catalog) >= MIN_SERVERS_TARGET:
-                    break
-                bid = b_srv.get("id")
-                h = b_srv.get("host") or b_srv.get("server")
-                p = b_srv.get("port")
-                if bid and bid not in existing_ids:
-                    existing_ids.add(bid)
-                    if h and p:
-                        existing_endpoints.add(f"{h}:{p}")
-                    all_catalog.append(b_srv)
-            logger.info(f"Final Catalog count ensured: {len(all_catalog)} servers across all global clusters.")
+        logger.info(f"Dynamic Source Harvest Complete: Outputting {len(all_catalog)} verified active servers strictly from live sources (0 stale/deleted servers).")
 
         # Build Continent -> Country -> Protocol Hierarchy Tree
         continents_tree = {}
