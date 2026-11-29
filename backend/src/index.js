@@ -147,7 +147,8 @@ const PLAN_CATALOG = {
   'pts_500':              { amount: 0.99,  title: '500 Points Pack', tier: 'free', points: 500 },
   'pts_1200':             { amount: 1.99,  title: '1,200 Points Pack', tier: 'free', points: 1200 },
   'pts_3000':             { amount: 3.99,  title: '3,000 Points Pack', tier: 'free', points: 3000 },
-  'pts_10000':            { amount: 9.99,  title: '10,000 Mega Points Pack', tier: 'free', points: 10000 }
+  'pts_10000':            { amount: 9.99,  title: '10,000 Mega Points Pack', tier: 'free', points: 10000 },
+  'api_50_monthly':       { amount: 50.00, title: 'Partner API Access (Monthly)', tier: 'partner_api', points: 0, is_partner_api: true }
 };
 
 const USER_POINTS_STORE = new Map();
@@ -337,6 +338,10 @@ async function getStorage(env, key, defaultVal = null) {
 }
 
 async function setStorage(env, key, val, ttl = undefined) {
+  if (USER_POINTS_STORE.size > 15000) {
+    const firstKey = USER_POINTS_STORE.keys().next().value;
+    USER_POINTS_STORE.delete(firstKey);
+  }
   USER_POINTS_STORE.set(key, val);
   NEGATIVE_LOOKUP_CACHE.delete(key);
   if (env.CORRECTIONS_KV) {
@@ -432,10 +437,17 @@ async function extractDeviceProfile(request, body = {}) {
 
   const fpHash = await sha256Hex(fpSeed);
   const compositeFingerprint = `fp_${fpHash.slice(0, 24)}`;
+
+  // Secondary unspoofable Network+OS fingerprint (prevents farming via reinstall / MAC / DeviceID spoofing)
+  const ipSubnet = cfIP.includes(':') ? cfIP.split(':').slice(0, 4).join(':') : cfIP.split('.').slice(0, 3).join('.');
+  const netSeed = [ipSubnet, cfASN || 'noasn', cfCountry || 'nocc', cfTimezone || 'notz', uaSig.substring(0, 40)].join('|');
+  const netHash = await sha256Hex(netSeed);
+  const networkFingerprint = `net_${netHash.slice(0, 20)}`;
   const legacyFingerprint = `fp_${rawMAC || '00:00:00:00:00:00'}_${rawNet || 'net_default'}`;
 
   return {
     compositeFingerprint,
+    networkFingerprint,
     legacyFingerprint,
     rawDeviceId,
     clientMAC,
@@ -1328,6 +1340,46 @@ self.addEventListener('fetch', (e) => {
         });
       }
 
+      // ── 4.1a Paid Partner API Endpoint ($50/month subscription required) ──
+      if (pathname === '/api/v1/partner/servers' && request.method === 'GET') {
+        const apiKey = (
+          request.headers.get('X-Partner-API-Key') ||
+          (request.headers.get('Authorization') || '').replace('Bearer ', '').trim() ||
+          url.searchParams.get('api_key') || ''
+        ).trim();
+
+        if (!apiKey || !apiKey.startsWith('zvpn_api_')) {
+          return jsonResponse({ error: 'Valid paid Partner API key required ($50/month plan).' }, 401, corsHeaders);
+        }
+
+        const keyData = await getStorage(env, `partner_api_${apiKey}`, null);
+        if (!keyData || !keyData.active) {
+          return jsonResponse({ error: 'Invalid or inactive Partner API key.' }, 403, corsHeaders);
+        }
+        if (keyData.valid_until && Date.now() > keyData.valid_until) {
+          return jsonResponse({ error: 'Partner API subscription expired. Please renew ($50/month).' }, 402, corsHeaders);
+        }
+
+        const processed = await getProcessedServers(env);
+        let list = (processed && processed.data && processed.data.servers) ? processed.data.servers : [];
+        const countryFilter = (url.searchParams.get('country') || '').toUpperCase().trim();
+        const protoFilter = (url.searchParams.get('protocol') || '').toLowerCase().trim();
+        const limitParam = parseInt(url.searchParams.get('limit') || '5000');
+        const limit = Math.min(Math.max(1, isNaN(limitParam) ? 5000 : limitParam), 30000);
+
+        if (countryFilter) list = list.filter(s => (s.country_code || '').toUpperCase() === countryFilter);
+        if (protoFilter) list = list.filter(s => (s.protocol || '').toLowerCase() === protoFilter);
+        list = list.slice(0, limit);
+
+        return jsonResponse({
+          success: true,
+          partner_email: keyData.email || null,
+          valid_until: keyData.valid_until,
+          total_returned: list.length,
+          servers: list
+        }, 200, corsHeaders);
+      }
+
       // ── 4.1b Zero-Cost Crowd Dead-Server Report & Instant Same-Country Gift Fallback ──
       // Handles millions of users with ZERO KV writes (pure in-memory edge consensus).
       if (pathname === '/api/v1/servers/report-dead' && request.method === 'POST') {
@@ -2055,8 +2107,10 @@ self.addEventListener('fetch', (e) => {
         const hoursSinceLastStreak = (now - streakData.lastTime) / (1000 * 60 * 60);
         const deviceStreakTime = await getStorage(env, `dev_streak_${compositeFingerprint}`, 0);
         const hoursSinceDeviceStreak = (now - deviceStreakTime) / (1000 * 60 * 60);
+        const netStreakTime = await getStorage(env, `net_streak_${deviceProfile.networkFingerprint}`, 0);
+        const hoursSinceNetStreak = (now - netStreakTime) / (1000 * 60 * 60);
 
-        if (hoursSinceLastStreak < 24 || hoursSinceDeviceStreak < 24) {
+        if (hoursSinceLastStreak < 24 || hoursSinceDeviceStreak < 24 || hoursSinceNetStreak < 24) {
           const remainingHours = Math.ceil(24 - Math.min(hoursSinceLastStreak, hoursSinceDeviceStreak));
           return jsonResponse({
             error: 'Daily streak already claimed on this device today. Try again in 24 hours.',
@@ -2074,6 +2128,7 @@ self.addEventListener('fetch', (e) => {
         const nextDays = streakData.days >= 7 ? 1 : streakData.days + 1;
         await setStorage(env, `user_streak_${boundAccount}`, { days: nextDays, lastTime: now });
         await setStorage(env, `dev_streak_${compositeFingerprint}`, now);
+        await setStorage(env, `net_streak_${deviceProfile.networkFingerprint}`, now, 86400);
 
         return jsonResponse({
           success: true,
@@ -2099,11 +2154,13 @@ self.addEventListener('fetch', (e) => {
         }
 
         const deviceRefKey = `dev_ref_${compositeFingerprint}_${cleanCode}`;
+        const netRefKey = `net_ref_${deviceProfile.networkFingerprint}_${cleanCode}`;
         const userRefKey = `user_ref_claimed_${boundAccount}_${cleanCode}`;
         const alreadyRedeemedDev = await getStorage(env, deviceRefKey, null);
+        const alreadyRedeemedNet = await getStorage(env, netRefKey, null);
         const alreadyRedeemedUser = await getStorage(env, userRefKey, null);
 
-        if (alreadyRedeemedDev || alreadyRedeemedUser) {
+        if (alreadyRedeemedDev || alreadyRedeemedNet || alreadyRedeemedUser) {
           return jsonResponse({ error: 'Referral code already redeemed on this device or account.' }, 400, corsHeaders);
         }
 
@@ -2113,6 +2170,7 @@ self.addEventListener('fetch', (e) => {
         }
 
         await setStorage(env, deviceRefKey, '1');
+        await setStorage(env, netRefKey, '1');
         await setStorage(env, userRefKey, '1');
 
         let currentPoints = await getEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, '', legacyFingerprint);
@@ -3408,6 +3466,19 @@ function jsonResponse(data, status = 200, headers = {}) {
 }
 
 function provisionLicenseData(planId, email, key) {
+  if (planId === 'api_50_monthly') {
+    const partnerKey = 'zvpn_api_' + (key || generateLicenseKey()).replace(/[^A-Za-z0-9]/g, '').toLowerCase() + Math.random().toString(36).slice(2, 10);
+    return {
+      key,
+      plan_id: 'api_50_monthly',
+      tier: 'partner_api',
+      points: 0,
+      email,
+      partner_api_key: partnerKey,
+      valid_until: Date.now() + 30 * 86400 * 1000,
+      created_at: Date.now()
+    };
+  }
   const now = Date.now();
   let validUntil = null;
   let tier = 'premium_plus';
@@ -3466,6 +3537,15 @@ function provisionLicenseData(planId, email, key) {
 }
 
 async function creditUserAccount(env, accountId, licData) {
+  if (licData && licData.partner_api_key) {
+    await setStorage(env, `partner_api_${licData.partner_api_key}`, {
+      email: licData.email || '',
+      plan: 'api_50_monthly',
+      active: true,
+      valid_until: licData.valid_until || (Date.now() + 30 * 86400 * 1000),
+      created_at: Date.now()
+    });
+  }
   if (licData.points > 0) {
     const curPts = await getStorage(env, `user_pts_${accountId}`, 0);
     await setStorage(env, `user_pts_${accountId}`, curPts + licData.points);

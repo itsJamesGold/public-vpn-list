@@ -342,9 +342,9 @@ async function handleServerConnectionFailure(server) {
       chrome.notifications.create('zvpn_gift_fallback', {
         type: 'basic',
         iconUrl: 'icons/icon48.png',
-        title: isAr ? '🎁 هدية سيرفر بريميوم مجاني' : '🎁 Free Premium Gift Server',
+        title: isAr ? '🎁 هدية خادم بريميوم مجاني' : '🎁 Free Premium Gift Server',
         message: isAr
-          ? 'تم حذف السيرفر المعطل بسبب الضغط، وتفضل سيرفر بريميوم من نفس الدولة هدية منّا المرة دي!'
+          ? 'تمت إزالة الخادم المعطّل بسبب الضغط، وتم توصيلك بخادم بريميوم مجاني من الدولة نفسها كهدية منّا هذه المرة.'
           : 'Dead server removed due to high load — connected you to a FREE Premium server from the same country!'
       });
     } catch {}

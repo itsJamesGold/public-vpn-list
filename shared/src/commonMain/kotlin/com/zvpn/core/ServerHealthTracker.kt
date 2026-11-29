@@ -51,7 +51,7 @@ object ServerHealthTracker {
 
     fun showGiftFallbackNotice(isArabic: Boolean = false) {
         _giftNotice.value = if (isArabic) {
-            "تم حذف السيرفر المعطل بسبب الضغط، وتفضل سيرفر بريميوم مجاني من نفس الدولة هدية منّا المرة دي!"
+            "تمت إزالة الخادم المعطّل بسبب الضغط، وتم توصيلك بخادم بريميوم مجاني من الدولة نفسها كهدية منّا هذه المرة."
         } else {
             "Dead server removed due to high load — enjoy a FREE Premium server from the same country as our gift this time!"
         }
