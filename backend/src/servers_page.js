@@ -9,7 +9,7 @@
 import { ZVPN_LOGO_PATH, ZVPN_FAVICON_DATA_URI } from './logo.js';
 
 export function getServersPageHtml(config = {}) {
-  const totalServers = config.totalServers || 16086;
+  const totalServers = config.totalServers || 27263;
   const totalCountries = config.totalCountries || 104;
   const formattedServers = Number(totalServers).toLocaleString();
 
@@ -774,7 +774,7 @@ export function getServersPageHtml(config = {}) {
         <button class="continent-pill active" onclick="setCategoryFilter('all')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span data-t="cont_global">Global Network</span>
-          <span class="continent-num" id="cont-all-num">16,086</span>
+          <span class="continent-num" id="cont-all-num">${formattedServers}</span>
         </button>
         <button class="continent-pill" onclick="setCategoryFilter('americas')">
           <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 10c1-2 3-2 4-1 2 2 1 4 3 4s3-1 3-2"/></svg> <span data-t="cont_americas">Americas</span>
@@ -810,7 +810,7 @@ export function getServersPageHtml(config = {}) {
         <button class="proto-tab active" onclick="setProtocolFilter('all')" id="ptab-all">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span data-t="proto_all">All Protocols</span>
-          <span class="proto-count" id="count-all">16,086</span>
+          <span class="proto-count" id="count-all">${formattedServers}</span>
         </button>
         <button class="proto-tab cyan" onclick="setProtocolFilter('openvpn')" id="ptab-openvpn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -919,8 +919,8 @@ export function getServersPageHtml(config = {}) {
           </div>
 
           <div class="hud-telemetry-stats">
-            <span class="hts-item cyan"><span>NODES:</span> <b id="map-telemetry-nodes-count">16,086</b></span>
-            <span class="hts-item lime"><span>REGIONS:</span> <b>108</b></span>
+            <span class="hts-item cyan"><span>NODES:</span> <b id="map-telemetry-nodes-count">${formattedServers}</b></span>
+            <span class="hts-item lime"><span>REGIONS:</span> <b>${totalCountries}</b></span>
             <span class="hts-item green"><span>STATUS:</span> <b>ONLINE 99.98%</b></span>
           </div>
 
@@ -1254,7 +1254,7 @@ export function getServersPageHtml(config = {}) {
             <div class="map-legend-item"><div class="map-legend-dot" style="background:#b388ff;box-shadow:0 0 8px #b388ff;"></div>Stealth Reality Anti-DPI</div>
           </div>
           <div class="map-telemetry-badge">
-            <span id="map-telemetry-nodes-count-badge">16,086 NODES</span> â€¢ 100% ENCRYPTED â€¢ HARDWARE ACCELERATED
+            <span id="map-telemetry-nodes-count-badge">${formattedServers} NODES</span> â€¢ 100% ENCRYPTED â€¢ HARDWARE ACCELERATED
           </div>
         </div>
       </div>
@@ -2241,7 +2241,7 @@ export function getServersPageHtml(config = {}) {
       countries.forEach(function(c) { mapIdx[c.code] = c; });
 
       var total = countries.reduce(function(a, c) { return a + countryValue(c); }, 0);
-      var totalText = Number(countries.length ? total : 16086).toLocaleString();
+      var totalText = Number(countries.length ? total : ${totalServers}).toLocaleString();
       var b1 = document.getElementById('map-telemetry-nodes-count');
       if (b1) b1.textContent = totalText;
       renderMapLegend(totalText);
