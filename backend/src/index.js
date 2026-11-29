@@ -2148,6 +2148,14 @@ self.addEventListener('fetch', (e) => {
         const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
         let myOwnRefCode = (await getStorage(env, `user_ref_${boundAccount}`, '')) || ('ZVPN-' + boundAccount.slice(-6).toUpperCase());
 
+        // Rate limit: Max 10 referral attempts per IP per hour (prevents brute-force code guessing)
+        const refRateLimitKey = `ref_rate_${clientIP}`;
+        const refAttempts = await getStorage(env, refRateLimitKey, 0);
+        if (refAttempts >= 10) {
+          return jsonResponse({ error: 'Too many referral attempts. Please wait before trying again.' }, 429, corsHeaders);
+        }
+        await setStorage(env, refRateLimitKey, refAttempts + 1, 3600); // expires in 1 hour
+
         // Prevent self-referral
         if (cleanCode === myOwnRefCode || code === boundAccount.slice(-6).toUpperCase()) {
           return jsonResponse({ error: 'You cannot redeem your own referral code.' }, 400, corsHeaders);
