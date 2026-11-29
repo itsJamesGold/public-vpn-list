@@ -309,33 +309,266 @@ async function setStorage(env, key, val, ttl = undefined) {
   return false;
 }
 
+// ══ SHA-256 Helper (Web Crypto API) ══
+async function sha256Hex(input) {
+  const data = new TextEncoder().encode(String(input || ''));
+  const hashBuf = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ══ Server-Side + Client-Side Device Telemetry Extractor ══
+async function extractDeviceProfile(request, body = {}) {
+  const url = new URL(request.url);
+  const cf = request.cf || {};
+  const cfIP = request.headers.get('cf-connecting-ip') || '127.0.0.1';
+  const cfCountry = request.headers.get('cf-ipcountry') || cf.country || '';
+  const cfCity = cf.city || '';
+  const cfRegion = cf.region || '';
+  const cfPostal = cf.postalCode || '';
+  const cfLat = cf.latitude || '';
+  const cfLon = cf.longitude || '';
+  const cfASN = String(cf.asn || '');
+  const cfASOrg = cf.asOrganization || '';
+  const cfTimezone = cf.timezone || '';
+  const cfColo = cf.colo || '';
+  const cfHttpProto = cf.httpProtocol || '';
+  const cfTls = cf.tlsVersion || '';
+  const uaRaw = request.headers.get('user-agent') || '';
+  const acceptLang = request.headers.get('accept-language') || '';
+
+  const rawDeviceId = (
+    (body && body.device_id) ||
+    request.headers.get('X-Device-ID') ||
+    url.searchParams.get('device_id') ||
+    'dev_guest'
+  ).trim();
+
+  const rawMAC = (
+    (body && (body.mac || body.mac_address)) ||
+    request.headers.get('X-Device-MAC') ||
+    request.headers.get('X-MAC-Address') ||
+    ''
+  ).trim();
+  const clientMAC = (rawMAC && rawMAC !== '00:00:00:00:00:00') ? rawMAC.toUpperCase() : '';
+
+  const rawNet = (
+    (body && body.network_id) ||
+    request.headers.get('X-Network-ID') ||
+    ''
+  ).trim();
+  const clientNetwork = (rawNet && rawNet !== 'net_default') ? rawNet : '';
+
+  const hardwareUUID = (
+    (body && (body.hardware_uuid || body.machine_id)) ||
+    request.headers.get('X-Hardware-UUID') ||
+    request.headers.get('X-Machine-ID') ||
+    ''
+  ).trim();
+
+  const deviceModel = ((body && body.device_model) || request.headers.get('X-Device-Model') || '').trim();
+  const osVersion = ((body && body.os_version) || request.headers.get('X-OS-Version') || '').trim();
+  const appVersion = ((body && body.app_version) || request.headers.get('X-App-Version') || '').trim();
+  const platform = ((body && body.platform) || request.headers.get('X-Client-Platform') || '').trim();
+  const screenRes = ((body && body.screen_res) || request.headers.get('X-Screen-Res') || '').trim();
+  const cpuCores = ((body && body.cpu_cores) || request.headers.get('X-CPU-Cores') || '').trim();
+  const canvasHash = ((body && body.canvas_hash) || request.headers.get('X-Canvas-Hash') || '').trim();
+
+  // Build stable deterministic device fingerprint
+  const uaSig = uaRaw.replace(/\d+\.\d+\.\d+/g, '').substring(0, 80);
+  const fpSeed = [
+    clientMAC || 'nomac',
+    hardwareUUID || 'nohw',
+    clientNetwork || 'nonet',
+    cfASN || 'noasn',
+    cfCountry || 'nocc',
+    cfTimezone || 'notz',
+    uaSig || 'noua',
+    screenRes || 'nores',
+    canvasHash || 'nocanvas'
+  ].join('|');
+
+  const fpHash = await sha256Hex(fpSeed);
+  const compositeFingerprint = `fp_${fpHash.slice(0, 24)}`;
+  const legacyFingerprint = `fp_${rawMAC || '00:00:00:00:00:00'}_${rawNet || 'net_default'}`;
+
+  return {
+    compositeFingerprint,
+    legacyFingerprint,
+    rawDeviceId,
+    clientMAC,
+    clientNetwork,
+    hardwareUUID,
+    deviceModel,
+    osVersion,
+    appVersion,
+    platform,
+    screenRes,
+    cpuCores,
+    canvasHash,
+    ip: cfIP,
+    country: cfCountry,
+    city: cfCity,
+    region: cfRegion,
+    postal_code: cfPostal,
+    latitude: cfLat,
+    longitude: cfLon,
+    asn: cfASN,
+    as_org: cfASOrg,
+    timezone: cfTimezone,
+    colo: cfColo,
+    http_protocol: cfHttpProto,
+    tls_version: cfTls,
+    user_agent: uaRaw.substring(0, 220),
+    accept_language: acceptLang.substring(0, 64)
+  };
+}
+
+// ══ Two-Tier Account Resolution (Email Account vs Device) ══
+// Returns either a user account key ('user_...') when logged in,
+// or a device key (masterDeviceId / 'dev_...') when logged out.
 async function getEffectiveAccount(request, body = {}, env, compositeFingerprint, masterDeviceId) {
-  let candidate = (body && body.account_id) || request.headers.get('X-Device-ID') || '';
-  if (!candidate || candidate === 'dev_guest' || candidate === 'undefined') {
-    const url = new URL(request.url);
-    candidate = url.searchParams.get('account_id') || url.searchParams.get('device_id') || '';
-  }
-  if (!candidate || candidate === 'dev_guest' || candidate === 'undefined') {
-    const auth = request.headers.get('Authorization') || '';
-    const token = auth.replace('Bearer ', '').trim();
-    if (token && token.startsWith('user_')) candidate = token;
-    else if (token) {
-      candidate = (await getStorage(env, `session_user_${token}`, null)) || '';
-    }
+  const url = new URL(request.url);
+  const authStateHeader = (request.headers.get('X-Auth-State') || url.searchParams.get('auth_state') || '').toLowerCase();
+  const forceGuest = authStateHeader === 'guest' || authStateHeader === 'logged_out' || (body && body.logged_out === true);
+
+  if (forceGuest) {
+    return masterDeviceId || 'dev_guest';
   }
 
+  // 1. Explicit Session Token (Authorization: Bearer <token>)
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.replace('Bearer ', '').trim();
+  if (token) {
+    if (token.startsWith('user_')) return token;
+    const sessAcct = await getStorage(env, `session_user_${token}`, null);
+    if (sessAcct && sessAcct !== 'dev_guest') return sessAcct;
+  }
+
+  // 2. Explicit Email Header / Query / Body -> resolve to canonical accountKey
+  const emailHeader = (
+    (body && body.email) ||
+    request.headers.get('X-User-Email') ||
+    request.headers.get('X-Email') ||
+    url.searchParams.get('email') ||
+    ''
+  ).toLowerCase().trim();
+
+  if (emailHeader && emailHeader.includes('@')) {
+    const emailMapped = await getStorage(env, `email_user_${emailHeader}`, null);
+    if (emailMapped && emailMapped !== 'dev_guest') return emailMapped;
+    return 'user_' + emailHeader.replace(/[^a-z0-9]/g, '_');
+  }
+
+  // 3. Explicit account_id or X-Device-ID (only if it's a user_/lic_ key or mapped user)
+  let candidate = (body && body.account_id) || request.headers.get('X-Device-ID') || '';
+  if (!candidate || candidate === 'dev_guest' || candidate === 'undefined') {
+    candidate = url.searchParams.get('account_id') || url.searchParams.get('device_id') || '';
+  }
   if (candidate && candidate !== 'dev_guest' && candidate !== 'undefined') {
-    if (!candidate.startsWith('user_') && !candidate.startsWith('dev_') && !candidate.startsWith('mac_') && !candidate.startsWith('lic_')) {
+    if (candidate.startsWith('user_') || candidate.startsWith('lic_')) {
+      return candidate;
+    }
+    if (!candidate.startsWith('dev_') && !candidate.startsWith('mac_')) {
       const userKey = `user_${candidate}`;
       const hasUserPts = await getStorage(env, `user_pts_${userKey}`, null);
       if (hasUserPts !== null) return userKey;
     }
-    return candidate;
   }
 
+  // 4. Previously bound fingerprint -> accountKey (only if not logged out)
   const bound = await getStorage(env, `fp_${compositeFingerprint}`, null);
   if (bound && bound !== 'dev_guest') return bound;
+
+  // 5. Device-level fallback (logged out / guest mode)
   return masterDeviceId || 'dev_guest';
+}
+
+function isUserAccountKey(accountKey) {
+  return typeof accountKey === 'string' && (accountKey.startsWith('user_') || accountKey.startsWith('lic_'));
+}
+
+// ══ Strict Two-Tier Points Reader ══
+// - If logged in (user_...): reads ONLY Email/Account points (never mixes with device guest points)
+// - If logged out (device): reads ONLY Device points (dev_pts_<fp> / user_pts_fp_<fp> / masterDeviceId)
+async function getDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, legacyFingerprint = '') {
+  const p1 = await getStorage(env, `dev_pts_${compositeFingerprint}`, null);
+  const p2 = await getStorage(env, `user_pts_fp_${compositeFingerprint}`, null);
+  const p3 = (masterDeviceId && !isUserAccountKey(masterDeviceId))
+    ? await getStorage(env, `user_pts_${masterDeviceId}`, null)
+    : null;
+  const p4 = legacyFingerprint ? await getStorage(env, `user_pts_fp_${legacyFingerprint}`, null) : null;
+  return Math.max(Number(p1) || 0, Number(p2) || 0, Number(p3) || 0, Number(p4) || 0);
+}
+
+async function setDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, newBalance) {
+  const bal = Math.max(0, Math.floor(Number(newBalance) || 0));
+  await setStorage(env, `dev_pts_${compositeFingerprint}`, bal);
+  await setStorage(env, `user_pts_fp_${compositeFingerprint}`, bal);
+  if (masterDeviceId && !isUserAccountKey(masterDeviceId)) {
+    await setStorage(env, `user_pts_${masterDeviceId}`, bal);
+  }
+  return bal;
+}
+
+async function getAccountOnlyPoints(env, accountKey, explicitEmail = '') {
+  const pMain = await getStorage(env, `user_pts_${accountKey}`, 0);
+  const rawUid = accountKey.startsWith('user_') ? accountKey.replace('user_', '') : accountKey;
+  const pRaw = await getStorage(env, `user_pts_${rawUid}`, 0);
+
+  let email = (explicitEmail || '').toLowerCase().trim();
+  if (!email && accountKey.startsWith('user_')) {
+    email = ((await getStorage(env, `user_email_${accountKey}`, '')) || '').toLowerCase().trim();
+  }
+
+  let pEmail = 0;
+  if (email && email.includes('@')) {
+    const peCanonical = await getStorage(env, `acct_pts_${email}`, 0);
+    const emailKey1 = 'user_' + email.replace(/[^a-z0-9]/g, '_');
+    const emailKey2 = 'user_' + email;
+    const pe1 = await getStorage(env, `user_pts_${emailKey1}`, 0);
+    const pe2 = await getStorage(env, `user_pts_${emailKey2}`, 0);
+    pEmail = Math.max(Number(peCanonical) || 0, Number(pe1) || 0, Number(pe2) || 0);
+  }
+  return Math.max(Number(pMain) || 0, Number(pRaw) || 0, pEmail);
+}
+
+async function setAccountOnlyPoints(env, accountKey, newBalance, explicitEmail = '') {
+  const bal = Math.max(0, Math.floor(Number(newBalance) || 0));
+  const rawUid = accountKey.startsWith('user_') ? accountKey.replace('user_', '') : accountKey;
+  await setStorage(env, `user_pts_${accountKey}`, bal);
+  if (rawUid !== accountKey) {
+    await setStorage(env, `user_pts_${rawUid}`, bal);
+    await setStorage(env, `user_pts_user_${rawUid}`, bal);
+  }
+
+  let email = (explicitEmail || '').toLowerCase().trim();
+  if (!email && accountKey.startsWith('user_')) {
+    email = ((await getStorage(env, `user_email_${accountKey}`, '')) || '').toLowerCase().trim();
+  }
+  if (email && email.includes('@')) {
+    const emailKey1 = 'user_' + email.replace(/[^a-z0-9]/g, '_');
+    const emailKey2 = 'user_' + email;
+    await setStorage(env, `acct_pts_${email}`, bal);
+    await setStorage(env, `user_pts_${emailKey1}`, bal);
+    await setStorage(env, `user_pts_${emailKey2}`, bal);
+    await setStorage(env, `email_user_${email}`, accountKey);
+    await setStorage(env, `user_email_${accountKey}`, email);
+  }
+  return bal;
+}
+
+async function getEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, explicitEmail = '', legacyFingerprint = '') {
+  if (isUserAccountKey(boundAccount)) {
+    return await getAccountOnlyPoints(env, boundAccount, explicitEmail);
+  }
+  return await getDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, legacyFingerprint);
+}
+
+async function setEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, newBalance, explicitEmail = '') {
+  if (isUserAccountKey(boundAccount)) {
+    return await setAccountOnlyPoints(env, boundAccount, newBalance, explicitEmail);
+  }
+  return await setDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, newBalance);
 }
 
 export default {
@@ -476,21 +709,55 @@ self.addEventListener('fetch', (e) => {
       }
     }
     try {
-      // Extract Multi-Layer Anti-Tamper Headers
-      const clientIP = request.headers.get('cf-connecting-ip') || '127.0.0.1';
-      const rawDeviceId = request.headers.get('X-Device-ID') || url.searchParams.get('device_id') || 'dev_guest';
-      const macAddr = request.headers.get('X-Device-MAC') || '00:00:00:00:00:00';
-      const networkId = request.headers.get('X-Network-ID') || 'net_default';
-
-      // Composite Cryptographic Fingerprint Key (Hardware MAC + Network ID)
-      const compositeFingerprint = `fp_${macAddr}_${networkId}`;
+      // Extract Multi-Layer Anti-Tamper Device Telemetry (Server-Side CF + Client Headers)
+      const deviceProfile = await extractDeviceProfile(request);
+      const clientIP = deviceProfile.ip;
+      const rawDeviceId = deviceProfile.rawDeviceId;
+      const macAddr = deviceProfile.clientMAC || '00:00:00:00:00:00';
+      const networkId = deviceProfile.clientNetwork || 'net_default';
+      const compositeFingerprint = deviceProfile.compositeFingerprint;
+      const legacyFingerprint = deviceProfile.legacyFingerprint;
 
       // Auto-restore master device ID if app data was cleared locally
       let masterDeviceId = FINGERPRINT_TO_DEVICE_MAP.get(compositeFingerprint);
       if (!masterDeviceId) {
-        masterDeviceId = rawDeviceId;
+        masterDeviceId = (rawDeviceId && rawDeviceId !== 'dev_guest') ? rawDeviceId : `dev_${compositeFingerprint.slice(3, 19)}`;
         FINGERPRINT_TO_DEVICE_MAP.set(compositeFingerprint, masterDeviceId);
       }
+
+      // Async Device Registry Persistence (Non-blocking via ctx.waitUntil)
+      const deviceMetaKey = `device_meta_${compositeFingerprint}`;
+      ctx.waitUntil((async () => {
+        try {
+          if (env.CORRECTIONS_KV && !pathname.startsWith('/api/v1/admin/')) {
+            const nowTs = Date.now();
+            const existingRaw = await env.CORRECTIONS_KV.get(deviceMetaKey);
+            const prev = existingRaw ? JSON.parse(existingRaw) : {};
+            const boundAcct = await getStorage(env, `fp_${compositeFingerprint}`, null);
+            const merged = {
+              ...prev,
+              ...deviceProfile,
+              master_device_id: masterDeviceId,
+              bound_account: boundAcct || prev.bound_account || null,
+              first_seen: prev.first_seen || nowTs,
+              last_seen: nowTs,
+              request_count: (prev.request_count || 0) + 1,
+              last_path: pathname
+            };
+            await env.CORRECTIONS_KV.put(deviceMetaKey, JSON.stringify(merged));
+
+            // Maintain device index (up to 1000 recent unique devices)
+            const idxRaw = await env.CORRECTIONS_KV.get('device_index');
+            let idx = idxRaw ? JSON.parse(idxRaw) : [];
+            if (!Array.isArray(idx)) idx = [];
+            if (!idx.includes(compositeFingerprint)) {
+              idx.unshift(compositeFingerprint);
+              if (idx.length > 1000) idx = idx.slice(0, 1000);
+              await env.CORRECTIONS_KV.put('device_index', JSON.stringify(idx));
+            }
+          }
+        } catch (_) {}
+      })());
 
       // 1. Health & Status Check Endpoint (uses Memory Cache — zero R2 reads if warm)
       if (pathname === '/health' || pathname === '/status') {
@@ -1033,7 +1300,7 @@ self.addEventListener('fetch', (e) => {
 
         if (unlockMethod === 'points') {
           const cost = 5;
-          let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+          let currentPoints = await getEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, '', legacyFingerprint);
           if (currentPoints < cost) {
             return jsonResponse({
               error: 'Insufficient points balance.',
@@ -1042,15 +1309,14 @@ self.addEventListener('fetch', (e) => {
             }, 402, corsHeaders);
           }
           remainingPoints = Math.max(0, currentPoints - cost);
-          await setStorage(env, `user_pts_${boundAccount}`, remainingPoints);
+          await setEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, remainingPoints);
         } else if (unlockMethod === 'ad') {
           // Exe.io Sponsor Ad Completion reward: Give user +10 bonus points upon ad completion!
-          let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+          let currentPoints = await getEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, '', legacyFingerprint);
           remainingPoints = currentPoints + 10;
-          await setStorage(env, `user_pts_${boundAccount}`, remainingPoints);
+          await setEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, remainingPoints);
         } else if (unlockMethod === 'vip') {
-          const currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
-          remainingPoints = currentPoints;
+          remainingPoints = await getEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, '', legacyFingerprint);
         }
 
         const processed = await getProcessedServers(env);
@@ -1301,7 +1567,16 @@ self.addEventListener('fetch', (e) => {
           lastLogin: Date.now()
         });
 
-        const accountKey = `user_${userUid}`;
+        // Canonical accountKey: prefer existing email_user_<email> mapping so the SAME email
+        // always resolves to the SAME accountKey across Web, Desktop, Mobile, and Chrome Extension!
+        const normalizedEmail = (userEmail || '').toLowerCase().trim();
+        let accountKey = `user_${userUid}`;
+        if (normalizedEmail && normalizedEmail.includes('@')) {
+          const mappedByEmail = await getStorage(env, `email_user_${normalizedEmail}`, null);
+          if (mappedByEmail && mappedByEmail.startsWith('user_')) {
+            accountKey = mappedByEmail;
+          }
+        }
         const isWebClient = body.platform === 'web' || request.headers.get('X-Client-Platform') === 'web';
 
         // ── Single Active Device & Anti-Account-Sharing Policy (Enforced for VPN clients) ──
@@ -1347,32 +1622,20 @@ self.addEventListener('fetch', (e) => {
           await setStorage(env, `fp_${compositeFingerprint}`, accountKey);
         }
 
-        // Universal Email & Account Points Linker
-        let emailAccountKey = '';
-        let rawEmailKey = '';
-        if (userEmail && userEmail.includes('@')) {
-          emailAccountKey = 'user_' + userEmail.toLowerCase().trim().replace(/[^a-z0-9]/g, '_');
-          rawEmailKey = 'user_' + userEmail.toLowerCase().trim();
-          // Bind email to account key and vice versa
-          await setStorage(env, `email_user_${userEmail.toLowerCase().trim()}`, accountKey);
-          await setStorage(env, `user_email_${accountKey}`, userEmail.toLowerCase().trim());
+        // Universal Email & Account Points Linker (Two-Tier: Email Account vs Device)
+        // Email points follow the email across ALL devices.
+        // Device points remain isolated to this device for when the user logs out.
+        if (normalizedEmail && normalizedEmail.includes('@')) {
+          await setStorage(env, `email_user_${normalizedEmail}`, accountKey);
+          await setStorage(env, `user_email_${accountKey}`, normalizedEmail);
         }
 
-        let ptsUid = await getStorage(env, `user_pts_${accountKey}`, 0);
-        let ptsEmail1 = emailAccountKey ? await getStorage(env, `user_pts_${emailAccountKey}`, 0) : 0;
-        let ptsEmail2 = rawEmailKey ? await getStorage(env, `user_pts_${rawEmailKey}`, 0) : 0;
-        let ptsDevice = await getStorage(env, `user_pts_fp_${compositeFingerprint}`, 0);
-        let incomingLocalPts = parseInt(body.local_points || 0);
+        const ptsUidAlias = await getStorage(env, `user_pts_user_${userUid}`, 0);
+        const ptsAcct = await getAccountOnlyPoints(env, accountKey, normalizedEmail);
+        const devicePoints = await getDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, legacyFingerprint);
 
-        let currentPoints = Math.max(ptsUid || 0, ptsEmail1 || 0, ptsEmail2 || 0, ptsDevice || 0, incomingLocalPts || 0);
-
-        // Sync & persist merged balance across ALL user aliases (UID, Email, Device FP)
-        await setStorage(env, `user_pts_${accountKey}`, currentPoints);
-        if (emailAccountKey) await setStorage(env, `user_pts_${emailAccountKey}`, currentPoints);
-        if (rawEmailKey) await setStorage(env, `user_pts_${rawEmailKey}`, currentPoints);
-        if (!isWebClient) {
-          await setStorage(env, `user_pts_fp_${compositeFingerprint}`, currentPoints);
-        }
+        let currentPoints = Math.max(ptsAcct || 0, Number(ptsUidAlias) || 0);
+        await setAccountOnlyPoints(env, accountKey, currentPoints, normalizedEmail);
 
         // Persistent Referral Code
         let referralCode = await getStorage(env, `user_ref_${accountKey}`, null);
@@ -1400,6 +1663,10 @@ self.addEventListener('fetch', (e) => {
           picture: userPicture,
           account_key: accountKey,
           total_points: currentPoints,
+          account_points: currentPoints,
+          device_points: devicePoints,
+          auth_mode: 'account',
+          device_fingerprint: compositeFingerprint,
           tier_info: tierData || { tier: 'free', valid_until: null },
           licenses: licenses,
           streak_info: {
@@ -1518,40 +1785,21 @@ self.addEventListener('fetch', (e) => {
         }
 
         let userEmailHeader = (request.headers.get('X-User-Email') || url.searchParams.get('email') || '').toLowerCase().trim();
-        if (!userEmailHeader && typeof boundAccount === 'string') {
+        const isLoggedAccount = isUserAccountKey(boundAccount);
+        if (isLoggedAccount && !userEmailHeader) {
           userEmailHeader = (await getStorage(env, `user_email_${boundAccount}`, '')) || '';
         }
 
-        let pts1 = await getStorage(env, `user_pts_${boundAccount}`, 0);
-        let rawUid = boundAccount.startsWith('user_') ? boundAccount.replace('user_', '') : boundAccount;
-        let pts2 = await getStorage(env, `user_pts_${rawUid}`, 0);
-        let pts3 = await getStorage(env, `user_pts_user_${rawUid}`, 0);
+        const devicePoints = await getDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, legacyFingerprint);
+        let accountPoints = 0;
+        let currentPoints = devicePoints;
 
-        let ptsEmail1 = 0;
-        let ptsEmail2 = 0;
-        if (userEmailHeader && userEmailHeader.includes('@')) {
-          const emailAccountKey = 'user_' + userEmailHeader.replace(/[^a-z0-9]/g, '_');
-          const rawEmailKey = 'user_' + userEmailHeader;
-          ptsEmail1 = await getStorage(env, `user_pts_${emailAccountKey}`, 0);
-          ptsEmail2 = await getStorage(env, `user_pts_${rawEmailKey}`, 0);
-          await setStorage(env, `user_email_${boundAccount}`, userEmailHeader);
-        }
-
-        let ptsDevice = await getStorage(env, `user_pts_fp_${compositeFingerprint}`, 0);
-
-        let currentPoints = Math.max(pts1 || 0, pts2 || 0, pts3 || 0, ptsEmail1 || 0, ptsEmail2 || 0, ptsDevice || 0);
-
-        // Store merged points across all key variants so app and web stay 100% in sync
-        await setStorage(env, `user_pts_${boundAccount}`, currentPoints);
-        if (rawUid !== boundAccount) {
-          await setStorage(env, `user_pts_${rawUid}`, currentPoints);
-          await setStorage(env, `user_pts_user_${rawUid}`, currentPoints);
-        }
-        if (userEmailHeader && userEmailHeader.includes('@')) {
-          const emailAccountKey = 'user_' + userEmailHeader.replace(/[^a-z0-9]/g, '_');
-          const rawEmailKey = 'user_' + userEmailHeader;
-          await setStorage(env, `user_pts_${emailAccountKey}`, currentPoints);
-          await setStorage(env, `user_pts_${rawEmailKey}`, currentPoints);
+        if (isLoggedAccount) {
+          accountPoints = await getAccountOnlyPoints(env, boundAccount, userEmailHeader);
+          await setAccountOnlyPoints(env, boundAccount, accountPoints, userEmailHeader);
+          currentPoints = accountPoints;
+        } else {
+          await setDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, devicePoints);
         }
 
         const streakData = (await getStorage(env, `user_streak_${boundAccount}`, null)) || { days: 1, lastTime: 0 };
@@ -1567,10 +1815,15 @@ self.addEventListener('fetch', (e) => {
 
         return jsonResponse({
           success: true,
+          auth_mode: isLoggedAccount ? 'account' : 'device',
           device_id: masterDeviceId,
+          device_fingerprint: compositeFingerprint,
           bound_account: boundAccount,
+          email: userEmailHeader || null,
           client_ip: clientIP,
           total_points: currentPoints,
+          account_points: isLoggedAccount ? accountPoints : null,
+          device_points: devicePoints,
           streak_days: streakData.days,
           can_claim_streak: canClaimStreak,
           referral_code: referralCode,
@@ -1661,9 +1914,9 @@ self.addEventListener('fetch', (e) => {
           }
         }
 
-        let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+        let currentPoints = await getEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, '', legacyFingerprint);
         const newTotal = currentPoints + rewardPoints;
-        await setStorage(env, `user_pts_${boundAccount}`, newTotal);
+        await setEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, newTotal);
 
         return jsonResponse({
           success: true,
@@ -1705,17 +1958,9 @@ self.addEventListener('fetch', (e) => {
         const rewards = [15, 20, 30, 40, 50, 75, 100];
         const reward = rewards[Math.min(streakData.days - 1, rewards.length - 1)] || 15;
 
-        let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
-        if (boundAccount.startsWith('user_')) {
-          const guestPts = await getStorage(env, 'user_pts_dev_guest', 0);
-          if (guestPts > 0) {
-            currentPoints += guestPts;
-            await setStorage(env, 'user_pts_dev_guest', 0);
-          }
-        }
+        let currentPoints = await getEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, '', legacyFingerprint);
         const newTotal = currentPoints + reward;
-        await setStorage(env, `user_pts_${boundAccount}`, newTotal);
-        await setStorage(env, `user_pts_fp_${compositeFingerprint}`, newTotal);
+        await setEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, newTotal);
 
         const nextDays = streakData.days >= 7 ? 1 : streakData.days + 1;
         await setStorage(env, `user_streak_${boundAccount}`, { days: nextDays, lastTime: now });
@@ -1761,14 +2006,11 @@ self.addEventListener('fetch', (e) => {
         await setStorage(env, deviceRefKey, '1');
         await setStorage(env, userRefKey, '1');
 
-        let pts1 = await getStorage(env, `user_pts_${boundAccount}`, 0);
-        let pts2 = await getStorage(env, `user_pts_fp_${compositeFingerprint}`, 0);
-        let currentPoints = Math.max(pts1 || 0, pts2 || 0);
+        let currentPoints = await getEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, '', legacyFingerprint);
 
         const reward = 50; // +50 pts referral bonus
         const newTotal = currentPoints + reward;
-        await setStorage(env, `user_pts_${boundAccount}`, newTotal);
-        await setStorage(env, `user_pts_fp_${compositeFingerprint}`, newTotal);
+        await setEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, newTotal);
 
         return jsonResponse({
           success: true,
@@ -1799,14 +2041,14 @@ self.addEventListener('fetch', (e) => {
           }
         }
 
-        let currentPoints = await getStorage(env, `user_pts_${boundAccount}`, 0);
+        let currentPoints = await getEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, '', legacyFingerprint);
 
         if (currentPoints < rate) {
           return jsonResponse({ error: 'Insufficient points balance for session.', current_points: currentPoints }, 402, corsHeaders);
         }
 
         const newTotal = currentPoints - rate;
-        await setStorage(env, `user_pts_${boundAccount}`, newTotal);
+        await setEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, newTotal);
 
         return jsonResponse({
           success: true,
@@ -2799,6 +3041,241 @@ fi
           valid_until: lic.valid_until,
           points_credited: lic.points || 0,
           total_points: newBalance
+        }, 200, corsHeaders);
+      }
+
+      // ═══════════════════════════════════════════════════════════════════════
+      // AUTH LOGOUT (Switches device back to Device-Only Points cleanly)
+      // ═══════════════════════════════════════════════════════════════════════
+      if (pathname === '/api/v1/auth/logout' && request.method === 'POST') {
+        const authHeader = request.headers.get('Authorization') || '';
+        const token = authHeader.replace('Bearer ', '').trim();
+        if (token) {
+          await setStorage(env, `session_user_${token}`, '');
+        }
+        // Unbind this device fingerprint from any logged-in account
+        await setStorage(env, `fp_${compositeFingerprint}`, '');
+        if (legacyFingerprint) {
+          await setStorage(env, `fp_${legacyFingerprint}`, '');
+        }
+        const devicePoints = await getDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, legacyFingerprint);
+
+        return jsonResponse({
+          success: true,
+          auth_mode: 'device',
+          device_id: masterDeviceId,
+          device_fingerprint: compositeFingerprint,
+          device_points: devicePoints,
+          total_points: devicePoints,
+          message: 'Logged out successfully. Switched to device-level points.'
+        }, 200, corsHeaders);
+      }
+
+      // ═══════════════════════════════════════════════════════════════════════
+      // DEDICATED DEVICES SECTION (/api/v1/device/* & /api/v1/admin/devices)
+      // ═══════════════════════════════════════════════════════════════════════
+
+      // POST /api/v1/device/register — Client/App/Extension sends full hardware telemetry
+      if (pathname === '/api/v1/device/register' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const fullProfile = await extractDeviceProfile(request, body);
+        const fp = fullProfile.compositeFingerprint;
+        const devMetaKey = `device_meta_${fp}`;
+
+        const existing = await getStorage(env, devMetaKey, null);
+        const nowTs = Date.now();
+        const merged = {
+          ...(existing || {}),
+          ...fullProfile,
+          extra_identifiers: body.extra_identifiers || (existing && existing.extra_identifiers) || null,
+          master_device_id: masterDeviceId,
+          first_seen: (existing && existing.first_seen) || nowTs,
+          last_seen: nowTs
+        };
+        await setStorage(env, devMetaKey, merged);
+
+        let idx = await getStorage(env, 'device_index', []);
+        if (!Array.isArray(idx)) idx = [];
+        if (!idx.includes(fp)) {
+          idx.unshift(fp);
+          if (idx.length > 1000) idx = idx.slice(0, 1000);
+          await setStorage(env, 'device_index', idx);
+        }
+
+        const devicePoints = await getDeviceOnlyPoints(env, fp, masterDeviceId, fullProfile.legacyFingerprint);
+        return jsonResponse({
+          success: true,
+          fingerprint: fp,
+          master_device_id: masterDeviceId,
+          device_points: devicePoints,
+          telemetry: merged
+        }, 200, corsHeaders);
+      }
+
+      // GET /api/v1/device/info — Full device fingerprint + separate account/device points
+      if (pathname === '/api/v1/device/info') {
+        const boundAccount = await getEffectiveAccount(request, {}, env, compositeFingerprint, masterDeviceId);
+        const isLoggedAccount = isUserAccountKey(boundAccount);
+        const devicePts = await getDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, legacyFingerprint);
+        const accountPts = isLoggedAccount ? await getAccountOnlyPoints(env, boundAccount) : null;
+
+        return jsonResponse({
+          success: true,
+          auth_mode: isLoggedAccount ? 'account' : 'device',
+          fingerprint: compositeFingerprint,
+          master_device_id: masterDeviceId,
+          bound_account: isLoggedAccount ? boundAccount : null,
+          server_verified: {
+            ip: deviceProfile.ip,
+            country: deviceProfile.country,
+            city: deviceProfile.city,
+            region: deviceProfile.region,
+            postal_code: deviceProfile.postal_code,
+            latitude: deviceProfile.latitude,
+            longitude: deviceProfile.longitude,
+            asn: deviceProfile.asn,
+            as_org: deviceProfile.as_org,
+            timezone: deviceProfile.timezone,
+            colo: deviceProfile.colo,
+            http_protocol: deviceProfile.http_protocol,
+            tls_version: deviceProfile.tls_version
+          },
+          client_supplied: {
+            device_id: deviceProfile.rawDeviceId,
+            mac_address: deviceProfile.clientMAC || null,
+            network_id: deviceProfile.clientNetwork || null,
+            hardware_uuid: deviceProfile.hardwareUUID || null,
+            device_model: deviceProfile.deviceModel || null,
+            os_version: deviceProfile.osVersion || null,
+            app_version: deviceProfile.appVersion || null,
+            platform: deviceProfile.platform || null,
+            screen_res: deviceProfile.screenRes || null,
+            cpu_cores: deviceProfile.cpuCores || null,
+            canvas_hash: deviceProfile.canvasHash || null,
+            user_agent: deviceProfile.user_agent,
+            accept_language: deviceProfile.accept_language
+          },
+          points: {
+            effective_points: isLoggedAccount ? accountPts : devicePts,
+            account_points: accountPts,
+            device_points: devicePts
+          }
+        }, 200, corsHeaders);
+      }
+
+      // POST /api/v1/device/merge-points — Explicitly merge device points into logged-in email account
+      if (pathname === '/api/v1/device/merge-points' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
+
+        if (!isUserAccountKey(boundAccount)) {
+          return jsonResponse({ error: 'Must be logged in with an email account to merge device points.' }, 401, corsHeaders);
+        }
+
+        const devicePts = await getDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, legacyFingerprint);
+        const accountPts = await getAccountOnlyPoints(env, boundAccount);
+        const merged = accountPts + devicePts;
+
+        await setAccountOnlyPoints(env, boundAccount, merged);
+        await setDeviceOnlyPoints(env, compositeFingerprint, masterDeviceId, 0);
+
+        return jsonResponse({
+          success: true,
+          account_points_before: accountPts,
+          device_contributed: devicePts,
+          total_points: merged
+        }, 200, corsHeaders);
+      }
+
+      // GET /api/v1/admin/devices — Admin Device Management Panel
+      if (pathname === '/api/v1/admin/devices') {
+        const authHeader = request.headers.get('Authorization') || '';
+        const secret = authHeader.replace('Bearer ', '').trim() || request.headers.get('X-API-Secret') || url.searchParams.get('secret') || '';
+        const expectedSecret = env.API_SECRET || env.BACKEND_SECRET_KEY || 'zvpn_admin_sec_997321_xocqoc';
+        if (secret !== expectedSecret) {
+          return jsonResponse({ error: 'Admin access required.' }, 401, corsHeaders);
+        }
+
+        const targetFp = url.searchParams.get('fingerprint') || '';
+        if (targetFp) {
+          const metaRaw = env.CORRECTIONS_KV ? await env.CORRECTIONS_KV.get(`device_meta_${targetFp}`) : null;
+          if (!metaRaw) return jsonResponse({ error: 'Device not found.' }, 404, corsHeaders);
+          const meta = JSON.parse(metaRaw);
+          const dPts = await getDeviceOnlyPoints(env, targetFp, meta.master_device_id, meta.legacyFingerprint || '');
+          const aPts = isUserAccountKey(meta.bound_account) ? await getAccountOnlyPoints(env, meta.bound_account) : null;
+          return jsonResponse({
+            success: true,
+            device: {
+              ...meta,
+              points: { device_points: dPts, account_points: aPts }
+            }
+          }, 200, corsHeaders);
+        }
+
+        const limitParam = parseInt(url.searchParams.get('limit') || '50');
+        const limit = Math.min(Math.max(1, isNaN(limitParam) ? 50 : limitParam), 200);
+        const filterAccount = url.searchParams.get('account') || '';
+        const filterCountry = (url.searchParams.get('country') || '').toUpperCase();
+        const filterIP = url.searchParams.get('ip') || '';
+
+        const idxRaw = await getStorage(env, 'device_index', []);
+        const idx = Array.isArray(idxRaw) ? idxRaw : [];
+
+        const devices = [];
+        for (const fp of idx) {
+          if (devices.length >= limit) break;
+          try {
+            const metaRaw = env.CORRECTIONS_KV ? await env.CORRECTIONS_KV.get(`device_meta_${fp}`) : null;
+            if (!metaRaw) continue;
+            const meta = JSON.parse(metaRaw);
+
+            if (filterAccount && meta.bound_account !== filterAccount && meta.master_device_id !== filterAccount) continue;
+            if (filterCountry && (meta.country || '').toUpperCase() !== filterCountry) continue;
+            if (filterIP && meta.ip !== filterIP) continue;
+
+            const dPts = await getDeviceOnlyPoints(env, fp, meta.master_device_id, meta.legacyFingerprint || '');
+            const aPts = isUserAccountKey(meta.bound_account) ? await getAccountOnlyPoints(env, meta.bound_account) : null;
+
+            devices.push({
+              fingerprint: fp,
+              master_device_id: meta.master_device_id,
+              bound_account: meta.bound_account || null,
+              first_seen: meta.first_seen ? new Date(meta.first_seen).toISOString() : null,
+              last_seen: meta.last_seen ? new Date(meta.last_seen).toISOString() : null,
+              request_count: meta.request_count || 1,
+              server_verified: {
+                ip: meta.ip,
+                country: meta.country,
+                city: meta.city,
+                region: meta.region,
+                asn: meta.asn,
+                as_org: meta.as_org,
+                timezone: meta.timezone,
+                colo: meta.colo
+              },
+              client_supplied: {
+                mac_address: meta.clientMAC || null,
+                network_id: meta.clientNetwork || null,
+                hardware_uuid: meta.hardwareUUID || null,
+                device_model: meta.deviceModel || null,
+                os_version: meta.osVersion || null,
+                platform: meta.platform || null,
+                raw_device_id: meta.rawDeviceId,
+                user_agent: meta.user_agent || null
+              },
+              points: {
+                device_points: dPts,
+                account_points: aPts
+              }
+            });
+          } catch (_) {}
+        }
+
+        return jsonResponse({
+          success: true,
+          total_indexed: idx.length,
+          returned: devices.length,
+          devices
         }, 200, corsHeaders);
       }
 
