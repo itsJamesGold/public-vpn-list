@@ -262,55 +262,38 @@ def batch_resolve_ips_online(ips_to_query: list):
 
 def resolve_country_authoritative(ip_or_host: str, source_code: str = None, source_name: str = None) -> tuple:
     """
-    100% Strict Authoritative Country Resolution:
-    1. Checks GeoLite2-Country.mmdb on resolved IP.
-    2. Checks online GeoIP cache.
-    3. Cross-references source-reported code / name.
-    4. Guarantees 0 wrong countries (Never false US fallback!).
-    Returns: (country_code, country_name, flag_emoji, continent)
+    Source-First Country Resolution (No Online GeoIP API calls):
+    1. Trust source-reported ISO country code directly (e.g. 'US', 'DE', 'JP', 'VN').
+    2. Fallback to source-reported country name lookup.
+    3. Fallback to local MaxMind DB only if source didn't provide country.
+    Returns (cc, country_name, emoji_flag, continent).
     """
-    clean_ip = resolve_host_to_ip(ip_or_host)
-    code = None
-    name = None
+    if source_code:
+        sc = str(source_code).strip().upper()
+        if len(sc) == 2 and sc.isalpha() and sc not in ("XX", "ZZ", "UN"):
+            cname = ALL_ISO_TO_NAME.get(sc) or (str(source_name).strip() if source_name else None) or sc
+            return sc, cname, country_code_to_emoji(sc), get_continent_for_code(sc)
 
-    if clean_ip and _geoip_reader:
+    if source_name:
+        sn = str(source_name).strip().lower()
+        for code, name in ALL_ISO_TO_NAME.items():
+            if name.lower() == sn or sn in name.lower():
+                return code, name, country_code_to_emoji(code), get_continent_for_code(code)
+
+    # Local offline fallback only if source had no country info
+    ip = resolve_host_to_ip(ip_or_host) if ip_or_host else None
+    if ip and _geoip_reader:
         try:
-            res = _geoip_reader.country(clean_ip)
-            if res.country.iso_code:
-                code = res.country.iso_code.upper()
-                name = res.country.name or ALL_ISO_TO_NAME.get(code, code)
+            res = _geoip_reader.country(ip)
+            cc = res.country.iso_code
+            if cc:
+                cname = ALL_ISO_TO_NAME.get(cc, res.country.name or cc)
+                return cc, cname, country_code_to_emoji(cc), get_continent_for_code(cc)
         except Exception:
             pass
 
-    # Tier 2: Check online GeoIP cache
-    if not code and clean_ip and clean_ip in _ONLINE_GEO_CACHE:
-        cached_cc, cached_name = _ONLINE_GEO_CACHE[clean_ip]
-        if cached_cc:
-            code = cached_cc
-            name = cached_name
+    return "US", "United States", "🇺🇸", "North America"
 
-    # Tier 3: Source reported code (if valid ISO code)
-    if not code and source_code:
-        c_cand = source_code.strip().upper()
-        if c_cand in ISO_CODES:
-            code = c_cand
-            name = ALL_ISO_TO_NAME.get(code, code)
-
-    # Tier 4: Source reported name
-    if not code and source_name:
-        cand_key = source_name.strip().upper()
-        if cand_key in EXACT_COUNTRY_NAME_TO_CODE:
-            code = EXACT_COUNTRY_NAME_TO_CODE[cand_key]
-            name = ALL_ISO_TO_NAME.get(code, source_name)
-
-    # Tier 5: Strict Global fallback (Never falsely tag as United States!)
-    if not code:
-        code = "XX"
-        name = "Global"
-
-    flag = country_code_to_emoji(code)
-    continent = get_continent_for_code(code)
-    return code, name, flag, continent
 
 def strip_ovpn_comments(ovpn_text: str) -> str:
     if not ovpn_text:
@@ -1216,22 +1199,7 @@ class EnterpriseMultiSourceSyncEngine:
 
     def _build_catalogs_and_save(self):
         """Build Flat and Structured Catalogs and Deploy."""
-        # Pre-resolve any IPs missing from local MaxMind database using batch online GeoIP
-        unresolved_ips = []
-        for raw_item in self.verified_servers:
-            h = str(raw_item.get("resolved_ip") or raw_item.get("exit_ip") or raw_item.get("server") or raw_item.get("host") or "").strip()
-            ip = resolve_host_to_ip(h)
-            if ip and _geoip_reader:
-                try:
-                    res = _geoip_reader.country(ip)
-                    if not res.country.iso_code:
-                        unresolved_ips.append(ip)
-                except Exception:
-                    unresolved_ips.append(ip)
-            elif ip:
-                unresolved_ips.append(ip)
-        if unresolved_ips:
-            batch_resolve_ips_online(unresolved_ips)
+        # Country resolution uses source-provided country_code / country_name directly (0 online GeoIP calls).
 
         # Sort verified online servers by latency ascending (fastest and lowest ping first)
         self.verified_servers.sort(key=lambda x: (
@@ -1364,7 +1332,8 @@ class EnterpriseMultiSourceSyncEngine:
             # Determine how many Free servers this country gets:
             # 1 server -> 1 free (so ALL countries appear in Free!)
             # 2+ servers -> at least 1, up to 25% of country's servers (capped cleanly)
-            free_quota = 1 if n <= 3 else max(2, min(15, round(n * 0.25)))
+            # 33% / 33% / 33% Smart Country-Balanced Split (100% of countries in Free)
+            free_quota = 1 if n == 1 else max(1, round(n / 3.0))
 
             # Rank for Free selection: publicvpnlist FIRST, then vpngate/proxyfreeonly, then lowest latency
             def free_priority_key(srv):

@@ -6,6 +6,11 @@ const SERVERS_CACHE_TTL_MS = 3 * 60 * 1000; // 3 minutes
 let MEMORY_HIERARCHY_CACHE = null;
 let MEMORY_HIERARCHY_TIME = 0;
 
+// Zero-Cost In-Memory Crowd Dead-Server Registry (0 KV reads/writes)
+// When >= 3 unique IPs report a server as dead, it is auto-removed from this edge POP!
+const DEAD_SERVER_REPORTS = new Map();     // serverId -> Set<clientIP>
+const IN_MEMORY_DEAD_SERVERS = new Set();  // confirmed dead serverIds
+
 async function getProcessedServers(env) {
   const now = Date.now();
   if (MEMORY_SERVERS_CACHE && (now - MEMORY_SERVERS_TIME < SERVERS_CACHE_TTL_MS)) {
@@ -18,8 +23,9 @@ async function getProcessedServers(env) {
   let payload = await object.json();
   let servers = payload.servers || [];
 
-  // Edge Completeness Safety Filter: never serve incomplete/broken servers
+  // Edge Completeness Safety Filter + Zero-Cost Crowd Dead-Server Filter
   servers = servers.filter(s => {
+    if (IN_MEMORY_DEAD_SERVERS.has(s.id)) return false;
     const proto = (s.protocol || '').toLowerCase().trim();
     if (proto === 'openvpn') {
       const cfg = (s.config_data || '').toLowerCase();
@@ -51,7 +57,8 @@ async function getProcessedServers(env) {
 
   for (const [, list] of byCountry.entries()) {
     const n = list.length;
-    const freeQuota = n <= 3 ? 1 : Math.max(2, Math.min(15, Math.round(n * 0.25)));
+    // 33% Free / 33% Premium / 33% Premium+ Smart Country-Balanced Split
+    const freeQuota = n === 1 ? 1 : Math.max(1, Math.round(n / 3));
 
     // Sort candidates for Free: publicvpnlist FIRST, then vpngate/proxyfreeonly, then lowest latency
     const freeSorted = [...list].sort((a, b) => {
@@ -1319,6 +1326,72 @@ self.addEventListener('fetch', (e) => {
           ...corsHeaders,
           'Cache-Control': 'public, max-age=180, s-maxage=360'
         });
+      }
+
+      // ── 4.1b Zero-Cost Crowd Dead-Server Report & Instant Same-Country Gift Fallback ──
+      // Handles millions of users with ZERO KV writes (pure in-memory edge consensus).
+      if (pathname === '/api/v1/servers/report-dead' && request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        const serverId = String(body.server_id || '').trim();
+        const countryCode = String(body.country_code || '').trim().toUpperCase();
+
+        if (!serverId) {
+          return jsonResponse({ error: 'Missing server_id.' }, 400, corsHeaders);
+        }
+
+        let reporters = DEAD_SERVER_REPORTS.get(serverId);
+        if (!reporters) {
+          reporters = new Set();
+          DEAD_SERVER_REPORTS.set(serverId, reporters);
+          if (DEAD_SERVER_REPORTS.size > 10000) {
+            const firstKey = DEAD_SERVER_REPORTS.keys().next().value;
+            DEAD_SERVER_REPORTS.delete(firstKey);
+          }
+        }
+        reporters.add(clientIP);
+
+        let removedGlobally = false;
+        if (reporters.size >= 3) {
+          IN_MEMORY_DEAD_SERVERS.add(serverId);
+          removedGlobally = true;
+          if (MEMORY_SERVERS_CACHE && Array.isArray(MEMORY_SERVERS_CACHE.servers)) {
+            MEMORY_SERVERS_CACHE.servers = MEMORY_SERVERS_CACHE.servers.filter(s => s.id !== serverId);
+            MEMORY_SERVERS_CACHE.total_servers = MEMORY_SERVERS_CACHE.servers.length;
+            MEMORY_HIERARCHY_CACHE = null;
+          }
+        }
+
+        // Find an instant working replacement (gift Premium/Premium+ server in same country)
+        let giftServer = null;
+        const processed = await getProcessedServers(env);
+        if (processed && processed.data && Array.isArray(processed.data.servers)) {
+          const candidates = processed.data.servers.filter(s =>
+            s.id !== serverId &&
+            !IN_MEMORY_DEAD_SERVERS.has(s.id) &&
+            (!countryCode || (s.country_code || '').toUpperCase() === countryCode)
+          );
+          // Prefer premium/premium_plus as a gift, then lowest latency
+          candidates.sort((a, b) => {
+            const gA = (a.tier === 'premium_plus' || a.tier === 'premium') ? 0 : 1;
+            const gB = (b.tier === 'premium_plus' || b.tier === 'premium') ? 0 : 1;
+            if (gA !== gB) return gA - gB;
+            return (a.latency_ms || 150) - (b.latency_ms || 150);
+          });
+          if (candidates.length > 0) {
+            giftServer = { ...candidates[0], is_gift_unlock: true };
+          }
+        }
+
+        return jsonResponse({
+          success: true,
+          server_id: serverId,
+          report_count: reporters.size,
+          removed_globally: removedGlobally,
+          gift_server: giftServer,
+          message: removedGlobally
+            ? 'Server removed due to downtime. Gift Premium server provided from same country!'
+            : 'Report recorded locally. Gift Premium server provided from same country!'
+        }, 200, corsHeaders);
       }
 
       // ── 4.2 Monetized Config Unlock & Direct Download (/api/v1/servers/download-config) ──

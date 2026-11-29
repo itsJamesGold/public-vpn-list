@@ -287,9 +287,89 @@ async function clearProxy() {
 }
 
 // ─── Connection Lifecycle ────────────────────────────────────────────────────
+// ─── Zero-Cost 3-Fail Auto-Remove & Same-Country Premium Gift Fallback ───────
+async function handleServerConnectionFailure(server) {
+  if (!server || !server.id) return null;
+  const fails = (await getState('server_fail_counts', {})) || {};
+  const nextCount = (fails[server.id] || 0) + 1;
+  fails[server.id] = nextCount;
+  await setState('server_fail_counts', fails);
+
+  if (nextCount < 3) return null;
+
+  // 3rd failure reached: remove server locally + notify backend (0 KV cost) + gift fallback!
+  delete fails[server.id];
+  await setState('server_fail_counts', fails);
+
+  const removed = (await getState('removed_dead_servers', [])) || [];
+  if (!removed.includes(server.id)) {
+    removed.push(server.id);
+    if (removed.length > 500) removed.shift();
+    await setState('removed_dead_servers', removed);
+  }
+
+  const cached = (await getState('cached_servers', [])) || [];
+  const filtered = cached.filter(s => s.id !== server.id);
+  await setState('cached_servers', filtered);
+
+  const cc = (server.country_code || '').toUpperCase();
+  let giftServer = null;
+
+  // Fire-and-forget crowd report to Worker (returns gift_server from same country)
+  try {
+    const resp = await apiPost('/api/v1/servers/report-dead', {
+      server_id: server.id,
+      country_code: cc
+    });
+    if (resp && resp.gift_server) giftServer = resp.gift_server;
+  } catch {}
+
+  if (!giftServer && filtered.length > 0) {
+    const sameCountry = filtered.filter(s => (s.country_code || '').toUpperCase() === cc && !removed.includes(s.id));
+    sameCountry.sort((a, b) => {
+      const gA = (a.tier === 'premium_plus' || a.tier === 'premium') ? 0 : 1;
+      const gB = (b.tier === 'premium_plus' || b.tier === 'premium') ? 0 : 1;
+      if (gA !== gB) return gA - gB;
+      return (a.latency_ms || 150) - (b.latency_ms || 150);
+    });
+    giftServer = sameCountry[0] || null;
+  }
+
+  if (giftServer) {
+    try {
+      const lang = await getState('zvpn_lang', 'en');
+      const isAr = lang === 'ar';
+      chrome.notifications.create('zvpn_gift_fallback', {
+        type: 'basic',
+        iconUrl: 'icons/icon48.png',
+        title: isAr ? '🎁 هدية سيرفر بريميوم مجاني' : '🎁 Free Premium Gift Server',
+        message: isAr
+          ? 'تم حذف السيرفر المعطل بسبب الضغط، وتفضل سيرفر بريميوم من نفس الدولة هدية منّا المرة دي!'
+          : 'Dead server removed due to high load — connected you to a FREE Premium server from the same country!'
+      });
+    } catch {}
+    await connect(giftServer);
+  }
+  return giftServer;
+}
+
+if (chrome.proxy && chrome.proxy.onProxyError) {
+  chrome.proxy.onProxyError.addListener(async (details) => {
+    const isConn = await getState('connected', false);
+    const srv = await getState('connected_server', null);
+    if (isConn && srv && details && details.fatal) {
+      await handleServerConnectionFailure(srv);
+    }
+  });
+}
+
 async function connect(server) {
   await updateBadge('connecting');
   const success = await applyProxy(server);
+  if (!success) {
+    await handleServerConnectionFailure(server);
+    return false;
+  }
   await setWebRTCShield(true);
 
   const now = Date.now();
