@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ZVPN World-Class Web Landing Page & Payment Portal
  * Ultra High-End Dark UI, 3D Canvas Globe, Live AES-256 WebCrypto Demo,
  * Integrated Stripe, PayPal & NOWPayments Crypto Checkout Modal,
@@ -18,7 +18,7 @@ export function getWebsiteHtml(config = {}) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Z VPN â€“ Next-Gen Privacy, Tor, Gaming & Enterprise Encryption</title>
+<title>Z VPN – Next-Gen Privacy, Tor, Gaming & Enterprise Encryption</title>
 <meta name="description" content="Z VPN provides unblockable censorship-resistant protocols (VLESS Reality, Hysteria 2, WireGuard, Tor Onion) with zero-logs policy, esports gaming mode, and instant crypto & card checkout.">
 <link rel="icon" type="image/svg+xml" href="${ZVPN_FAVICON_DATA_URI}">
 <link rel="alternate icon" href="/favicon.svg">
@@ -1002,7 +1002,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 }
 .dl-btn.store-chrome:hover { border-color: #4285F4; background: #1f2937; }
 
-/* â”€â”€ Server Configs Hub & Monetized Downloads â”€â”€ */
+/* ── Server Configs Hub & Monetized Downloads ── */
 .server-hub-section {
   padding: 6rem 0;
   border-top: 1px solid var(--border);
@@ -1229,17 +1229,17 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           <button class="lang-btn" id="lang-btn" onclick="toggleLangDropdown(event)" aria-label="Select Language">
             <span class="lang-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1"/><path d="M3 12h18" stroke="currentColor" stroke-width="1"/><path d="M3.5 8h17M3.5 16h17" stroke="currentColor" stroke-width="0.7" opacity="0.6"/></svg></span>
             <span id="lang-current-label">English</span>
-            <span class="lang-arrow">â–¾</span>
+            <span class="lang-arrow">▾</span>
           </button>
           <div class="lang-dropdown-menu" id="lang-menu">
             <div class="lang-opt" onclick="selectLanguage('en')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-gb"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-gb)"><rect width="32" height="32" fill="#012169"/><path d="M0 0l32 32M32 0L0 32" stroke="#fff" stroke-width="5.5"/><path d="M0 0l32 32M32 0L0 32" stroke="#C8102E" stroke-width="3.5"/><path d="M16 0v32M0 16h32" stroke="#fff" stroke-width="9"/><path d="M16 0v32M0 16h32" stroke="#C8102E" stroke-width="5.5"/></g></svg></span> English</div>
-            <div class="lang-opt" onclick="selectLanguage('ar')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-sa"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-sa)"><rect width="32" height="32" fill="#006C35"/><path d="M7 16h18M11 13h10M14 19h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2" fill="#fff"/></g></svg></span> Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</div>
-            <div class="lang-opt" onclick="selectLanguage('es')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-es"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-es)"><rect width="32" height="8" fill="#AA151B"/><rect y="8" width="32" height="16" fill="#F1BF00"/><rect y="24" width="32" height="8" fill="#AA151B"/><circle cx="10" cy="16" r="3" fill="#AA151B"/></g></svg></span> EspaÃ±ol</div>
-            <div class="lang-opt" onclick="selectLanguage('fr')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-fr"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-fr)"><rect width="11" height="32" fill="#002395"/><rect x="11" width="10" height="32" fill="#fff"/><rect x="21" width="11" height="32" fill="#ED2939"/></g></svg></span> FranÃ§ais</div>
+            <div class="lang-opt" onclick="selectLanguage('ar')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-sa"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-sa)"><rect width="32" height="32" fill="#006C35"/><path d="M7 16h18M11 13h10M14 19h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2" fill="#fff"/></g></svg></span> العربية</div>
+            <div class="lang-opt" onclick="selectLanguage('es')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-es"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-es)"><rect width="32" height="8" fill="#AA151B"/><rect y="8" width="32" height="16" fill="#F1BF00"/><rect y="24" width="32" height="8" fill="#AA151B"/><circle cx="10" cy="16" r="3" fill="#AA151B"/></g></svg></span> Español</div>
+            <div class="lang-opt" onclick="selectLanguage('fr')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-fr"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-fr)"><rect width="11" height="32" fill="#002395"/><rect x="11" width="10" height="32" fill="#fff"/><rect x="21" width="11" height="32" fill="#ED2939"/></g></svg></span> Français</div>
             <div class="lang-opt" onclick="selectLanguage('de')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-de"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-de)"><rect width="32" height="11" fill="#000"/><rect y="11" width="32" height="10" fill="#DD0000"/><rect y="21" width="32" height="11" fill="#FFCE00"/></g></svg></span> Deutsch</div>
-            <div class="lang-opt" onclick="selectLanguage('ru')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-ru"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-ru)"><rect width="32" height="11" fill="#fff"/><rect y="11" width="32" height="10" fill="#0039A6"/><rect y="21" width="32" height="11" fill="#D52B1E"/></g></svg></span> Ð ÑƒÑÑÐºÐ¸Ð¹</div>
-            <div class="lang-opt" onclick="selectLanguage('zh')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-cn"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-cn)"><rect width="32" height="32" fill="#DE2910"/><polygon points="9,6 10,9 13,9 10.5,11 11.5,14 9,12 6.5,14 7.5,11 5,9 8,9" fill="#FFDE00"/></g></svg></span> ç®€ä½“ä¸­æ–‡</div>
-            <div class="lang-opt" onclick="selectLanguage('fa')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-ir"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-ir)"><rect width="32" height="11" fill="#239F40"/><rect y="11" width="32" height="10" fill="#fff"/><rect y="21" width="32" height="11" fill="#DA0000"/><circle cx="16" cy="16" r="2.5" fill="#DA0000"/></g></svg></span> ÙØ§Ø±Ø³ÛŒ</div>
+            <div class="lang-opt" onclick="selectLanguage('ru')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-ru"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-ru)"><rect width="32" height="11" fill="#fff"/><rect y="11" width="32" height="10" fill="#0039A6"/><rect y="21" width="32" height="11" fill="#D52B1E"/></g></svg></span> Русский</div>
+            <div class="lang-opt" onclick="selectLanguage('zh')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-cn"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-cn)"><rect width="32" height="32" fill="#DE2910"/><polygon points="9,6 10,9 13,9 10.5,11 11.5,14 9,12 6.5,14 7.5,11 5,9 8,9" fill="#FFDE00"/></g></svg></span> 简体中文</div>
+            <div class="lang-opt" onclick="selectLanguage('fa')"><span class="lang-flag"><svg width="18" height="18" viewBox="0 0 32 32" style="border-radius:50%; vertical-align:-3px; flex-shrink:0;"><clipPath id="f-ir"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#f-ir)"><rect width="32" height="11" fill="#239F40"/><rect y="11" width="32" height="10" fill="#fff"/><rect y="21" width="32" height="11" fill="#DA0000"/><circle cx="16" cy="16" r="2.5" fill="#DA0000"/></g></svg></span> فارسی</div>
           </div>
         </div>
         <a href="#pricing" class="btn" data-t="btn_get_zvpn">Get Z VPN</a>
@@ -1255,7 +1255,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <canvas id="gl-canvas"></canvas>
     <script>
     function renderCyberFlag(code, size) {
-      if (!code || code === 'all' || code === 'XX' || code === 'GLOBAL' || code === 'ðŸŒ') {
+      if (!code || code === 'all' || code === 'XX' || code === 'GLOBAL' || code === '🌐') {
         return '<span class="cyber-flag-badge"><svg class="cyber-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>';
       }
       var c = String(code).toLowerCase();
@@ -1504,7 +1504,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   <div class="container" id="payment-success-container" style="display: none;">
     <div class="license-success-card">
       <div class="badge" style="background: rgba(46, 213, 115, 0.15); border-color: var(--success); color: var(--success);">
-        âœ“ Payment Verified Successfully
+        ✓ Payment Verified Successfully
       </div>
       <h2 style="margin: 14px 0 6px;" data-t="lic_issued_title">Your ZVPN Lifetime / Subscription License Key</h2>
       <p style="color: var(--text-muted); font-size: 1.05rem;" data-t="lic_issued_sub">
@@ -1773,7 +1773,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <div class="price-title" data-t="plan_m_title">Monthly VIP</div>
             <div class="price-desc" data-t="plan_m_desc">Full flexibility without long-term commitment.</div>
             <div class="price-amount">$7.99<small>/mo</small></div>
-            <div class="price-period" data-t="plan_m_sub">Was <s style="opacity:0.6;">$9.99</s> â€” Save 20%</div>
+            <div class="price-period" data-t="plan_m_sub">Was <s style="opacity:0.6;">$9.99</s> — Save 20%</div>
             <ul class="price-features">
               <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_all_servers">All ${serversFormatted}+ Global Servers</span></li>
               <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M5 13l4 4L19 7" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span data-t="feat_devices">Unlimited Simultaneous Devices</span></li>
@@ -1786,7 +1786,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
         <!-- Yearly Ultimate (Featured) -->
         <div class="price-card featured">
-          <div class="price-tag-badge" data-t="plan_best_tag">Most Popular Â· Save 58%</div>
+          <div class="price-tag-badge" data-t="plan_best_tag">Most Popular · Save 58%</div>
           <div>
             <div class="price-title" data-t="plan_y_title">Yearly Ultimate</div>
             <div class="price-desc" data-t="plan_y_desc">Our flagship tier for serious privacy &amp; pro esports.</div>
@@ -1867,7 +1867,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     </div>
   </section>
 
-  <!-- â•â•â•â• Server Configs Hub & Monetized Downloads â•â•â•â• -->
+  <!-- ════ Server Configs Hub & Monetized Downloads ════ -->
   <section class="server-hub-section" id="server-configs">
     <div class="container">
       <div class="section-head" style="text-align: center; margin-bottom: 2.5rem;">
@@ -1894,7 +1894,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <div style="text-align: center; margin-top: 2.5rem;">
         <a href="/servers" style="padding: 15px 36px; font-size: 1.05rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(198,255,0,0.18)); border: 1.5px solid #00E5FF; color: #fff; border-radius: 14px; box-shadow: 0 0 32px rgba(0,229,255,0.25); transition: all 0.3s ease;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span data-t="hub_open_all">Explore All ${serversFormatted} Servers in Server Hub â†’</span>
+          <span data-t="hub_open_all">Explore All ${serversFormatted} Servers in Server Hub →</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
       </div>
@@ -1990,7 +1990,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <!-- USDT (Tether) -->
         <div class="donate-card">
           <div class="donate-card-header">
-            <div class="donate-icon" style="background: rgba(38, 161, 123, 0.15); color: #26a17b; border: 1px solid rgba(38, 161, 123, 0.3);">â‚®</div>
+            <div class="donate-icon" style="background: rgba(38, 161, 123, 0.15); color: #26a17b; border: 1px solid rgba(38, 161, 123, 0.3);">₮</div>
             <div>
               <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800;">Tether (USDT)</h3>
               <span class="badge" style="font-size: 0.72rem; background: rgba(38, 161, 123, 0.12); color: #26a17b; border-color: rgba(38, 161, 123, 0.3);">BSC (BEP-20)</span>
@@ -2006,7 +2006,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <!-- Ethereum (ETH) -->
         <div class="donate-card">
           <div class="donate-card-header">
-            <div class="donate-icon" style="background: rgba(98, 126, 234, 0.15); color: #627eea; border: 1px solid rgba(98, 126, 234, 0.3);">Îž</div>
+            <div class="donate-icon" style="background: rgba(98, 126, 234, 0.15); color: #627eea; border: 1px solid rgba(98, 126, 234, 0.3);">Ξ</div>
             <div>
               <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800;">Ethereum (ETH)</h3>
               <span class="badge" style="font-size: 0.72rem; background: rgba(98, 126, 234, 0.12); color: #627eea; border-color: rgba(98, 126, 234, 0.3);">BSC (BEP-20)</span>
@@ -2022,7 +2022,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <!-- Tron (TRX) -->
         <div class="donate-card">
           <div class="donate-card-header">
-            <div class="donate-icon" style="background: rgba(235, 0, 41, 0.15); color: #eb0029; border: 1px solid rgba(235, 0, 41, 0.3);">â—ˆ</div>
+            <div class="donate-icon" style="background: rgba(235, 0, 41, 0.15); color: #eb0029; border: 1px solid rgba(235, 0, 41, 0.3);">◈</div>
             <div>
               <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800;">Tron (TRX)</h3>
               <span class="badge" style="font-size: 0.72rem; background: rgba(235, 0, 41, 0.12); color: #eb0029; border-color: rgba(235, 0, 41, 0.3);">Tron (TRC-20)</span>
@@ -2038,7 +2038,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <!-- Solana (SOL) -->
         <div class="donate-card">
           <div class="donate-card-header">
-            <div class="donate-icon" style="background: rgba(20, 241, 149, 0.15); color: #14f195; border: 1px solid rgba(20, 241, 149, 0.3);">â—Ž</div>
+            <div class="donate-icon" style="background: rgba(20, 241, 149, 0.15); color: #14f195; border: 1px solid rgba(20, 241, 149, 0.3);">◎</div>
             <div>
               <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800;">Solana (SOL)</h3>
               <span class="badge" style="font-size: 0.72rem; background: rgba(20, 241, 149, 0.12); color: #14f195; border-color: rgba(20, 241, 149, 0.3);">Solana Native</span>
@@ -2054,7 +2054,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <!-- Bitcoin (BTC) -->
         <div class="donate-card">
           <div class="donate-card-header">
-            <div class="donate-icon" style="background: rgba(247, 147, 26, 0.15); color: #f7931a; border: 1px solid rgba(247, 147, 26, 0.3);">â‚¿</div>
+            <div class="donate-icon" style="background: rgba(247, 147, 26, 0.15); color: #f7931a; border: 1px solid rgba(247, 147, 26, 0.3);">₿</div>
             <div>
               <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800;">Bitcoin (BTC)</h3>
               <span class="badge" style="font-size: 0.72rem; background: rgba(247, 147, 26, 0.12); color: #f7931a; border-color: rgba(247, 147, 26, 0.3);">BTC Native</span>
@@ -2118,7 +2118,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <svg viewBox="0 0 48 48" width="28" height="28" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="10" fill="#635BFF"/><path d="M24.1 14.5c-5.1 0-7.6 2.5-7.6 5.6 0 6.9 10.7 5.8 10.7 9 0 1.2-1.1 1.9-2.9 1.9-2.6 0-5.5-1-7.6-2.5v7c2.1 1 4.4 1.6 7.6 1.6 5.4 0 9.1-2.7 9.1-7.7 0-7.5-10.8-6.4-10.8-9.1 0-1 .9-1.6 2.5-1.6 2.3 0 4.8.7 6.9 1.9v-6.9c-2-1-4.3-1.2-7.9-1.2z" fill="white"/></svg>
           </div>
           <div class="method-name" data-t="method_stripe_title">Credit Card</div>
-          <div class="method-hint" data-t="method_stripe_sub">Visa Â· MC</div>
+          <div class="method-hint" data-t="method_stripe_sub">Visa · MC</div>
         </div>
 
         <!-- PayPal -->
@@ -2138,7 +2138,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <svg role="img" fill="#26A17B" width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.75 10.52c0 .62-2.24 1.15-5.24 1.28v2.04c.2.01.76.05 1.54.05.93 0 1.4-.04 1.48-.05V9.24c3 .13 5.24.66 5.24 1.28zm5.19.55L12.12 22.39a.18.18 0 01-.25 0L.06 11.06a.18.18 0 01-.04-.21l4.38-9.19A.18.18 0 014.56 1.5h14.89a.18.18 0 01.16.1l4.38 9.19a.18.18 0 01-.04.21zm-4.48-.4c0-.81-2.55-1.48-5.95-1.64V7.2h4.19V4.4H6.31V7.2h4.18v1.83c-3.4.16-5.96.83-5.96 1.64 0 .81 2.56 1.48 5.96 1.64v5.86h3.02v-5.86c3.4-.16 5.95-.83 5.95-1.64z"/></svg>
           </div>
           <div class="method-name" data-t="method_crypto_title">USDT</div>
-          <div class="method-hint" data-t="method_crypto_sub">TRC20 Â· TON</div>
+          <div class="method-hint" data-t="method_crypto_sub">TRC20 · TON</div>
         </div>
 
       </div>
@@ -2171,7 +2171,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
 <!-- Clean contextual helper note -->
     <div id="checkout-method-spotlight" class="method-info-note">
-      <span id="spotlight-icon" style="font-size: 1rem; flex-shrink: 0;">ðŸ’³</span>
+      <span id="spotlight-icon" style="font-size: 1rem; flex-shrink: 0;">💳</span>
       <span id="spotlight-text" style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.35;"></span>
     </div>
 
@@ -2201,7 +2201,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <b id="modal-total-price" style="font-size: 1.3rem; color: #C6FF00; margin-inline-start: 8px;">$0.00</b>
       </div>
       <div id="checkout-egp-rate-row" style="display: none; font-size: 0.8rem; color: #00E5FF; background: rgba(0,229,255,0.08); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(0,229,255,0.2);">
-        <span id="checkout-egp-rate-text">Live Rate: $1 â‰ˆ 54.82 EGP</span>
+        <span id="checkout-egp-rate-text">Live Rate: $1 ≈ 54.82 EGP</span>
       </div>
     </div>
 
@@ -2221,12 +2221,12 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <button class="modal-close" onclick="closeConfigUnlockModal()">&times;</button>
     
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 16px;">
-      <span id="modal-cfg-flag" style="font-size: 2.4rem; line-height: 1;">ðŸŒ</span>
+      <span id="modal-cfg-flag" style="font-size: 2.4rem; line-height: 1;">🌐</span>
       <div>
         <h3 id="modal-cfg-name" style="font-size: 1.2rem; font-weight: 800; color: #fff; margin: 0 0 4px;" data-t="cfg_profile_title">Server Profile</h3>
         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
           <span id="modal-cfg-proto" class="config-proto-badge">OPENVPN</span>
-          <span id="modal-cfg-ping" style="font-size: 0.78rem; color: #2ed573; font-weight: 700; font-family: var(--font-mono);">âš¡ 20 ms</span>
+          <span id="modal-cfg-ping" style="font-size: 0.78rem; color: #2ed573; font-weight: 700; font-family: var(--font-mono);">⚡ 20 ms</span>
           <span id="modal-cfg-speed" style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);">980 Mbps</span>
         </div>
       </div>
@@ -2367,7 +2367,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div style="margin-top: 1.4rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
         <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700;" data-t="acc_my_keys_title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.8 7.8 5.5 5.5 0 017.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> My License Keys (for Desktop &amp; Android)</h4>
-        <button class="btn-sm outline" onclick="refreshAccountData()" style="padding: 3px 8px; font-size: 0.72rem;" data-t="acc_btn_refresh">â†» Refresh</button>
+        <button class="btn-sm outline" onclick="refreshAccountData()" style="padding: 3px 8px; font-size: 0.72rem;" data-t="acc_btn_refresh">↻ Refresh</button>
       </div>
       <div id="acc-licenses-container" style="max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
         <div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 12px;" data-t="acc_keys_empty">No purchased license keys yet.</div>
@@ -2422,7 +2422,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
       <div class="downloads-grid">
 
-        <!-- â•â•â• Windows â•â•â• -->
+        <!-- ═══ Windows ═══ -->
         <div class="dl-card" style="--dl-accent:rgba(0,120,212,0.6); --dl-icon-bg:rgba(0,120,212,0.08); --dl-icon-border:rgba(0,120,212,0.25); --dl-icon-glow:rgba(0,120,212,0.3);">
           <div class="dl-os-icon">
             <!-- Windows logo SVG -->
@@ -2434,7 +2434,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">Windows</div>
-          <div class="dl-formats" data-t="dl_win_desc">Windows 10 / 11 â€” 64-bit</div>
+          <div class="dl-formats" data-t="dl_win_desc">Windows 10 / 11 — 64-bit</div>
           <div class="dl-version" id="dl-ver-win">v1.0.4</div>
           <div class="dl-btns">
             <button type="button" id="dl-link-win" onclick="triggerDownload('windows')" class="dl-btn" style="cursor:pointer;">
@@ -2442,12 +2442,12 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
               <span data-t="dl_btn_win_msi">Download .MSI Installer</span>
             </button>
             <div style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 4px; line-height: 1.3;" data-t="win_smartscreen_tip">
-              ðŸ›¡ï¸ Windows SmartScreen? Click <b>More info</b> âž” <b>Run anyway</b>
+              🛡️ Windows SmartScreen? Click <b>More info</b> ➔ <b>Run anyway</b>
             </div>
           </div>
         </div>
 
-        <!-- â•â•â• Linux â•â•â• -->
+        <!-- ═══ Linux ═══ -->
         <div class="dl-card" style="--dl-accent:rgba(255,165,0,0.6); --dl-icon-bg:rgba(255,165,0,0.07); --dl-icon-border:rgba(255,165,0,0.22); --dl-icon-glow:rgba(255,165,0,0.25);">
           <div class="dl-os-icon">
             <!-- Tux penguin silhouette SVG -->
@@ -2465,7 +2465,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">Linux</div>
-          <div class="dl-formats" data-t="dl_linux_desc">Ubuntu Â· Debian Â· Fedora Â· Universal</div>
+          <div class="dl-formats" data-t="dl_linux_desc">Ubuntu · Debian · Fedora · Universal</div>
           <div class="dl-version" id="dl-ver-linux">v1.0.4</div>
           <div class="dl-btns">
             <button type="button" id="dl-link-deb" onclick="triggerDownload('deb')" class="dl-btn" style="cursor:pointer;">
@@ -2479,7 +2479,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
         </div>
 
-        <!-- â•â•â• macOS â•â•â• -->
+        <!-- ═══ macOS ═══ -->
         <div class="dl-card" style="--dl-accent:rgba(200,200,210,0.4); --dl-icon-bg:rgba(200,200,210,0.07); --dl-icon-border:rgba(200,200,210,0.18); --dl-icon-glow:rgba(200,200,210,0.2);">
           <div class="dl-os-icon">
             <!-- Apple logo SVG -->
@@ -2498,7 +2498,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
         </div>
 
-        <!-- â•â•â• Android â•â•â• -->
+        <!-- ═══ Android ═══ -->
         <div class="dl-card" style="--dl-accent:rgba(61,220,132,0.6); --dl-icon-bg:rgba(61,220,132,0.08); --dl-icon-border:rgba(61,220,132,0.25); --dl-icon-glow:rgba(61,220,132,0.3);">
           <div class="dl-os-icon">
             <!-- Android robot SVG -->
@@ -2507,7 +2507,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">Android</div>
-          <div class="dl-formats" data-t="dl_android_desc">Android 8.0+ Â· ARM64 / x86_64</div>
+          <div class="dl-formats" data-t="dl_android_desc">Android 8.0+ · ARM64 / x86_64</div>
           <div class="dl-version" id="dl-ver-apk">v1.0.4</div>
           <div class="dl-btns">
             <button type="button" id="dl-link-apk" onclick="triggerDownload('apk')" class="dl-btn" style="cursor:pointer;">
@@ -2532,7 +2532,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
           </div>
         </div>
 
-        <!-- â•â•â• iOS / iPadOS â•â•â• -->
+        <!-- ═══ iOS / iPadOS ═══ -->
         <div class="dl-card" style="--dl-accent:rgba(200,200,210,0.4); --dl-icon-bg:rgba(200,200,210,0.07); --dl-icon-border:rgba(200,200,210,0.18); --dl-icon-glow:rgba(200,200,210,0.2);">
           <div class="dl-os-icon">
             <!-- iPhone frame SVG -->
@@ -2544,7 +2544,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">iOS / iPadOS</div>
-          <div class="dl-formats" data-t="dl_ios_desc">iPhone Â· iPad Â· iOS 15+</div>
+          <div class="dl-formats" data-t="dl_ios_desc">iPhone · iPad · iOS 15+</div>
           <div class="dl-soon-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M15 2H9v0a3 3 0 013 3v13a3 3 0 01-6 0V7M9 2h0a3 3 0 00-3 3v13a5 5 0 0010 0V5a3 3 0 00-3-3z" fill="none" stroke="#C6FF00" stroke-width="1.5" stroke-linecap="round"/></svg> <span data-t="badge_app_store_review">App Store Review</span></div>
           <div class="dl-btns">
             <a id="dl-link-ios" href="javascript:void(0);" onclick="alert(getI18nMsg('msg_ios_soon', 'ZVPN for iOS is undergoing Apple App Store review. Available very soon!'))" class="dl-btn store-astore" style="opacity:0.65; cursor:not-allowed;">
@@ -2552,12 +2552,12 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
               <svg width="15" height="15" viewBox="0 0 814 1000" xmlns="http://www.w3.org/2000/svg" fill="#fff">
                 <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76.5 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-127.5c-43-82-77.5-209.4-77.5-330.6 0-194.3 126.4-297.5 250.8-297.5 66.1 0 121.2 43.4 162.7 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/>
               </svg>
-              App Store â€” Coming Soon
+              App Store — Coming Soon
             </a>
           </div>
         </div>
 
-        <!-- â•â•â• Chrome Extension â•â•â• -->
+        <!-- ═══ Chrome Extension ═══ -->
         <div class="dl-card" style="--dl-accent:rgba(66,133,244,0.6); --dl-icon-bg:rgba(66,133,244,0.08); --dl-icon-border:rgba(66,133,244,0.25); --dl-icon-glow:rgba(66,133,244,0.3);">
           <div class="dl-os-icon">
             <!-- Official Authentic Google Chrome Logo SVG -->
@@ -2587,7 +2587,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             </svg>
           </div>
           <div class="dl-platform">Chrome Extension</div>
-          <div class="dl-formats" data-t="dl_chrome_desc">Chrome Â· Edge Â· Brave â€” MV3</div>
+          <div class="dl-formats" data-t="dl_chrome_desc">Chrome · Edge · Brave — MV3</div>
           <div class="dl-version" id="dl-ver-ext">v1.0.4</div>
           <div class="dl-btns">
             <button type="button" id="dl-link-ext" onclick="triggerDownload('chrome')" class="dl-btn" style="cursor:pointer;">
@@ -2659,7 +2659,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </ul>
       </div>
     </div>
-    <!-- All Accepted Payment Methods & Security Standards â€” Professional SVG Logos -->
+    <!-- All Accepted Payment Methods & Security Standards — Professional SVG Logos -->
     <div style="border-top: 1px solid var(--border); padding-top: 2.5rem; margin-top: 2rem; text-align: center;">
       <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 1.5rem; letter-spacing: 1.5px; text-transform: uppercase;" data-t="footer_accepted_pay">
         Accepted Secure Payment Methods &amp; Cryptocurrencies
@@ -2733,13 +2733,13 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </div>
 
         <!-- VODAFONE CASH -->
-        <div class="pay-badge" title="Vodafone Cash (ÙÙˆØ¯Ø§ÙÙˆÙ† ÙƒØ§Ø´)" style="background:#200202; border-color:rgba(230,0,0,0.5);">
+        <div class="pay-badge" title="Vodafone Cash (فودافون كاش)" style="background:#200202; border-color:rgba(230,0,0,0.5);">
           <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAUrklEQVR42uWdeXRcd3XHP/f33sxoH2lkJ5Z3J04ajJPW4JCSpbFJIOSwNCHE0NIlNCntKWHpgVIIm0PhtHBOWMJy2A8tPaWxCVACJSzBbk4SNmeBJKRk8ybLdixrJI22mXnvd/vH7z1rosi2LP1Gltx3jv/wSJr33r33d/f7vcJJvhQMIJtBbwZb+7NeCm2jmNMNdiXoSmCJQEGhXZAckAVE0QgYVhgwyDMWegLkaSXeKeR6uzg4PPGe28FsACsT7jnbl5wkoguO8FZA0897aF8hcF4MFweYcxVdDSw3SC6DECZ/BM+lWvp5DEQoVSBGRwR2CfK4or8GuTckePh0Dh2YKAATn+WUZED6suLoBEA3+XUZ5OUx5kpF17ViWgL3u5SBKop1/1cBq5M8vD73nURAAiCDkE1+UAVG0YMKOwL0DrA/XsTA0xOfcTZPhcwi4UlfbA+FJQFcLfCnBs5vRcIIGEOJSOntnk8Sgp7g/ZRxhtnk78MQpAmhGUGAIkoV+4sI+Yal+t9LKT0poArBZCpx3jEgVTWpxO8kvy6LvEkwr2tDOiInkViIZVz6ZAb3S5lnGhDJABlgFBjDjikMguwDekD7BBk1aEaQqoVflOHnIdVoKaXHAbZBuME9m847BigEKeG7ya8zBO8ENuWRcAglhqhGJc2Y6AJBE0IGGHY2YLfArxX5GcSPQfA7Q7h3EQdHJiPoAfKXKcEtxtmdL45gb13FwK6J7zLnGZAQVQW0l8ISi94Ecn0TkiuhqCN8IDO8d0r4HBI0AgPuu3dk4I4qdpsh98BE76f2ZD4KmbVQeZr2Fa2Yj2WRTTFQQWlFGEEPK3x6mPhTqxjoVzCbAd9qSeok9bKfwlsMvL8FWTCYqBlmqGJqCE8TYgJnN5628M2Y+LYlDDxwFHdTGf9Hqhb3kL8qh/lcC6arH00JKwo2A0ELwjD2KeCm0yhuqcdpEI+6XgTsHjrWNsEnc5jLRlEqTof6ILwCtgkJDFDG/lKRzwdw+wL6BmuFYCtw7SRuZe1z9lB4bxb5MI6JsYFgkvvFDUgYACPobcPoP5xFca+63/XitooPlZN6N3vp+JsG5KM5JF9CvUh84vPHOQgaEEbRHTF8bBF930wJkBjLYwZVE4j/mTzy5gHUqiOCOd6Ja0fMCOwtE795Kf13JN/HTJlgZvLHW9xxtPdB40EKX2rHfN5CfhCNxZOeV7DtSBDBwRG4cQd9F3fRt1VAt0GoIBshmgLxjSN++xc6HPEjdQwxx5FQI2D60UjQZU0E391P50dS4usMaSgz1fdP0LGsHf1GM+FF/VgvBjb5/jgHgUGIsV8dwbx/BYd70nufiApIn7WHzo+0w01Fl7o44edUd0/aEVPCfmcIrjuT4sBM7MK0uLcNQoF4J/l17cj2HMFFRWyE+9yLymlFAkX3jRBtWkjx+hUc7tkGYRpJnyjx99D5hma4aWCaxE9Pg4IpolEL5qoWuOsJOpYJxDrBhtTtBGyDcCNEu+i4sBn5TogsHJ7EiE3X0ArYPBIMoneNEd+wioFd0zV6qX16hgVngf0V0BYlgZqHZ41akXAMfWoIecUZHP7ddE6COVG1sxGi3XRc3IJ8X5CFI56Ib0ENaAsSlODWRfRdsYqBXelpm4mxqxB/thHJV5ydmDHxE8kNS2iURc5sxt61i8IagXjLCdJCTlTn76Hz/Bz6owBpH/NI/ABoQGQY+46lFD9e67XMxEZ107GpDXNbKXEMfAeeFuJmJKiiuwepvnQ1pSe2QLBpiidBTuQo72Hh6gai7SFmyQhqjQdpsqAZ0BDRUaIbljLwtZn62amL+ARkmynsaEKeP4KqeJL+o9msMexvS2Q3rubgM1PNqpopvozuJN8eEn8754gfGz96VDNgQ4QRuC4h/oxVTuJyaguFV7Yga4frSPyEiMEQGjVj1jRT2bKTFQ21gjBtBtT4z5oj/GoeWVvyZ3AxYHNIMIy+aRmH/z0hfuQnOAcL14uHYGmqNqEfjfKYSzOUPp1IvzkeE8wUJCnupv29ebi6H42MJz0qzosIhtD3LafvK9s8ET89+jvJrwzgkhFHe8MsXOYIE+SGvXS8KfGIzLRsQGrE9tFxcRbZHrtyn7fUQjsSDGK/tpjiG9X5917y7jVB15+3wr8N1sn4Hkuths6dHitjX7yM/t8cyx6YY+n9/ZzeDHwldKkA8UR82+Ik//6I5r9LQnlvRY/tyTNa7KWzpX4mSLRELk3eZJAvPc7q3FaXYZUTUUFGwEZUb+7AnD3s0ehmgQp2qEL5uuV0jyaupjcibXBRqYCeE0/RENaBCcEQGnVgXtRE3zs3HUMVmaMk2OIeOtc3wFsHPRE/PQCNiKmi71nO8CNpkOWzBOoKQZ0tBnN6xWVkZ73TIbmCEmpz8J59dJ6TpCvM8Rgg17oMn1jsR3NIJvaUtrZgW53e37aY/s+mUbXPN96cPOco2qZwZgsSNCFhUm+OdXa7HSQCbUCaFfvPUzLCqQE7QP6qRsJvDzsJ8pLjCVyqIaoQXLCUQw/Vo/0jPQGPQ66F9tcJ5iLQF1pkXR4xVSCJCewsGuY4B0EVuXwRh++amC+ayAC5H8JFdPy8GfOCUX8MiNuRoA/72WUUb6xnkXsyt/QAHc8DfbVBXptBXhAglBwj6hqgpe/u8lt6z5fouxSeXVeWiVnOgxSuaUC+OYRa8WR4QwRF+0M4r5O+fTPJ8ZyIO7o9KdbUfBYeoP3lIebGAK4QV3z3Vrk7Vh2hCTGj2CsXU7yzVgDNRO+hAn+fdjX4unkLSAxfXkBfN7PUeSYQb3QdGKJg0kCvi/7vLaTv5RH2VRX0wTwmkKQQX095CFwc9Y6JnZXy7KBrwSVZ7P9U/eXM1bUZ6pCi53bRv2c2pH8KPakqYPfR1QRj784i7zEut1+voE1xulxjogsWM7gjzZgagK3jv/dXTYjgj0C2BZEY+c5i+nefTOKnNdwk0WcVgiXsH1lC8QNluDJC97oqnF/PrEbQ4xbEWMwNANfW9MCIgO5k4aIs8aMZKET+Chc2g0gV2dhF7921bYpz4UpORCAQ7SS/shGztRmzfhCNxKVHvKYosohUsAdj4jXLGexTEJMSOkN8RRtSqE4hgTRV3d+ImDH0t7+j995U+phDV/JM0TYIVzGwq4x92TD27jwSWs/PKiBl1LZiTjcEL0vjMJPqJ0Gv8Rk1CtgcYNBvJcYwYI5eGyHaAsEKBooh8qoS9ldtTh3FdWB4SmsATXplFi0EuWjM/dx4MjpBCVWFO59tZ+bmtSmp5y6gbzBCXjOG7m5wTLA+T8EYiiCX7KGtIGCNmyqJXtSMFCouQhQf1M+CVNGdI3TenxgdyzxggkKwjL7uKvpnilaCZ/eUzvQyFbBNmNMDwvU1cYDdmElcM1/hdyOCQX52Nk+WkwSfMg8ugXgbhEso3jOG/XCr/1NgM4AiG0hLZgZdZ4+Rs57OfZJJiV8m0i/MoysJSoN++j86gH2oyU07xT5pY7DrATElujoFef6Y39KdGUMJ0QcS/a/ziQHpaV0LFYV3a+qneMpNjblZhufvoa3DDFM+EzgtSoyEp+hXKujQKOWnAB6dZwxIVZGCWULxh8PoXS2I8eEVJWlqQLpCMmcYi56XdcfCF5E06/i4R1lYBNg8DxkwIVn5idjjPIUFzYFY9Fwj6JnZtIzqiQGhe9L9q9g9pp5LjifhFMgonT8Zxj7W6E6BDzrZrHNSzjJgVvjWny6Gl97ko4D5fZmzebIscHtu0rHkmZwEXWEU7Yo8z4s5x1n7OAWurePv9IMRN0fmw1GR2EXEiwxQsB6pn+TfEaQEsH2eMyANIPsJf1OG7gYPtQNJfFqBBUaQduvcIs8Tk1o5FU5AOoa0lkNDAg9n3JS9zlRIE5q3GUUbfFvIRAVFnDqXJEL1cODJDiRf0GQEyajngWGX8RNzqlB/+/hE5NPiyQonajpTRyJJUxLWn0KX7a16CljToNUoWvHF1VRnOq5q4VQh+4YjNd1gqOJ0t/ET4dmKERgT/xMjgCw8CrbSfDYF1mMrOyBjBqRoPHYRKxh3THVx0gpiT0aDbD2uKjZrPHhBgCbf02cU7QsQn7kCqaIocsbvsajjFDPCrdlxHAkPJ4A+I8j+wGOInWb7MkiHpbz6ZGLT+fdFpSv0QysN3Zf0GNDd+I8D4kZX9flDH5gUc8UIA2fHnqQp+cLdxmKfrHieo0rjigC95BQxxNa9l/39uAYDbyYaqIwimCeMcTkONR7VhIAZcXbgj7pp7ZzPhviDyZToThYuEsw5ZQ/VMeN6cK0lethYKjtBD4aejEtqB6quLbETwpcqyPZ5mpbenNTKG7DnN0NndYadI8lsNKA9Mew2Syj1CTzS4Nwin6pCnXsrbxDQDfNYDQmoxV4dHullnpk6yyEo8sgKBorG+bTygPFcbBAwQ6iG8NIeCmvwAG7EyekdtfvoWgC8ctSDrUwzBYruqPky3V71Y1wmho22BcnFcKOAbp1ndmD7kX6m0dfnMQsT/Dvx0JxFiNl2xJjso2WBkHksgyyouAYtb8mmRPEPl4n+YDmDT5/sFvUTBSLsoatBGXuoEXPW2MynhmzWeUD7K9g1qxjoN671YqgXuLfBFbO89kLG7hS0GIKbZdxDnS/Sby3lv253xI9nOrKlboBbBb07xSI14wTR2+tBHAEziNpGzBu6yV82E3iv2QQZ3wDxIToXZ+D9I6gvwRFXDTO3p/83qcSXyfy4hB7OJFg9Pnng5p2UgOBzvRTaEoMsc1j6jYCWsZ9uQTqTpmUz814gMSXsgX6iu9KPjYBugWAVhw4ockez3x6hmsCMuBU5exS9NbEBwRyV/nAjRHsovCWPec2AJ3gek6RngG+tddMxwZHaybXjpPpqcty8u4sGgkE0asf85V4Kbxc3tBHONeILRLspXN4IHx/214aiOPwIGxN/DcbbXUxtB9hieu8pw33NblAvrsfs7hBqG+ET3XRsEoh2OIT5k37tgIxAtIfO85vgNoXQF0KMJsOKFfSu5Qz+SkE2TZwTTn3eDPEnxW+r+kSvKMVQ+PpeCtesh6omCLgny91UCNdDdS+tFzSid5hkWMVjfkwSyIFPTMwOm5o5qVhBTmPgv0rYB5s8dQNPloiK3PHKNsE39lG4PkXK2jLLdqFms0fUTfurG8neKcjpo54ACWugCswwek8XxR/qhElRMxHGTaAqyEdMfaG9pApagbAJ+XIPhY99EcJNyXSKzsJmj8QI2s0gPRQ+0ID5toX2MY/EH++CUwQ+JOPrVI6KlpLua9F9dPy0DbOhVEfIrwQpV9sQM4bdNoq+fRn9v4H6rA9J9wmk+BEHaD8vILilES4fRFOL67NHNm5Dgn7sd5dR/OPJ8ERlMsCmTRDvp/CiEO6NXU7HUF8wi6gFCUewY8Atluonk+g8Bepm8zSW6tQIlFAzA7eXwtIQ+3ZBbmzE5IbqANgxDtGj5QhZv5i+304G0SPHQZ39VAfmrUVPvvDxpCU4srVC91j4fARfX+YAPiZiPTynurfVgU09p7+/9v89FJ4HXGfQN7ZiFpbcLpu6Iep2IMFhdPNy+m4+GkTP0Rggm0HeQqGlDA82ImeMeNaNx9qSkUWCJmAQ7VfsD8B8Kws/X1DDjKmegEMsOMsSb4iRq4GXtCPZZMlP3WBqNIEzHsE+WKbtwpXsrhwNgUaOB/+4n86NGfQnEWhcZ1ydiYwIk81I1iFdFYFHkgbZh6uwJwv9VYLRDJGNCTIQN4NZoOiZwLkG1iiythXJarJdydaR8LVowEBUIX7xUgYePBY6mEwFg3M3Hf+0EPO+Yh1ALKbCCEBCMG72eFzvjLkdNenqkrABSMat3AIYxveU1aBB1luAojYkLBK/bRn9tx4PHUymiq/TQ+F7eeTKgVlmwiTMeJZHa8Yxj2oXuT1nreEsPWPUgYRF7NeXUPyLqXhyMlUo4G5aOwPC+xoTHFGZI8m02kaC2SL00YxuHgmG4RdKeNkiDo5OBXnMTGW0XsEspXS4Aq+por05COwcqWpJIuEnm/gtSDCGPjWIvjZdIDeVGMZMFd9AIVhB8dES5hpFh7OIsadU5/P0id+EBBXswVH06rPp606jbK8rTNJK1hn03j0K1wToSO7/ORNS4sdo7yj2FcspPnyikJxmGoPL4XKKPxwiuhrsYGOdknbM/aJ91IoEMewbJr5iBQP3132JT5o53AbhCgZ/VIFXKHZ/S/3A7uYs8fNIWMY+VoHLVzLwwHRxsKdtuFKg1510ntOM3taMnNc/gx1d80TlqEk2+5WwPy1R+ZPVDD8z64vcwOGsKQSrOPy/B4g3DKNb2zGhcane+FTU91mQZiQYhM8conjlaoaf2TJDGGbxucxzP53/GKAfyrp8yylxGtIAsM25mYfL8I6l9P2rr/3z4nud7V4KFzSin2nArB+qY7ZxNgivyZKhBpf2uLOMedtSeh+fU+tsJ8sd3cfSxpUMvSuDvLMB0zLoOi3sfGBEKvEGgjaHsv4MyAcWcfgLc3ahM5MUdAB2UnheE3zQIK/LAaWEEbOUFJtOdS4WCJOV5mOKfnGU4F9W0rt/ppv9Zo0BE/aPxQB76XxJiL4rhCsaXMEF64y4kZPYsp5IuwrYAMJmJ/FVgf+sYm9ZRv+v6yH1dWfAJF0HqZF+iaB/C/qqVkxDGRgdPxVpPkdmQdLTTdpBE0JIWvzhNiX+wlIGHpzO3uI5x4BatVS7472Hwholfr1grs0i5zQgVJPcvY6nb0U97qJPYWcCMA0IGacSrUV3KPIfObebvnsywWEWQOmYRUYcKY4rL8zs56kLA+Qqi2y0cF4eEcGF1WWUqEZVMC6JcuzpT3eSDEiIkEsaUWNgyOn2hwLkTkv0/cUM7qh1IvALYDu3GDBBNUmtXk12vawBucCiFxpYEyOrDXRmQDKJqrCMV12eRW3GWzcioIpSdb2d+wPk8Qh9JIB7KoT3r+DQUxO9t3qrmjnFgMm6HCYaOQXzDAtPs8QrLHa1YFYJ2qVIQaEdNCdI1rW6awVkDLRPMH0W222QnZb4SSHuTltcJt53Kw4v+mTS4P8AoxtmEsYwuNcAAAAASUVORK5CYII=" alt="Vodafone Cash" style="height:20px; width:20px; object-fit:contain; vertical-align:middle;" />
           <span style="font-size:0.75rem; font-weight:800; color:#ff4d4d; margin-left:5px;" data-t="footer_vodafone_cash">Vodafone Cash</span>
         </div>
 
         <!-- ORANGE CASH -->
-        <div class="pay-badge" title="Orange Cash (Ø£ÙˆØ±Ù†Ø¬ ÙƒØ§Ø´)" style="background:#261200; border-color:rgba(255,121,0,0.5);">
+        <div class="pay-badge" title="Orange Cash (أورنج كاش)" style="background:#261200; border-color:rgba(255,121,0,0.5);">
           <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAABC2lDQ1BJQ0MgUHJvZmlsZQAAeJyVkLFOwlAUhr+LJILBOMjAwNCBgUWCDsaBCYaGzRRJKE5tKV2gbW5rfAHZGFjZiItvIK/ghomJg5OPQEh0NtdqysLAmb785885/zkgXgCydRj7sTT0ptYz+9rhJwKhOmA5UcjuEvD9nnjfzti/8gM3coA1UJE9sw+iCBS9hKuK7YQbiu/jMAZxrVjeGC0QA6DqbbG9xU4olX8KNMajO7XrLzcF1+92gBxQJsJAp6nuTyzBI1x9wcEs1ew5LCdQ+ki1ygJOHuB5lWrpT0JLWr9SFsgMh7B5gmMTTl/h6Pb/ETuyqXlldAICPEa4aLTxcaihcUGdcy5/AKbWPz8bOFjoAAAOlElEQVR42u2da4xd1XXH/2vtfc65986dJ2N7MB4/sA3GBgMGg8EGg01FSSEC83DiJGBQIx5RSCM1SVFb0lRK1RapgkhtAiUgUgiE8kxDSmh4BvMwMRg8YAx+DjZje/DMeOz7Omfvtfrh3jsznrFdQhsplLM0H47u3Lv3Pr+99lpr7yP9D+lNBjVTQDFsPOaTz6IxUjus2RHXNOJaAEnpDK2jkYzqmEhTOlUP0gM9KOVykCU2EorWYKWgxsSgFMkhsxilIA4DiGuASNPAfNggrakf/Q9ZLLW0kk4BpYBSQCmgFFAKKAWUWgooBZQCSgGlgFJAKaAUUAooRZACSgGlgFJAKaAUUAooBZRaCigFlAJKAaWAUkApoBRQaimgFFAKKAWUAkoBpYBSQKmlgFJAKaAUUAooBZQCSgGlgFJLAaWAUkApoBRQCigF9P/DFADIgIwwKVtwUEdicAj1l8+MEaCQROEdALLwJBDYkKGaFJ2JiOmzDEjI2Uxy+ue1dTbg7PrH0XKssKHVD/iGNnfetf6NxzK71iNgqH42lxh7cLzhedN6pOzf5bduNtPO0bOvT6K8TDkVZ12XtEyEr6kGfQwPIgIA1U/gxgdTkNNP3MT/LuIMybOpEiKt2O2FuL9bdm1q6NsfF3cOdheajl2sR0wvvvFQ1kAVRIAeJkgTgS3I1GRzmMFmjBQTgW3trzYCC2WAEoZU267+kLj2fzYHaYe4/jkAgmEYBhHIgG1thkYPj2vDG/4O1RohHjPIauMMtZCIwADIEIeNNsp7CzQ0+/efwfwvcdTKu9bFmUatS0gewoOI4bx4SQx8GFivQdkRgAggA5WaIJNXLUl1higHeHgnGkAZRplAYKDsvYezYIYoAidMQASwgQoUUEXsVUAEZAzEaxEJQ5it90ZAQ18eOXmxV/GOQYDxoBAgaEGqqQlhXd2PCCJaQkJwIVRNxsUsoCyRZezZEgzuFgst7GjetdlueVm2vxtFFcRuCDLpTTTaGynUSlxpn4yTl5tpJ7umiRw727e1suE5u/ah0JcRWohAxLdOdKddBwpAlfjFH5gwotOus1NPll//Xfjuq2TUCeJZ5/HM8zFuBsKQfdEM7I63vuK7Hs8XBxESVDWIih3zeMJcQole/glnbTL7i2bmuWg5wrqS7+7yr9weFXuZue73SMrip58ezF2mLePUOdfzDr9+H7ynU64EB7pnU9D1GLMqG018Elmds8wcc5Zr7gCyweDuZOvrvPa+sNinNiDn1KiQsVBVUTHEHgyqy02NAURIEq2cfnXuj/+WGyaNEoDzW59NHv561PM250Itx27a/OD61QAE0vfSrW0nXMiNxwAo3b8iXH1/3NZu/+T7dt7VhKAqXTnk+vGO1+SeK8O9G1g0nnyK/drTxM1Jadvgo99uWXitmbJk5Jh8z6rK3ZflBneBCcSlxMvSb+XO+ys1jUMN+t41+997tWnhDQRUtvyS/+XCIMMS+/2tMzMr7jCTz6ERvSsgO9cWH7kmu+UNExnyiqoDM0Bau9U6IPM3Zw0PRslKxVdOvyp32V0UNiuEQN7vATPDwsfcNkPnLE3WPxmU+gD1TR3m1K9ASXw5P+VsitqrINzbj9gP1tGX7whOvNrDqO/3m56Tzat8qcc0TfTw1DwF46e4Nx+28JW2Tjv/KlJjTDZ34hdNyzQZ3OZ63iajFLWoj7lpmqvs5g2rOLKu7JIFX81fdBvIMFXi3o1u2xrixLTPjSbPV18hkO/tojcfMUA51x5c82A0aREUWux2b92fdL+gWUZuksl3mFl/VH7nV9H+j2rxjkckhBFqZQdIlZIkrrkjs/S7LApSV95d/q+b/aYXTdCGBV/JnvpVdUnQfCwt/br72TetBWDAAWANGQXp4HvxxpdsoSfqfZ0Dkmduq1CWj+hMfv4Nu/Fl4yn2uv+im/NLvqfiMG1B0taJnZvgVVXBhtS4Sp9/4R/8a/eGAx/GHbODa5/i3ERRCaaco/YWOJe0js+d9y31UGNLXQ+4B2/MlvoL+fbg8n/Ozr6CQGCjlFOGlD2fuTw6coFIQuWPSnevyGxeZQ0q+SOCqx/BpEW28eho4TX+oe+YEBA5lJDbCEDMUhZ//AVRyzQRR8Tlx/8885v7co1AgvLmVS5qDo7/gtfYHr/MPX0rerdoNZSpApS8/4vyg9dk+/awCoWgkHj7a/rT5QijTG8hyYCCjI2E9m4DQCxEEdsspLZ6VcFE5Se/Ez11Z9QMihgfvCPdr5rjlhFIcu0wVsuO5y3m5hnqoZVe/s+b88V+yoVNAx8VnrhJZixie2Rt/6RSaTB2ziUQZQ4Gf/sTu24VmiAM7tkz8MwPWleezap83IU+/33jBsF8qJJiBCBVAXjaEiX1xsqe94N3ngiaDJgRhJliofzaPXTC5RCLzFHJUTPNh1tICaoQhSF5+xf53b3cnIOKIoGIyRgpukq2yZ9xrkyaxxPO5nETuGUyVIUCpaJUwwJRvdZCsK8viBjGAh6WxPva0GyGiBTwR56iIDLAh+tNXzeiQLyavDH9W5MPfhtN/zwAJSInaJ2CjllCRCI8+SR3zT+CWUHOx0HzbJZEYLipMx4/Dd1vVtNFrfggOdQSAxi2sb2aKLV/syntRUBQD43BpAPb2fUyOpRBjdMg9WqGCACZgAxBHFSJPBQFET3n+ujMG23rLKpLDJOrgJSZFMOZYniOTBYipB4ADY0YUDCpqoFtO7ZW7ZVL8J6pWsopQ1AuDteXiijbREGeoKqSn3o+pp4/qi8DgBt9Lg8BhncUchipUkAhZGryrkkZqoAFPCBgZS3DQQIAEM6DAPjhDFetaKDKSqAyh3zZj7InrgQArVTee5o3PFXofhknfa5l0XcVnmBojAKoQpQOqQtKAGxYnReyBlxdmVCEqjHZ+i6cPAA1IThSJWZb2vIc+t9lNvUgY5igqsoIBnfAHCg2fuC0jQZElX5ACUSN45MgsEOSyspJvjMI25WEoLJ/B2gMb6rKeUILigVXZE9cCRGVwv7/uIFeuq+BtKmC/TNPrroKann1wP7psHKXCirsqPYjTeMqUUM+KYOYVL1tsC2Th5I+CEmpELhBDscBcK/cFrz6GGVAAhUQwAnEQgKEBrAGQ7FwzC6HR91gvLMLIFGxE46VCXO0mIAJUFcWO3Mxs2VVRRzteY/MwUVgCeoYOmsJVMGcbH0peP7efJihXIsy4Hw1KJPq77K/UxCRh+/dqID6immZzh0n6D5P4mWwQpPmBuPnQmoBnwz83h4Z3FkVNQ5mLDIBwkwU5KIwF1gD19lJEUUKggXpmN0MHfzAjBm04QmRiopQ0GYv+afy+OlJnBQRVM64ODrzT1VisHHbV6Oni4Kaq1UVYImovh8kIpDJ1rrKtWqU0UKpUhzY33lMdNwVqlUwcsDuoRbNqgtMD7ptJQvd/ILCQZlNPrjwlsJxp1Wax5XnLLUX30qI6h6tMJzZt9e994KCIHFwwspk+pK4v+ILlbiYlGddYL72nK64J5k8X0WgANGBjOSgWUzIBuHG1yvrfpw98QZxLpxyLr75bNLTZTPNwcR5qgEBCq9P/32YxCBABeIhVL2m6iJhw87R9jWYvRwusRNPxZd+WNm6Ro6anp99qcl2epeoMUadUj16qVAt5o9CU4eoAhGEbLe+Jl2P2uMvVxfbzoXm+he0tDfMNBJn61v2qg+pCcivul1PuZSiDhO1ZK7+d7f+57LvA3/EpMzMS8k04fij40yTu31ZEOjH1JMGCNYa9+hfl3OdmZkXKUDZzvDozvoxE0jj4pM3BeufRGS14sAQzijDAMQMAcAq4Ijc6vtp/lVh6xwAwdyVwdyVtUkYeNe0zALgw6w3IQBlyyZPMNX6iH1tJASQjWpbc1v1Rw2g5Uf/rNw8KdN5BgCiCLnxAEq716KyN9u5eKhkQWizu9eVHrguu/xHnOngqC08aeWQRj0B5W3PxI98O8+qDII7lGb0qCDtYU1U7Kvctby86Fpz6kpun8omC/Va3isfvOWfvSXc+GubqZ6XQJOibPsNxCRBhL3VdADyAsO5ge2luy7RJX8ZTFsEq0mxQDvekjU/iwvd2cvvUM6q22eTfSBQXEx2rQHniAilfUNOQEq+d5tr74Kq790QkEIV1kaFnYUfX1I5/QvmhEsoN17ES/cb/lffCy78C3QuHpFOvYlM+M7jxTs32YU3hFMXI9sOBOwGfV9PsvY+v+buhkpBgtBqPCwYPSZHjNqsUu2sQ8UXxDdmknEzkO9giblvm/1oG3tQzqoKqYCQwJLzgAqZgJRYoVxN/woiry6GNjVryBpXgsEiK1wEMCsxqRpVIlUlbxhMKjDeM6QeyzihiOAATyAjAoInpRJE4QQmC5PLO4IZKDiv+MYvo6kXAFrsekD/bUVDUF21BrFLAGlqdA3joVGY7NV9u7mY2Ez1FEVHVYaH9aBa2e8BmEZrfDnc3gXtqtVVIYEY4qkueh/Ao5bLfF0GXwCCEgEwxuaA8l6UAAayBgSrCq1HlmqFSWq9qzZQO/eqzaQGWhoRWBhepK1D5n2OmyfQxDny4r/S2uc1B/GQmadFExdABMy8e10QA9ZAPdQjsAEpivui/fuGa8S8gQjUo1Z30cfYaow+2fYgRkj1Hyuq93aw8u2ADoaSd/U8jLnegIypLXT4fO6AGaLhJEsjDskEzrRllt1ZvSffubQ060Ff3GKaOnJzVpBpBrMmA3jzYWOpljqqfauACczDIxQ/jL6ai/Xgx8FjD8z+kB/XkCtJsvDLmYt/SCZ/YLYDARrviR+/MXjlpyYz4lQZOvqtD3SwiKz4HT3oD/Fhn1Iua1+5N/loE067kqeeRdlJAFEyEBe6/ba1uvqOYMc6k2GI1L1yxMtCPtETgE+VB9XyP6HiE0AbW5FtBYhcWUp7uFQODDQwJPJ7eq/Gp+SRsSoiEwAo9aPQX/MSBiID4P+Wzqf2yWo1VxiGoeG4q7+XtzX9N8Cn52WzDko5AAAAAElFTkSuQmCC" alt="Orange Cash" style="height:20px; width:20px; border-radius:4px; object-fit:cover; vertical-align:middle;" />
           <span style="font-size:0.75rem; font-weight:800; color:#ff9f43; margin-left:5px;" data-t="footer_orange_cash">Orange Cash</span>
         </div>
@@ -2808,8 +2808,8 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     </div>
 
     <div class="footer-bottom">
-      <div>Â© 2026 ZVPN Network. All rights reserved. &bull; 24/7 Support: <a href="mailto:itsbaask@gmail.com" style="color:var(--accent); font-weight:700;">itsbaask@gmail.com</a></div>
-      <div data-t="footer_cloudflare_edge">Edge Protected by Cloudflare Â· Encrypted by WebCrypto</div>
+      <div>© 2026 ZVPN Network. All rights reserved. &bull; 24/7 Support: <a href="mailto:itsbaask@gmail.com" style="color:var(--accent); font-weight:700;">itsbaask@gmail.com</a></div>
+      <div data-t="footer_cloudflare_edge">Edge Protected by Cloudflare · Encrypted by WebCrypto</div>
     </div>
   </div>
 </footer>
@@ -2821,7 +2821,7 @@ if (window.location.hostname && window.location.hostname.includes('workers.dev')
 }
 var currentUser = null;
 
-// â”€â”€ ZVPN Autonomous Shield: Anti-Copy, Anti-DevTools & Stealth Download Engine â”€â”€
+// ── ZVPN Autonomous Shield: Anti-Copy, Anti-DevTools & Stealth Download Engine ──
 (function initZvpnShield() {
   'use strict';
 
@@ -2973,10 +2973,10 @@ const I18N = {
     "nav_downloads": "Downloads",
     "nav_activate": "Activate Key",
     "nav_donate": "Support",
-    "hub_badge": "âš¡ DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)",
+    "hub_badge": "⚡ DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)",
     "hub_title": "Download High-Speed Server Configs",
     "hub_sub": "Download standalone profiles for OpenVPN, WireGuard, and VLESS clients. Unlock any server instantly using 5 reward points or watch a quick sponsor ad.",
-    "hub_open_all": "Explore All ${serversFormatted} Servers in Dedicated Server Hub â†’",
+    "hub_open_all": "Explore All ${serversFormatted} Servers in Dedicated Server Hub →",
     "modal_cfg_desc": "Choose how you want to unlock this high-speed encrypted configuration file:",
     "btn_get_zvpn": "Get ZVPN",
     "hero_badge": "${serversFormatted}+ Edge Nodes Active",
@@ -3045,11 +3045,11 @@ const I18N = {
     "plan_w_sub": "Billed every 7 days",
     "plan_m_title": "Monthly VIP",
     "plan_m_desc": "Full flexibility without long-term commitment.",
-    "plan_m_sub": "Was $9.99 â€” Save 20%",
+    "plan_m_sub": "Was $9.99 — Save 20%",
     "plan_y_title": "Yearly Ultimate",
     "plan_y_desc": "Our flagship tier for serious privacy & pro esports.",
     "plan_y_sub": "Equivalent to just $3.33/month",
-    "plan_best_tag": "Most Popular Â· Save 58%",
+    "plan_best_tag": "Most Popular · Save 58%",
     "plan_yp_title": "Yearly Plus (Family)",
     "plan_yp_desc": "Designed for entire families and power users.",
     "plan_yp_sub": "Includes 5 Dedicated License Keys",
@@ -3123,7 +3123,7 @@ const I18N = {
     "acc_pts_note": "Never Expiring",
     "btn_watch_ad_pts": "Watch Ad (+10 Pts)",
     "watch_ad_pts_txt": "Watch Ad (+10 Pts)",
-    "win_smartscreen_tip": "ðŸ›¡ï¸ Windows SmartScreen? Click <b>More info</b> âž” <b>Run anyway</b>",
+    "win_smartscreen_tip": "🛡️ Windows SmartScreen? Click <b>More info</b> ➔ <b>Run anyway</b>",
     "acc_streak_lbl": "Daily Streak",
     "acc_tier_lbl": "Active Tier",
     "acc_ref_lbl": "Your Referral Code (+50 Pts each):",
@@ -3144,19 +3144,19 @@ const I18N = {
     "donate_footer_note": "All crypto donations directly fund server uplinks and censorship-proof tunneling infrastructure. Thank you for your support!",
     "legal_title": "ZVPN Strict Privacy Policy & Terms",
     "dl_sub_platforms": "Available on all major platforms. Version",
-    "dl_win_desc": "Windows 10 / 11 â€” 64-bit",
+    "dl_win_desc": "Windows 10 / 11 — 64-bit",
     "dl_btn_win_msi": "Download .MSI Installer",
-    "dl_linux_desc": "Ubuntu Â· Debian Â· Fedora Â· Universal",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · Universal",
     "dl_btn_linux_deb": "Download .DEB",
     "dl_btn_linux_tar": "Portable (.tar.gz)",
     "dl_mac_desc": "macOS 12 Monterey and later",
     "badge_coming_soon": "Coming Soon",
     "btn_notify_ready": "Notify Me When Ready",
-    "dl_android_desc": "Android 8.0+ Â· ARM64 / x86_64",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
     "btn_dl_apk": "Download APK (Sideload)",
-    "dl_ios_desc": "iPhone Â· iPad Â· iOS 15+",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
     "badge_app_store_review": "App Store Review",
-    "dl_chrome_desc": "Chrome Â· Edge Â· Brave â€” MV3",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3",
     "dl_btn_chrome_zip": "Download Extension (.zip)",
     "dl_btn_chrome_ext": "Chrome Web Extension",
     "dl_btn_mac_dmg": "macOS (DMG Package)",
@@ -3196,16 +3196,16 @@ const I18N = {
     "acc_keys_empty": "No purchased license keys yet.",
     "acc_tier_free": "FREE TIER",
     "acc_tier_no_exp": "No Expiration",
-    "acc_btn_refresh": "â†» Refresh",
+    "acc_btn_refresh": "↻ Refresh",
     "footer_brand_desc": "The ultimate privacy, Tor onion, and esports VPN infrastructure. Built on zero-knowledge edge networking and censorship-proof cryptographic tunnels.",
-    "footer_cloudflare_edge": "Edge Protected by Cloudflare Â· Encrypted by WebCrypto",
+    "footer_cloudflare_edge": "Edge Protected by Cloudflare · Encrypted by WebCrypto",
     "footer_link_zerologs": "Zero-Logs Policy",
     "footer_link_terms": "Terms of Service",
     "footer_link_refund": "Refund Policy",
     "msg_key_copied": "Key copied to clipboard!",
     "msg_acc_refreshed": "Account data refreshed!",
-    "msg_ad_pts_success": "ðŸŽ‰ Congratulations! +10 Points added to your balance!",
-    "msg_streak_success": "ðŸŽ‰ Congratulations! Daily streak bonus claimed!",
+    "msg_ad_pts_success": "🎉 Congratulations! +10 Points added to your balance!",
+    "msg_streak_success": "🎉 Congratulations! Daily streak bonus claimed!",
     "msg_streak_already": "Streak already claimed today. Check back tomorrow!",
     "msg_enter_license": "Please enter a license key.",
     "msg_acc_id_copied": "Account ID copied to clipboard!",
@@ -3220,14 +3220,14 @@ const I18N = {
     "msg_addr_copied": "Wallet address copied to clipboard!",
     "msg_macos_soon": "ZVPN for macOS is undergoing final packaging. Available very soon!",
     "msg_ios_soon": "ZVPN for iOS is undergoing Apple App Store review. Available very soon!",
-    "doc_title": "Z VPN â€“ Next-Gen Privacy, Tor, Gaming & Enterprise Encryption",
-    "pay_verified_badge": "âœ“ Payment Verified Successfully",
+    "doc_title": "Z VPN – Next-Gen Privacy, Tor, Gaming & Enterprise Encryption",
+    "pay_verified_badge": "✓ Payment Verified Successfully",
     "spot_stripe_desc": "Global Credit/Debit Cards (Visa, Mastercard, Apple Pay, Google Pay) secured with Stripe 256-bit SSL",
     "spot_paypal_desc": "Instant 1-click checkout with official PayPal Buyer Protection guarantee",
     "spot_crypto_desc": "Direct crypto checkout with USDT (TRC20/TON), Bitcoin & ETH via NOWPayments",
-    "spot_vfcash_desc": "Vodafone Cash (010) â€¢ Instant direct debit in EGP at live bank rate (Authorize via *9*1#)",
-    "spot_orcash_desc": "Orange Cash (012) â€¢ Instant direct debit in EGP at live bank rate (Authorize in Orange app)",
-    "spot_egp_rate_prefix": "ðŸ¦ Live Central Bank Rate:",
+    "spot_vfcash_desc": "Vodafone Cash (010) • Instant direct debit in EGP at live bank rate (Authorize via *9*1#)",
+    "spot_orcash_desc": "Orange Cash (012) • Instant direct debit in EGP at live bank rate (Authorize in Orange app)",
+    "spot_egp_rate_prefix": "🏦 Live Central Bank Rate:",
     "ph_email": "you@example.com",
     "ph_account": "e.g. dev_xxxx or leave blank",
     "footer_link_gaming": "Pro Gaming Mode",
@@ -3237,282 +3237,282 @@ const I18N = {
     "footer_link_download": "Download App",
     "footer_link_privacy": "Privacy Policy",
     "footer_link_canary": "Warrant Canary",
-    "dl_ios_coming_soon": "App Store â€” Coming Soon"
+    "dl_ios_coming_soon": "App Store — Coming Soon"
   },
   "ar": {
-    "nav_protocols": "Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª",
-    "nav_gaming": "Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨",
-    "nav_configs": "Ù…Ø±ÙƒØ² Ø§Ù„Ø³ÙŠØ±ÙØ±Ø§Øª",
-    "nav_economy": "Ù†Ù‚Ø§Ø· Ù…Ø¬Ø§Ù†ÙŠØ©",
-    "nav_pricing": "Ø§Ù„Ø£Ø³Ø¹Ø§Ø±",
-    "nav_downloads": "Ø§Ù„ØªØ­Ù…ÙŠÙ„",
-    "nav_activate": "ØªÙØ¹ÙŠÙ„ Ø§Ù„ØªØ±Ø®ÙŠØµ",
-    "nav_donate": "Ø¯Ø¹Ù… ÙˆØªØ¨Ø±Ø¹",
-    "hub_badge": "âš¡ Ù…Ù„ÙØ§Øª Ø§Ù„ØªÙƒÙˆÙŠÙ† Ø§Ù„Ù…Ø¨Ø§Ø´Ø±Ø© (.OVPN / WIREGUARD)",
-    "hub_title": "ØªØ­Ù…ÙŠÙ„ Ù…Ù„ÙØ§Øª ØªÙƒÙˆÙŠÙ† Ø§Ù„Ø³ÙŠØ±ÙØ±Ø§Øª ÙØ§Ø¦Ù‚Ø© Ø§Ù„Ø³Ø±Ø¹Ø©",
-    "hub_sub": "Ù‚Ù… Ø¨ØªØ­Ù…ÙŠÙ„ Ù…Ù„ÙØ§Øª Ù…Ø³ØªÙ‚Ù„Ø© Ù„Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù… ÙÙŠ ØªØ·Ø¨ÙŠÙ‚Ø§Øª OpenVPN ÙˆWireGuard ÙˆVLESS Ø§Ù„Ø±Ø³Ù…ÙŠØ©. Ø§ÙØªØ­ Ø£ÙŠ Ø³ÙŠØ±ÙØ± ÙÙˆØ±ÙŠØ§Ù‹ Ø¨Ù†Ù‚Ø§Ø· Ø§Ù„Ù…ÙƒØ§ÙØ£Ø© Ø£Ùˆ Ø´Ø§Ù‡Ø¯ Ø¥Ø¹Ù„Ø§Ù†Ø§Ù‹ Ù‚ØµÙŠØ±Ø§Ù‹.",
-    "hub_open_all": "Ø§Ø³ØªÙƒØ´Ù Ø£ÙƒØ«Ø± Ù…Ù† ${serversFormatted} Ø³ÙŠØ±ÙØ± ÙÙŠ Ù…Ø±ÙƒØ² Ø§Ù„Ø³ÙŠØ±ÙØ±Ø§Øª Ø§Ù„Ù…Ø®ØµØµ â†",
-    "modal_cfg_desc": "Ø§Ø®ØªØ± Ø·Ø±ÙŠÙ‚Ø© ÙØªØ­ ÙˆØªØ­Ù…ÙŠÙ„ Ù…Ù„Ù Ø§Ù„ØªÙƒÙˆÙŠÙ† Ø§Ù„Ù…Ø´ÙØ± ÙØ§Ø¦Ù‚ Ø§Ù„Ø³Ø±Ø¹Ø©:",
-    "btn_get_zvpn": "Ø§Ø¨Ø¯Ø£ Ø§Ù„Ø¢Ù†",
-    "hero_badge": "Ø£ÙƒØ«Ø± Ù…Ù† ${serversFormatted} Ø®Ø§Ø¯Ù… Ù†Ø´Ø·",
-    "hero_title": "Ø­ØµØ§Ù†Ø© Ø±Ù‚Ù…ÙŠØ© Ù…Ø·Ù„Ù‚Ø©. <br><span class='highlight'>Ø¨Ø¯ÙˆÙ† Ø³Ø¬Ù„Ø§Øª Ø¥Ø·Ù„Ø§Ù‚Ø§Ù‹.</span>",
-    "hero_sub": "Ø£Ù†ÙØ§Ù‚ ØªØ´ÙÙŠØ± ÙØ§Ø¦Ù‚Ø© Ø§Ù„ØªØ®ÙÙŠ Ù…Ø¯Ø¹ÙˆÙ…Ø© Ø¨Ø´Ø¨ÙƒØ© Tor OnionØŒ ÙˆVLESS RealityØŒ ÙˆHysteria 2. ØªÙˆØ¬ÙŠÙ‡ ÙØ§Ø¦Ù‚ Ø§Ù„Ø³Ø±Ø¹Ø© Ù„Ù„Ø£Ù„Ø¹Ø§Ø¨ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠØ© Ù…Ø¹ Ù†Ø¸Ø§Ù… Ù†Ù‚Ø§Ø· Ù…Ø¬Ø§Ù†ÙŠ Ø¨Ø§Ù„ÙƒØ§Ù…Ù„ Ø¨Ø¯ÙˆÙ† Ø¯ÙØ¹ Ø³Ù†Øª ÙˆØ§Ø­Ø¯.",
-    "hero_cta_buy": "Ø´Ø±Ø§Ø¡ ØªØ±Ø®ÙŠØµ ÙÙˆØ±ÙŠ",
-    "hero_cta_explore": "Ø§Ø³ØªÙƒØ´Ù Ø§Ù„ØªÙ‚Ù†ÙŠØ§Øª",
-    "hero_cta_activate": "ØªÙØ¹ÙŠÙ„ Ù…ÙØªØ§Ø­ Ø§Ù„ØªØ±Ø®ÙŠØµ",
-    "stat_servers_lbl": "Ø®ÙˆØ§Ø¯Ù… Ø¹Ø§Ù„Ù…ÙŠØ© ÙØ§Ø¦Ù‚Ø© Ø§Ù„Ø³Ø±Ø¹Ø©",
-    "stat_countries_lbl": "Ø¯ÙˆÙ„Ø© Ø­ÙˆÙ„ Ø§Ù„Ø¹Ø§Ù„Ù…",
-    "stat_speed_lbl": "Ø³Ø±Ø¹Ø© Ù…Ù†Ø§ÙØ° Ø§Ù„Ø®ÙˆØ§Ø¯Ù…",
-    "stat_latency_lbl": "Ù…ØªÙˆØ³Ø· Ø¨Ù†Ø¬ Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨ (Ping)",
-    "lic_issued_title": "Ù…ÙØªØ§Ø­ ØªØ±Ø®ÙŠØµ ZVPN Ø§Ù„Ø®Ø§Øµ Ø¨Ùƒ",
-    "lic_issued_sub": "Ø§Ù†Ø³Ø® Ù‡Ø°Ø§ Ø§Ù„Ù…ÙØªØ§Ø­ ÙˆØ£Ø¯Ø®Ù„Ù‡ ÙÙŠ ØªØ·Ø¨ÙŠÙ‚ ZVPN Ø¹Ù„Ù‰ Ø£Ù†Ø¯Ø±ÙˆÙŠØ¯ Ø£Ùˆ Ø§Ù„ÙƒÙ…Ø¨ÙŠÙˆØªØ± Ù„ÙØªØ­ ÙˆØµÙˆÙ„ VIP ØºÙŠØ± Ø§Ù„Ù…Ø­Ø¯ÙˆØ¯ ÙÙˆØ±Ø§Ù‹.",
-    "lic_btn_copy": "Ù†Ø³Ø® Ù…ÙØªØ§Ø­ Ø§Ù„ØªØ±Ø®ÙŠØµ",
-    "lic_btn_verify": "Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø­Ø§Ù„Ø© Ø§Ù„ØªØ±Ø®ÙŠØµ",
-    "demo_badge": "Ù…Ø­Ø±Ùƒ WebCrypto Ø§Ù„Ù…Ø§Ø¯ÙŠ Ø§Ù„Ø­Ù‚ÙŠÙ‚ÙŠ",
-    "demo_title": "Ø§ÙƒØªØ¨ Ø£ÙŠ Ù†Øµ ÙˆØ´Ø§Ù‡Ø¯ Ø§Ù„ØªØ´ÙÙŠØ± Ø§Ù„Ø¹ØªØ§Ø¯ÙŠ Ø§Ù„Ø­ÙŠ Ø¨ØªÙ‚Ù†ÙŠØ© AES-256.",
-    "demo_sub": "ÙŠÙ‚ÙˆÙ… Ù…ØªØµÙØ­Ùƒ Ø¨ØªÙˆÙ„ÙŠØ¯ Ù…ÙØªØ§Ø­ AES Ø¨Ø­Ø¬Ù… 256 Ø¨Øª ÙÙŠ Ø°Ø§ÙƒØ±Ø© Ù…Ø´ÙØ±Ø© Ù…Ø¹Ø²ÙˆÙ„Ø©ØŒ ÙˆÙŠØ´ÙØ± ÙƒØªØ§Ø¨ØªÙƒ Ù„Ø­Ø¸Ø© Ø¨Ù„Ø­Ø¸Ø©.",
-    "demo_raw_lbl": "Ø§Ù„Ù†Øµ Ø§Ù„Ø¹Ø§Ø¯ÙŠ (Ù…ÙƒØ´ÙˆÙ Ù„Ø´Ø±ÙƒØ§Øª Ø§Ù„Ø§ØªØµØ§Ù„Ø§Øª ÙˆØ§Ù„Ù…ØªÙ„ØµØµÙŠÙ†)",
-    "demo_enc_lbl": "Ø§Ù„Ù†Øµ Ø§Ù„Ù…Ø´ÙØ± Ø¨Ø§Ù„ÙƒØ§Ù…Ù„ (AES-256-GCM + IV Ø¹Ø´ÙˆØ§Ø¦ÙŠ)",
-    "proto_badge": "Ø¨Ù†ÙŠØ© ØªØ­ØªÙŠØ© Ù„Ø§ ÙŠÙ…ÙƒÙ† Ø­Ø¬Ø¨Ù‡Ø§",
-    "proto_title": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø§Ù„Ø¬ÙŠÙ„ Ø§Ù„Ù‚Ø§Ø¯Ù… Ø§Ù„Ù…Ù‚Ø§ÙˆÙ…Ø© Ù„Ù„Ø±Ù‚Ø§Ø¨Ø©",
-    "proto_sub": "Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø§Ù„ØªÙ‚Ù„ÙŠØ¯ÙŠØ© ÙŠØªÙ… Ø­Ø¬Ø¨Ù‡Ø§ Ø¨Ø³Ù‡ÙˆÙ„Ø© Ø¨ÙˆØ§Ø³Ø·Ø© Ø£Ù†Ø¸Ù…Ø© Ø§Ù„ØªÙØªÙŠØ´ Ø§Ù„Ø¹Ù…ÙŠÙ‚ (DPI). ÙŠØ³ØªØ®Ø¯Ù… ZVPN ØªÙ‚Ù†ÙŠØ§Øª ØªÙ…ÙˆÙŠÙ‡ Ù…ØªØ·ÙˆØ±Ø©ØŒ ÙˆØ³Ù„Ø§Ø³Ù„ Ù‚ÙØ² Ù…Ø²Ø¯ÙˆØ¬ØŒ ÙˆØªØ´ÙÙŠØ± ÙØ§Ø¦Ù‚ Ø¨Ø³Ø±Ø¹Ø© Ø§Ù„Ù†ÙˆØ§Ø©.",
-    "proto_vless_title": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ VLESS XTLS Reality Ùˆ Vision",
-    "proto_vless_desc": "ÙŠÙ…ÙˆÙ‡ Ø§ØªØµØ§Ù„ VPN Ù„ÙŠØ¸Ù‡Ø± ÙƒØ£Ù†Ù‡ ØªØµÙØ­ Ø¹Ø§Ø¯ÙŠ Ø¹Ø¨Ø± TLS 1.3 Ù„ÙƒØ¨Ø±Ù‰ Ø§Ù„Ù…ÙˆØ§Ù‚Ø¹ Ø§Ù„Ø¹Ø§Ù„Ù…ÙŠØ©ØŒ Ù…Ù…Ø§ ÙŠØ¬Ø¹Ù„Ù‡ Ù…Ø­ØµÙ†Ø§Ù‹ Ø¶Ø¯ Ø£Ù‚ÙˆÙ‰ Ø¬Ø¯Ø±Ø§Ù† Ø§Ù„Ø­Ù…Ø§ÙŠØ© ÙˆØ§Ù„ØªÙØªÙŠØ´ Ø§Ù„Ø¹Ù…ÙŠÙ‚ (DPI).",
-    "proto_hy2_title": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Hysteria 2 Ùˆ TUIC (QUIC)",
-    "proto_hy2_desc": "ØªÙˆØ¬ÙŠÙ‡ ÙØ§Ø¦Ù‚ Ø§Ù„Ø­Ø¯Ø§Ø«Ø© Ø¹Ø¨Ø± UDP Ùˆ QUIC Ù…Ø¹ ØªØ­ÙƒÙ… Ù‡Ø¬ÙˆÙ…ÙŠ ÙÙŠ Ø§Ù„Ø§Ø²Ø¯Ø­Ø§Ù…. ÙŠØªØºÙ„Ø¨ Ø¹Ù„Ù‰ Ø®Ù†Ù‚ Ù…Ø²ÙˆØ¯ÙŠ Ø§Ù„Ø¥Ù†ØªØ±Ù†Øª ÙˆÙŠØ¨Ø« Ø¨Ø¯Ù‚Ø© 4K Ø­ØªÙ‰ Ù…Ø¹ ÙÙ‚Ø¯Ø§Ù† 30% Ù…Ù† Ø§Ù„Ø­Ø²Ù….",
-    "proto_tor_title": "ØªÙˆØ¬ÙŠÙ‡ Tor Onion Ø«Ù„Ø§Ø«ÙŠ Ø§Ù„Ø·Ø¨Ù‚Ø§Øª",
-    "proto_tor_desc": "ÙŠÙ…Ø±Ø± Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø¹Ø¨Ø± Ø«Ù„Ø§Ø« Ø¹Ù‚Ø¯ Ù„Ø§ Ù…Ø±ÙƒØ²ÙŠØ© Ø¹Ø§Ù„Ù…ÙŠØ© ØªØ¹Ø²Ù„ Ù‡ÙˆÙŠØ© Ø§Ù„Ø¯Ø®ÙˆÙ„ ÙˆØ§Ù„Ø®Ø±ÙˆØ¬. ÙŠØªÙŠØ­ ØªØµÙØ­ Ø®Ø¯Ù…Ø§Øª .onion Ø§Ù„Ù…Ø¸Ù„Ù…Ø© Ù…Ø¹ Ø­Ø¬Ø¨ Ø¬ØºØ±Ø§ÙÙŠ Ù„Ø§ ÙŠÙ…ÙƒÙ† ØªØ¹Ù‚Ø¨Ù‡.",
-    "proto_wg_title": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ WireGuard Ùˆ AmneziaWG",
-    "proto_wg_desc": "ØªØ´ÙÙŠØ± ÙØ§Ø¦Ù‚ Ø§Ù„Ø³Ø±Ø¹Ø© Ø¹Ø¨Ø± ChaCha20-Poly1305 Ø¨Ø³Ø±Ø¹Ø© Ø§Ù„Ù†ÙˆØ§Ø©ØŒ Ù…Ø¯Ù…Ø¬ Ù…Ø¹ Ø­Ø²Ù… AmneziaWG Ø§Ù„Ø¹Ø´ÙˆØ§Ø¦ÙŠØ© Ù„Ø¥Ù„ØºØ§Ø¡ Ø¨ØµÙ…Ø§Øª Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ ÙˆØªÙØ§Ø¯ÙŠ Ø§Ù„Ø­Ø¬Ø¨.",
-    "proto_vmess_title": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ VMess Ùˆ Trojan (gRPC)",
-    "proto_vmess_desc": "Ø£Ù†ÙØ§Ù‚ Ù…Ø´ÙØ±Ø© Ù…ØªØ¹Ø¯Ø¯Ø© Ø§Ù„Ù…Ø³Ø§Ø±Ø§Øª Ø¹Ø¨Ø± Ù…Ø³Ø§Ø±Ø§Øª WebSocket Ùˆ gRPC Ùˆ HTTP/2 Ù„ØªÙ…ÙˆÙŠÙ‡ Ø§Ù„Ø­Ø±ÙƒØ© ÙƒØ­Ø±ÙƒØ© Ø¨ÙŠØ§Ù†Ø§Øª Ø³Ø­Ø§Ø¨ÙŠØ© Ø¹Ø§Ø¯ÙŠØ© Ù…Ø¹ ØªÙˆØ¬ÙŠÙ‡ Ø§Ø­ØªÙŠØ§Ø·ÙŠ Ø°ÙƒÙŠ.",
-    "proto_ss_title": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Shadowsocks Ùˆ SS-2022",
-    "proto_ss_desc": "Ø¨Ø±ÙˆÙƒØ³ÙŠ Ù…Ø´ÙØ± Ø®ÙÙŠÙ ÙˆØ³Ø±ÙŠØ¹ Ù„Ù„ØºØ§ÙŠØ© Ø¨ÙØ¶Ù„ Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ§Øª AEAD Ø§Ù„Ø­Ø¯ÙŠØ«Ø© ÙˆÙ…Ø¹ÙŠØ§Ø± Shadowsocks-2022 Ø§Ù„Ù…Ø·ÙˆØ± Ù„Ø§Ø³ØªÙ‡Ù„Ø§Ùƒ Ù…ÙˆØ§Ø±Ø¯ Ù…Ù†Ø®ÙØ¶ ÙˆØ³Ø±Ø¹Ø© Ù‚ÙŠØ§Ø³ÙŠØ©.",
-    "proto_psiphon_title": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Psiphon ÙˆÙ†ÙÙ‚ DNS (SlowDNS)",
-    "proto_psiphon_desc": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø·ÙˆØ§Ø±Ø¦ ØªØªØ¬Ø§ÙˆØ² Ø£Ø¹ØªÙ‰ Ø¬Ø¯Ø±Ø§Ù† Ø§Ù„Ø¹Ø²Ù„ Ø¹Ø¨Ø± ØªØ­ÙˆÙŠÙ„ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø¥Ù„Ù‰ Ø§Ø³ØªØ¹Ù„Ø§Ù…Ø§Øª DNS (SlowDNS/DNSTT) Ø¹Ù„Ù‰ Ø§Ù„Ù…Ù†ÙØ° 53 Ø¹Ù†Ø¯ Ø­Ø¬Ø¨ ÙƒØ§ÙØ© Ø§Ù„Ù…Ù†Ø§ÙØ°.",
-    "proto_openconnect_title": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ OpenConnect Ùˆ Cisco AnyConnect",
-    "proto_openconnect_desc": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Ø§Ù„Ø´Ø±ÙƒØ§Øª Ø§Ù„Ù…Ø¹ØªÙ…Ø¯ SSL VPN Ø§Ù„Ù…ØªÙˆØ§ÙÙ‚ Ù…Ø¹ Ø¨ÙˆØ§Ø¨Ø§Øª Cisco AnyConnect ÙˆØ¯Ø¹Ù… Ø§Ù„Ù…ØµØ§Ø¯Ù‚Ø© Ø§Ù„Ù…Ø²Ø¯ÙˆØ¬Ø© Ù„ØªØ¬Ø§ÙˆØ² Ø§Ù„Ø´Ø¨ÙƒØ§Øª Ø§Ù„Ù…Ù‚ÙŠØ¯Ø© ÙˆØ§Ù„Ù…Ø¤Ø³Ø³ÙŠØ©.",
-    "proto_openvpn_title": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ OpenVPN Ùˆ IKEv2 / IPsec",
-    "proto_openvpn_desc": "Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ OpenVPN Ø§Ù„Ø¹Ø±ÙŠÙ‚ Ø¹Ø¨Ø± Ù…Ù†Ø§ÙØ° TCP/UDP Ù…Ø¯Ø¹ÙˆÙ…Ø§Ù‹ Ø¨Ù€ IKEv2/IPsec Ø¹Ø§Ù„ÙŠ Ø§Ù„ÙƒÙØ§Ø¡Ø© ÙÙŠ Ø§Ù„ØªÙ†Ù‚Ù„ Ø§Ù„Ø³Ù„Ø³ Ø¨ÙŠÙ† Ø´Ø¨ÙƒØ§Øª Ø§Ù„Ø¬ÙˆØ§Ù„ ÙˆØ§Ù„ÙˆØ§ÙŠ ÙØ§ÙŠ.",
-    "proto_chain_title": "Ø³Ù„Ø§Ø³Ù„ Ø§Ù„Ø¨Ø±ÙˆÙƒØ³ÙŠ ÙˆØ§Ù„Ù‚ÙØ² Ø§Ù„Ù…Ø²Ø¯ÙˆØ¬ (Chains)",
-    "proto_chain_desc": "ØªÙ‚Ù†ÙŠØ© Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„Ù…ØªØ³Ù„Ø³Ù„ Ø§Ù„Ù…ØªÙ‚Ø¯Ù…Ø©: ØªÙ…Ø±ÙŠØ± Ø§ØªØµØ§Ù„Ùƒ Ø¹Ø¨Ø± Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª ÙˆØ®ÙˆØ§Ø¯Ù… Ù…ØªØ¹Ø¯Ø¯Ø© ÙÙŠ Ø¯ÙˆÙ„ Ù…Ø®ØªÙ„ÙØ© ØªØ¨Ø§Ø¹Ø§Ù‹ Ù‚Ø¨Ù„ Ø§Ù„ÙˆØµÙˆÙ„ Ù„Ù„Ø¥Ù†ØªØ±Ù†Øª Ù„Ù…Ø¶Ø§Ø¹ÙØ© Ø§Ù„ØªØ®ÙÙŠ.",
-    "game_badge": "ØªÙˆØ¬ÙŠÙ‡ Esports Ù…Ù†Ø®ÙØ¶ Ø§Ù„Ø¨Ù†Ø¬",
-    "game_title": "ÙˆØ¶Ø¹ Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨ Ø§Ù„Ø§Ø­ØªØ±Ø§ÙÙŠ: Ø¨Ù†Ø¬ Ø«Ø§Ø¨Øª ÙˆØ¨Ø¯ÙˆÙ† ØªÙ‚Ø·ÙŠØ¹",
-    "game_sub": "Ù…ØµÙ…Ù… Ø®ØµÙŠØµØ§Ù‹ Ù„Ø¹Ø´Ø§Ù‚ Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨ Ø§Ù„ØªÙ†Ø§ÙØ³ÙŠØ©. ÙŠØªØ¬Ø§ÙˆØ² Ù‚ÙØ²Ø§Øª Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ ØºÙŠØ± Ø§Ù„Ø¶Ø±ÙˆØ±ÙŠØ©ØŒ ÙˆÙŠØ¶Ø¨Ø· Ø§Ù„Ù€ MTU Ø¯ÙŠÙ†Ø§Ù…ÙŠÙƒÙŠØ§Ù‹ (1380 Ø¹Ù„Ù‰ Ø´Ø¨ÙƒØ§Øª Ø§Ù„Ø¬ÙˆØ§Ù„ / 1420 Ø¹Ù„Ù‰ Ø§Ù„ÙˆØ§ÙŠ ÙØ§ÙŠ).",
-    "game_f1": "<b>Ù…Ø³Ø§Ø± UDP Ø§Ù„Ù…Ø¨Ø§Ø´Ø±:</b> ÙŠØªØ¬Ø§ÙˆØ² ØªØ£Ø®ÙŠØ±Ø§Øª Ø§Ù„Ù†Ø¸Ø§Ù… Ù„ØªØ³Ø¬ÙŠÙ„ ÙÙˆØ±ÙŠ Ù„Ø¶Ø±Ø¨Ø§Øª Ø§Ù„Ø±ØµØ§Øµ ÙÙŠ Ø£Ù„Ø¹Ø§Ø¨ Ø§Ù„ØªØµÙˆÙŠØ¨.",
-    "game_f2": "<b>Ø§Ù„Ø¶Ø¨Ø· Ø§Ù„ØªÙ„Ù‚Ø§Ø¦ÙŠ Ù„Ù€ MTU:</b> ÙŠÙ…Ù†Ø¹ ØªØ¬Ø²Ø¦Ø© Ø§Ù„Ø­Ø²Ù… ÙÙŠ Ø´Ø¨ÙƒØ§Øª 5G/4G ÙˆØ´Ø¨ÙƒØ§Øª Ø§Ù„ÙˆØ§ÙŠ ÙØ§ÙŠ Ø§Ù„Ù…Ù†Ø²Ù„ÙŠØ©.",
-    "game_f3": "<b>ØªÙ‚Ù„ÙŠÙ„ Ø§Ù„Ø§Ø±ØªØ¹Ø§Ø´ ÙˆØ§Ù„ØªØ°Ø¨Ø°Ø¨ (Jitter):</b> ÙŠØ«Ø¨Øª ØªØ¯ÙÙ‚ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ù„Ø¥Ù„ØºØ§Ø¡ Ø£ÙŠ Ù„Ø§Ø¬ Ù…ÙØ§Ø¬Ø¦ Ø£Ùˆ ØªØ¬Ù…ÙŠØ¯ ÙÙŠ Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨.",
-    "game_f4": "<b>Ø¯Ø¹Ù… ÙƒØ§Ù…Ù„ Ù„Ø£ÙƒØ«Ø± Ù…Ù† 18 Ù„Ø¹Ø¨Ø©:</b> Ø¨Ø¨Ø¬ÙŠØŒ ÙØ§Ù„ÙˆØ±Ø§Ù†ØªØŒ ÙÙˆØ±ØªÙ†Ø§ÙŠØªØŒ ÙƒÙˆÙ„ Ø£ÙˆÙ Ø¯ÙŠÙˆØªÙŠØŒ ÙØ±ÙŠ ÙØ§ÙŠØ±ØŒ Ø±ÙˆØ¨Ù„ÙˆÙƒØ³ØŒ Ù„ÙŠØ¬ØŒ Ø£Ø¨ÙŠÙƒØ³ØŒ ÙÙŠÙØ§ØŒ ÙˆØºÙŠØ±Ù‡Ø§.",
-    "eco_badge": "Ø®ÙŠØ§Ø± Ù…Ø¬Ø§Ù†ÙŠ 100% Ù…Ø¯Ù‰ Ø§Ù„Ø­ÙŠØ§Ø©",
-    "eco_title": "Ù„Ø§ ØªÙ…Ù„Ùƒ Ø§Ù„Ù…Ø§Ù„ØŸ Ø§ÙƒØ³Ø¨ Ù†Ù‚Ø§Ø·Ùƒ Ù…Ø¬Ø§Ù†Ø§Ù‹ ÙˆØ§Ø³ØªÙ…ØªØ¹ Ø¨Ø§Ù„Ø®Ø¯Ù…Ø©!",
-    "eco_sub": "Ù†Ø¤Ù…Ù† Ø¨Ø£Ù† Ø§Ù„Ø®ØµÙˆØµÙŠØ© Ø­Ù‚ Ø£ØµÙŠÙ„ Ù„ÙƒÙ„ Ø¥Ù†Ø³Ø§Ù†. Ø§Ø³ØªØ®Ø¯Ù… ZVPN Ù…Ø¬Ø§Ù†Ø§Ù‹ Ø¨Ø§Ù„ÙƒØ§Ù…Ù„ Ø¹Ø¨Ø± ØªØ¬Ù…ÙŠØ¹ Ø§Ù„Ù†Ù‚Ø§Ø· Ø§Ù„ÙŠÙˆÙ…ÙŠØ© Ø§Ù„ØªÙŠ Ù„Ø§ ØªÙ†ØªÙ‡ÙŠ ØµÙ„Ø§Ø­ÙŠØªÙ‡Ø§ Ø£Ø¨Ø¯Ø§Ù‹.",
-    "eco_ad_title": "Ø§Ø®ØªØµØ§Ø± Ø±ÙˆØ§Ø¨Ø· Ø§Ù„Ø±Ø¹Ø§Ø©",
-    "eco_ad_desc": "Ù‚Ù… Ø¨Ø§Ø®ØªØµØ§Ø± Ø£Ùˆ Ø²ÙŠØ§Ø±Ø© Ø±Ø§Ø¨Ø· Ø§Ù„Ø±Ø§Ø¹ÙŠ ÙˆØ§ÙƒØ³Ø¨ +15 Ù†Ù‚Ø·Ø© Ù…Ø¬Ø§Ù†ÙŠØ© ØªÙØ¶Ø§Ù Ù„Ø±ØµÙŠØ¯Ùƒ ÙÙˆØ± Ø§Ù„Ø¹ÙˆØ¯Ø© Ù„Ù„Ù…ÙˆÙ‚Ø¹.",
-    "eco_streak_title": "Ù…ÙƒØ§ÙØ£Ø© Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø§Ù„ÙŠÙˆÙ…ÙŠ Ø§Ù„Ù…ØªØªØ§Ù„ÙŠ",
-    "eco_streak_desc": "Ø§ÙØªØ­ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ ÙŠÙˆÙ…ÙŠØ§Ù‹ Ù„Ù…Ø¶Ø§Ø¹ÙØ© Ø­ÙˆØ§ÙØ²Ùƒ. Ø§Ø±Ø¨Ø­ Ù…Ø§ ÙŠØµÙ„ Ø¥Ù„Ù‰ 50 Ù†Ù‚Ø·Ø© ÙƒÙ„ ÙŠÙˆÙ… Ù…Ø¬Ø§Ù†Ø§Ù‹.",
-    "eco_ref_title": "Ø¯Ø¹ÙˆØ© Ø§Ù„Ø£ØµØ¯Ù‚Ø§Ø¡ Ø§Ù„ÙÙŠØ±ÙˆØ³ÙŠØ©",
-    "eco_ref_desc": "Ø´Ø§Ø±Ùƒ ÙƒÙˆØ¯ Ø§Ù„Ø¥Ø­Ø§Ù„Ø© Ø§Ù„Ø®Ø§Øµ Ø¨Ùƒ Ù…Ø¹ Ø£ØµØ¯Ù‚Ø§Ø¦Ùƒ. Ø³ØªØ­ØµÙ„ Ø£Ù†Øª ÙˆØµØ¯ÙŠÙ‚Ùƒ Ø¹Ù„Ù‰ 50 Ù†Ù‚Ø·Ø© Ù…ÙƒØ§ÙØ£Ø© ÙÙˆØ±ÙŠØ© Ø¹Ù†Ø¯ Ø§Ù„ØªÙØ¹ÙŠÙ„.",
-    "price_badge": "Ø®Ø·Ø· Ø¯ÙØ¹ Ù…Ø±Ù†Ø©",
-    "price_title": "Ø§Ø®ØªØ± Ø¨Ø§Ù‚Ø© Ø­Ù…Ø§ÙŠØ© Ø§Ù„Ù€ VIP Ø§Ù„Ù…Ù†Ø§Ø³Ø¨Ø© Ù„Ùƒ",
-    "price_sub": "Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø¨Ø§Ù‚Ø§Øª ØªØªÙŠØ­ Ù„Ùƒ Ø§Ù„ÙˆØµÙˆÙ„ Ø§Ù„ÙƒØ§Ù…Ù„ Ù„Ù€ ${serversFormatted}+ Ø®Ø§Ø¯Ù…ØŒ ÙˆØ£ÙƒØ«Ø± Ù…Ù† 18 Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Ù‹ ÙØ§Ø¦Ù‚ Ø§Ù„ØªØ®ÙÙŠØŒ ÙˆÙˆØ¶Ø¹ Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨ØŒ Ø¨Ø¯ÙˆÙ† Ù‚ÙŠÙˆØ¯ ÙˆÙ…Ø¹ Ø¶Ù…Ø§Ù† Ø§Ø³ØªØ±Ø¬Ø§Ø¹ 30 ÙŠÙˆÙ…Ø§Ù‹.",
-    "plan_w_title": "Ø§Ù„Ø£Ø³Ø¨ÙˆØ¹ÙŠ Pro",
-    "plan_w_desc": "ØªØ¬Ø±Ø¨Ø© Ø³Ø±ÙŠØ¹Ø© Ø¹Ø§Ù„ÙŠØ© Ø§Ù„Ø£Ø¯Ø§Ø¡ØŒ Ù…Ø«Ø§Ù„ÙŠØ© Ù„Ù„Ø³ÙØ± Ø£Ùˆ Ø§Ù„Ù…Ù†Ø§Ø³Ø¨Ø§Øª Ø§Ù„Ø®Ø§ØµØ©.",
-    "plan_w_sub": "ØªÙØ¬Ø¯Ø¯ ÙƒÙ„ 7 Ø£ÙŠØ§Ù…",
-    "plan_m_title": "Ø§Ù„Ø´Ù‡Ø±ÙŠ VIP",
-    "plan_m_desc": "Ù…Ø±ÙˆÙ†Ø© ÙƒØ§Ù…Ù„Ø© ÙˆØ¨Ø¯ÙˆÙ† Ø£ÙŠ Ø§Ù„ØªØ²Ø§Ù…Ø§Øª Ø³Ù†ÙˆÙŠØ© Ø·ÙˆÙŠÙ„Ø© Ø§Ù„Ø£Ø¬Ù„.",
-    "plan_m_sub": "ÙƒØ§Ù†Øª $9.99 â€” ÙˆÙØ± 20%",
-    "plan_y_title": "Ø§Ù„Ø³Ù†ÙˆÙŠ Ultimate",
-    "plan_y_desc": "Ø§Ù„Ø¨Ø§Ù‚Ø© Ø§Ù„Ù…Ù„ÙƒÙŠØ© Ø§Ù„Ø£ÙƒØ«Ø± Ø·Ù„Ø¨Ø§Ù‹ Ù„Ù„Ø£Ù…Ø§Ù† Ø§Ù„Ù…Ø·Ù„Ù‚ ÙˆÙ„Ø§Ø¹Ø¨ÙŠ Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨ Ø§Ù„Ù…Ø­ØªØ±ÙÙŠÙ†.",
-    "plan_y_sub": "Ù…Ø§ ÙŠØ¹Ø§Ø¯Ù„ 3.33$ Ø´Ù‡Ø±ÙŠØ§Ù‹ ÙÙ‚Ø·!",
-    "plan_best_tag": "Ø§Ù„Ø£ÙƒØ«Ø± Ø·Ù„Ø¨Ø§Ù‹ Â· ÙˆÙØ± 58%",
-    "plan_yp_title": "Ø§Ù„Ø³Ù†ÙˆÙŠ Ø§Ù„Ø¹Ø§Ø¦Ù„ÙŠ Plus",
-    "plan_yp_desc": "Ù…Ø®ØµØµØ© Ù„Ù„Ø¹Ø§Ø¦Ù„Ø§Øª ÙˆÙØ±Ù‚ Ø§Ù„Ø¹Ù…Ù„ ÙˆØ§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙŠÙ† Ø§Ù„Ù…ØªÙ‚Ø¯Ù…ÙŠÙ†.",
-    "plan_yp_sub": "ØªØªØ¶Ù…Ù† 5 Ù…ÙØ§ØªÙŠØ­ ØªØ±Ø®ÙŠØµ Ù…Ø³ØªÙ‚Ù„Ø©",
-    "feat_all_servers": "Ø£ÙƒØ«Ø± Ù…Ù† ${serversFormatted} Ø®Ø§Ø¯Ù… Ø¹Ø§Ù„Ù…ÙŠ ÙØ§Ø¦Ù‚ Ø§Ù„Ø³Ø±Ø¹Ø©",
-    "feat_unlimited": "Ø¨ÙŠØ§Ù†Ø§Øª ÙˆØªØ¯ÙÙ‚ ÙØ§Ø¦Ù‚ Ø§Ù„Ø³Ø±Ø¹Ø© Ø¨Ø¯ÙˆÙ† Ø£ÙŠ Ø­Ø¯ÙˆØ¯",
-    "feat_gaming": "ÙˆØ¶Ø¹ Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨ Ø§Ù„Ø§Ø­ØªØ±Ø§ÙÙŠ Esports ÙˆØ¨Ù†Ø¬ Ù…Ù†Ø®ÙØ¶",
-    "feat_vless": "ÙƒØ§ÙØ© Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª: VLESS Reality Ùˆ Hy2 Ùˆ WireGuard Ùˆ 18+ Ù†ÙÙ‚Ø§Ù‹",
-    "feat_devices": "Ø£Ø¬Ù‡Ø²Ø© Ù…ØªØ²Ø§Ù…Ù†Ø© ØºÙŠØ± Ù…Ø­Ø¯ÙˆØ¯Ø©",
-    "feat_tor": "ØªÙˆØ¬ÙŠÙ‡ Tor Onion Ø§Ù„Ù…Ø²Ø¯ÙˆØ¬ ÙˆØªÙ…ÙˆÙŠÙ‡ ÙƒØ§Ù…Ù„ Ø¶Ø¯ Ø§Ù„Ù€ DPI",
-    "feat_support": "Ø¯Ø¹Ù… ÙÙ†ÙŠ Ù…Ø¨Ø§Ø´Ø± Ø¹Ù„Ù‰ Ù…Ø¯Ø§Ø± Ø§Ù„Ø³Ø§Ø¹Ø©",
-    "feat_gaming_vip": "Ù…Ø¬Ù…ÙˆØ¹Ø§Øª Ø®ÙˆØ§Ø¯Ù… VIP ÙØ§Ø¦Ù‚Ø© Ø§Ù„Ù‚Ø±Ø¨ Ù„Ù„Ø£Ù„Ø¹Ø§Ø¨",
-    "feat_tor_full": "Ø§Ù„ØªØ±Ø³Ø§Ù†Ø© Ø§Ù„ÙƒØ§Ù…Ù„Ø©: VLESS Reality + Hy2 + WireGuard + Tor",
-    "feat_adblock": "Ø³Ù„Ø§Ø³Ù„ Ø§Ù„Ø¨Ø±ÙˆÙƒØ³ÙŠ Ø§Ù„Ù…Ø²Ø¯ÙˆØ¬Ø© + Ù…Ø§Ù†Ø¹ Ø¥Ø¹Ù„Ø§Ù†Ø§Øª Ø§Ù„Ù…ØªØµÙØ­",
-    "feat_guarantee": "Ø¶Ù…Ø§Ù† Ø§Ø³ØªØ±Ø¯Ø§Ø¯ Ø§Ù„Ø£Ù…ÙˆØ§Ù„ Ù„Ù…Ø¯Ø© 30 ÙŠÙˆÙ…Ø§Ù‹",
-    "feat_family": "5 ØªØ±Ø§Ø®ÙŠØµ ÙˆØ­Ø³Ø§Ø¨Ø§Øª Ù…Ø³ØªÙ‚Ù„Ø© Ù„Ù„Ø¹Ø§Ø¦Ù„Ø©",
-    "feat_amnezia": "Ø§Ù„ÙˆØµÙˆÙ„ Ù„ÙƒØ§ÙØ© Ø§Ù„Ù€ 18+ Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Ù‹ Ù„Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª Ø§Ù„Ù€ 5",
-    "feat_audit": "Ø­Ø²Ù… AmneziaWG Ù„Ù„ØªÙ…ÙˆÙŠÙ‡ Ø§Ù„ÙƒØ§Ù…Ù„ ÙˆØªØ¹Ù‡Ø¯ Ø¹Ø¯Ù… Ø§Ù„Ø³Ø¬Ù„Ø§Øª",
-    "btn_choose": "Ø§Ø®ØªØ± Ø§Ù„Ø¨Ø§Ù‚Ø©",
-    "btn_get_yearly": "Ø§Ø­ØµÙ„ Ø¹Ù„Ù‰ Ø§Ù„Ø³Ù†ÙˆÙŠ Ultimate",
-    "packs_title": "Ù‡Ù„ ØªÙØ¶Ù„ Ø´Ø­Ù† Ø±ØµÙŠØ¯ Ù†Ù‚Ø§Ø· ÙÙ‚Ø· Ø¨Ø¯ÙˆÙ† Ø§Ø´ØªØ±Ø§ÙƒØŸ",
-    "packs_sub": "Ø§Ø´ØªØ±Ù Ø¨Ø§Ù‚Ø§Øª Ù†Ù‚Ø§Ø· Ø±ØµÙŠØ¯ Ù„Ø§ ØªÙ†ØªÙ‡ÙŠ ØµÙ„Ø§Ø­ÙŠØªÙ‡Ø§ Ø£Ø¨Ø¯Ø§Ù‹ Ø¨Ø¯ÙˆÙ† Ø¯ÙØ¹Ø§Øª Ø´Ù‡Ø±ÙŠØ© Ù…ØªÙƒØ±Ø±Ø©ØŒ ÙˆØ§Ø³ØªØ®Ø¯Ù…Ù‡Ø§ ÙˆÙ‚ØªÙ…Ø§ ØªØ´Ø§Ø¡.",
-    "btn_buy_pts": "Ø´Ø±Ø§Ø¡ Ø§Ù„Ù†Ù‚Ø§Ø·",
-    "act_badge": "Ø¨ÙˆØ§Ø¨Ø© Ø§Ù„ØªØ±Ø§Ø®ÙŠØµ",
-    "act_title": "Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† ØªØ±Ø®ÙŠØµÙƒ Ø£Ùˆ ØªÙØ¹ÙŠÙ„Ù‡",
-    "act_sub": "Ù‡Ù„ Ù‚Ù…Øª Ø¨Ø§Ù„Ø´Ø±Ø§Ø¡ Ù…Ø³Ø¨Ù‚Ø§Ù‹ Ø£Ùˆ ØªÙ…Ù„Ùƒ Ù…ÙØªØ§Ø­Ø§Ù‹ØŸ Ø£Ø¯Ø®Ù„ Ù…ÙØªØ§Ø­Ùƒ Ù‡Ù†Ø§ Ù„Ù„Ø§Ø·Ù„Ø§Ø¹ Ø¹Ù„Ù‰ ØµÙ„Ø§Ø­ÙŠØªÙ‡ ÙˆØ±ØµÙŠØ¯ Ø§Ù„Ù†Ù‚Ø§Ø·.",
-    "btn_verify_key": "ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ù…ÙØªØ§Ø­",
-    "dl_badge": "Ù…ØªØ¹Ø¯Ø¯ Ø§Ù„Ù…Ù†ØµØ§Øª",
-    "dl_title": "ØªØ­Ù…ÙŠÙ„ ØªØ·Ø¨ÙŠÙ‚ ZVPN",
-    "dl_sub": "Ø§Ù„Ø¥ØµØ¯Ø§Ø± Ø§Ù„Ø±Ø³Ù…ÙŠ Ø§Ù„Ù…Ø³ØªÙ‚Ø± Ù…ØªØ§Ø­ Ø§Ù„Ø¢Ù† Ù„Ù„Ø£Ù†Ø¯Ø±ÙˆÙŠØ¯ Ø¨Ù†Ù‚Ø±Ø© ÙˆØ§Ø­Ø¯Ø©. ØªØ·Ø¨ÙŠÙ‚Ø§Øª Ø§Ù„ÙƒÙ…Ø¨ÙŠÙˆØªØ± ÙÙŠ Ù…Ø±Ø­Ù„Ø© ØªØ¬Ø±ÙŠØ¨ÙŠØ© Ø¹Ø§Ù…Ø©.",
-    "btn_dl_android": "ØªØ­Ù…ÙŠÙ„ Ù…Ù„Ù Ø£Ù†Ø¯Ø±ÙˆÙŠØ¯ (APK)",
-    "modal_sub": "Ø§Ø®ØªØ± ÙˆØ³ÙŠÙ„Ø© Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ù…ÙØ¶Ù„Ø© Ù„Ø¯ÙŠÙƒ Ù„Ø§Ø³ØªÙ„Ø§Ù… Ù…ÙØªØ§Ø­ Ø§Ù„ØªØ±Ø®ÙŠØµ Ø§Ù„ÙÙˆØ±ÙŠ Ø§Ù„Ø¢Ù†.",
-    "form_email_lbl": "Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ (Ù„Ø§Ø³ØªÙ„Ø§Ù… Ø¥ÙŠØµØ§Ù„ ÙˆØ¨ÙŠØ§Ù†Ø§Øª Ø§Ù„ØªØ±Ø®ÙŠØµ):",
-    "form_account_lbl": "Ù…Ø¹Ø±Ù Ø§Ù„Ø­Ø³Ø§Ø¨ Ø£Ùˆ Ø§Ù„Ø¬Ù‡Ø§Ø² ÙÙŠ ØªØ·Ø¨ÙŠÙ‚ ZVPN (Ø§Ø®ØªÙŠØ§Ø±ÙŠ):",
-    "summary_total": "Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…Ø³ØªØ­Ù‚:",
-    "modal_security_notice": "Ø§ØªØµØ§Ù„ Ù…Ø´ÙØ± 256-bit SSL Ø¢Ù…Ù† Ø¨Ø§Ù„ÙƒØ§Ù…Ù„. Ù„Ø§ Ù†Ù‚ÙˆÙ… Ø¨ØªØ®Ø²ÙŠÙ† Ø£ÙŠ Ø¨ÙŠØ§Ù†Ø§Øª Ø¨Ù†ÙƒÙŠØ©.",
-    "method_stripe_title": "Ø¨Ø·Ø§Ù‚Ø© Ø¨Ù†ÙƒÙŠØ©",
-    "method_stripe_sub": "ÙÙŠØ²Ø§ØŒ Ù…Ø§Ø³ØªØ±ÙƒØ§Ø±Ø¯ØŒ Apple Pay",
-    "method_paypal_title": "Ø¨Ø§ÙŠØ¨Ø§Ù„ (PayPal)",
-    "method_paypal_sub": "Ø¯ÙØ¹ ÙÙˆØ±ÙŠ ÙˆØ¢Ù…Ù†",
-    "method_crypto_title": "Ø¹Ù…Ù„Ø§Øª Ø±Ù‚Ù…ÙŠØ© (USDT)",
-    "method_crypto_sub": "Ø´Ø¨ÙƒØ§Øª TRC20 Ùˆ TON",
-    "method_wallets_title": "ÙÙˆØ¯Ø§ÙÙˆÙ† ÙƒØ§Ø´ & Ø£ÙˆØ±Ù†Ø¬ ÙƒØ§Ø´",
-    "method_wallets_sub": "Ù…Ø­Ø§ÙØ¸ Ù…ØµØ± Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠØ© (Ø¬.Ù…)",
-    "lbl_wallet_phone": "Ø±Ù‚Ù… Ù…Ø­ÙØ¸Ø© ÙƒØ§Ø´ (ÙÙˆØ¯Ø§ÙÙˆÙ† 010 Ø£Ùˆ Ø£ÙˆØ±Ù†Ø¬ 012):",
-    "ph_wallet_phone": "010xxxxxxxx Ø£Ùˆ 012xxxxxxxx (Ø£Ùˆ Ø§ØªØ±ÙƒÙ‡ ÙØ§Ø±ØºØ§Ù‹ Ù„ÙØªØ­ Ø±Ø§Ø¨Ø· Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ù…ÙˆØ­Ø¯)",
-    "hint_wallet_phone": "Ø³Ø­Ø¨ ÙÙˆØ±ÙŠ Ù…Ø¨Ø§Ø´Ø±: ØªØ£ÙƒÙŠØ¯ Ø¨Ø·Ù„Ø¨ ÙƒÙˆØ¯ *9*1# Ù„ÙÙˆØ¯Ø§ÙÙˆÙ† ÙƒØ§Ø´ØŒ Ø£Ùˆ Ø¥Ø´Ø¹Ø§Ø± ØªØ·Ø¨ÙŠÙ‚ Ø£ÙˆØ±Ù†Ø¬ ÙƒØ§Ø´.",
-    "footer_vodafone_cash": "ÙÙˆØ¯Ø§ÙÙˆÙ† ÙƒØ§Ø´",
-    "footer_orange_cash": "Ø£ÙˆØ±Ù†Ø¬ ÙƒØ§Ø´",
-    "modal_plan_badge": "Ø¥ØªÙ…Ø§Ù… Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ ÙˆØ§Ù„Ø¯ÙØ¹",
-    "btn_proceed_payment": "Ø§Ù„Ù…ØªØ§Ø¨Ø¹Ø© Ø¥Ù„Ù‰ Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ø¢Ù…Ù†",
-    "footer_col_proto": "Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø§Ù„Ù…Ø¯Ø¹ÙˆÙ…Ø©",
-    "footer_col_feat": "Ø§Ù„Ù…Ù…ÙŠØ²Ø§Øª Ø§Ù„Ù…ØªÙ‚Ø¯Ù…Ø©",
-    "footer_col_legal": "Ø§Ù„Ù‚Ø§Ù†ÙˆÙ†ÙŠØ© ÙˆØ§Ù„Ù…ÙˆØ«ÙˆÙ‚ÙŠØ©",
-    "footer_accepted_pay": "ÙˆØ³Ø§Ø¦Ù„ Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ø¢Ù…Ù†Ø© ÙˆØ§Ù„Ø¹Ù…Ù„Ø§Øª Ø§Ù„Ø±Ù‚Ù…ÙŠØ© Ø§Ù„Ù…Ù‚Ø¨ÙˆÙ„Ø©",
-    "method_vfcash_title": "ÙÙˆØ¯Ø§ÙÙˆÙ† ÙƒØ§Ø´",
-    "method_vfcash_sub": "Ù…Ø­ÙØ¸Ø© 010 (Ø¯ÙØ¹ Ù„Ø­Ø¸ÙŠ Ø¬.Ù…)",
-    "method_orcash_title": "Ø£ÙˆØ±Ù†Ø¬ ÙƒØ§Ø´",
-    "method_orcash_sub": "Ù…Ø­ÙØ¸Ø© 012 (Ø¯ÙØ¹ Ù„Ø­Ø¸ÙŠ Ø¬.Ù…)",
-    "lbl_wallet_phone_vf": "Ø±Ù‚Ù… Ù…Ø­ÙØ¸Ø© ÙÙˆØ¯Ø§ÙÙˆÙ† ÙƒØ§Ø´ (010xxxxxxxx):",
-    "ph_wallet_phone_vf": "010xxxxxxxx (Ø£Ùˆ Ø§ØªØ±ÙƒÙ‡ ÙØ§Ø±ØºØ§Ù‹ Ù„ÙØªØ­ Ø±Ø§Ø¨Ø· Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ù…ÙˆØ­Ø¯)",
-    "hint_wallet_phone_vf": "Ø³Ø­Ø¨ ÙÙˆØ±ÙŠ Ù…Ø¨Ø§Ø´Ø±: Ø§Ø·Ù„Ø¨ ÙƒÙˆØ¯ *9*1# Ù…Ù† Ø®Ø· ÙÙˆØ¯Ø§ÙÙˆÙ† ÙˆØ£Ø¯Ø®Ù„ Ø§Ù„Ø±Ù‚Ù… Ø§Ù„Ø³Ø±ÙŠ Ù„ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø©.",
-    "lbl_wallet_phone_or": "Ø±Ù‚Ù… Ù…Ø­ÙØ¸Ø© Ø£ÙˆØ±Ù†Ø¬ ÙƒØ§Ø´ (012xxxxxxxx):",
-    "ph_wallet_phone_or": "012xxxxxxxx (Ø£Ùˆ Ø§ØªØ±ÙƒÙ‡ ÙØ§Ø±ØºØ§Ù‹ Ù„ÙØªØ­ Ø±Ø§Ø¨Ø· Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ù…ÙˆØ­Ø¯)",
-    "hint_wallet_phone_or": "Ø³Ø­Ø¨ ÙÙˆØ±ÙŠ Ù…Ø¨Ø§Ø´Ø±: Ø§ÙØªØ­ ØªØ·Ø¨ÙŠÙ‚ Orange Cash Ø¹Ù„Ù‰ Ù‡Ø§ØªÙÙƒ ÙˆÙ‚Ù… Ø¨ØªØ£ÙƒÙŠØ¯ Ø·Ù„Ø¨ Ø§Ù„Ø³Ø­Ø¨ Ø§Ù„Ù…Ø¹Ù„Ù‚.",
-    "nav_signin": "ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„",
-    "login_title": "ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¨Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø¬ÙˆØ¬Ù„",
-    "login_sub": "Ø³Ø¬Ù„ Ø¯Ø®ÙˆÙ„Ùƒ Ù„Ù…Ø²Ø§Ù…Ù†Ø© Ù†Ù‚Ø§Ø·Ùƒ Ø¨ÙŠÙ† Ø§Ù„Ø£Ù†Ø¯Ø±ÙˆÙŠØ¯ ÙˆØ§Ù„ÙƒÙ…Ø¨ÙŠÙˆØªØ±ØŒ ÙˆØ¹Ø±Ø¶ Ù…ÙØ§ØªÙŠØ­ Ø§Ø´ØªØ±Ø§ÙƒØ§ØªÙƒØŒ ÙˆØ§Ù„Ø­ØµÙˆÙ„ Ø¹Ù„Ù‰ Ù…ÙƒØ§ÙØ¢Øª Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø§Ù„ÙŠÙˆÙ…ÙŠ.",
-    "login_guarantee": "ØªØ´ÙÙŠØ± ÙƒØ§Ù…Ù„ 100% Ø¨Ø¯ÙˆÙ† Ø£ÙŠ Ø³Ø¬Ù„Ø§Øª. Ù„Ø§ Ù†Ø·Ù„Ø¨ ÙˆÙ„Ø§ Ù†Ø®Ø²Ù† Ø£ÙŠ ÙƒÙ„Ù…Ø§Øª Ù…Ø±ÙˆØ± Ø­Ø³Ø§Ø³Ø©.",
-    "acc_id_lbl": "Ù…Ø¹Ø±Ù Ø§Ù„Ø­Ø³Ø§Ø¨:",
-    "acc_pts_lbl": "Ø±ØµÙŠØ¯ Ø§Ù„Ù†Ù‚Ø§Ø·",
-    "acc_pts_note": "ØµÙ„Ø§Ø­ÙŠØ© Ø¯Ø§Ø¦Ù…Ø© Ù„Ø§ ØªÙ†ØªÙ‡ÙŠ",
-    "btn_watch_ad_pts": "Ø§Ø®ØªØµØ§Ø± Ø±Ø§Ø¨Ø· (+15 Ù†Ù‚Ø·Ø©)",
-    "watch_ad_pts_txt": "Ø§Ø®ØªØµØ§Ø± Ø±Ø§Ø¨Ø· (+15 Ù†Ù‚Ø·Ø©)",
-    "win_smartscreen_tip": "ðŸ›¡ï¸ Ø¸Ù‡Ø±Øª Ù†Ø§ÙØ°Ø© Ø­Ù…Ø§ÙŠØ© ÙˆÙŠÙ†Ø¯ÙˆØ²ØŸ Ø§Ø¶ØºØ· <b>More info</b> Ø«Ù… <b>Run anyway</b>",
-    "acc_streak_lbl": "ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø§Ù„Ù…ØªØªØ§Ù„ÙŠ",
-    "acc_tier_lbl": "Ø§Ù„Ø¨Ø§Ù‚Ø© Ø§Ù„Ù†Ø´Ø·Ø©",
-    "acc_ref_lbl": "ÙƒÙˆØ¯ Ø§Ù„Ø¥Ø­Ø§Ù„Ø© Ø§Ù„Ø®Ø§Øµ Ø¨Ùƒ (+50 Ù†Ù‚Ø·Ø© Ù„ÙƒÙ„ ØµØ¯ÙŠÙ‚):",
-    "acc_my_keys_title": "Ù…ÙØ§ØªÙŠØ­ Ø§Ù„ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø®Ø§ØµØ© Ø¨ÙŠ (Ù„Ù„Ø£Ù†Ø¯Ø±ÙˆÙŠØ¯ ÙˆØ§Ù„ÙƒÙ…Ø¨ÙŠÙˆØªØ±)",
-    "acc_redeem_title": "Ù„Ø¯ÙŠÙƒ Ù…ÙØªØ§Ø­ ØªØ±Ø®ÙŠØµØŸ Ø§Ø±Ø¨Ø·Ù‡ Ø¨Ù‡Ø°Ø§ Ø§Ù„Ø­Ø³Ø§Ø¨:",
-    "btn_claim_streak": "Ø§Ø³ØªÙ„Ø§Ù… Ø§Ù„Ù…ÙƒØ§ÙØ£Ø©",
-    "btn_signout": "ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬",
-    "btn_upgrade_account": "ØªØ±Ù‚ÙŠØ© Ø§Ù„Ø¨Ø§Ù‚Ø©",
-    "btn_copy": "Ù†Ø³Ø®",
-    "btn_redeem": "ØªÙØ¹ÙŠÙ„ Ø§Ù„ÙƒÙˆØ¯",
-    "login_or_alt": "Ø£Ùˆ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø§Ù„Ø³Ø±ÙŠØ¹ Ø¹Ø¨Ø± Ù…Ø¹Ø±Ù Ø§Ù„Ø­Ø³Ø§Ø¨ Ø£Ùˆ ÙƒÙˆØ¯ Ø§Ù„ØªØ±Ø®ÙŠØµ",
-    "btn_access": "Ø¯Ø®ÙˆÙ„",
-    "donate_badge": "ØµÙ†Ø¯ÙˆÙ‚ Ø¯Ø¹Ù… Ø§Ù„Ù…Ø¬ØªÙ…Ø¹",
-    "donate_title": "Ø³Ø§Ù‡Ù… ÙÙŠ Ø¯Ø¹Ù… Ø®ÙˆØ§Ø¯Ù… ÙˆØªØ·ÙˆÙŠØ± Ø´Ø¨ÙƒØ© ZVPN",
-    "donate_sub": "Ø³Ø§Ø¹Ø¯Ù†Ø§ ÙÙŠ ØªÙ…ÙˆÙŠÙ„ Ø§Ù„Ø¨Ù†ÙŠØ© Ø§Ù„ØªØ­ØªÙŠØ©ØŒ ÙˆØ³Ø±Ø¹Ø§Øª Ø§Ù„Ø®ÙˆØ§Ø¯Ù… Ø§Ù„Ø¹Ø§Ù„ÙŠØ©ØŒ ÙˆØ®ÙˆØ§Ø¯Ù… VLESS Reality Ø§Ù„Ø®ÙÙŠØ©ØŒ ÙˆØ­Ù…Ø§ÙŠØ© Ø§Ù„Ø®ØµÙˆØµÙŠØ© Ù„Ù„Ø¬Ù…ÙŠØ¹ Ø¨Ø¯ÙˆÙ† Ø³Ø¬Ù„Ø§Øª. ÙŠÙ…ÙƒÙ†Ùƒ Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø¯Ø¹Ù… Ù…Ø¨Ø§Ø´Ø±Ø© Ø¥Ù„Ù‰ Ø£ÙŠ Ù…Ù† Ø¹Ù†Ø§ÙˆÙŠÙ† Ø§Ù„Ø¹Ù…Ù„Ø§Øª Ø§Ù„Ø±Ù‚Ù…ÙŠØ© Ø§Ù„ØªØ§Ù„ÙŠØ©:",
-    "btn_copy_addr": "Ù†Ø³Ø® Ø§Ù„Ø¹Ù†ÙˆØ§Ù†",
-    "btn_show_qr": "Ø±Ù…Ø² Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯ (QR)",
-    "donate_footer_note": "Ø¬Ù…ÙŠØ¹ Ø§Ù„ØªØ¨Ø±Ø¹Ø§Øª Ø¨Ø§Ù„Ø¹Ù…Ù„Ø§Øª Ø§Ù„Ø±Ù‚Ù…ÙŠØ© ØªØ°Ù‡Ø¨ Ù…Ø¨Ø§Ø´Ø±Ø© Ù„ØªØºØ·ÙŠØ© ØªÙƒØ§Ù„ÙŠÙ Ø§Ù„Ø®ÙˆØ§Ø¯Ù… ÙˆØªØ·ÙˆÙŠØ± Ø´Ø¨ÙƒØ© Ø§Ù„ØªØ®ÙÙŠ Ø¶Ø¯ Ø§Ù„Ø±Ù‚Ø§Ø¨Ø©. Ø´ÙƒØ±Ø§Ù‹ Ù„Ø¯Ø¹Ù…ÙƒÙ… Ø§Ù„Ù…Ø³ØªÙ…Ø±!",
-    "legal_title": "Ø³ÙŠØ§Ø³Ø© Ø§Ù„Ø®ØµÙˆØµÙŠØ© Ø§Ù„ØµØ§Ø±Ù…Ø© ÙˆØ§Ù„Ø´Ø±ÙˆØ· Ù„Ù€ ZVPN",
-    "dl_sub_platforms": "Ù…ØªÙˆÙØ± Ø¹Ù„Ù‰ ÙƒØ§ÙØ© Ø§Ù„Ù…Ù†ØµØ§Øª Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©. Ø§Ù„Ø¥ØµØ¯Ø§Ø±",
-    "dl_win_desc": "ÙˆÙŠÙ†Ø¯ÙˆØ² 10 / 11 â€” 64 Ø¨Øª",
-    "dl_btn_win_msi": "ØªØ­Ù…ÙŠÙ„ Ù…Ø«Ø¨Øª ÙˆÙŠÙ†Ø¯ÙˆØ² (.MSI)",
-    "dl_linux_desc": "Ø£ÙˆØ¨ÙˆÙ†ØªÙˆ Â· Ø¯Ø¨ÙŠØ§Ù† Â· ÙÙŠØ¯ÙˆØ±Ø§ Â· Ø´Ø§Ù…Ù„",
-    "dl_btn_linux_deb": "ØªØ­Ù…ÙŠÙ„ Ø­Ø²Ù…Ø© (.DEB)",
-    "dl_btn_linux_tar": "Ù†Ø³Ø®Ø© Ù…Ø­Ù…ÙˆÙ„Ø© (.tar.gz)",
-    "dl_mac_desc": "Ù…Ø§Ùƒ macOS 12 Monterey ÙˆØ§Ù„Ø¥ØµØ¯Ø§Ø±Ø§Øª Ø§Ù„Ø£Ø­Ø¯Ø«",
-    "badge_coming_soon": "Ù‚Ø±ÙŠØ¨Ø§Ù‹",
-    "btn_notify_ready": "Ø£Ø¨Ù„ØºÙ†ÙŠ Ø¹Ù†Ø¯ Ø§Ù„ØªÙˆÙØ±",
-    "dl_android_desc": "Ø£Ù†Ø¯Ø±ÙˆÙŠØ¯ 8.0 ÙÙ…Ø§ ÙÙˆÙ‚ Â· ARM64 / x86_64",
-    "btn_dl_apk": "ØªØ­Ù…ÙŠÙ„ Ù…Ù„Ù APK Ù…Ø¨Ø§Ø´Ø±",
-    "dl_ios_desc": "Ø¢ÙŠÙÙˆÙ† Â· Ø¢ÙŠØ¨Ø§Ø¯ Â· iOS 15+",
-    "badge_app_store_review": "Ù‚ÙŠØ¯ Ù…Ø±Ø§Ø¬Ø¹Ø© Ø¢Ø¨Ù„",
-    "dl_chrome_desc": "ÙƒØ±ÙˆÙ… Â· Ø¥ÙŠØ¯Ø¬ Â· Ø¨Ø±ÙŠÙ â€” ØªÙ‚Ù†ÙŠØ© MV3",
-    "dl_btn_chrome_zip": "ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¥Ø¶Ø§ÙØ© (.zip)",
-    "dl_btn_chrome_ext": "Ø¥Ø¶Ø§ÙØ© Ù…ØªØµÙØ­ ÙƒØ±ÙˆÙ…",
-    "dl_btn_mac_dmg": "Ù†Ø³Ø®Ø© Ø§Ù„Ù…Ø§Ùƒ (DMG)",
-    "dl_btn_linux_pkg": "Ù†Ø³Ø®Ø© Ù„ÙŠÙ†ÙƒØ³ (DEB)",
-    "cli_quick_install_title": "Ø§Ù„ØªØ«Ø¨ÙŠØª Ø§Ù„Ø³Ø±ÙŠØ¹ Ø¹Ø¨Ø± Ø§Ù„Ø·Ø±ÙÙŠØ© (CMD / PowerShell / Bash)",
-    "cli_no_browser": "Ø¨Ø¯ÙˆÙ† Ø§Ù„Ø­Ø§Ø¬Ø© Ù„ÙØªØ­ Ø§Ù„Ù…ØªØµÙØ­",
-    "cli_desc": "ÙŠÙ‚ÙˆÙ… Ø¨Ø§Ù„ØªØ­Ù…ÙŠÙ„ Ø§Ù„ØªÙ„Ù‚Ø§Ø¦ÙŠ ÙˆØ§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„ØªÙˆÙ‚ÙŠØ¹ Ø§Ù„Ø±Ù‚Ù…ÙŠ ÙˆØªØ´ØºÙŠÙ„ ZVPN ÙÙˆØ±Ø§Ù‹ Ø¹Ø¨Ø± Ø´Ø¨ÙƒØ© Cloudflare.",
-    "pack_starter_title": "Ø¨Ø§Ù‚Ø© Ø§Ù„Ù…Ø¨ØªØ¯Ø¦ÙŠÙ†",
-    "pack_pro_title": "Ø¨Ø§Ù‚Ø© Ø§Ù„Ù…Ø­ØªØ±ÙÙŠÙ†",
-    "pack_ultra_title": "Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„ÙØ§Ø¦Ù‚Ø©",
-    "cfg_profile_title": "Ù…Ù„Ù Ø§Ù„Ø³ÙŠØ±ÙØ±",
-    "cfg_unlock_ad_title": "ÙØªØ­ Ù…Ø¬Ø§Ù†ÙŠ Ø¹Ø¨Ø± Ø¥Ø¹Ù„Ø§Ù† Ø±Ø§Ø¹ÙŠ",
-    "cfg_unlock_ad_bonus": "+10 Ù†Ù‚Ø§Ø· Ø¨ÙˆÙ†Øµ",
-    "cfg_unlock_ad_desc": "Ø´Ø§Ù‡Ø¯ Ø¥Ø¹Ù„Ø§Ù†Ø§Ù‹ Ù‚ØµÙŠØ±Ø§Ù‹ Ù„ÙØªØ­ ÙˆØªØ­Ù…ÙŠÙ„ Ù…Ù„Ù ØªÙƒÙˆÙŠÙ† Ø§Ù„Ø³ÙŠØ±ÙØ± ÙÙˆØ±Ø§Ù‹ ÙˆØ§Ù„Ø­ØµÙˆÙ„ Ø¹Ù„Ù‰ 10 Ù†Ù‚Ø§Ø· Ù…ÙƒØ§ÙØ£Ø©.",
-    "btn_unlock_ad": "Ù…Ø´Ø§Ù‡Ø¯Ø© Ø§Ù„Ø¥Ø¹Ù„Ø§Ù† ÙˆØ§Ù„ØªØ­Ù…ÙŠÙ„ Ù…Ø¬Ø§Ù†Ø§Ù‹",
-    "cfg_unlock_pts_title": "ÙØªØ­ ÙÙˆØ±ÙŠ Ø¨Ø§Ù„Ù†Ù‚Ø§Ø·",
-    "cfg_unlock_pts_balance": "Ø±ØµÙŠØ¯Ùƒ Ø§Ù„Ø­Ø§Ù„ÙŠ: 0 Ù†Ù‚Ø·Ø©",
-    "cfg_unlock_pts_desc": "Ø®ØµÙ… 5 Ù†Ù‚Ø§Ø· ÙÙ‚Ø· Ù…Ù† Ø±ØµÙŠØ¯Ùƒ ÙÙŠ ZVPN Ù„Ù„ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ù…Ø¨Ø§Ø´Ø± Ø¨Ø¯ÙˆÙ† Ø£ÙŠ Ø§Ù†ØªØ¸Ø§Ø±.",
-    "btn_unlock_pts": "Ø®ØµÙ… 5 Ù†Ù‚Ø§Ø· ÙˆØ§Ù„ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¢Ù†",
-    "legal_sec1_title": "1. Ø¶Ù…Ø§Ù† Ø§Ù†Ø¹Ø¯Ø§Ù… Ø§Ù„Ø³Ø¬Ù„Ø§Øª Ø§Ù„Ù…Ø·Ù„Ù‚ (Zero-Logs)",
-    "legal_sec1_desc": "ØªØ¹Ù…Ù„ ZVPN Ø¨Ø§Ù„ÙƒØ§Ù…Ù„ Ø¹Ø¨Ø± Ø³ÙŠØ±ÙØ±Ø§Øª Ø·Ø±ÙÙŠØ© ØªØ¹ØªÙ…Ø¯ Ø¹Ù„Ù‰ Ø§Ù„Ø°Ø§ÙƒØ±Ø© Ø§Ù„Ø¹Ø´ÙˆØ§Ø¦ÙŠØ© (RAM). Ù†Ø­Ù† Ù„Ø§ Ù†Ø³Ø¬Ù„ ÙˆÙ„Ø§ Ù†Ø®Ø²Ù†: Ø¹Ù†Ø§ÙˆÙŠÙ† IPØŒ Ø·Ù„Ø¨Ø§Øª Ø§Ù„ØªØµÙØ­ØŒ Ø§Ø³ØªØ¹Ù„Ø§Ù…Ø§Øª DNSØŒ Ø£Ùˆ ÙƒÙ…ÙŠØ© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª.",
-    "legal_sec2_title": "2. Ù…Ø¹Ø§ÙŠÙŠØ± Ø§Ù„Ø£Ù…Ø§Ù† ÙˆØ§Ù„ØªØ´ÙÙŠØ± Ø§Ù„Ø¹Ø³ÙƒØ±ÙŠ",
-    "legal_sec2_desc": "ØªØªÙ… Ø­Ù…Ø§ÙŠØ© Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø§ØªØµØ§Ù„Ø§Øª Ø¨Ø£Ù‚ÙˆÙ‰ Ø´ÙØ±Ø§Øª Ø§Ù„Ù…ØµØ§Ø¯Ù‚Ø© Ø¨Ù…Ø§ ÙÙŠ Ø°Ù„Ùƒ ChaCha20-Poly1305 Ùˆ AES-256-GCM Ù…Ø¹ Ø§Ù„Ø³Ø±ÙŠØ© Ø§Ù„Ø£Ù…Ø§Ù…ÙŠØ© Ø§Ù„ØªØ§Ù…Ø© (PFS).",
-    "legal_sec3_title": "3. Ø¶Ù…Ø§Ù† Ø§Ø³ØªØ±Ø¯Ø§Ø¯ Ø§Ù„Ø£Ù…ÙˆØ§Ù„ Ù„Ù…Ø¯Ø© 30 ÙŠÙˆÙ…Ø§Ù‹",
-    "legal_sec3_desc": "Ø¥Ø°Ø§ Ù„Ù… ØªÙƒÙ† Ø±Ø§Ø¶ÙŠØ§Ù‹ Ø¨Ù†Ø³Ø¨Ø© 100% Ø¹Ù† Ø§Ù„Ø³Ø±Ø¹Ø© Ø£Ùˆ Ø§Ù„Ø­Ù…Ø§ÙŠØ©ØŒ ØªÙˆØ§ØµÙ„ Ù…Ø¹ ÙØ±ÙŠÙ‚ Ø§Ù„Ø¯Ø¹Ù… Ù„Ø¯ÙŠÙ†Ø§ Ø¹Ø¨Ø± itsbaask@gmail.com Ø®Ù„Ø§Ù„ 30 ÙŠÙˆÙ…Ø§Ù‹ Ù„Ø§Ø³ØªØ±Ø¯Ø§Ø¯ Ø£Ù…ÙˆØ§Ù„Ùƒ Ø¨Ø§Ù„ÙƒØ§Ù…Ù„.",
-    "legal_sec4_title": "4. Ø³ÙŠØ§Ø³Ø© Ø§Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„Ø¹Ø§Ø¯Ù„",
-    "legal_sec4_desc": "ÙŠÙØ­Ø¸Ø± Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„Ø®Ø¯Ù…Ø© ÙÙŠ Ù‡Ø¬Ù…Ø§Øª Ø­Ø¬Ø¨ Ø§Ù„Ø®Ø¯Ù…Ø© Ø§Ù„Ù…ÙˆØ²Ø¹Ø© (DDoS)ØŒ Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¹Ø´ÙˆØ§Ø¦ÙŠ Ø§Ù„ØªÙ„Ù‚Ø§Ø¦ÙŠØŒ Ø£Ùˆ Ø£ÙŠ Ø£Ù†Ø´Ø·Ø© Ø§Ø®ØªØ±Ø§Ù‚ ØºÙŠØ± Ù‚Ø§Ù†ÙˆÙ†ÙŠØ©.",
-    "btn_close": "Ø¥ØºÙ„Ø§Ù‚",
-    "game_cluster_title": "Ø²Ù…Ù† Ø§Ø³ØªØ¬Ø§Ø¨Ø© Ù…Ø¬Ù…Ø¹Ø§Øª Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨ Ø§Ù„Ù„Ø­Ø¸ÙŠ",
-    "game_ping_badge": "Ø¨ÙŠÙ†Ø¬ TCP Ù…Ø¨Ø§Ø´Ø±",
-    "cluster_frankfurt": "ÙØ±Ø§Ù†ÙƒÙÙˆØ±Øª (ÙˆØ³Ø· Ø£ÙˆØ±ÙˆØ¨Ø§)",
-    "cluster_dubai": "Ø¯Ø¨ÙŠ (Ù…Ø±ÙƒØ² Ø§Ù„Ø´Ø±Ù‚ Ø§Ù„Ø£ÙˆØ³Ø·)",
-    "cluster_singapore": "Ø³Ù†ØºØ§ÙÙˆØ±Ø© (Ø¬Ù†ÙˆØ¨ Ø´Ø±Ù‚ Ø¢Ø³ÙŠØ§)",
-    "cluster_useast": "Ø´Ø±Ù‚ Ø§Ù„ÙˆÙ„Ø§ÙŠØ§Øª Ø§Ù„Ù…ØªØ­Ø¯Ø© (ÙÙŠØ±Ø¬ÙŠÙ†ÙŠØ§)",
-    "login_google_badge": "Ù‡ÙˆÙŠØ© Ø¬ÙˆØ¬Ù„ Ø§Ù„Ù…Ø¹ØªÙ…Ø¯Ø©",
-    "acc_google_linked": "Ù…Ø±ØªØ¨Ø· Ø¨Ø­Ø³Ø§Ø¨ Ø¬ÙˆØ¬Ù„",
-    "acc_keys_empty": "Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…ÙØ§ØªÙŠØ­ Ø§Ø´ØªØ±Ø§Ùƒ Ù…Ø´ØªØ±Ø§Ø© Ø­ØªÙ‰ Ø§Ù„Ø¢Ù†.",
-    "acc_tier_free": "Ø§Ù„Ø¨Ø§Ù‚Ø© Ø§Ù„Ù…Ø¬Ø§Ù†ÙŠØ©",
-    "acc_tier_no_exp": "Ø¨Ø¯ÙˆÙ† ØªØ§Ø±ÙŠØ® Ø§Ù†ØªÙ‡Ø§Ø¡",
-    "acc_btn_refresh": "â†» ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª",
-    "footer_brand_desc": "Ø§Ù„Ø¨Ù†ÙŠØ© Ø§Ù„ØªØ­ØªÙŠØ© Ø§Ù„Ø£Ù‚ÙˆÙ‰ Ù„Ø­Ù…Ø§ÙŠØ© Ø§Ù„Ø®ØµÙˆØµÙŠØ©ØŒ Ø´Ø¨ÙƒØ§Øª TorØŒ ÙˆØ£Ù„Ø¹Ø§Ø¨ Ø§Ù„Ø±ÙŠØ§Ø¶Ø§Øª Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠØ©. Ù…Ø¨Ù†ÙŠØ© Ø¹Ù„Ù‰ Ø´Ø¨ÙƒØ© Ø·Ø±ÙÙŠØ© Ø¨Ø¯ÙˆÙ† Ø³Ø¬Ù„Ø§Øª ÙˆØªØ´ÙÙŠØ± Ø¹ØµÙŠ Ø¹Ù„Ù‰ Ø§Ù„Ø­Ø¬Ø¨.",
-    "footer_cloudflare_edge": "Ù…Ø­Ù…ÙŠ Ø¹Ø¨Ø± Ø´Ø¨ÙƒØ© Cloudflare Ø§Ù„Ø·Ø±ÙÙŠØ© Â· Ù…Ø´ÙØ± Ø¨ØªÙ‚Ù†ÙŠØ© WebCrypto",
-    "footer_link_zerologs": "Ø³ÙŠØ§Ø³Ø© Ø¹Ø¯Ù… Ø§Ù„Ø§Ø­ØªÙØ§Ø¸ Ø¨Ø§Ù„Ø³Ø¬Ù„Ø§Øª",
-    "footer_link_terms": "Ø´Ø±ÙˆØ· Ø§Ù„Ø®Ø¯Ù…Ø©",
-    "footer_link_refund": "Ø³ÙŠØ§Ø³Ø© Ø§Ù„Ø§Ø³ØªØ±Ø¬Ø§Ø¹",
-    "msg_key_copied": "ØªÙ… Ù†Ø³Ø® Ù…ÙØªØ§Ø­ Ø§Ù„ØªØ±Ø®ÙŠØµ Ø¨Ù†Ø¬Ø§Ø­!",
-    "msg_acc_refreshed": "ØªÙ… ØªØ­Ø¯ÙŠØ« Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø­Ø³Ø§Ø¨ Ø¨Ù†Ø¬Ø§Ø­!",
-    "msg_ad_pts_success": "ðŸŽ‰ Ù…Ø¨Ø±ÙˆÙƒ! ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© +10 Ù†Ù‚Ø§Ø· Ù„Ø±ØµÙŠØ¯Ùƒ Ø¨Ù†Ø¬Ø§Ø­!",
-    "msg_streak_success": "ðŸŽ‰ ØªÙ‡Ø§Ù†ÙŠÙ†Ø§! Ø­ØµÙ„Øª Ø¹Ù„Ù‰ Ù…ÙƒØ§ÙØ£Ø© Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø§Ù„Ù…ØªØªØ§Ù„ÙŠ!",
-    "msg_streak_already": "ØªÙ…Øª Ø§Ù„Ù…Ø·Ø§Ù„Ø¨Ø© Ø¨Ù…ÙƒØ§ÙØ£Ø© Ø§Ù„ÙŠÙˆÙ… Ø¨Ø§Ù„ÙØ¹Ù„. Ø¹ÙØ¯ ØºØ¯Ø§Ù‹!",
-    "msg_enter_license": "ÙŠØ±Ø¬Ù‰ Ø¥Ø¯Ø®Ø§Ù„ Ù…ÙØªØ§Ø­ Ø§Ù„ØªØ±Ø®ÙŠØµ.",
-    "msg_acc_id_copied": "ØªÙ… Ù†Ø³Ø® Ù…Ø¹Ø±Ù Ø§Ù„Ø­Ø³Ø§Ø¨ Ø¨Ù†Ø¬Ø§Ø­!",
-    "msg_ref_copied": "ØªÙ… Ù†Ø³Ø® Ø±Ø§Ø¨Ø· Ø§Ù„Ø¥Ø­Ø§Ù„Ø© Ø§Ù„Ø®Ø§Øµ Ø¨Ùƒ Ø¨Ù†Ø¬Ø§Ø­!",
-    "msg_signed_out": "ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬ Ø¨Ù†Ø¬Ø§Ø­.",
-    "msg_invalid_email": "ÙŠØ±Ø¬Ù‰ Ø¥Ø¯Ø®Ø§Ù„ Ø¨Ø±ÙŠØ¯ Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ ØµØ§Ù„Ø­.",
-    "msg_vf_invalid": "Ø±Ù‚Ù… Ù…Ø­ÙØ¸Ø© ÙÙˆØ¯Ø§ÙÙˆÙ† ÙƒØ§Ø´ ÙŠØ¬Ø¨ Ø£Ù† ÙŠØ¨Ø¯Ø£ Ø¨Ù€ 010 ÙˆÙ…ÙƒÙˆÙ† Ù…Ù† 11 Ø±Ù‚Ù…Ø§Ù‹.",
-    "msg_or_invalid": "Ø±Ù‚Ù… Ù…Ø­ÙØ¸Ø© Ø£ÙˆØ±Ù†Ø¬ ÙƒØ§Ø´ ÙŠØ¬Ø¨ Ø£Ù† ÙŠØ¨Ø¯Ø£ Ø¨Ù€ 012 ÙˆÙ…ÙƒÙˆÙ† Ù…Ù† 11 Ø±Ù‚Ù…Ø§Ù‹.",
-    "msg_wallet_pending": "ØªÙ… Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø·Ù„Ø¨! Ø³ÙŠØªÙ… ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø© ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ø®Ù„Ø§Ù„ Ø¯Ù‚Ø§Ø¦Ù‚ Ø¨Ù…Ø¬Ø±Ø¯ Ø®ØµÙ… Ø§Ù„Ù…Ø¨Ù„Øº.",
-    "msg_checkout_err": "Ø®Ø·Ø£ ÙÙŠ Ø¹Ù…Ù„ÙŠØ© Ø§Ù„Ø¯ÙØ¹: ",
-    "msg_gateway_err": "ÙØ´Ù„ Ø§Ù„Ø§ØªØµØ§Ù„ Ø¨Ø¨ÙˆØ§Ø¨Ø© Ø§Ù„Ø¯ÙØ¹: ",
-    "msg_addr_copied": "ØªÙ… Ù†Ø³Ø® Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ù…Ø­ÙØ¸Ø© Ø¨Ù†Ø¬Ø§Ø­!",
-    "msg_macos_soon": "ØªØ·Ø¨ÙŠÙ‚ ZVPN Ù„Ù†Ø¸Ø§Ù… Ù…Ø§Ùƒ ÙÙŠ Ù…Ø±Ø­Ù„Ø© Ø§Ù„ØªØ¬Ù‡ÙŠØ² Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠ. Ø³ÙŠØªÙˆÙØ± Ù‚Ø±ÙŠØ¨Ø§Ù‹ Ø¬Ø¯Ø§Ù‹!",
-    "msg_ios_soon": "ØªØ·Ø¨ÙŠÙ‚ ZVPN Ù„Ù†Ø¸Ø§Ù… iOS Ù‚ÙŠØ¯ Ù…Ø±Ø§Ø¬Ø¹Ø© Ù…ØªØ¬Ø± Ø¢Ø¨Ù„. Ø³ÙŠØªÙˆÙØ± Ù‚Ø±ÙŠØ¨Ø§Ù‹ Ø¬Ø¯Ø§Ù‹!",
-    "doc_title": "Ø²Ø¯ ÙÙŠ Ø¨ÙŠ Ø¥Ù† â€“ Ø®ØµÙˆØµÙŠØ© ÙØ§Ø¦Ù‚Ø©ØŒ Ø´Ø¨ÙƒØ§Øª TorØŒ ÙˆØ£Ù„Ø¹Ø§Ø¨ Ø§Ù„Ø±ÙŠØ§Ø¶Ø§Øª Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠØ©",
-    "pay_verified_badge": "âœ“ ØªÙ… ØªØ£ÙƒÙŠØ¯ Ø¹Ù…Ù„ÙŠØ© Ø§Ù„Ø¯ÙØ¹ Ø¨Ù†Ø¬Ø§Ø­",
-    "spot_stripe_desc": "Ø¨Ø·Ø§Ù‚Ø© Ø¨Ù†ÙƒÙŠØ© Ù…Ø¹ØªÙ…Ø¯Ø© Ø¯ÙˆÙ„ÙŠØ§Ù‹ (Visa, Mastercard, Apple Pay, Google Pay) Ù…Ø´ÙØ±Ø© ÙˆÙ…Ø¤Ù…Ù†Ø© Ø¹Ø¨Ø± Ø¨ÙˆØ§Ø¨Ø© Stripe Ø§Ù„Ø¹Ø§Ù„Ù…ÙŠØ©",
-    "spot_paypal_desc": "Ø¯ÙØ¹ ÙÙˆØ±ÙŠ Ø³Ø±ÙŠØ¹ ÙˆØ¢Ù…Ù† Ø¹Ø¨Ø± Ø­Ø³Ø§Ø¨ Ø¨Ø§ÙŠØ¨Ø§Ù„ (PayPal) Ø¨Ø¶Ù…Ø§Ù† ÙˆØ­Ù…Ø§ÙŠØ© Ø§Ù„Ù…Ø´ØªØ±ÙŠ Ø§Ù„ÙƒØ§Ù…Ù„Ø©",
-    "spot_crypto_desc": "Ø¯ÙØ¹ Ù…Ø¨Ø§Ø´Ø± Ø¨Ø§Ù„Ø¹Ù…Ù„Ø§Øª Ø§Ù„Ø±Ù‚Ù…ÙŠØ© (USDT TRC20/TON, Bitcoin, ETH) Ø¹Ø¨Ø± NOWPayments Ø¨Ø¯ÙˆÙ† Ù‚ÙŠÙˆØ¯ Ø¨Ù†ÙƒÙŠØ©",
-    "spot_vfcash_desc": "Ù…Ø­ÙØ¸Ø© ÙÙˆØ¯Ø§ÙÙˆÙ† ÙƒØ§Ø´ (010) â€¢ Ø³Ø­Ø¨ ÙÙˆØ±ÙŠ Ù…Ø¨Ø§Ø´Ø± Ø¨Ø§Ù„Ø¬Ù†ÙŠÙ‡ Ø§Ù„Ù…ØµØ±ÙŠ Ø¨Ø³Ø¹Ø± Ø§Ù„Ø¨Ù†Ùƒ Ø§Ù„Ù„Ø­Ø¸ÙŠ (ØªØ£ÙƒÙŠØ¯ Ø¨ÙƒÙˆØ¯ *9*1#)",
-    "spot_orcash_desc": "Ù…Ø­ÙØ¸Ø© Ø£ÙˆØ±Ù†Ø¬ ÙƒØ§Ø´ (012) â€¢ Ø³Ø­Ø¨ ÙÙˆØ±ÙŠ Ù…Ø¨Ø§Ø´Ø± Ø¨Ø§Ù„Ø¬Ù†ÙŠÙ‡ Ø§Ù„Ù…ØµØ±ÙŠ Ø¨Ø³Ø¹Ø± Ø§Ù„Ø¨Ù†Ùƒ Ø§Ù„Ù„Ø­Ø¸ÙŠ (ØªØ£ÙƒÙŠØ¯ Ø¹Ø¨Ø± ØªØ·Ø¨ÙŠÙ‚ Orange Cash)",
-    "spot_egp_rate_prefix": "ðŸ¦ Ø³Ø¹Ø± Ø§Ù„ØµØ±Ù Ø§Ù„Ø¨Ù†ÙƒÙŠ Ø§Ù„Ù„Ø­Ø¸ÙŠ:",
+    "nav_protocols": "البروتوكولات",
+    "nav_gaming": "الألعاب",
+    "nav_configs": "مركز السيرفرات",
+    "nav_economy": "نقاط مجانية",
+    "nav_pricing": "الأسعار",
+    "nav_downloads": "التحميل",
+    "nav_activate": "تفعيل الترخيص",
+    "nav_donate": "دعم وتبرع",
+    "hub_badge": "⚡ ملفات التكوين المباشرة (.OVPN / WIREGUARD)",
+    "hub_title": "تحميل ملفات تكوين السيرفرات فائقة السرعة",
+    "hub_sub": "قم بتحميل ملفات مستقلة للاستخدام في تطبيقات OpenVPN وWireGuard وVLESS الرسمية. افتح أي سيرفر فورياً بنقاط المكافأة أو شاهد إعلاناً قصيراً.",
+    "hub_open_all": "استكشف أكثر من ${serversFormatted} سيرفر في مركز السيرفرات المخصص ←",
+    "modal_cfg_desc": "اختر طريقة فتح وتحميل ملف التكوين المشفر فائق السرعة:",
+    "btn_get_zvpn": "ابدأ الآن",
+    "hero_badge": "أكثر من ${serversFormatted} خادم نشط",
+    "hero_title": "حصانة رقمية مطلقة. <br><span class='highlight'>بدون سجلات إطلاقاً.</span>",
+    "hero_sub": "أنفاق تشفير فائقة التخفي مدعومة بشبكة Tor Onion، وVLESS Reality، وHysteria 2. توجيه فائق السرعة للألعاب الإلكترونية مع نظام نقاط مجاني بالكامل بدون دفع سنت واحد.",
+    "hero_cta_buy": "شراء ترخيص فوري",
+    "hero_cta_explore": "استكشف التقنيات",
+    "hero_cta_activate": "تفعيل مفتاح الترخيص",
+    "stat_servers_lbl": "خوادم عالمية فائقة السرعة",
+    "stat_countries_lbl": "دولة حول العالم",
+    "stat_speed_lbl": "سرعة منافذ الخوادم",
+    "stat_latency_lbl": "متوسط بنج الألعاب (Ping)",
+    "lic_issued_title": "مفتاح ترخيص ZVPN الخاص بك",
+    "lic_issued_sub": "انسخ هذا المفتاح وأدخله في تطبيق ZVPN على أندرويد أو الكمبيوتر لفتح وصول VIP غير المحدود فوراً.",
+    "lic_btn_copy": "نسخ مفتاح الترخيص",
+    "lic_btn_verify": "التحقق من حالة الترخيص",
+    "demo_badge": "محرك WebCrypto المادي الحقيقي",
+    "demo_title": "اكتب أي نص وشاهد التشفير العتادي الحي بتقنية AES-256.",
+    "demo_sub": "يقوم متصفحك بتوليد مفتاح AES بحجم 256 بت في ذاكرة مشفرة معزولة، ويشفر كتابتك لحظة بلحظة.",
+    "demo_raw_lbl": "النص العادي (مكشوف لشركات الاتصالات والمتلصصين)",
+    "demo_enc_lbl": "النص المشفر بالكامل (AES-256-GCM + IV عشوائي)",
+    "proto_badge": "بنية تحتية لا يمكن حجبها",
+    "proto_title": "بروتوكولات الجيل القادم المقاومة للرقابة",
+    "proto_sub": "البروتوكولات التقليدية يتم حجبها بسهولة بواسطة أنظمة التفتيش العميق (DPI). يستخدم ZVPN تقنيات تمويه متطورة، وسلاسل قفز مزدوج، وتشفير فائق بسرعة النواة.",
+    "proto_vless_title": "بروتوكول VLESS XTLS Reality و Vision",
+    "proto_vless_desc": "يموه اتصال VPN ليظهر كأنه تصفح عادي عبر TLS 1.3 لكبرى المواقع العالمية، مما يجعله محصناً ضد أقوى جدران الحماية والتفتيش العميق (DPI).",
+    "proto_hy2_title": "بروتوكول Hysteria 2 و TUIC (QUIC)",
+    "proto_hy2_desc": "توجيه فائق الحداثة عبر UDP و QUIC مع تحكم هجومي في الازدحام. يتغلب على خنق مزودي الإنترنت ويبث بدقة 4K حتى مع فقدان 30% من الحزم.",
+    "proto_tor_title": "توجيه Tor Onion ثلاثي الطبقات",
+    "proto_tor_desc": "يمرر البيانات عبر ثلاث عقد لا مركزية عالمية تعزل هوية الدخول والخروج. يتيح تصفح خدمات .onion المظلمة مع حجب جغرافي لا يمكن تعقبه.",
+    "proto_wg_title": "بروتوكول WireGuard و AmneziaWG",
+    "proto_wg_desc": "تشفير فائق السرعة عبر ChaCha20-Poly1305 بسرعة النواة، مدمج مع حزم AmneziaWG العشوائية لإلغاء بصمات البروتوكول وتفادي الحجب.",
+    "proto_vmess_title": "بروتوكول VMess و Trojan (gRPC)",
+    "proto_vmess_desc": "أنفاق مشفرة متعددة المسارات عبر مسارات WebSocket و gRPC و HTTP/2 لتمويه الحركة كحركة بيانات سحابية عادية مع توجيه احتياطي ذكي.",
+    "proto_ss_title": "بروتوكول Shadowsocks و SS-2022",
+    "proto_ss_desc": "بروكسي مشفر خفيف وسريع للغاية بفضل خوارزميات AEAD الحديثة ومعيار Shadowsocks-2022 المطور لاستهلاك موارد منخفض وسرعة قياسية.",
+    "proto_psiphon_title": "بروتوكول Psiphon ونفق DNS (SlowDNS)",
+    "proto_psiphon_desc": "بروتوكولات طوارئ تتجاوز أعتى جدران العزل عبر تحويل البيانات إلى استعلامات DNS (SlowDNS/DNSTT) على المنفذ 53 عند حجب كافة المنافذ.",
+    "proto_openconnect_title": "بروتوكول OpenConnect و Cisco AnyConnect",
+    "proto_openconnect_desc": "بروتوكول الشركات المعتمد SSL VPN المتوافق مع بوابات Cisco AnyConnect ودعم المصادقة المزدوجة لتجاوز الشبكات المقيدة والمؤسسية.",
+    "proto_openvpn_title": "بروتوكول OpenVPN و IKEv2 / IPsec",
+    "proto_openvpn_desc": "بروتوكول OpenVPN العريق عبر منافذ TCP/UDP مدعوماً بـ IKEv2/IPsec عالي الكفاءة في التنقل السلس بين شبكات الجوال والواي فاي.",
+    "proto_chain_title": "سلاسل البروكسي والقفز المزدوج (Chains)",
+    "proto_chain_desc": "تقنية التوجيه المتسلسل المتقدمة: تمرير اتصالك عبر بروتوكولات وخوادم متعددة في دول مختلفة تباعاً قبل الوصول للإنترنت لمضاعفة التخفي.",
+    "game_badge": "توجيه Esports منخفض البنج",
+    "game_title": "وضع الألعاب الاحترافي: بنج ثابت وبدون تقطيع",
+    "game_sub": "مصمم خصيصاً لعشاق الألعاب التنافسية. يتجاوز قفزات التوجيه غير الضرورية، ويضبط الـ MTU ديناميكياً (1380 على شبكات الجوال / 1420 على الواي فاي).",
+    "game_f1": "<b>مسار UDP المباشر:</b> يتجاوز تأخيرات النظام لتسجيل فوري لضربات الرصاص في ألعاب التصويب.",
+    "game_f2": "<b>الضبط التلقائي لـ MTU:</b> يمنع تجزئة الحزم في شبكات 5G/4G وشبكات الواي فاي المنزلية.",
+    "game_f3": "<b>تقليل الارتعاش والتذبذب (Jitter):</b> يثبت تدفق البيانات لإلغاء أي لاج مفاجئ أو تجميد في الألعاب.",
+    "game_f4": "<b>دعم كامل لأكثر من 18 لعبة:</b> ببجي، فالورانت، فورتنايت، كول أوف ديوتي، فري فاير، روبلوكس، ليج، أبيكس، فيفا، وغيرها.",
+    "eco_badge": "خيار مجاني 100% مدى الحياة",
+    "eco_title": "لا تملك المال؟ اكسب نقاطك مجاناً واستمتع بالخدمة!",
+    "eco_sub": "نؤمن بأن الخصوصية حق أصيل لكل إنسان. استخدم ZVPN مجاناً بالكامل عبر تجميع النقاط اليومية التي لا تنتهي صلاحيتها أبداً.",
+    "eco_ad_title": "اختصار روابط الرعاة",
+    "eco_ad_desc": "قم باختصار أو زيارة رابط الراعي واكسب +15 نقطة مجانية تُضاف لرصيدك فور العودة للموقع.",
+    "eco_streak_title": "مكافأة الدخول اليومي المتتالي",
+    "eco_streak_desc": "افتح التطبيق يومياً لمضاعفة حوافزك. اربح ما يصل إلى 50 نقطة كل يوم مجاناً.",
+    "eco_ref_title": "دعوة الأصدقاء الفيروسية",
+    "eco_ref_desc": "شارك كود الإحالة الخاص بك مع أصدقائك. ستحصل أنت وصديقك على 50 نقطة مكافأة فورية عند التفعيل.",
+    "price_badge": "خطط دفع مرنة",
+    "price_title": "اختر باقة حماية الـ VIP المناسبة لك",
+    "price_sub": "جميع الباقات تتيح لك الوصول الكامل لـ ${serversFormatted}+ خادم، وأكثر من 18 بروتوكولاً فائق التخفي، ووضع الألعاب، بدون قيود ومع ضمان استرجاع 30 يوماً.",
+    "plan_w_title": "الأسبوعي Pro",
+    "plan_w_desc": "تجربة سريعة عالية الأداء، مثالية للسفر أو المناسبات الخاصة.",
+    "plan_w_sub": "تُجدد كل 7 أيام",
+    "plan_m_title": "الشهري VIP",
+    "plan_m_desc": "مرونة كاملة وبدون أي التزامات سنوية طويلة الأجل.",
+    "plan_m_sub": "كانت $9.99 — وفر 20%",
+    "plan_y_title": "السنوي Ultimate",
+    "plan_y_desc": "الباقة الملكية الأكثر طلباً للأمان المطلق ولاعبي الألعاب المحترفين.",
+    "plan_y_sub": "ما يعادل 3.33$ شهرياً فقط!",
+    "plan_best_tag": "الأكثر طلباً · وفر 58%",
+    "plan_yp_title": "السنوي العائلي Plus",
+    "plan_yp_desc": "مخصصة للعائلات وفرق العمل والمستخدمين المتقدمين.",
+    "plan_yp_sub": "تتضمن 5 مفاتيح ترخيص مستقلة",
+    "feat_all_servers": "أكثر من ${serversFormatted} خادم عالمي فائق السرعة",
+    "feat_unlimited": "بيانات وتدفق فائق السرعة بدون أي حدود",
+    "feat_gaming": "وضع الألعاب الاحترافي Esports وبنج منخفض",
+    "feat_vless": "كافة البروتوكولات: VLESS Reality و Hy2 و WireGuard و 18+ نفقاً",
+    "feat_devices": "أجهزة متزامنة غير محدودة",
+    "feat_tor": "توجيه Tor Onion المزدوج وتمويه كامل ضد الـ DPI",
+    "feat_support": "دعم فني مباشر على مدار الساعة",
+    "feat_gaming_vip": "مجموعات خوادم VIP فائقة القرب للألعاب",
+    "feat_tor_full": "الترسانة الكاملة: VLESS Reality + Hy2 + WireGuard + Tor",
+    "feat_adblock": "سلاسل البروكسي المزدوجة + مانع إعلانات المتصفح",
+    "feat_guarantee": "ضمان استرداد الأموال لمدة 30 يوماً",
+    "feat_family": "5 تراخيص وحسابات مستقلة للعائلة",
+    "feat_amnezia": "الوصول لكافة الـ 18+ بروتوكولاً لجميع الحسابات الـ 5",
+    "feat_audit": "حزم AmneziaWG للتمويه الكامل وتعهد عدم السجلات",
+    "btn_choose": "اختر الباقة",
+    "btn_get_yearly": "احصل على السنوي Ultimate",
+    "packs_title": "هل تفضل شحن رصيد نقاط فقط بدون اشتراك؟",
+    "packs_sub": "اشترِ باقات نقاط رصيد لا تنتهي صلاحيتها أبداً بدون دفعات شهرية متكررة، واستخدمها وقتما تشاء.",
+    "btn_buy_pts": "شراء النقاط",
+    "act_badge": "بوابة التراخيص",
+    "act_title": "التحقق من ترخيصك أو تفعيله",
+    "act_sub": "هل قمت بالشراء مسبقاً أو تملك مفتاحاً؟ أدخل مفتاحك هنا للاطلاع على صلاحيته ورصيد النقاط.",
+    "btn_verify_key": "تحقق من المفتاح",
+    "dl_badge": "متعدد المنصات",
+    "dl_title": "تحميل تطبيق ZVPN",
+    "dl_sub": "الإصدار الرسمي المستقر متاح الآن للأندرويد بنقرة واحدة. تطبيقات الكمبيوتر في مرحلة تجريبية عامة.",
+    "btn_dl_android": "تحميل ملف أندرويد (APK)",
+    "modal_sub": "اختر وسيلة الدفع المفضلة لديك لاستلام مفتاح الترخيص الفوري الآن.",
+    "form_email_lbl": "البريد الإلكتروني (لاستلام إيصال وبيانات الترخيص):",
+    "form_account_lbl": "معرف الحساب أو الجهاز في تطبيق ZVPN (اختياري):",
+    "summary_total": "الإجمالي المستحق:",
+    "modal_security_notice": "اتصال مشفر 256-bit SSL آمن بالكامل. لا نقوم بتخزين أي بيانات بنكية.",
+    "method_stripe_title": "بطاقة بنكية",
+    "method_stripe_sub": "فيزا، ماستركارد، Apple Pay",
+    "method_paypal_title": "بايبال (PayPal)",
+    "method_paypal_sub": "دفع فوري وآمن",
+    "method_crypto_title": "عملات رقمية (USDT)",
+    "method_crypto_sub": "شبكات TRC20 و TON",
+    "method_wallets_title": "فودافون كاش & أورنج كاش",
+    "method_wallets_sub": "محافظ مصر الإلكترونية (ج.م)",
+    "lbl_wallet_phone": "رقم محفظة كاش (فودافون 010 أو أورنج 012):",
+    "ph_wallet_phone": "010xxxxxxxx أو 012xxxxxxxx (أو اتركه فارغاً لفتح رابط الدفع الموحد)",
+    "hint_wallet_phone": "سحب فوري مباشر: تأكيد بطلب كود *9*1# لفودافون كاش، أو إشعار تطبيق أورنج كاش.",
+    "footer_vodafone_cash": "فودافون كاش",
+    "footer_orange_cash": "أورنج كاش",
+    "modal_plan_badge": "إتمام الاشتراك والدفع",
+    "btn_proceed_payment": "المتابعة إلى الدفع الآمن",
+    "footer_col_proto": "البروتوكولات المدعومة",
+    "footer_col_feat": "المميزات المتقدمة",
+    "footer_col_legal": "القانونية والموثوقية",
+    "footer_accepted_pay": "وسائل الدفع الآمنة والعملات الرقمية المقبولة",
+    "method_vfcash_title": "فودافون كاش",
+    "method_vfcash_sub": "محفظة 010 (دفع لحظي ج.م)",
+    "method_orcash_title": "أورنج كاش",
+    "method_orcash_sub": "محفظة 012 (دفع لحظي ج.م)",
+    "lbl_wallet_phone_vf": "رقم محفظة فودافون كاش (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (أو اتركه فارغاً لفتح رابط الدفع الموحد)",
+    "hint_wallet_phone_vf": "سحب فوري مباشر: اطلب كود *9*1# من خط فودافون وأدخل الرقم السري لتأكيد المعاملة.",
+    "lbl_wallet_phone_or": "رقم محفظة أورنج كاش (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (أو اتركه فارغاً لفتح رابط الدفع الموحد)",
+    "hint_wallet_phone_or": "سحب فوري مباشر: افتح تطبيق Orange Cash على هاتفك وقم بتأكيد طلب السحب المعلق.",
+    "nav_signin": "تسجيل الدخول",
+    "login_title": "تسجيل الدخول باستخدام جوجل",
+    "login_sub": "سجل دخولك لمزامنة نقاطك بين الأندرويد والكمبيوتر، وعرض مفاتيح اشتراكاتك، والحصول على مكافآت الدخول اليومي.",
+    "login_guarantee": "تشفير كامل 100% بدون أي سجلات. لا نطلب ولا نخزن أي كلمات مرور حساسة.",
+    "acc_id_lbl": "معرف الحساب:",
+    "acc_pts_lbl": "رصيد النقاط",
+    "acc_pts_note": "صلاحية دائمة لا تنتهي",
+    "btn_watch_ad_pts": "اختصار رابط (+15 نقطة)",
+    "watch_ad_pts_txt": "اختصار رابط (+15 نقطة)",
+    "win_smartscreen_tip": "🛡️ ظهرت نافذة حماية ويندوز؟ اضغط <b>More info</b> ثم <b>Run anyway</b>",
+    "acc_streak_lbl": "تسجيل الدخول المتتالي",
+    "acc_tier_lbl": "الباقة النشطة",
+    "acc_ref_lbl": "كود الإحالة الخاص بك (+50 نقطة لكل صديق):",
+    "acc_my_keys_title": "مفاتيح التفعيل الخاصة بي (للأندرويد والكمبيوتر)",
+    "acc_redeem_title": "لديك مفتاح ترخيص؟ اربطه بهذا الحساب:",
+    "btn_claim_streak": "استلام المكافأة",
+    "btn_signout": "تسجيل الخروج",
+    "btn_upgrade_account": "ترقية الباقة",
+    "btn_copy": "نسخ",
+    "btn_redeem": "تفعيل الكود",
+    "login_or_alt": "أو الدخول السريع عبر معرف الحساب أو كود الترخيص",
+    "btn_access": "دخول",
+    "donate_badge": "صندوق دعم المجتمع",
+    "donate_title": "ساهم في دعم خوادم وتطوير شبكة ZVPN",
+    "donate_sub": "ساعدنا في تمويل البنية التحتية، وسرعات الخوادم العالية، وخوادم VLESS Reality الخفية، وحماية الخصوصية للجميع بدون سجلات. يمكنك إرسال الدعم مباشرة إلى أي من عناوين العملات الرقمية التالية:",
+    "btn_copy_addr": "نسخ العنوان",
+    "btn_show_qr": "رمز الباركود (QR)",
+    "donate_footer_note": "جميع التبرعات بالعملات الرقمية تذهب مباشرة لتغطية تكاليف الخوادم وتطوير شبكة التخفي ضد الرقابة. شكراً لدعمكم المستمر!",
+    "legal_title": "سياسة الخصوصية الصارمة والشروط لـ ZVPN",
+    "dl_sub_platforms": "متوفر على كافة المنصات الرئيسية. الإصدار",
+    "dl_win_desc": "ويندوز 10 / 11 — 64 بت",
+    "dl_btn_win_msi": "تحميل مثبت ويندوز (.MSI)",
+    "dl_linux_desc": "أوبونتو · دبيان · فيدورا · شامل",
+    "dl_btn_linux_deb": "تحميل حزمة (.DEB)",
+    "dl_btn_linux_tar": "نسخة محمولة (.tar.gz)",
+    "dl_mac_desc": "ماك macOS 12 Monterey والإصدارات الأحدث",
+    "badge_coming_soon": "قريباً",
+    "btn_notify_ready": "أبلغني عند التوفر",
+    "dl_android_desc": "أندرويد 8.0 فما فوق · ARM64 / x86_64",
+    "btn_dl_apk": "تحميل ملف APK مباشر",
+    "dl_ios_desc": "آيفون · آيباد · iOS 15+",
+    "badge_app_store_review": "قيد مراجعة آبل",
+    "dl_chrome_desc": "كروم · إيدج · بريف — تقنية MV3",
+    "dl_btn_chrome_zip": "تحميل الإضافة (.zip)",
+    "dl_btn_chrome_ext": "إضافة متصفح كروم",
+    "dl_btn_mac_dmg": "نسخة الماك (DMG)",
+    "dl_btn_linux_pkg": "نسخة لينكس (DEB)",
+    "cli_quick_install_title": "التثبيت السريع عبر الطرفية (CMD / PowerShell / Bash)",
+    "cli_no_browser": "بدون الحاجة لفتح المتصفح",
+    "cli_desc": "يقوم بالتحميل التلقائي والتحقق من التوقيع الرقمي وتشغيل ZVPN فوراً عبر شبكة Cloudflare.",
+    "pack_starter_title": "باقة المبتدئين",
+    "pack_pro_title": "باقة المحترفين",
+    "pack_ultra_title": "الخزنة الفائقة",
+    "cfg_profile_title": "ملف السيرفر",
+    "cfg_unlock_ad_title": "فتح مجاني عبر إعلان راعي",
+    "cfg_unlock_ad_bonus": "+10 نقاط بونص",
+    "cfg_unlock_ad_desc": "شاهد إعلاناً قصيراً لفتح وتحميل ملف تكوين السيرفر فوراً والحصول على 10 نقاط مكافأة.",
+    "btn_unlock_ad": "مشاهدة الإعلان والتحميل مجاناً",
+    "cfg_unlock_pts_title": "فتح فوري بالنقاط",
+    "cfg_unlock_pts_balance": "رصيدك الحالي: 0 نقطة",
+    "cfg_unlock_pts_desc": "خصم 5 نقاط فقط من رصيدك في ZVPN للتحميل المباشر بدون أي انتظار.",
+    "btn_unlock_pts": "خصم 5 نقاط والتحميل الآن",
+    "legal_sec1_title": "1. ضمان انعدام السجلات المطلق (Zero-Logs)",
+    "legal_sec1_desc": "تعمل ZVPN بالكامل عبر سيرفرات طرفية تعتمد على الذاكرة العشوائية (RAM). نحن لا نسجل ولا نخزن: عناوين IP، طلبات التصفح، استعلامات DNS، أو كمية البيانات.",
+    "legal_sec2_title": "2. معايير الأمان والتشفير العسكري",
+    "legal_sec2_desc": "تتم حماية جميع الاتصالات بأقوى شفرات المصادقة بما في ذلك ChaCha20-Poly1305 و AES-256-GCM مع السرية الأمامية التامة (PFS).",
+    "legal_sec3_title": "3. ضمان استرداد الأموال لمدة 30 يوماً",
+    "legal_sec3_desc": "إذا لم تكن راضياً بنسبة 100% عن السرعة أو الحماية، تواصل مع فريق الدعم لدينا عبر itsbaask@gmail.com خلال 30 يوماً لاسترداد أموالك بالكامل.",
+    "legal_sec4_title": "4. سياسة الاستخدام العادل",
+    "legal_sec4_desc": "يُحظر استخدام الخدمة في هجمات حجب الخدمة الموزعة (DDoS)، إرسال البريد العشوائي التلقائي، أو أي أنشطة اختراق غير قانونية.",
+    "btn_close": "إغلاق",
+    "game_cluster_title": "زمن استجابة مجمعات الألعاب اللحظي",
+    "game_ping_badge": "بينج TCP مباشر",
+    "cluster_frankfurt": "فرانكفورت (وسط أوروبا)",
+    "cluster_dubai": "دبي (مركز الشرق الأوسط)",
+    "cluster_singapore": "سنغافورة (جنوب شرق آسيا)",
+    "cluster_useast": "شرق الولايات المتحدة (فيرجينيا)",
+    "login_google_badge": "هوية جوجل المعتمدة",
+    "acc_google_linked": "مرتبط بحساب جوجل",
+    "acc_keys_empty": "لا توجد مفاتيح اشتراك مشتراة حتى الآن.",
+    "acc_tier_free": "الباقة المجانية",
+    "acc_tier_no_exp": "بدون تاريخ انتهاء",
+    "acc_btn_refresh": "↻ تحديث البيانات",
+    "footer_brand_desc": "البنية التحتية الأقوى لحماية الخصوصية، شبكات Tor، وألعاب الرياضات الإلكترونية. مبنية على شبكة طرفية بدون سجلات وتشفير عصي على الحجب.",
+    "footer_cloudflare_edge": "محمي عبر شبكة Cloudflare الطرفية · مشفر بتقنية WebCrypto",
+    "footer_link_zerologs": "سياسة عدم الاحتفاظ بالسجلات",
+    "footer_link_terms": "شروط الخدمة",
+    "footer_link_refund": "سياسة الاسترجاع",
+    "msg_key_copied": "تم نسخ مفتاح الترخيص بنجاح!",
+    "msg_acc_refreshed": "تم تحديث بيانات الحساب بنجاح!",
+    "msg_ad_pts_success": "🎉 مبروك! تمت إضافة +10 نقاط لرصيدك بنجاح!",
+    "msg_streak_success": "🎉 تهانينا! حصلت على مكافأة الدخول المتتالي!",
+    "msg_streak_already": "تمت المطالبة بمكافأة اليوم بالفعل. عُد غداً!",
+    "msg_enter_license": "يرجى إدخال مفتاح الترخيص.",
+    "msg_acc_id_copied": "تم نسخ معرف الحساب بنجاح!",
+    "msg_ref_copied": "تم نسخ رابط الإحالة الخاص بك بنجاح!",
+    "msg_signed_out": "تم تسجيل الخروج بنجاح.",
+    "msg_invalid_email": "يرجى إدخال بريد إلكتروني صالح.",
+    "msg_vf_invalid": "رقم محفظة فودافون كاش يجب أن يبدأ بـ 010 ومكون من 11 رقماً.",
+    "msg_or_invalid": "رقم محفظة أورنج كاش يجب أن يبدأ بـ 012 ومكون من 11 رقماً.",
+    "msg_wallet_pending": "تم إرسال الطلب! سيتم تأكيد المعاملة تلقائياً خلال دقائق بمجرد خصم المبلغ.",
+    "msg_checkout_err": "خطأ في عملية الدفع: ",
+    "msg_gateway_err": "فشل الاتصال ببوابة الدفع: ",
+    "msg_addr_copied": "تم نسخ عنوان المحفظة بنجاح!",
+    "msg_macos_soon": "تطبيق ZVPN لنظام ماك في مرحلة التجهيز النهائي. سيتوفر قريباً جداً!",
+    "msg_ios_soon": "تطبيق ZVPN لنظام iOS قيد مراجعة متجر آبل. سيتوفر قريباً جداً!",
+    "doc_title": "زد في بي إن – خصوصية فائقة، شبكات Tor، وألعاب الرياضات الإلكترونية",
+    "pay_verified_badge": "✓ تم تأكيد عملية الدفع بنجاح",
+    "spot_stripe_desc": "بطاقة بنكية معتمدة دولياً (Visa, Mastercard, Apple Pay, Google Pay) مشفرة ومؤمنة عبر بوابة Stripe العالمية",
+    "spot_paypal_desc": "دفع فوري سريع وآمن عبر حساب بايبال (PayPal) بضمان وحماية المشتري الكاملة",
+    "spot_crypto_desc": "دفع مباشر بالعملات الرقمية (USDT TRC20/TON, Bitcoin, ETH) عبر NOWPayments بدون قيود بنكية",
+    "spot_vfcash_desc": "محفظة فودافون كاش (010) • سحب فوري مباشر بالجنيه المصري بسعر البنك اللحظي (تأكيد بكود *9*1#)",
+    "spot_orcash_desc": "محفظة أورنج كاش (012) • سحب فوري مباشر بالجنيه المصري بسعر البنك اللحظي (تأكيد عبر تطبيق Orange Cash)",
+    "spot_egp_rate_prefix": "🏦 سعر الصرف البنكي اللحظي:",
     "ph_email": "name@example.com",
-    "ph_account": "dev_xxxx Ø£Ùˆ Ø§ØªØ±ÙƒÙ‡ ÙØ§Ø±ØºØ§Ù‹",
-    "footer_link_gaming": "ÙˆØ¶Ø¹ Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨ Ø§Ù„Ø§Ø­ØªØ±Ø§ÙÙŠ",
-    "footer_link_economy": "Ù†Ø¸Ø§Ù… Ø§Ù„Ù†Ù‚Ø§Ø· Ø§Ù„Ù…Ø¬Ø§Ù†ÙŠØ©",
-    "footer_link_activate": "Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„ØªØ±Ø§Ø®ÙŠØµ",
-    "footer_link_pricing": "Ø§Ø´ØªØ±Ø§ÙƒØ§Øª Ø§Ù„Ù€ VIP",
-    "footer_link_download": "ØªØ­Ù…ÙŠÙ„ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚",
-    "footer_link_privacy": "Ø³ÙŠØ§Ø³Ø© Ø§Ù„Ø®ØµÙˆØµÙŠØ©",
-    "footer_link_canary": "Ø¨ÙŠØ§Ù† Ø§Ù„Ø´ÙØ§ÙÙŠØ© (Warrant Canary)",
-    "dl_ios_coming_soon": "Ù…ØªØ¬Ø± App Store â€” Ù‚Ø±ÙŠØ¨Ø§Ù‹"
+    "ph_account": "dev_xxxx أو اتركه فارغاً",
+    "footer_link_gaming": "وضع الألعاب الاحترافي",
+    "footer_link_economy": "نظام النقاط المجانية",
+    "footer_link_activate": "التحقق من التراخيص",
+    "footer_link_pricing": "اشتراكات الـ VIP",
+    "footer_link_download": "تحميل التطبيق",
+    "footer_link_privacy": "سياسة الخصوصية",
+    "footer_link_canary": "بيان الشفافية (Warrant Canary)",
+    "dl_ios_coming_soon": "متجر App Store — قريباً"
   },
   "es": {
     "nav_protocols": "Protocolos",
@@ -3525,89 +3525,89 @@ const I18N = {
     "btn_get_zvpn": "Comenzar",
     "hero_badge": "${serversFormatted}+ Nodos Activos",
     "hero_title": "Inmunidad Digital Total. <br><span class='highlight'>Cero Registros. Garantizado.</span>",
-    "hero_sub": "TÃºneles de sigilo de nivel empresarial impulsados por Tor Onion, VLESS Reality y Hysteria 2. Enrutamiento de esports con latencia ultrabaja y economÃ­a de puntos sin costo.",
+    "hero_sub": "Túneles de sigilo de nivel empresarial impulsados por Tor Onion, VLESS Reality y Hysteria 2. Enrutamiento de esports con latencia ultrabaja y economía de puntos sin costo.",
     "hero_cta_buy": "Comprar Licencia",
-    "hero_cta_explore": "Ver TecnologÃ­as",
+    "hero_cta_explore": "Ver Tecnologías",
     "hero_cta_activate": "Activar Licencia",
     "stat_servers_lbl": "Nodos de Alta Velocidad",
-    "stat_countries_lbl": "PaÃ­ses y Regiones",
+    "stat_countries_lbl": "Países y Regiones",
     "stat_speed_lbl": "Velocidad de Enlace",
     "stat_latency_lbl": "Latencia Esports (Ping)",
     "lic_issued_title": "Tu Clave de Licencia ZVPN",
-    "lic_issued_sub": "Copia esta clave e ingrÃ©sala en la app ZVPN en Android o PC para desbloquear acceso VIP ilimitado de inmediato.",
+    "lic_issued_sub": "Copia esta clave e ingrésala en la app ZVPN en Android o PC para desbloquear acceso VIP ilimitado de inmediato.",
     "lic_btn_copy": "Copiar Clave",
     "lic_btn_verify": "Verificar Estado",
     "demo_badge": "Motor WebCrypto en Tiempo Real",
     "demo_title": "Escribe y Observa el Cifrado AES-256",
-    "demo_sub": "Prueba en vivo la criptografÃ­a de grado militar que protege cada paquete de datos antes de salir de tu dispositivo.",
+    "demo_sub": "Prueba en vivo la criptografía de grado militar que protege cada paquete de datos antes de salir de tu dispositivo.",
     "demo_raw_lbl": "Texto Sin Formato",
     "demo_enc_lbl": "Cifrado AES-256-GCM",
     "proto_badge": "Pila de Protocolos",
-    "proto_title": "DiseÃ±ado para Vencer Cualquier Cortafuegos",
-    "proto_sub": "Supera la censura mÃ¡s estricta con protocolos resistentes a la inspecciÃ³n profunda de paquetes (DPI).",
+    "proto_title": "Diseñado para Vencer Cualquier Cortafuegos",
+    "proto_sub": "Supera la censura más estricta con protocolos resistentes a la inspección profunda de paquetes (DPI).",
     "proto_vless_title": "VLESS + XTLS Reality",
-    "proto_vless_desc": "Imita el trÃ¡fico TLS legÃ­timo hacia servidores populares, haciÃ©ndolo indistinguible del trÃ¡fico web normal.",
+    "proto_vless_desc": "Imita el tráfico TLS legítimo hacia servidores populares, haciéndolo indistinguible del tráfico web normal.",
     "proto_hy2_title": "Hysteria 2 (UDP)",
-    "proto_hy2_desc": "Protocolo basado en QUIC optimizado para conexiones inestables o con alta pÃ©rdida de paquetes.",
+    "proto_hy2_desc": "Protocolo basado en QUIC optimizado para conexiones inestables o con alta pérdida de paquetes.",
     "proto_tor_title": "Enrutamiento Onion Tor",
-    "proto_tor_desc": "TÃºneles de triple salto con soporte para puentes Snowflake y obfs4.",
+    "proto_tor_desc": "Túneles de triple salto con soporte para puentes Snowflake y obfs4.",
     "proto_wg_title": "WireGuard & AmneziaWG",
-    "proto_wg_desc": "Rendimiento criptogrÃ¡fico moderno con encabezados ofuscados para prevenir el bloqueo por DPI.",
+    "proto_wg_desc": "Rendimiento criptográfico moderno con encabezados ofuscados para prevenir el bloqueo por DPI.",
     "proto_vmess_title": "VMess & VLESS WS/gRPC",
-    "proto_vmess_desc": "DiseÃ±ado para pasar a travÃ©s de CDN globales como Cloudflare sin revelar la IP del servidor.",
+    "proto_vmess_desc": "Diseñado para pasar a través de CDN globales como Cloudflare sin revelar la IP del servidor.",
     "proto_ss_title": "Shadowsocks 2022",
-    "proto_ss_desc": "EstÃ¡ndar moderno de cifrado AEAD con soporte para plugins SIP003.",
-    "proto_psiphon_title": "TÃºnel Psiphon Multicapa",
-    "proto_psiphon_desc": "Red de conmutaciÃ³n por error automatizada que alterna entre SSH, OSSH y HTTP ofuscado.",
+    "proto_ss_desc": "Estándar moderno de cifrado AEAD con soporte para plugins SIP003.",
+    "proto_psiphon_title": "Túnel Psiphon Multicapa",
+    "proto_psiphon_desc": "Red de conmutación por error automatizada que alterna entre SSH, OSSH y HTTP ofuscado.",
     "proto_openconnect_title": "OpenConnect AnyConnect",
-    "proto_openconnect_desc": "EmulaciÃ³n SSL VPN de nivel corporativo para compatibilidad total con redes restringidas.",
+    "proto_openconnect_desc": "Emulación SSL VPN de nivel corporativo para compatibilidad total con redes restringidas.",
     "proto_openvpn_title": "OpenVPN DCO",
-    "proto_openvpn_desc": "AceleraciÃ³n de desbordamiento en el kernel de Linux para mÃ¡xima velocidad.",
+    "proto_openvpn_desc": "Aceleración de desbordamiento en el kernel de Linux para máxima velocidad.",
     "proto_chain_title": "Cadenas de Proxy Multi-Salto",
-    "proto_chain_desc": "Encadena mÃºltiples protocolos para mÃ¡xima redundancia y anonimato.",
-    "game_badge": "Acelerador de Deportes ElectrÃ³nicos",
+    "proto_chain_desc": "Encadena múltiples protocolos para máxima redundancia y anonimato.",
+    "game_badge": "Acelerador de Deportes Electrónicos",
     "game_title": "Latencia Ultrabaja para Gaming",
-    "game_sub": "Enrutamiento de paquetes optimizado para gamers competitivos con afinidad de nÃºcleo y bÃºferes UDP dedicados.",
-    "game_f1": "PriorizaciÃ³n Kernel UDP",
+    "game_sub": "Enrutamiento de paquetes optimizado para gamers competitivos con afinidad de núcleo y búferes UDP dedicados.",
+    "game_f1": "Priorización Kernel UDP",
     "game_f2": "Enrutamiento Directo a Servidores de Juegos",
-    "game_f3": "ProtecciÃ³n contra DDoS en Tiempo Real",
-    "game_f4": "TelemetrÃ­a de Ping y Jitter en Vivo",
-    "eco_badge": "EconomÃ­a Sin Costo",
+    "game_f3": "Protección contra DDoS en Tiempo Real",
+    "game_f4": "Telemetría de Ping y Jitter en Vivo",
+    "eco_badge": "Economía Sin Costo",
     "eco_title": "Puntos Gratuitos Ilimitados",
-    "eco_sub": "Disfruta de protecciÃ³n VPN de alta gama sin gastar un centavo acumulando puntos diarios.",
+    "eco_sub": "Disfruta de protección VPN de alta gama sin gastar un centavo acumulando puntos diarios.",
     "eco_ad_title": "Recompensas por Anuncios",
     "eco_ad_desc": "Mira anuncios opcionales y recibe 20 puntos por cada uno de inmediato.",
     "eco_streak_title": "Rachas Diarias",
-    "eco_streak_desc": "Inicia sesiÃ³n todos los dÃ­as para multiplicar tus recompensas hasta 50 puntos diarios.",
+    "eco_streak_desc": "Inicia sesión todos los días para multiplicar tus recompensas hasta 50 puntos diarios.",
     "eco_ref_title": "Programa de Referidos",
-    "eco_ref_desc": "Invita a tus amigos y gana 50 puntos cada vez que uno use tu cÃ³digo.",
+    "eco_ref_desc": "Invita a tus amigos y gana 50 puntos cada vez que uno use tu código.",
     "price_badge": "Planes Flexibles",
     "price_title": "Elige Tu Plan VIP",
-    "price_sub": "Desbloquea todos los servidores, protocolos de Ãºltima generaciÃ³n y velocidad ilimitada con garantÃ­a de 30 dÃ­as.",
+    "price_sub": "Desbloquea todos los servidores, protocolos de última generación y velocidad ilimitada con garantía de 30 días.",
     "plan_w_title": "Semanal Pro",
     "plan_w_desc": "Prueba de alta velocidad a corto plazo. Ideal para viajes o eventos.",
     "plan_w_sub": "Facturado semanalmente",
     "plan_m_title": "Mensual VIP",
-    "plan_m_desc": "La opciÃ³n mÃ¡s popular para navegaciÃ³n segura y streaming diario.",
+    "plan_m_desc": "La opción más popular para navegación segura y streaming diario.",
     "plan_m_sub": "Facturado mensualmente",
     "plan_y_title": "Anual Ultimate",
-    "plan_y_desc": "El mejor valor para protecciÃ³n continua en todos tus dispositivos.",
-    "plan_y_sub": "Facturado anualmente ($39.99/aÃ±o)",
+    "plan_y_desc": "El mejor valor para protección continua en todos tus dispositivos.",
+    "plan_y_sub": "Facturado anualmente ($39.99/año)",
     "plan_best_tag": "Mejor Valor",
     "plan_yp_title": "Anual Plus Familiar",
     "plan_yp_desc": "Acceso total para toda la familia con soporte premium 24/7.",
-    "plan_yp_sub": "Facturado anualmente ($59.99/aÃ±o)",
+    "plan_yp_sub": "Facturado anualmente ($59.99/año)",
     "feat_all_servers": "Acceso a ${serversFormatted} Servidores Globales",
     "feat_unlimited": "Ancho de Banda y Velocidad Ilimitados",
-    "feat_gaming": "Modo Gaming y AceleraciÃ³n Esports",
+    "feat_gaming": "Modo Gaming y Aceleración Esports",
     "feat_vless": "Protocolos VLESS, Hysteria 2 y WireGuard",
-    "feat_devices": "Dispositivos Ilimitados SimultÃ¡neos",
+    "feat_devices": "Dispositivos Ilimitados Simultáneos",
     "feat_tor": "Puentes Tor y Enrutamiento Onion",
-    "feat_support": "Soporte TÃ©cnico Prioritario 24/7",
+    "feat_support": "Soporte Técnico Prioritario 24/7",
     "feat_gaming_vip": "Servidores de Gaming VIP Dedicados",
     "feat_tor_full": "Modo Tor Completo con Puentes Snowflake",
     "feat_adblock": "Bloqueador de Anuncios y Rastreadores",
-    "feat_guarantee": "GarantÃ­a de DevoluciÃ³n de 30 DÃ­as",
+    "feat_guarantee": "Garantía de Devolución de 30 Días",
     "feat_family": "Hasta 10 Conexiones Familiares",
     "feat_amnezia": "Soporte Exclusivo AmneziaWG",
     "feat_audit": "Reporte Semanal de Seguridad Personalizado",
@@ -3616,20 +3616,20 @@ const I18N = {
     "packs_title": "Paquetes de Puntos Adicionales",
     "packs_sub": "Recarga puntos al instante para desbloquear funciones avanzadas.",
     "btn_buy_pts": "Comprar Puntos",
-    "act_badge": "VerificaciÃ³n InstantÃ¡nea",
+    "act_badge": "Verificación Instantánea",
     "act_title": "Activar Clave de Licencia",
-    "act_sub": "Â¿Compraste una clave o recibiste un cÃ³digo promocional? IngrÃ©salo aquÃ­ para verificarlo.",
+    "act_sub": "¿Compraste una clave o recibiste un código promocional? Ingrésalo aquí para verificarlo.",
     "btn_verify_key": "Verificar y Activar",
     "dl_badge": "Descarga Gratuita",
     "dl_title": "Descargar Z VPN",
     "dl_sub": "Disponible para todas las plataformas principales.",
     "btn_dl_android": "Descargar APK",
     "modal_sub": "Pago Seguro Cifrado de Extremo a Extremo",
-    "form_email_lbl": "Correo ElectrÃ³nico (para recibir la clave)",
+    "form_email_lbl": "Correo Electrónico (para recibir la clave)",
     "form_account_lbl": "ID de Cuenta / Dispositivo (Opcional)",
     "summary_total": "Total a Pagar:",
     "Due": "Pago inmediato",
-    "modal_security_notice": "Cifrado SSL de 256 bits. Licencia generada al instante tras la confirmaciÃ³n.",
+    "modal_security_notice": "Cifrado SSL de 256 bits. Licencia generada al instante tras la confirmación.",
     "method_stripe_title": "Tarjeta Bancaria",
     "method_stripe_sub": "Visa, Mastercard, Apple Pay",
     "method_paypal_title": "PayPal",
@@ -3637,44 +3637,44 @@ const I18N = {
     "method_crypto_title": "Criptomonedas (USDT)",
     "method_crypto_sub": "TRC20, TON, Web3",
     "method_wallets_title": "Vodafone & Orange Cash",
-    "method_wallets_sub": "Billeteras MÃ³viles de Egipto (EGP)",
-    "lbl_wallet_phone": "NÃºmero de Billetera MÃ³vil (Vodafone 010 / Orange 012):",
-    "ph_wallet_phone": "010xxxxxxxx o 012xxxxxxxx (o dÃ©jalo en blanco)",
-    "hint_wallet_phone": "DÃ©bito directo: Vodafone marca *9*1#, o confirma en la app de Orange Cash.",
+    "method_wallets_sub": "Billeteras Móviles de Egipto (EGP)",
+    "lbl_wallet_phone": "Número de Billetera Móvil (Vodafone 010 / Orange 012):",
+    "ph_wallet_phone": "010xxxxxxxx o 012xxxxxxxx (o déjalo en blanco)",
+    "hint_wallet_phone": "Débito directo: Vodafone marca *9*1#, o confirma en la app de Orange Cash.",
     "footer_vodafone_cash": "Vodafone Cash",
     "footer_orange_cash": "Orange Cash",
-    "modal_plan_badge": "PAGO DE SUSCRIPCIÃ“N",
+    "modal_plan_badge": "PAGO DE SUSCRIPCIÓN",
     "btn_proceed_payment": "Proceder al Pago Seguro",
     "footer_col_proto": "Protocolos",
-    "footer_col_feat": "CaracterÃ­sticas",
+    "footer_col_feat": "Características",
     "footer_col_legal": "Legal y Confianza",
-    "footer_accepted_pay": "MÃ©todos de Pago Seguros Aceptados",
+    "footer_accepted_pay": "Métodos de Pago Seguros Aceptados",
     "method_vfcash_title": "Vodafone Cash",
-    "method_vfcash_sub": "Billetera MÃ³vil (EGP)",
+    "method_vfcash_sub": "Billetera Móvil (EGP)",
     "method_orcash_title": "Orange Cash",
-    "method_orcash_sub": "Billetera MÃ³vil (EGP)",
-    "lbl_wallet_phone_vf": "NÃºmero de Vodafone Cash (010xxxxxxxx):",
-    "ph_wallet_phone_vf": "010xxxxxxxx (o dÃ©jalo en blanco)",
-    "hint_wallet_phone_vf": "DÃ©bito directo: marca *9*1# e ingresa tu PIN para autorizar.",
-    "lbl_wallet_phone_or": "NÃºmero de Orange Cash (012xxxxxxxx):",
-    "ph_wallet_phone_or": "012xxxxxxxx (o dÃ©jalo en blanco)",
-    "hint_wallet_phone_or": "DÃ©bito directo: abre la app de Orange Cash y aprueba la solicitud.",
-    "nav_signin": "Iniciar SesiÃ³n",
+    "method_orcash_sub": "Billetera Móvil (EGP)",
+    "lbl_wallet_phone_vf": "Número de Vodafone Cash (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (o déjalo en blanco)",
+    "hint_wallet_phone_vf": "Débito directo: marca *9*1# e ingresa tu PIN para autorizar.",
+    "lbl_wallet_phone_or": "Número de Orange Cash (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (o déjalo en blanco)",
+    "hint_wallet_phone_or": "Débito directo: abre la app de Orange Cash y aprueba la solicitud.",
+    "nav_signin": "Iniciar Sesión",
     "login_title": "Accede a Tu Cuenta ZVPN",
     "login_sub": "Sincroniza tus licencias, puntos y favoritos en todos tus dispositivos.",
-    "login_guarantee": "Privacidad garantizada bajo estricta polÃ­tica de cero registros.",
+    "login_guarantee": "Privacidad garantizada bajo estricta política de cero registros.",
     "acc_id_lbl": "ID de Cuenta:",
     "ID": "ID",
     "acc_pts_lbl": "Balance de Puntos:",
     "acc_pts_note": "Usa puntos para conectar o desbloquear funciones exclusivas.",
     "acc_streak_lbl": "Racha Diaria:",
-    "acc_tier_lbl": "Nivel de MembresÃ­a:",
-    "acc_ref_lbl": "CÃ³digo de Referido:",
+    "acc_tier_lbl": "Nivel de Membresía:",
+    "acc_ref_lbl": "Código de Referido:",
     "acc_my_keys_title": "Mis Claves de Licencia:",
-    "acc_redeem_title": "Canjear CÃ³digo:",
+    "acc_redeem_title": "Canjear Código:",
     "Account": "Cuenta",
     "btn_claim_streak": "Reclamar Racha Diaria",
-    "btn_signout": "Cerrar SesiÃ³n",
+    "btn_signout": "Cerrar Sesión",
     "btn_upgrade_account": "Actualizar a VIP",
     "btn_copy": "Copiar",
     "btn_redeem": "Canjear",
@@ -3684,393 +3684,393 @@ const I18N = {
     "donate_title": "Donaciones en Criptomonedas",
     "donate_sub": "Tus donaciones financian directamente nuestros enlaces de servidores globales.",
     "addresses": "direcciones",
-    "btn_copy_addr": "Copiar DirecciÃ³n",
-    "btn_show_qr": "CÃ³digo QR",
+    "btn_copy_addr": "Copiar Dirección",
+    "btn_show_qr": "Código QR",
     "donate_footer_note": "Todas las donaciones en criptomonedas se destinan al mantenimiento de la infraestructura.",
-    "legal_title": "PolÃ­tica de Privacidad Estricta y TÃ©rminos",
-    "hub_badge": "âš¡ PERFILES DE CONFIGURACIÃ“N DIRECTOS (.OVPN / WIREGUARD)",
+    "legal_title": "Política de Privacidad Estricta y Términos",
+    "hub_badge": "⚡ PERFILES DE CONFIGURACIÓN DIRECTOS (.OVPN / WIREGUARD)",
     "hub_title": "Descargar Configuraciones de Servidores de Alta Velocidad",
     "hub_sub": "Descargue perfiles independientes para OpenVPN, WireGuard y clientes VLESS. Desbloquee cualquier servidor con puntos o viendo un anuncio.",
-    "hub_open_all": "Explorar todos los ${serversFormatted} servidores en el Hub dedicado â†’",
+    "hub_open_all": "Explorar los todos los ${serversFormatted} servidores en el Hub Dedicado →",
     "nav_configs": "Servidores",
-    "modal_cfg_desc": "Elija cÃ³mo desea desbloquear este archivo de configuraciÃ³n cifrado:",
+    "modal_cfg_desc": "Elija cómo desea desbloquear este archivo de configuración cifrado:",
     "watch_ad_pts_txt": "Ver Anuncio (+10 Pts)",
     "btn_watch_ad_pts": "Ver Anuncio (+10 Pts)",
-    "win_smartscreen_tip": "ðŸ›¡ï¸ Â¿Aparece Windows SmartScreen? Haga clic en <b>MÃ¡s informaciÃ³n</b> âž” <b>Ejecutar de todas formas</b>",
-    "dl_sub_platforms": "Disponible en todas las plataformas principales. VersiÃ³n",
-    "dl_win_desc": "Windows 10 / 11 â€” 64 bits",
+    "win_smartscreen_tip": "🛡️ ¿Aparece Windows SmartScreen? Haga clic en <b>Más información</b> ➔ <b>Ejecutar de todas formas</b>",
+    "dl_sub_platforms": "Disponible en todas las plataformas principales. Versión",
+    "dl_win_desc": "Windows 10 / 11 — 64 bits",
     "dl_btn_win_msi": "Descargar Instalador .MSI",
-    "dl_linux_desc": "Ubuntu Â· Debian Â· Fedora Â· Universal",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · Universal",
     "dl_btn_linux_deb": "Descargar .DEB",
     "dl_btn_linux_tar": "Portable (.tar.gz)",
     "dl_mac_desc": "macOS 12 Monterey y posterior",
-    "badge_coming_soon": "PrÃ³ximamente",
-    "btn_notify_ready": "Avisarme cuando estÃ© listo",
-    "dl_android_desc": "Android 8.0+ Â· ARM64 / x86_64",
+    "badge_coming_soon": "Próximamente",
+    "btn_notify_ready": "Avisarme cuando esté listo",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
     "btn_dl_apk": "Descargar APK Directo",
-    "dl_ios_desc": "iPhone Â· iPad Â· iOS 15+",
-    "badge_app_store_review": "En RevisiÃ³n de App Store",
-    "dl_chrome_desc": "Chrome Â· Edge Â· Brave â€” MV3",
-    "dl_btn_chrome_zip": "Descargar ExtensiÃ³n (.zip)",
-    "dl_btn_chrome_ext": "ExtensiÃ³n Web de Chrome",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
+    "badge_app_store_review": "En Revisión de App Store",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3",
+    "dl_btn_chrome_zip": "Descargar Extensión (.zip)",
+    "dl_btn_chrome_ext": "Extensión Web de Chrome",
     "dl_btn_mac_dmg": "macOS (Paquete DMG)",
     "dl_btn_linux_pkg": "Linux (Paquete DEB)",
-    "cli_quick_install_title": "InstalaciÃ³n RÃ¡pida por Terminal (CMD / PowerShell / Bash)",
+    "cli_quick_install_title": "Instalación Rápida por Terminal (CMD / PowerShell / Bash)",
     "cli_no_browser": "Sin necesidad de navegador",
-    "cli_desc": "Descarga, verifica sumas de comprobaciÃ³n e inicia ZVPN automÃ¡ticamente mediante Cloudflare.",
+    "cli_desc": "Descarga, verifica sumas de comprobación e inicia ZVPN automáticamente mediante Cloudflare.",
     "pack_starter_title": "Paquete Inicial",
     "pack_pro_title": "Impulso Pro",
-    "pack_ultra_title": "BÃ³veda Ultra",
+    "pack_ultra_title": "Bóveda Ultra",
     "cfg_profile_title": "Perfil de Servidor",
     "cfg_unlock_ad_title": "Desbloqueo Gratis con Anuncio",
     "cfg_unlock_ad_bonus": "+10 PUNTOS DE BONO",
     "cfg_unlock_ad_desc": "Mire un breve anuncio para desbloquear de inmediato este servidor y recibir 10 puntos extra.",
     "btn_unlock_ad": "Ver Anuncio y Descargar Gratis",
-    "cfg_unlock_pts_title": "Desbloqueo InstantÃ¡neo con Puntos",
+    "cfg_unlock_pts_title": "Desbloqueo Instantáneo con Puntos",
     "cfg_unlock_pts_balance": "Su Saldo: 0 pts",
     "cfg_unlock_pts_desc": "Deduce 5 puntos de su saldo ZVPN para descargar sin esperas.",
     "btn_unlock_pts": "Deducir 5 Puntos y Descargar",
-    "legal_sec1_title": "1. GarantÃ­a Absoluta de Cero Registros",
-    "legal_sec1_desc": "ZVPN opera puramente en servidores RAM. NO registramos ni guardamos direcciones IP, consultas DNS ni trÃ¡fico.",
-    "legal_sec2_title": "2. EstÃ¡ndares de Seguridad CriptogrÃ¡fica",
-    "legal_sec2_desc": "Todas las conexiones estÃ¡n protegidas por ChaCha20-Poly1305 y AES-256-GCM con confidencialidad directa perfecta.",
-    "legal_sec3_title": "3. GarantÃ­a de DevoluciÃ³n de 30 DÃ­as",
-    "legal_sec3_desc": "Si no estÃ¡ 100% satisfecho, contacte a itsbaask@gmail.com dentro de los 30 dÃ­as para un reembolso total.",
-    "legal_sec4_title": "4. PolÃ­tica de Uso Aceptable",
-    "legal_sec4_desc": "Los usuarios no deben participar en ataques DDoS, envÃ­o de spam o intrusiones no autorizadas.",
+    "legal_sec1_title": "1. Garantía Absoluta de Cero Registros",
+    "legal_sec1_desc": "ZVPN opera puramente en servidores RAM. NO registramos ni guardamos direcciones IP, consultas DNS ni tráfico.",
+    "legal_sec2_title": "2. Estándares de Seguridad Criptográfica",
+    "legal_sec2_desc": "Todas las conexiones están protegidas por ChaCha20-Poly1305 y AES-256-GCM con confidencialidad directa perfecta.",
+    "legal_sec3_title": "3. Garantía de Devolución de 30 Días",
+    "legal_sec3_desc": "Si no está 100% satisfecho, contacte a itsbaask@gmail.com dentro de los 30 días para un reembolso total.",
+    "legal_sec4_title": "4. Política de Uso Aceptable",
+    "legal_sec4_desc": "Los usuarios no deben participar en ataques DDoS, envío de spam o intrusiones no autorizadas.",
     "btn_close": "Cerrar",
     "game_cluster_title": "Latencia en Vivo de Servidores de Juegos",
     "game_ping_badge": "Ping TCP en Vivo",
-    "cluster_frankfurt": "FrÃ¡ncfort (Europa Central)",
-    "cluster_dubai": "DubÃ¡i (Centro MENA)",
-    "cluster_singapore": "Singapur (Sudeste AsiÃ¡tico)",
+    "cluster_frankfurt": "Fráncfort (Europa Central)",
+    "cluster_dubai": "Dubái (Centro MENA)",
+    "cluster_singapore": "Singapur (Sudeste Asiático)",
     "cluster_useast": "Este de EE.UU. (Virginia)",
     "login_google_badge": "IDENTIDAD GOOGLE",
     "acc_google_linked": "Vinculado con Google",
-    "acc_keys_empty": "AÃºn no hay licencias compradas.",
+    "acc_keys_empty": "Aún no hay licencias compradas.",
     "acc_tier_free": "NIVEL GRATIS",
     "acc_tier_no_exp": "Sin Caducidad",
-    "acc_btn_refresh": "â†» Actualizar",
-    "footer_brand_desc": "La infraestructura definitiva para privacidad, Tor y deportes electrÃ³nicos. Red sin registros y tÃºneles resistentes a la censura.",
-    "footer_cloudflare_edge": "Protegido por Cloudflare Edge Â· Cifrado por WebCrypto",
-    "footer_link_zerologs": "PolÃ­tica de Cero Registros",
-    "footer_link_terms": "TÃ©rminos del Servicio",
-    "footer_link_refund": "PolÃ­tica de Reembolso",
-    "msg_key_copied": "Â¡Clave copiada al portapapeles!",
-    "msg_acc_refreshed": "Â¡Datos de la cuenta actualizados!",
-    "msg_ad_pts_success": "ðŸŽ‰ Â¡Felicidades! Â¡Se han aÃ±adido +10 puntos a su saldo!",
-    "msg_streak_success": "ðŸŽ‰ Â¡Felicidades! Â¡Bono de racha diaria reclamado!",
-    "msg_streak_already": "Ya reclamado hoy. Â¡Vuelve maÃ±ana!",
+    "acc_btn_refresh": "↻ Actualizar",
+    "footer_brand_desc": "La infraestructura definitiva para privacidad, Tor y deportes electrónicos. Red sin registros y túneles resistentes a la censura.",
+    "footer_cloudflare_edge": "Protegido por Cloudflare Edge · Cifrado por WebCrypto",
+    "footer_link_zerologs": "Política de Cero Registros",
+    "footer_link_terms": "Términos del Servicio",
+    "footer_link_refund": "Política de Reembolso",
+    "msg_key_copied": "¡Clave copiada al portapapeles!",
+    "msg_acc_refreshed": "¡Datos de la cuenta actualizados!",
+    "msg_ad_pts_success": "🎉 ¡Felicidades! ¡Se han añadido +10 puntos a su saldo!",
+    "msg_streak_success": "🎉 ¡Felicidades! ¡Bono de racha diaria reclamado!",
+    "msg_streak_already": "Ya reclamado hoy. ¡Vuelve mañana!",
     "msg_enter_license": "Por favor, introduzca una clave de licencia.",
-    "msg_acc_id_copied": "Â¡ID de cuenta copiado al portapapeles!",
-    "msg_ref_copied": "Â¡Enlace de referido copiado!",
-    "msg_signed_out": "SesiÃ³n cerrada correctamente.",
-    "msg_invalid_email": "Por favor, introduzca un correo electrÃ³nico vÃ¡lido.",
-    "msg_vf_invalid": "El nÃºmero de Vodafone Cash debe comenzar con 010 y tener 11 dÃ­gitos.",
-    "msg_or_invalid": "El nÃºmero de Orange Cash debe comenzar con 012 y tener 11 dÃ­gitos.",
-    "msg_wallet_pending": "Â¡Pago enviado! La transacciÃ³n se confirmarÃ¡ automÃ¡ticamente en unos minutos.",
+    "msg_acc_id_copied": "¡ID de cuenta copiado al portapapeles!",
+    "msg_ref_copied": "¡Enlace de referido copiado!",
+    "msg_signed_out": "Sesión cerrada correctamente.",
+    "msg_invalid_email": "Por favor, introduzca un correo electrónico válido.",
+    "msg_vf_invalid": "El número de Vodafone Cash debe comenzar con 010 y tener 11 dígitos.",
+    "msg_or_invalid": "El número de Orange Cash debe comenzar con 012 y tener 11 dígitos.",
+    "msg_wallet_pending": "¡Pago enviado! La transacción se confirmará automáticamente en unos minutos.",
     "msg_checkout_err": "Error en el pago: ",
     "msg_gateway_err": "Fallo en la pasarela de pago: ",
-    "msg_addr_copied": "Â¡DirecciÃ³n de billetera copiada!",
-    "msg_macos_soon": "ZVPN para macOS estÃ¡ en fase final de empaquetado. Â¡Disponible muy pronto!",
-    "msg_ios_soon": "ZVPN para iOS estÃ¡ en revisiÃ³n de Apple App Store. Â¡Disponible muy pronto!",
-    "doc_title": "Z VPN â€“ Privacidad de PrÃ³xima GeneraciÃ³n, Tor y Gaming",
-    "pay_verified_badge": "âœ“ Pago Verificado Exitosamente",
-    "spot_stripe_desc": "Tarjetas Globales (Visa, Mastercard, Apple Pay, Google Pay) seguras vÃ­a Stripe 256-bit SSL",
-    "spot_paypal_desc": "Pago instantÃ¡neo en 1 clic con garantÃ­a oficial de ProtecciÃ³n al Comprador de PayPal",
-    "spot_crypto_desc": "Pago directo con criptomonedas (USDT TRC20/TON, Bitcoin y ETH) vÃ­a NOWPayments",
-    "spot_vfcash_desc": "Vodafone Cash (010) â€¢ DÃ©bito directo en EGP a tasa bancaria en vivo (Confirmar con *9*1#)",
-    "spot_orcash_desc": "Orange Cash (012) â€¢ DÃ©bito directo en EGP a tasa bancaria en vivo (Confirmar en app Orange Cash)",
-    "spot_egp_rate_prefix": "ðŸ¦ Tasa oficial en vivo:",
+    "msg_addr_copied": "¡Dirección de billetera copiada!",
+    "msg_macos_soon": "ZVPN para macOS está en fase final de empaquetado. ¡Disponible muy pronto!",
+    "msg_ios_soon": "ZVPN para iOS está en revisión de Apple App Store. ¡Disponible muy pronto!",
+    "doc_title": "Z VPN – Privacidad de Próxima Generación, Tor y Gaming",
+    "pay_verified_badge": "✓ Pago Verificado Exitosamente",
+    "spot_stripe_desc": "Tarjetas Globales (Visa, Mastercard, Apple Pay, Google Pay) seguras vía Stripe 256-bit SSL",
+    "spot_paypal_desc": "Pago instantáneo en 1 clic con garantía oficial de Protección al Comprador de PayPal",
+    "spot_crypto_desc": "Pago directo con criptomonedas (USDT TRC20/TON, Bitcoin y ETH) vía NOWPayments",
+    "spot_vfcash_desc": "Vodafone Cash (010) • Débito directo en EGP a tasa bancaria en vivo (Confirmar con *9*1#)",
+    "spot_orcash_desc": "Orange Cash (012) • Débito directo en EGP a tasa bancaria en vivo (Confirmar en app Orange Cash)",
+    "spot_egp_rate_prefix": "🏦 Tasa oficial en vivo:",
     "ph_email": "tu@ejemplo.com",
     "ph_account": "ej. dev_xxxx o dejar en blanco",
     "footer_link_gaming": "Modo Gaming Pro",
     "footer_link_economy": "Sistema de Puntos Gratis",
-    "footer_link_activate": "VerificaciÃ³n de Licencia",
+    "footer_link_activate": "Verificación de Licencia",
     "footer_link_pricing": "Suscripciones VIP",
-    "footer_link_download": "Descargar AplicaciÃ³n",
-    "footer_link_privacy": "PolÃ­tica de Privacidad",
-    "footer_link_canary": "DeclaraciÃ³n de Transparencia",
-    "dl_ios_coming_soon": "App Store â€” PrÃ³ximamente"
+    "footer_link_download": "Descargar Aplicación",
+    "footer_link_privacy": "Política de Privacidad",
+    "footer_link_canary": "Declaración de Transparencia",
+    "dl_ios_coming_soon": "App Store — Próximamente"
   },
   "fr": {
     "nav_protocols": "Protocoles",
     "nav_gaming": "Gaming",
     "nav_economy": "Points Gratuits",
     "nav_pricing": "Tarifs",
-    "nav_downloads": "TÃ©lÃ©chargements",
-    "nav_activate": "Activer la ClÃ©",
+    "nav_downloads": "Téléchargements",
+    "nav_activate": "Activer la Clé",
     "nav_donate": "Soutien",
     "btn_get_zvpn": "Commencer",
-    "hero_badge": "${serversFormatted}+ NÅ“uds Actifs",
-    "hero_title": "ImmunitÃ© NumÃ©rique Totale. <br><span class='highlight'>ZÃ©ro Log. Garanti.</span>",
-    "hero_sub": "Tunnels furtifs de niveau entreprise propulsÃ©s par Tor Onion, VLESS Reality et Hysteria 2. Routage esports ultra-rapide et systÃ¨me de points gratuit.",
+    "hero_badge": "${serversFormatted}+ Nœuds Actifs",
+    "hero_title": "Immunité Numérique Totale. <br><span class='highlight'>Zéro Log. Garanti.</span>",
+    "hero_sub": "Tunnels furtifs de niveau entreprise propulsés par Tor Onion, VLESS Reality et Hysteria 2. Routage esports ultra-rapide et système de points gratuit.",
     "hero_cta_buy": "Acheter une Licence",
-    "hero_cta_explore": "DÃ©couvrir la Technologie",
-    "hero_cta_activate": "Activer une ClÃ©",
-    "stat_servers_lbl": "NÅ“uds Haute Vitesse",
-    "stat_countries_lbl": "Pays & RÃ©gions",
-    "stat_speed_lbl": "DÃ©bit des Serveurs",
+    "hero_cta_explore": "Découvrir la Technologie",
+    "hero_cta_activate": "Activer une Clé",
+    "stat_servers_lbl": "Nœuds Haute Vitesse",
+    "stat_countries_lbl": "Pays & Régions",
+    "stat_speed_lbl": "Débit des Serveurs",
     "stat_latency_lbl": "Latence Esports (Ping)",
-    "lic_issued_title": "Votre ClÃ© de Licence ZVPN",
-    "lic_issued_sub": "Copiez cette clÃ© et collez-la dans l'application ZVPN sur Android ou PC pour dÃ©bloquer l'accÃ¨s VIP immÃ©diat.",
-    "lic_btn_copy": "Copier la ClÃ©",
-    "lic_btn_verify": "VÃ©rifier le Statut",
+    "lic_issued_title": "Votre Clé de Licence ZVPN",
+    "lic_issued_sub": "Copiez cette clé et collez-la dans l'application ZVPN sur Android ou PC pour débloquer l'accès VIP immédiat.",
+    "lic_btn_copy": "Copier la Clé",
+    "lic_btn_verify": "Vérifier le Statut",
     "demo_badge": "Moteur WebCrypto en Direct",
     "demo_title": "Tapez et Observez le Chiffrement AES-256",
-    "demo_sub": "Testez en temps rÃ©el le chiffrement de niveau militaire qui protÃ¨ge chaque paquet avant de quitter votre appareil.",
+    "demo_sub": "Testez en temps réel le chiffrement de niveau militaire qui protège chaque paquet avant de quitter votre appareil.",
     "demo_raw_lbl": "Texte Clair",
-    "demo_enc_lbl": "ChiffrÃ© en AES-256-GCM",
-    "proto_badge": "Protocoles SupportÃ©s",
-    "proto_title": "ConÃ§u pour DÃ©passer Tous les Pare-Feux",
-    "proto_sub": "Contournez la censure la plus stricte grÃ¢ce Ã  des protocoles rÃ©sistants Ã  l'inspection approfondie (DPI).",
+    "demo_enc_lbl": "Chiffré en AES-256-GCM",
+    "proto_badge": "Protocoles Supportés",
+    "proto_title": "Conçu pour Dépasser Tous les Pare-Feux",
+    "proto_sub": "Contournez la censure la plus stricte grâce à des protocoles résistants à l'inspection approfondie (DPI).",
     "proto_vless_title": "VLESS + XTLS Reality",
-    "proto_vless_desc": "Imite le trafic TLS vers des sites populaires, rendant votre connexion impossible Ã  distinguer du trafic web ordinaire.",
+    "proto_vless_desc": "Imite le trafic TLS vers des sites populaires, rendant votre connexion impossible à distinguer du trafic web ordinaire.",
     "proto_hy2_title": "Hysteria 2 (UDP)",
-    "proto_hy2_desc": "Protocole basÃ© sur QUIC optimisÃ© pour les rÃ©seaux instables avec perte de paquets.",
+    "proto_hy2_desc": "Protocole basé sur QUIC optimisé pour les réseaux instables avec perte de paquets.",
     "proto_tor_title": "Routage en Oignon Tor",
-    "proto_tor_desc": "Tunnels Ã  triple saut avec prise en charge des ponts Snowflake et obfs4.",
+    "proto_tor_desc": "Tunnels à triple saut avec prise en charge des ponts Snowflake et obfs4.",
     "proto_wg_title": "WireGuard & AmneziaWG",
-    "proto_wg_desc": "Performances cryptographiques modernes avec en-tÃªtes obfusquÃ©s contre le blocage DPI.",
+    "proto_wg_desc": "Performances cryptographiques modernes avec en-têtes obfusqués contre le blocage DPI.",
     "proto_vmess_title": "VMess & VLESS WS/gRPC",
-    "proto_vmess_desc": "ConÃ§u pour traverser les CDN mondiaux comme Cloudflare sans exposer l'adresse rÃ©elle du serveur.",
+    "proto_vmess_desc": "Conçu pour traverser les CDN mondiaux comme Cloudflare sans exposer l'adresse réelle du serveur.",
     "proto_ss_title": "Shadowsocks 2022",
     "proto_ss_desc": "Standard moderne de chiffrement AEAD avec support complet des plugins SIP003.",
     "proto_psiphon_title": "Tunnel Multicouche Psiphon",
-    "proto_psiphon_desc": "SystÃ¨me de basculement automatique entre SSH, OSSH et HTTP obfusquÃ©.",
+    "proto_psiphon_desc": "Système de basculement automatique entre SSH, OSSH et HTTP obfusqué.",
     "proto_openconnect_title": "OpenConnect AnyConnect",
-    "proto_openconnect_desc": "Ã‰mulation SSL VPN d'entreprise pour une compatibilitÃ© parfaite sur rÃ©seaux stricts.",
+    "proto_openconnect_desc": "Émulation SSL VPN d'entreprise pour une compatibilité parfaite sur réseaux stricts.",
     "proto_openvpn_title": "OpenVPN DCO",
-    "proto_openvpn_desc": "AccÃ©lÃ©ration matÃ©rielle dans le noyau Linux pour une vitesse de pointe.",
-    "proto_chain_title": "ChaÃ®nes de Proxy Multi-Sauts",
+    "proto_openvpn_desc": "Accélération matérielle dans le noyau Linux pour une vitesse de pointe.",
+    "proto_chain_title": "Chaînes de Proxy Multi-Sauts",
     "proto_chain_desc": "Combinez plusieurs protocoles en cascade pour un anonymat maximal.",
-    "game_badge": "AccÃ©lÃ©rateur Esports",
+    "game_badge": "Accélérateur Esports",
     "game_title": "Latence Ultra-Basse pour le Gaming",
-    "game_sub": "Routage optimisÃ© pour les joueurs compÃ©titifs avec affinitÃ© processeur et tampons UDP dÃ©diÃ©s.",
-    "game_f1": "PrioritÃ© Kernel UDP",
+    "game_sub": "Routage optimisé pour les joueurs compétitifs avec affinité processeur et tampons UDP dédiés.",
+    "game_f1": "Priorité Kernel UDP",
     "game_f2": "Routage Direct Serveurs de Jeux",
-    "game_f3": "Protection Anti-DDoS Temps RÃ©el",
-    "game_f4": "TÃ©lÃ©mÃ©trie Ping & Jitter en Direct",
-    "eco_badge": "Ã‰conomie Sans Frais",
-    "eco_title": "Points Gratuits et IllimitÃ©s",
-    "eco_sub": "Profitez d'une protection VPN haut de gamme sans dÃ©penser un centime grÃ¢ce aux points quotidiens.",
-    "eco_ad_title": "RÃ©compenses Publicitaires",
-    "eco_ad_desc": "Regardez des annonces facultatives et recevez 20 points instantanÃ©ment.",
-    "eco_streak_title": "SÃ©rie Quotidienne",
-    "eco_streak_desc": "Connectez-vous chaque jour pour multiplier vos gains jusqu'Ã  50 points par jour.",
+    "game_f3": "Protection Anti-DDoS Temps Réel",
+    "game_f4": "Télémétrie Ping & Jitter en Direct",
+    "eco_badge": "Économie Sans Frais",
+    "eco_title": "Points Gratuits et Illimités",
+    "eco_sub": "Profitez d'une protection VPN haut de gamme sans dépenser un centime grâce aux points quotidiens.",
+    "eco_ad_title": "Récompenses Publicitaires",
+    "eco_ad_desc": "Regardez des annonces facultatives et recevez 20 points instantanément.",
+    "eco_streak_title": "Série Quotidienne",
+    "eco_streak_desc": "Connectez-vous chaque jour pour multiplier vos gains jusqu'à 50 points par jour.",
     "eco_ref_title": "Programme de Parrainage",
-    "eco_ref_desc": "Invitez vos amis et recevez 50 points dÃ¨s qu'ils utilisent votre lien.",
+    "eco_ref_desc": "Invitez vos amis et recevez 50 points dès qu'ils utilisent votre lien.",
     "price_badge": "Offres Flexibles",
     "price_title": "Choisissez Votre Plan VIP",
-    "price_sub": "DÃ©bloquez tous les serveurs, protocoles de pointe et vitesse illimitÃ©e avec garantie satisfait ou remboursÃ© de 30 jours.",
+    "price_sub": "Débloquez tous les serveurs, protocoles de pointe et vitesse illimitée avec garantie satisfait ou remboursé de 30 jours.",
     "plan_w_title": "Hebdomadaire Pro",
-    "plan_w_desc": "Essai haute vitesse court terme. IdÃ©al pour voyages et Ã©vÃ©nements.",
-    "plan_w_sub": "FacturÃ© chaque semaine",
+    "plan_w_desc": "Essai haute vitesse court terme. Idéal pour voyages et événements.",
+    "plan_w_sub": "Facturé chaque semaine",
     "plan_m_title": "Mensuel VIP",
-    "plan_m_desc": "Le choix le plus populaire pour navigation sÃ©curisÃ©e et streaming.",
-    "plan_m_sub": "FacturÃ© chaque mois",
+    "plan_m_desc": "Le choix le plus populaire pour navigation sécurisée et streaming.",
+    "plan_m_sub": "Facturé chaque mois",
     "plan_y_title": "Annuel Ultime",
-    "plan_y_desc": "Le meilleur rapport qualitÃ©-prix pour une protection continue sur tous vos appareils.",
-    "plan_y_sub": "FacturÃ© annuellement (39,99 $/an)",
+    "plan_y_desc": "Le meilleur rapport qualité-prix pour une protection continue sur tous vos appareils.",
+    "plan_y_sub": "Facturé annuellement (39,99 $/an)",
     "plan_best_tag": "Meilleure Offre",
     "plan_yp_title": "Annuel Plus Famille",
-    "plan_yp_desc": "AccÃ¨s complet pour toute la famille avec assistance prioritaire 24/7.",
-    "plan_yp_sub": "FacturÃ© annuellement (59,99 $/an)",
-    "feat_all_servers": "AccÃ¨s Ã  16 000+ Serveurs Mondiaux",
-    "feat_unlimited": "Bande Passante & Vitesse IllimitÃ©es",
-    "feat_gaming": "Mode Gaming & AccÃ©lÃ©ration Esports",
+    "plan_yp_desc": "Accès complet pour toute la famille avec assistance prioritaire 24/7.",
+    "plan_yp_sub": "Facturé annuellement (59,99 $/an)",
+    "feat_all_servers": "Accès à 16 000+ Serveurs Mondiaux",
+    "feat_unlimited": "Bande Passante & Vitesse Illimitées",
+    "feat_gaming": "Mode Gaming & Accélération Esports",
     "feat_vless": "Protocoles VLESS, Hysteria 2 & WireGuard",
-    "feat_devices": "Appareils IllimitÃ©s en SimultanÃ©",
+    "feat_devices": "Appareils Illimités en Simultané",
     "feat_tor": "Ponts Tor & Routage en Oignon",
-    "feat_support": "Support Client DÃ©diÃ© 24/7",
-    "feat_gaming_vip": "Serveurs Gaming VIP DÃ©diÃ©s",
+    "feat_support": "Support Client Dédié 24/7",
+    "feat_gaming_vip": "Serveurs Gaming VIP Dédiés",
     "feat_tor_full": "Mode Tor Complet avec Ponts Snowflake",
-    "feat_adblock": "Bloqueur de PublicitÃ©s & Traceurs",
+    "feat_adblock": "Bloqueur de Publicités & Traceurs",
     "feat_guarantee": "Garantie de Remboursement 30 Jours",
-    "feat_family": "Jusqu'Ã  10 Connexions SimultanÃ©es",
+    "feat_family": "Jusqu'à 10 Connexions Simultanées",
     "feat_amnezia": "Support Exclusif AmneziaWG",
-    "feat_audit": "Rapport Hebdomadaire de SÃ©curitÃ©",
+    "feat_audit": "Rapport Hebdomadaire de Sécurité",
     "btn_choose": "Choisir ce Plan",
     "btn_get_yearly": "Prendre l'Abonnement Annuel",
-    "packs_title": "Packs de Points SupplÃ©mentaires",
-    "packs_sub": "Rechargez vos points immÃ©diatement pour dÃ©bloquer des fonctionnalitÃ©s.",
+    "packs_title": "Packs de Points Supplémentaires",
+    "packs_sub": "Rechargez vos points immédiatement pour débloquer des fonctionnalités.",
     "btn_buy_pts": "Acheter des Points",
-    "act_badge": "VÃ©rification InstantanÃ©e",
-    "act_title": "Activer une ClÃ© de Licence",
-    "act_sub": "Vous avez achetÃ© une clÃ© ou reÃ§u un code promo ? Saisissez-le ici pour l'activer.",
-    "btn_verify_key": "VÃ©rifier & Activer",
-    "dl_badge": "TÃ©lÃ©chargement Gratuit",
-    "dl_title": "TÃ©lÃ©charger Z VPN",
+    "act_badge": "Vérification Instantanée",
+    "act_title": "Activer une Clé de Licence",
+    "act_sub": "Vous avez acheté une clé ou reçu un code promo ? Saisissez-le ici pour l'activer.",
+    "btn_verify_key": "Vérifier & Activer",
+    "dl_badge": "Téléchargement Gratuit",
+    "dl_title": "Télécharger Z VPN",
     "dl_sub": "Disponible sur toutes les plateformes principales.",
-    "btn_dl_android": "TÃ©lÃ©charger l'APK",
-    "modal_sub": "Paiement SÃ©curisÃ© ChiffrÃ© de Bout en Bout",
-    "form_email_lbl": "Adresse Email (pour recevoir votre clÃ©)",
+    "btn_dl_android": "Télécharger l'APK",
+    "modal_sub": "Paiement Sécurisé Chiffré de Bout en Bout",
+    "form_email_lbl": "Adresse Email (pour recevoir votre clé)",
     "form_account_lbl": "ID de Compte / Appareil (Optionnel)",
-    "summary_total": "Total Ã  Payer :",
-    "Due": "Paiement immÃ©diat",
-    "modal_security_notice": "Chiffrement SSL 256 bits. ClÃ© de licence Ã©mise automatiquement aprÃ¨s confirmation.",
+    "summary_total": "Total à Payer :",
+    "Due": "Paiement immédiat",
+    "modal_security_notice": "Chiffrement SSL 256 bits. Clé de licence émise automatiquement après confirmation.",
     "method_stripe_title": "Carte Bancaire",
     "method_stripe_sub": "Visa, Mastercard, Apple Pay",
     "method_paypal_title": "PayPal",
-    "method_paypal_sub": "Paiement SÃ©curisÃ©",
+    "method_paypal_sub": "Paiement Sécurisé",
     "method_crypto_title": "Cryptomonnaies (USDT)",
     "method_crypto_sub": "TRC20, TON, Web3",
     "method_wallets_title": "Vodafone & Orange Cash",
-    "method_wallets_sub": "Portefeuilles Mobiles Ã‰gypte (EGP)",
-    "lbl_wallet_phone": "NumÃ©ro de Portefeuille Mobile (Vodafone 010 / Orange 012):",
+    "method_wallets_sub": "Portefeuilles Mobiles Égypte (EGP)",
+    "lbl_wallet_phone": "Numéro de Portefeuille Mobile (Vodafone 010 / Orange 012):",
     "ph_wallet_phone": "010xxxxxxxx ou 012xxxxxxxx (ou laisser vide)",
-    "hint_wallet_phone": "DÃ©bit direct: Vodafone composez *9*1#, ou confirmez dans l'application Orange Cash.",
+    "hint_wallet_phone": "Débit direct: Vodafone composez *9*1#, ou confirmez dans l'application Orange Cash.",
     "footer_vodafone_cash": "Vodafone Cash",
     "footer_orange_cash": "Orange Cash",
     "modal_plan_badge": "VALIDATION DU FORFAIT",
-    "btn_proceed_payment": "ProcÃ©der au Paiement SÃ©curisÃ©",
+    "btn_proceed_payment": "Procéder au Paiement Sécurisé",
     "footer_col_proto": "Protocoles",
-    "footer_col_feat": "FonctionnalitÃ©s",
-    "footer_col_legal": "LÃ©gal et SÃ©curitÃ©",
-    "footer_accepted_pay": "Moyens de Paiement SÃ©curisÃ©s AcceptÃ©s",
+    "footer_col_feat": "Fonctionnalités",
+    "footer_col_legal": "Légal et Sécurité",
+    "footer_accepted_pay": "Moyens de Paiement Sécurisés Acceptés",
     "method_vfcash_title": "Vodafone Cash",
     "method_vfcash_sub": "Portefeuille Mobile (EGP)",
     "method_orcash_title": "Orange Cash",
     "method_orcash_sub": "Portefeuille Mobile (EGP)",
-    "lbl_wallet_phone_vf": "NumÃ©ro Vodafone Cash (010xxxxxxxx):",
+    "lbl_wallet_phone_vf": "Numéro Vodafone Cash (010xxxxxxxx):",
     "ph_wallet_phone_vf": "010xxxxxxxx (ou laisser vide)",
-    "hint_wallet_phone_vf": "DÃ©bit direct: composez *9*1# et entrez votre code PIN.",
-    "lbl_wallet_phone_or": "NumÃ©ro Orange Cash (012xxxxxxxx):",
+    "hint_wallet_phone_vf": "Débit direct: composez *9*1# et entrez votre code PIN.",
+    "lbl_wallet_phone_or": "Numéro Orange Cash (012xxxxxxxx):",
     "ph_wallet_phone_or": "012xxxxxxxx (ou laisser vide)",
-    "hint_wallet_phone_or": "DÃ©bit direct: ouvrez l'app Orange Cash et confirmez la demande.",
+    "hint_wallet_phone_or": "Débit direct: ouvrez l'app Orange Cash et confirmez la demande.",
     "nav_signin": "Connexion",
-    "login_title": "AccÃ©dez Ã  Votre Compte ZVPN",
+    "login_title": "Accédez à Votre Compte ZVPN",
     "login_sub": "Synchronisez vos licences, points et favoris sur tous vos appareils.",
-    "login_guarantee": "ConfidentialitÃ© totale garantie sans aucun enregistrement de donnÃ©es.",
+    "login_guarantee": "Confidentialité totale garantie sans aucun enregistrement de données.",
     "acc_id_lbl": "ID de Compte :",
     "ID": "ID",
     "acc_pts_lbl": "Solde de Points :",
-    "acc_pts_note": "Utilisez vos points pour vous connecter ou dÃ©bloquer des fonctionnalitÃ©s VIP.",
-    "acc_streak_lbl": "SÃ©rie Quotidienne :",
+    "acc_pts_note": "Utilisez vos points pour vous connecter ou débloquer des fonctionnalités VIP.",
+    "acc_streak_lbl": "Série Quotidienne :",
     "acc_tier_lbl": "Niveau d'Abonnement :",
     "acc_ref_lbl": "Code de Parrainage :",
-    "acc_my_keys_title": "Mes ClÃ©s de Licence :",
+    "acc_my_keys_title": "Mes Clés de Licence :",
     "acc_redeem_title": "Utiliser un Code :",
     "Account": "Compte",
-    "btn_claim_streak": "RÃ©cupÃ©rer la RÃ©compense Quotidienne",
-    "btn_signout": "DÃ©connexion",
+    "btn_claim_streak": "Récupérer la Récompense Quotidienne",
+    "btn_signout": "Déconnexion",
     "btn_upgrade_account": "Passer en VIP",
     "btn_copy": "Copier",
     "btn_redeem": "Valider",
-    "login_or_alt": "OU ACCÃ‰DER VIA COMPTE / CLÃ‰",
-    "btn_access": "AccÃ©der",
-    "donate_badge": "Soutenir le RÃ©seau",
+    "login_or_alt": "OU ACCÉDER VIA COMPTE / CLÉ",
+    "btn_access": "Accéder",
+    "donate_badge": "Soutenir le Réseau",
     "donate_title": "Dons en Cryptomonnaies",
-    "donate_sub": "Vos contributions financent directement les serveurs et le matÃ©riel mondial.",
+    "donate_sub": "Vos contributions financent directement les serveurs et le matériel mondial.",
     "addresses": "adresses",
     "btn_copy_addr": "Copier l'Adresse",
     "btn_show_qr": "Afficher le QR Code",
     "donate_footer_note": "Tous les dons en crypto soutiennent directement l'expansion de l'infrastructure.",
-    "legal_title": "Politique de ConfidentialitÃ© Stricte & Conditions",
-    "hub_badge": "âš¡ PROFILS DE CONFIGURATION DIRECTS (.OVPN / WIREGUARD)",
-    "hub_title": "TÃ©lÃ©charger les Configurations de Serveurs Haute Vitesse",
-    "hub_sub": "TÃ©lÃ©chargez des profils autonomes pour OpenVPN, WireGuard et VLESS. DÃ©bloquez instantanÃ©ment avec des points ou une courte annonce.",
-    "hub_open_all": "Explorer plus de 16 000 serveurs dans le Hub DÃ©diÃ© â†’",
+    "legal_title": "Politique de Confidentialité Stricte & Conditions",
+    "hub_badge": "⚡ PROFILS DE CONFIGURATION DIRECTS (.OVPN / WIREGUARD)",
+    "hub_title": "Télécharger les Configurations de Serveurs Haute Vitesse",
+    "hub_sub": "Téléchargez des profils autonomes pour OpenVPN, WireGuard et VLESS. Débloquez instantanément avec des points ou une courte annonce.",
+    "hub_open_all": "Explorer plus de 16 000 serveurs dans le Hub Dédié →",
     "nav_configs": "Serveurs",
-    "modal_cfg_desc": "Choisissez comment dÃ©bloquer ce fichier de configuration chiffrÃ© :",
+    "modal_cfg_desc": "Choisissez comment débloquer ce fichier de configuration chiffré :",
     "watch_ad_pts_txt": "Voir Pub (+10 Pts)",
     "btn_watch_ad_pts": "Voir Pub (+10 Pts)",
-    "win_smartscreen_tip": "ðŸ›¡ï¸ Alerte Windows SmartScreen ? Cliquez sur <b>Informations complÃ©mentaires</b> âž” <b>ExÃ©cuter quand mÃªme</b>",
+    "win_smartscreen_tip": "🛡️ Alerte Windows SmartScreen ? Cliquez sur <b>Informations complémentaires</b> ➔ <b>Exécuter quand même</b>",
     "dl_sub_platforms": "Disponible sur toutes les plateformes principales. Version",
-    "dl_win_desc": "Windows 10 / 11 â€” 64 bits",
-    "dl_btn_win_msi": "TÃ©lÃ©charger l'installateur .MSI",
-    "dl_linux_desc": "Ubuntu Â· Debian Â· Fedora Â· Universel",
-    "dl_btn_linux_deb": "TÃ©lÃ©charger .DEB",
+    "dl_win_desc": "Windows 10 / 11 — 64 bits",
+    "dl_btn_win_msi": "Télécharger l'installateur .MSI",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · Universel",
+    "dl_btn_linux_deb": "Télécharger .DEB",
     "dl_btn_linux_tar": "Portable (.tar.gz)",
-    "dl_mac_desc": "macOS 12 Monterey et ultÃ©rieur",
-    "badge_coming_soon": "BientÃ´t disponible",
-    "btn_notify_ready": "M'avertir quand c'est prÃªt",
-    "dl_android_desc": "Android 8.0+ Â· ARM64 / x86_64",
-    "btn_dl_apk": "TÃ©lÃ©charger l'APK Direct",
-    "dl_ios_desc": "iPhone Â· iPad Â· iOS 15+",
+    "dl_mac_desc": "macOS 12 Monterey et ultérieur",
+    "badge_coming_soon": "Bientôt disponible",
+    "btn_notify_ready": "M'avertir quand c'est prêt",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
+    "btn_dl_apk": "Télécharger l'APK Direct",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
     "badge_app_store_review": "En cours de validation App Store",
-    "dl_chrome_desc": "Chrome Â· Edge Â· Brave â€” MV3",
-    "dl_btn_chrome_zip": "TÃ©lÃ©charger l'Extension (.zip)",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3",
+    "dl_btn_chrome_zip": "Télécharger l'Extension (.zip)",
     "dl_btn_chrome_ext": "Extension Web Chrome",
     "dl_btn_mac_dmg": "macOS (Paquet DMG)",
     "dl_btn_linux_pkg": "Linux (Paquet DEB)",
     "cli_quick_install_title": "Installation Rapide via Terminal (CMD / PowerShell / Bash)",
     "cli_no_browser": "Sans navigateur requis",
-    "cli_desc": "TÃ©lÃ©charge, vÃ©rifie et lance ZVPN automatiquement via Cloudflare Edge.",
-    "pack_starter_title": "Pack DÃ©marrage",
+    "cli_desc": "Télécharge, vérifie et lance ZVPN automatiquement via Cloudflare Edge.",
+    "pack_starter_title": "Pack Démarrage",
     "pack_pro_title": "Booster Pro",
     "pack_ultra_title": "Coffre Ultra",
     "cfg_profile_title": "Profil Serveur",
-    "cfg_unlock_ad_title": "DÃ©blocage Gratuit avec Pub",
+    "cfg_unlock_ad_title": "Déblocage Gratuit avec Pub",
     "cfg_unlock_ad_bonus": "+10 POINTS BONUS",
-    "cfg_unlock_ad_desc": "Regardez une courte vidÃ©o pour dÃ©bloquer immÃ©diatement ce profil et recevoir 10 points bonus.",
-    "btn_unlock_ad": "Regarder la Pub & TÃ©lÃ©charger Gratuitement",
-    "cfg_unlock_pts_title": "DÃ©blocage InstantanÃ© avec Points",
+    "cfg_unlock_ad_desc": "Regardez une courte vidéo pour débloquer immédiatement ce profil et recevoir 10 points bonus.",
+    "btn_unlock_ad": "Regarder la Pub & Télécharger Gratuitement",
+    "cfg_unlock_pts_title": "Déblocage Instantané avec Points",
     "cfg_unlock_pts_balance": "Votre Solde : 0 pts",
-    "cfg_unlock_pts_desc": "DÃ©duisez 5 points de votre compte ZVPN pour tÃ©lÃ©charger sans attente.",
-    "btn_unlock_pts": "DÃ©duire 5 Points & TÃ©lÃ©charger",
-    "legal_sec1_title": "1. Garantie Absolue ZÃ©ro Journalisation",
-    "legal_sec1_desc": "ZVPN fonctionne exclusivement sur des serveurs en mÃ©moire vive (RAM). Nous ne conservons aucun journal d'adresses IP ou d'activitÃ©.",
-    "legal_sec2_title": "2. Normes Cryptographiques de SÃ©curitÃ©",
-    "legal_sec2_desc": "Toutes les connexions sont protÃ©gÃ©es par ChaCha20-Poly1305 et AES-256-GCM avec confidentialitÃ© persistante.",
-    "legal_sec3_title": "3. Garantie Satisfait ou RemboursÃ© 30 Jours",
-    "legal_sec3_desc": "Si vous n'Ãªtes pas satisfait Ã  100%, contactez itsbaask@gmail.com sous 30 jours pour un remboursement complet.",
+    "cfg_unlock_pts_desc": "Déduisez 5 points de votre compte ZVPN pour télécharger sans attente.",
+    "btn_unlock_pts": "Déduire 5 Points & Télécharger",
+    "legal_sec1_title": "1. Garantie Absolue Zéro Journalisation",
+    "legal_sec1_desc": "ZVPN fonctionne exclusivement sur des serveurs en mémoire vive (RAM). Nous ne conservons aucun journal d'adresses IP ou d'activité.",
+    "legal_sec2_title": "2. Normes Cryptographiques de Sécurité",
+    "legal_sec2_desc": "Toutes les connexions sont protégées par ChaCha20-Poly1305 et AES-256-GCM avec confidentialité persistante.",
+    "legal_sec3_title": "3. Garantie Satisfait ou Remboursé 30 Jours",
+    "legal_sec3_desc": "Si vous n'êtes pas satisfait à 100%, contactez itsbaask@gmail.com sous 30 jours pour un remboursement complet.",
     "legal_sec4_title": "4. Politique d'Utilisation Acceptable",
-    "legal_sec4_desc": "Les attaques DDoS, le spam automatisÃ© et les intrusions illÃ©gales sont formellement interdits.",
+    "legal_sec4_desc": "Les attaques DDoS, le spam automatisé et les intrusions illégales sont formellement interdits.",
     "btn_close": "Fermer",
-    "game_cluster_title": "Latence en Direct des PÃ´les Gaming",
+    "game_cluster_title": "Latence en Direct des Pôles Gaming",
     "game_ping_badge": "Ping TCP Direct",
     "cluster_frankfurt": "Francfort (Europe Centrale)",
-    "cluster_dubai": "DubaÃ¯ (Moyen-Orient)",
+    "cluster_dubai": "Dubaï (Moyen-Orient)",
     "cluster_singapore": "Singapour (Asie du Sud-Est)",
-    "cluster_useast": "Est des Ã‰tats-Unis (Virginie)",
-    "login_google_badge": "IDENTITÃ‰ GOOGLE",
-    "acc_google_linked": "Compte Google LiÃ©",
-    "acc_keys_empty": "Aucune clÃ© de licence achetÃ©e pour le moment.",
+    "cluster_useast": "Est des États-Unis (Virginie)",
+    "login_google_badge": "IDENTITÉ GOOGLE",
+    "acc_google_linked": "Compte Google Lié",
+    "acc_keys_empty": "Aucune clé de licence achetée pour le moment.",
     "acc_tier_free": "OFFRE GRATUITE",
     "acc_tier_no_exp": "Sans Expiration",
-    "acc_btn_refresh": "â†» Actualiser",
-    "footer_brand_desc": "L'infrastructure ultime pour la vie privÃ©e, le rÃ©seau Tor et l'e-sport. RÃ©seau sans journaux et tunnels indÃ©tectables.",
-    "footer_cloudflare_edge": "ProtÃ©gÃ© par Cloudflare Edge Â· ChiffrÃ© par WebCrypto",
-    "footer_link_zerologs": "Politique ZÃ©ro Journalisation",
+    "acc_btn_refresh": "↻ Actualiser",
+    "footer_brand_desc": "L'infrastructure ultime pour la vie privée, le réseau Tor et l'e-sport. Réseau sans journaux et tunnels indétectables.",
+    "footer_cloudflare_edge": "Protégé par Cloudflare Edge · Chiffré par WebCrypto",
+    "footer_link_zerologs": "Politique Zéro Journalisation",
     "footer_link_terms": "Conditions d'Utilisation",
     "footer_link_refund": "Politique de Remboursement",
-    "msg_key_copied": "ClÃ© copiÃ©e dans le presse-papiers !",
-    "msg_acc_refreshed": "DonnÃ©es du compte actualisÃ©es !",
-    "msg_ad_pts_success": "ðŸŽ‰ FÃ©licitations ! +10 points ajoutÃ©s Ã  votre solde !",
-    "msg_streak_success": "ðŸŽ‰ FÃ©licitations ! Bonus quotidien rÃ©clamÃ© !",
-    "msg_streak_already": "DÃ©jÃ  rÃ©clamÃ© aujourd'hui. Revenez demain !",
-    "msg_enter_license": "Veuillez saisir une clÃ© de licence.",
-    "msg_acc_id_copied": "Identifiant de compte copiÃ© !",
-    "msg_ref_copied": "Lien de parrainage copiÃ© !",
-    "msg_signed_out": "DÃ©connexion rÃ©ussie.",
+    "msg_key_copied": "Clé copiée dans le presse-papiers !",
+    "msg_acc_refreshed": "Données du compte actualisées !",
+    "msg_ad_pts_success": "🎉 Félicitations ! +10 points ajoutés à votre solde !",
+    "msg_streak_success": "🎉 Félicitations ! Bonus quotidien réclamé !",
+    "msg_streak_already": "Déjà réclamé aujourd'hui. Revenez demain !",
+    "msg_enter_license": "Veuillez saisir une clé de licence.",
+    "msg_acc_id_copied": "Identifiant de compte copié !",
+    "msg_ref_copied": "Lien de parrainage copié !",
+    "msg_signed_out": "Déconnexion réussie.",
     "msg_invalid_email": "Veuillez saisir une adresse e-mail valide.",
-    "msg_vf_invalid": "Le numÃ©ro Vodafone Cash doit commencer par 010 et comporter 11 chiffres.",
-    "msg_or_invalid": "Le numÃ©ro Orange Cash doit commencer par 012 et comporter 11 chiffres.",
-    "msg_wallet_pending": "Paiement envoyÃ© ! La transaction sera confirmÃ©e automatiquement dans quelques minutes.",
+    "msg_vf_invalid": "Le numéro Vodafone Cash doit commencer par 010 et comporter 11 chiffres.",
+    "msg_or_invalid": "Le numéro Orange Cash doit commencer par 012 et comporter 11 chiffres.",
+    "msg_wallet_pending": "Paiement envoyé ! La transaction sera confirmée automatiquement dans quelques minutes.",
     "msg_checkout_err": "Erreur de paiement : ",
-    "msg_gateway_err": "Ã‰chec de connexion Ã  la passerelle : ",
-    "msg_addr_copied": "Adresse du portefeuille copiÃ©e !",
-    "msg_macos_soon": "ZVPN pour macOS est en cours d'emballage final. Disponible trÃ¨s bientÃ´t !",
-    "msg_ios_soon": "ZVPN pour iOS est en cours de validation sur l'App Store. Disponible trÃ¨s bientÃ´t !",
-    "doc_title": "Z VPN â€“ ConfidentialitÃ© Nouvelle GÃ©nÃ©ration, Tor et E-sport",
-    "pay_verified_badge": "âœ“ Paiement VÃ©rifiÃ© avec SuccÃ¨s",
-    "spot_stripe_desc": "Cartes bancaires mondiales (Visa, Mastercard, Apple Pay, Google Pay) sÃ©curisÃ©es par Stripe SSL 256 bits",
-    "spot_paypal_desc": "Paiement instantanÃ© en 1 clic avec protection des acheteurs PayPal officielle",
+    "msg_gateway_err": "Échec de connexion à la passerelle : ",
+    "msg_addr_copied": "Adresse du portefeuille copiée !",
+    "msg_macos_soon": "ZVPN pour macOS est en cours d'emballage final. Disponible très bientôt !",
+    "msg_ios_soon": "ZVPN pour iOS est en cours de validation sur l'App Store. Disponible très bientôt !",
+    "doc_title": "Z VPN – Confidentialité Nouvelle Génération, Tor et E-sport",
+    "pay_verified_badge": "✓ Paiement Vérifié avec Succès",
+    "spot_stripe_desc": "Cartes bancaires mondiales (Visa, Mastercard, Apple Pay, Google Pay) sécurisées par Stripe SSL 256 bits",
+    "spot_paypal_desc": "Paiement instantané en 1 clic avec protection des acheteurs PayPal officielle",
     "spot_crypto_desc": "Paiement direct en cryptomonnaie (USDT TRC20/TON, Bitcoin et ETH) via NOWPayments",
-    "spot_vfcash_desc": "Vodafone Cash (010) â€¢ DÃ©bit immÃ©diat en EGP au taux bancaire direct (Confirmer via *9*1#)",
-    "spot_orcash_desc": "Orange Cash (012) â€¢ DÃ©bit immÃ©diat en EGP au taux bancaire direct (Confirmer sur l'app Orange Cash)",
-    "spot_egp_rate_prefix": "ðŸ¦ Taux bancaire en direct :",
+    "spot_vfcash_desc": "Vodafone Cash (010) • Débit immédiat en EGP au taux bancaire direct (Confirmer via *9*1#)",
+    "spot_orcash_desc": "Orange Cash (012) • Débit immédiat en EGP au taux bancaire direct (Confirmer sur l'app Orange Cash)",
+    "spot_egp_rate_prefix": "🏦 Taux bancaire en direct :",
     "ph_email": "vous@exemple.com",
     "ph_account": "ex. dev_xxxx ou laisser vide",
     "footer_link_gaming": "Mode Gaming Pro",
-    "footer_link_economy": "SystÃ¨me de Points Gratuits",
-    "footer_link_activate": "VÃ©rification de Licence",
+    "footer_link_economy": "Système de Points Gratuits",
+    "footer_link_activate": "Vérification de Licence",
     "footer_link_pricing": "Abonnements VIP",
-    "footer_link_download": "TÃ©lÃ©charger l'App",
-    "footer_link_privacy": "Politique de ConfidentialitÃ©",
-    "footer_link_canary": "DÃ©claration Warrant Canary",
-    "dl_ios_coming_soon": "App Store â€” BientÃ´t disponible"
+    "footer_link_download": "Télécharger l'App",
+    "footer_link_privacy": "Politique de Confidentialité",
+    "footer_link_canary": "Déclaration Warrant Canary",
+    "dl_ios_coming_soon": "App Store — Bientôt disponible"
   },
   "de": {
     "nav_protocols": "Protokolle",
@@ -4082,112 +4082,112 @@ const I18N = {
     "nav_donate": "Spenden",
     "btn_get_zvpn": "Jetzt starten",
     "hero_badge": "${serversFormatted}+ Aktive Knoten",
-    "hero_title": "Totale digitale ImmunitÃ¤t. <br><span class='highlight'>Keine Protokolle. Garantiert.</span>",
-    "hero_sub": "Tarn-Tunneling auf Unternehmensniveau mit Tor Onion, VLESS Reality und Hysteria 2. Ultra-niedriger Ping fÃ¼r Esports und kostenlose Punkte-Wirtschaft.",
+    "hero_title": "Totale digitale Immunität. <br><span class='highlight'>Keine Protokolle. Garantiert.</span>",
+    "hero_sub": "Tarn-Tunneling auf Unternehmensniveau mit Tor Onion, VLESS Reality und Hysteria 2. Ultra-niedriger Ping für Esports und kostenlose Punkte-Wirtschaft.",
     "hero_cta_buy": "Lizenz kaufen",
     "hero_cta_explore": "Technik entdecken",
     "hero_cta_activate": "Lizenz aktivieren",
     "stat_servers_lbl": "Globale Highspeed-Knoten",
-    "stat_countries_lbl": "LÃ¤nder & Regionen",
+    "stat_countries_lbl": "Länder & Regionen",
     "stat_speed_lbl": "Server-Uplink-Geschwindigkeit",
     "stat_latency_lbl": "Esports Ping-Latenz",
-    "lic_issued_title": "Ihr ZVPN-LizenzschlÃ¼ssel",
-    "lic_issued_sub": "Kopieren Sie diesen SchlÃ¼ssel und fÃ¼gen Sie ihn in die ZVPN-App auf Android oder PC ein, um sofortigen VIP-Zugriff freizuschalten.",
-    "lic_btn_copy": "SchlÃ¼ssel kopieren",
-    "lic_btn_verify": "Status Ã¼berprÃ¼fen",
+    "lic_issued_title": "Ihr ZVPN-Lizenzschlüssel",
+    "lic_issued_sub": "Kopieren Sie diesen Schlüssel und fügen Sie ihn in die ZVPN-App auf Android oder PC ein, um sofortigen VIP-Zugriff freizuschalten.",
+    "lic_btn_copy": "Schlüssel kopieren",
+    "lic_btn_verify": "Status überprüfen",
     "demo_badge": "WebCrypto Live-Engine",
-    "demo_title": "Tippen & AES-256-VerschlÃ¼sselung live sehen",
-    "demo_sub": "Erleben Sie militÃ¤rische VerschlÃ¼sselung in Echtzeit, bevor Daten Ihr GerÃ¤t verlassen.",
+    "demo_title": "Tippen & AES-256-Verschlüsselung live sehen",
+    "demo_sub": "Erleben Sie militärische Verschlüsselung in Echtzeit, bevor Daten Ihr Gerät verlassen.",
     "demo_raw_lbl": "Klartext",
-    "demo_enc_lbl": "AES-256-GCM verschlÃ¼sselt",
+    "demo_enc_lbl": "AES-256-GCM verschlüsselt",
     "proto_badge": "Protokoll-Stack",
     "proto_title": "Entwickelt, um jede Firewall zu umgehen",
-    "proto_sub": "Ãœberwinden Sie selbst strengste Zensur mit DPI-resistenten Protokollen der nÃ¤chsten Generation.",
+    "proto_sub": "Überwinden Sie selbst strengste Zensur mit DPI-resistenten Protokollen der nächsten Generation.",
     "proto_vless_title": "VLESS + XTLS Reality",
     "proto_vless_desc": "Ahmt legitimen TLS-Verkehr bekannter Websites nach und macht Datenpakete ununterscheidbar von normalem Surfen.",
     "proto_hy2_title": "Hysteria 2 (UDP)",
-    "proto_hy2_desc": "QUIC-basiertes Hochgeschwindigkeitsprotokoll, optimiert fÃ¼r Verbindungen mit hohem Paketverlust.",
+    "proto_hy2_desc": "QUIC-basiertes Hochgeschwindigkeitsprotokoll, optimiert für Verbindungen mit hohem Paketverlust.",
     "proto_tor_title": "Tor Onion Routing",
-    "proto_tor_desc": "Dreistufiges Tunneling mit UnterstÃ¼tzung fÃ¼r Snowflake- und obfs4-Bridges.",
+    "proto_tor_desc": "Dreistufiges Tunneling mit Unterstützung für Snowflake- und obfs4-Bridges.",
     "proto_wg_title": "WireGuard & AmneziaWG",
     "proto_wg_desc": "Moderne Krypto-Performance mit verschleierten Headern gegen DPI-Sperren.",
     "proto_vmess_title": "VMess & VLESS WS/gRPC",
-    "proto_vmess_desc": "Entwickelt zur Weiterleitung Ã¼ber CDNs wie Cloudflare, ohne die Server-IP offenzulegen.",
+    "proto_vmess_desc": "Entwickelt zur Weiterleitung über CDNs wie Cloudflare, ohne die Server-IP offenzulegen.",
     "proto_ss_title": "Shadowsocks 2022",
-    "proto_ss_desc": "Moderner AEAD-VerschlÃ¼sselungsstandard mit voller SIP003-Plugin-UnterstÃ¼tzung.",
+    "proto_ss_desc": "Moderner AEAD-Verschlüsselungsstandard mit voller SIP003-Plugin-Unterstützung.",
     "proto_psiphon_title": "Psiphon Multi-Hop-Tunnel",
     "proto_psiphon_desc": "Automatisiertes Ausweichsystem zwischen SSH, OSSH und getarntem HTTP.",
     "proto_openconnect_title": "OpenConnect AnyConnect",
-    "proto_openconnect_desc": "ZuverlÃ¤ssiges Enterprise-SSL-VPN fÃ¼r maximale KonnektivitÃ¤t in restriktiven Netzwerken.",
+    "proto_openconnect_desc": "Zuverlässiges Enterprise-SSL-VPN für maximale Konnektivität in restriktiven Netzwerken.",
     "proto_openvpn_title": "OpenVPN DCO",
-    "proto_openvpn_desc": "Linux Kernel Data Channel Offload fÃ¼r maximale Ãœbertragungsraten.",
+    "proto_openvpn_desc": "Linux Kernel Data Channel Offload für maximale Übertragungsraten.",
     "proto_chain_title": "Multi-Hop-Proxy-Ketten",
-    "proto_chain_desc": "Verketten Sie mehrere Server und Protokolle fÃ¼r ultimative AnonymitÃ¤t.",
+    "proto_chain_desc": "Verketten Sie mehrere Server und Protokolle für ultimative Anonymität.",
     "game_badge": "Esports Beschleuniger",
-    "game_title": "Ultra-niedriger Ping fÃ¼r Gamer",
-    "game_sub": "Optimiertes Paketrouting fÃ¼r Wettkampf-Gaming mit dedizierten UDP-Puffern.",
+    "game_title": "Ultra-niedriger Ping für Gamer",
+    "game_sub": "Optimiertes Paketrouting für Wettkampf-Gaming mit dedizierten UDP-Puffern.",
     "game_f1": "Kernel UDP-Priorisierung",
     "game_f2": "Direktes Routing zu Gameservern",
     "game_f3": "Echtzeit-DDoS-Schutz",
     "game_f4": "Live Ping- & Jitter-Telemetrie",
     "eco_badge": "Kostenloses System",
     "eco_title": "Unbegrenzte Gratis-Punkte",
-    "eco_sub": "Nutzen Sie Premium-VPN-Schutz ohne Kosten durch tÃ¤gliches Sammeln von Punkten.",
+    "eco_sub": "Nutzen Sie Premium-VPN-Schutz ohne Kosten durch tägliches Sammeln von Punkten.",
     "eco_ad_title": "Werbe-Belohnungen",
     "eco_ad_desc": "Sehen Sie sich optionale Werbung an und erhalten Sie sofort 20 Punkte pro Clip.",
-    "eco_streak_title": "TÃ¤gliche Serien",
-    "eco_streak_desc": "Loggen Sie sich tÃ¤glich ein und steigern Sie Ihre Belohnung auf bis zu 50 Punkte.",
+    "eco_streak_title": "Tägliche Serien",
+    "eco_streak_desc": "Loggen Sie sich täglich ein und steigern Sie Ihre Belohnung auf bis zu 50 Punkte.",
     "eco_ref_title": "Freunde werben",
     "eco_ref_desc": "Laden Sie Freunde ein und erhalten Sie 50 Punkte pro Empfehlung.",
     "price_badge": "Flexible Tarife",
-    "price_title": "WÃ¤hlen Sie Ihren VIP-Plan",
-    "price_sub": "${serversFormatted} Server, modernste Protokolle und unbegrenzte Bandbreite mit 30 Tagen Geld-zurÃ¼ck-Garantie.",
-    "plan_w_title": "WÃ¶chentlich Pro",
-    "plan_w_desc": "Kurzzeit-Highspeed-Test. Perfekt fÃ¼r Reisen oder Events.",
-    "plan_w_sub": "WÃ¶chentlich abgerechnet",
+    "price_title": "Wählen Sie Ihren VIP-Plan",
+    "price_sub": "${serversFormatted} Server, modernste Protokolle und unbegrenzte Bandbreite mit 30 Tagen Geld-zurück-Garantie.",
+    "plan_w_title": "Wöchentlich Pro",
+    "plan_w_desc": "Kurzzeit-Highspeed-Test. Perfekt für Reisen oder Events.",
+    "plan_w_sub": "Wöchentlich abgerechnet",
     "plan_m_title": "Monatlich VIP",
-    "plan_m_desc": "Die beliebteste Wahl fÃ¼r tÃ¤gliches sicheres Surfen und Streaming.",
+    "plan_m_desc": "Die beliebteste Wahl für tägliches sicheres Surfen und Streaming.",
     "plan_m_sub": "Monatlich abgerechnet",
-    "plan_y_title": "JÃ¤hrlich Ultimativ",
-    "plan_y_desc": "Das beste Preis-Leistungs-VerhÃ¤ltnis fÃ¼r dauerhaften Schutz.",
-    "plan_y_sub": "JÃ¤hrlich abgerechnet (39,99 $/Jahr)",
+    "plan_y_title": "Jährlich Ultimativ",
+    "plan_y_desc": "Das beste Preis-Leistungs-Verhältnis für dauerhaften Schutz.",
+    "plan_y_sub": "Jährlich abgerechnet (39,99 $/Jahr)",
     "plan_best_tag": "Bester Wert",
-    "plan_yp_title": "JÃ¤hrlich Plus Familie",
-    "plan_yp_desc": "Vollzugriff fÃ¼r die ganze Familie inklusive 24/7 VIP-Support.",
-    "plan_yp_sub": "JÃ¤hrlich abgerechnet (59,99 $/Jahr)",
+    "plan_yp_title": "Jährlich Plus Familie",
+    "plan_yp_desc": "Vollzugriff für die ganze Familie inklusive 24/7 VIP-Support.",
+    "plan_yp_sub": "Jährlich abgerechnet (59,99 $/Jahr)",
     "feat_all_servers": "Zugriff auf 14.000+ globale Server",
     "feat_unlimited": "Unbegrenzte Bandbreite & Geschwindigkeit",
     "feat_gaming": "Gaming-Modus & Esports-Beschleunigung",
     "feat_vless": "VLESS, Hysteria 2 & WireGuard Protokolle",
-    "feat_devices": "Unbegrenzt viele gleichzeitige GerÃ¤te",
+    "feat_devices": "Unbegrenzt viele gleichzeitige Geräte",
     "feat_tor": "Tor-Bridges & Onion-Routing",
-    "feat_support": "24/7 PrioritÃ¤ts-Support",
+    "feat_support": "24/7 Prioritäts-Support",
     "feat_gaming_vip": "Dedizierte VIP-Gaming-Server",
-    "feat_tor_full": "VollstÃ¤ndiger Tor-Modus mit Snowflake",
+    "feat_tor_full": "Vollständiger Tor-Modus mit Snowflake",
     "feat_adblock": "Integrierter Werbe- & Tracker-Blocker",
-    "feat_guarantee": "30 Tage Geld-zurÃ¼ck-Garantie",
+    "feat_guarantee": "30 Tage Geld-zurück-Garantie",
     "feat_family": "Bis zu 10 Familien-Verbindungen",
-    "feat_amnezia": "Exklusive AmneziaWG-UnterstÃ¼tzung",
-    "feat_audit": "WÃ¶chentlicher Sicherheitsbericht",
-    "btn_choose": "Plan wÃ¤hlen",
+    "feat_amnezia": "Exklusive AmneziaWG-Unterstützung",
+    "feat_audit": "Wöchentlicher Sicherheitsbericht",
+    "btn_choose": "Plan wählen",
     "btn_get_yearly": "Jahresplan sichern",
-    "packs_title": "ZusÃ¤tzliche Punkte-Pakete",
+    "packs_title": "Zusätzliche Punkte-Pakete",
     "packs_sub": "Laden Sie Punkte sofort auf, um Extra-Funktionen freizuschalten.",
     "btn_buy_pts": "Punkte kaufen",
     "act_badge": "Sofort-Aktivierung",
-    "act_title": "LizenzschlÃ¼ssel aktivieren",
-    "act_sub": "Haben Sie einen SchlÃ¼ssel gekauft? Geben Sie ihn hier zur PrÃ¼fung ein.",
-    "btn_verify_key": "PrÃ¼fen & Aktivieren",
+    "act_title": "Lizenzschlüssel aktivieren",
+    "act_sub": "Haben Sie einen Schlüssel gekauft? Geben Sie ihn hier zur Prüfung ein.",
+    "btn_verify_key": "Prüfen & Aktivieren",
     "dl_badge": "Kostenloser Download",
     "dl_title": "Z VPN herunterladen",
-    "dl_sub": "VerfÃ¼gbar fÃ¼r alle gÃ¤ngigen Betriebssysteme.",
+    "dl_sub": "Verfügbar für alle gängigen Betriebssysteme.",
     "btn_dl_android": "APK herunterladen",
-    "modal_sub": "Sichere End-to-End-verschlÃ¼sselte Zahlung",
-    "form_email_lbl": "E-Mail-Adresse (fÃ¼r SchlÃ¼ssel-Zustellung)",
-    "form_account_lbl": "Konto- / GerÃ¤te-ID (Optional)",
+    "modal_sub": "Sichere End-to-End-verschlüsselte Zahlung",
+    "form_email_lbl": "E-Mail-Adresse (für Schlüssel-Zustellung)",
+    "form_account_lbl": "Konto- / Geräte-ID (Optional)",
     "summary_total": "Gesamtbetrag:",
-    "Due": "Sofort fÃ¤llig",
-    "modal_security_notice": "256-Bit SSL-VerschlÃ¼sselung. Lizenz wird sofort nach BestÃ¤tigung generiert.",
+    "Due": "Sofort fällig",
+    "modal_security_notice": "256-Bit SSL-Verschlüsselung. Lizenz wird sofort nach Bestätigung generiert.",
     "method_stripe_title": "Kreditkarte",
     "method_stripe_sub": "Visa, Mastercard, Apple Pay",
     "method_paypal_title": "PayPal",
@@ -4195,10 +4195,10 @@ const I18N = {
     "method_crypto_title": "Krypto (USDT)",
     "method_crypto_sub": "TRC20, TON, Web3",
     "method_wallets_title": "Vodafone & Orange Cash",
-    "method_wallets_sub": "Ã„gyptische Mobile Wallets (EGP)",
+    "method_wallets_sub": "Ägyptische Mobile Wallets (EGP)",
     "lbl_wallet_phone": "Mobile-Wallet-Nummer (Vodafone 010 / Orange 012):",
     "ph_wallet_phone": "010xxxxxxxx oder 012xxxxxxxx (oder leer lassen)",
-    "hint_wallet_phone": "Direkte Abbuchung: Vodafone *9*1# anrufen, oder in der Orange Cash App bestÃ¤tigen.",
+    "hint_wallet_phone": "Direkte Abbuchung: Vodafone *9*1# anrufen, oder in der Orange Cash App bestätigen.",
     "footer_vodafone_cash": "Vodafone Cash",
     "footer_orange_cash": "Orange Cash",
     "modal_plan_badge": "PLAN-KASSE",
@@ -4213,69 +4213,69 @@ const I18N = {
     "method_orcash_sub": "Mobile Wallet (EGP)",
     "lbl_wallet_phone_vf": "Vodafone Cash Nummer (010xxxxxxxx):",
     "ph_wallet_phone_vf": "010xxxxxxxx (oder leer lassen)",
-    "hint_wallet_phone_vf": "Direkte Abbuchung: *9*1# wÃ¤hlen und PIN eingeben.",
+    "hint_wallet_phone_vf": "Direkte Abbuchung: *9*1# wählen und PIN eingeben.",
     "lbl_wallet_phone_or": "Orange Cash Nummer (012xxxxxxxx):",
     "ph_wallet_phone_or": "012xxxxxxxx (oder leer lassen)",
-    "hint_wallet_phone_or": "Direkte Abbuchung: Orange Cash App Ã¶ffnen und bestÃ¤tigen.",
+    "hint_wallet_phone_or": "Direkte Abbuchung: Orange Cash App öffnen und bestätigen.",
     "nav_signin": "Anmelden",
     "login_title": "Bei ZVPN anmelden",
-    "login_sub": "Synchronisieren Sie Lizenzen, Punkte und Favoriten auf allen GerÃ¤ten.",
-    "login_guarantee": "Maximale PrivatsphÃ¤re unter strikter No-Logs-Richtlinie.",
+    "login_sub": "Synchronisieren Sie Lizenzen, Punkte und Favoriten auf allen Geräten.",
+    "login_guarantee": "Maximale Privatsphäre unter strikter No-Logs-Richtlinie.",
     "acc_id_lbl": "Konto-ID:",
     "ID": "ID",
     "acc_pts_lbl": "Punktestand:",
     "acc_pts_note": "Nutzen Sie Punkte zum Verbinden oder Freischalten von VIP-Features.",
-    "acc_streak_lbl": "TÃ¤gliche Serie:",
+    "acc_streak_lbl": "Tägliche Serie:",
     "acc_tier_lbl": "Mitgliedschaftsstufe:",
     "acc_ref_lbl": "Empfehlungscode:",
-    "acc_my_keys_title": "Meine LizenzschlÃ¼ssel:",
-    "acc_redeem_title": "Code einlÃ¶sen:",
+    "acc_my_keys_title": "Meine Lizenzschlüssel:",
+    "acc_redeem_title": "Code einlösen:",
     "Account": "Konto",
     "btn_claim_streak": "Tagesbonus einfordern",
     "btn_signout": "Abmelden",
     "btn_upgrade_account": "Auf VIP upgraden",
     "btn_copy": "Kopieren",
-    "btn_redeem": "EinlÃ¶sen",
-    "login_or_alt": "ODER ÃœBER KONTO / KEY ZUGREIFEN",
-    "btn_access": "Ã–ffnen",
-    "donate_badge": "Netzwerk unterstÃ¼tzen",
+    "btn_redeem": "Einlösen",
+    "login_or_alt": "ODER ÜBER KONTO / KEY ZUGREIFEN",
+    "btn_access": "Öffnen",
+    "donate_badge": "Netzwerk unterstützen",
     "donate_title": "Krypto-Spenden",
-    "donate_sub": "Ihre Spenden finanzieren direkt ServerkapazitÃ¤ten und Bandbreite.",
+    "donate_sub": "Ihre Spenden finanzieren direkt Serverkapazitäten und Bandbreite.",
     "addresses": "Adressen",
     "btn_copy_addr": "Adresse kopieren",
     "btn_show_qr": "QR-Code anzeigen",
-    "donate_footer_note": "Alle Krypto-Spenden flieÃŸen direkt in den Ausbau der Infrastruktur.",
+    "donate_footer_note": "Alle Krypto-Spenden fließen direkt in den Ausbau der Infrastruktur.",
     "legal_title": "Strikte Datenschutzrichtlinie & AGB",
-    "hub_badge": "âš¡ DIREKTE KONFIGURATIONSPROFILE (.OVPN / WIREGUARD)",
+    "hub_badge": "⚡ DIREKTE KONFIGURATIONSPROFILE (.OVPN / WIREGUARD)",
     "hub_title": "Hochgeschwindigkeits-Serverprofile Herunterladen",
-    "hub_sub": "Laden Sie eigenstÃ¤ndige Profile fÃ¼r OpenVPN, WireGuard und VLESS herunter. Sofort mit Punkten oder kurzer Werbung freischalten.",
-    "hub_open_all": "Alle ${serversFormatted} Server im Server-Hub entdecken â†’",
+    "hub_sub": "Laden Sie eigenständige Profile für OpenVPN, WireGuard und VLESS herunter. Sofort mit Punkten oder kurzer Werbung freischalten.",
+    "hub_open_all": "Alle ${serversFormatted} Server im Server-Hub entdecken →",
     "nav_configs": "Server-Hub",
-    "modal_cfg_desc": "WÃ¤hlen Sie, wie Sie diese verschlÃ¼sselte Konfigurationsdatei freischalten mÃ¶chten:",
+    "modal_cfg_desc": "Wählen Sie, wie Sie diese verschlüsselte Konfigurationsdatei freischalten möchten:",
     "watch_ad_pts_txt": "Werbung ansehen (+10 Pkt)",
     "btn_watch_ad_pts": "Werbung ansehen (+10 Pkt)",
-    "win_smartscreen_tip": "ðŸ›¡ï¸ Windows SmartScreen? Klicken Sie auf <b>Weitere Informationen</b> âž” <b>Trotzdem ausfÃ¼hren</b>",
-    "dl_sub_platforms": "VerfÃ¼gbar auf allen wichtigen Plattformen. Version",
-    "dl_win_desc": "Windows 10 / 11 â€” 64-Bit",
+    "win_smartscreen_tip": "🛡️ Windows SmartScreen? Klicken Sie auf <b>Weitere Informationen</b> ➔ <b>Trotzdem ausführen</b>",
+    "dl_sub_platforms": "Verfügbar auf allen wichtigen Plattformen. Version",
+    "dl_win_desc": "Windows 10 / 11 — 64-Bit",
     "dl_btn_win_msi": ".MSI-Installationsprogramm herunterladen",
-    "dl_linux_desc": "Ubuntu Â· Debian Â· Fedora Â· Universell",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · Universell",
     "dl_btn_linux_deb": ".DEB herunterladen",
     "dl_btn_linux_tar": "Portabel (.tar.gz)",
     "dl_mac_desc": "macOS 12 Monterey und neuer",
-    "badge_coming_soon": "DemnÃ¤chst verfÃ¼gbar",
+    "badge_coming_soon": "Demnächst verfügbar",
     "btn_notify_ready": "Benachrichtigen, wenn bereit",
-    "dl_android_desc": "Android 8.0+ Â· ARM64 / x86_64",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
     "btn_dl_apk": "Direkte APK herunterladen",
-    "dl_ios_desc": "iPhone Â· iPad Â· iOS 15+",
-    "badge_app_store_review": "In PrÃ¼fung im App Store",
-    "dl_chrome_desc": "Chrome Â· Edge Â· Brave â€” MV3",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
+    "badge_app_store_review": "In Prüfung im App Store",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3",
     "dl_btn_chrome_zip": "Erweiterung herunterladen (.zip)",
     "dl_btn_chrome_ext": "Chrome Web-Erweiterung",
     "dl_btn_mac_dmg": "macOS (DMG-Paket)",
     "dl_btn_linux_pkg": "Linux (DEB-Paket)",
-    "cli_quick_install_title": "Schnellinstallation Ã¼ber Terminal (CMD / PowerShell / Bash)",
+    "cli_quick_install_title": "Schnellinstallation über Terminal (CMD / PowerShell / Bash)",
     "cli_no_browser": "Kein Browser erforderlich",
-    "cli_desc": "LÃ¤dt, verifiziert und startet ZVPN automatisch Ã¼ber das Cloudflare Edge-Netzwerk.",
+    "cli_desc": "Lädt, verifiziert und startet ZVPN automatisch über das Cloudflare Edge-Netzwerk.",
     "pack_starter_title": "Starter-Paket",
     "pack_pro_title": "Pro-Booster",
     "pack_ultra_title": "Ultra-Tresor",
@@ -4289,916 +4289,916 @@ const I18N = {
     "cfg_unlock_pts_desc": "5 Punkte von Ihrem Guthaben abziehen, um ohne Wartezeit herunterzuladen.",
     "btn_unlock_pts": "5 Punkte abziehen & Jetzt herunterladen",
     "legal_sec1_title": "1. Absolute Keine-Protokolle-Garantie",
-    "legal_sec1_desc": "ZVPN lÃ¤uft rein auf RAM-basierten Edge-Servern. Wir speichern KEINE IP-Adressen, DNS-Abfragen oder Verkehrsdaten.",
+    "legal_sec1_desc": "ZVPN läuft rein auf RAM-basierten Edge-Servern. Wir speichern KEINE IP-Adressen, DNS-Abfragen oder Verkehrsdaten.",
     "legal_sec2_title": "2. Kryptografische Sicherheitsstandards",
-    "legal_sec2_desc": "Alle Verbindungen sind durch ChaCha20-Poly1305 und AES-256-GCM mit Perfect Forward Secrecy geschÃ¼tzt.",
-    "legal_sec3_title": "3. 30 Tage Geld-zurÃ¼ck-Garantie",
+    "legal_sec2_desc": "Alle Verbindungen sind durch ChaCha20-Poly1305 und AES-256-GCM mit Perfect Forward Secrecy geschützt.",
+    "legal_sec3_title": "3. 30 Tage Geld-zurück-Garantie",
     "legal_sec3_desc": "Sollten Sie nicht zu 100% zufrieden sein, kontaktieren Sie itsbaask@gmail.com innerhalb von 30 Tagen.",
-    "legal_sec4_title": "4. Richtlinie fÃ¼r akzeptable Nutzung",
+    "legal_sec4_title": "4. Richtlinie für akzeptable Nutzung",
     "legal_sec4_desc": "DDoS-Angriffe, automatisierter Spam und unbefugte Angriffe sind strengstens untersagt.",
-    "btn_close": "SchlieÃŸen",
+    "btn_close": "Schließen",
     "game_cluster_title": "Echtzeit-Latenz der Gaming-Cluster",
     "game_ping_badge": "Live-TCP-Ping",
     "cluster_frankfurt": "Frankfurt (Mitteleuropa)",
     "cluster_dubai": "Dubai (Nahost-Hub)",
-    "cluster_singapore": "Singapur (SÃ¼dostasien)",
-    "cluster_useast": "US-OstkÃ¼ste (Virginia)",
-    "login_google_badge": "GOOGLE-IDENTITÃ„T",
-    "acc_google_linked": "Mit Google verknÃ¼pft",
-    "acc_keys_empty": "Bisher keine gekauften LizenzschlÃ¼ssel vorhanden.",
+    "cluster_singapore": "Singapur (Südostasien)",
+    "cluster_useast": "US-Ostküste (Virginia)",
+    "login_google_badge": "GOOGLE-IDENTITÄT",
+    "acc_google_linked": "Mit Google verknüpft",
+    "acc_keys_empty": "Bisher keine gekauften Lizenzschlüssel vorhanden.",
     "acc_tier_free": "KOSTENLOSE STUFE",
     "acc_tier_no_exp": "Kein Ablaufdatum",
-    "acc_btn_refresh": "â†» Aktualisieren",
-    "footer_brand_desc": "Die ultimative Infrastruktur fÃ¼r PrivatsphÃ¤re, Tor und E-Sport. Edge-Netzwerk ohne Protokolle und unblockierbare Tunnel.",
-    "footer_cloudflare_edge": "GeschÃ¼tzt durch Cloudflare Edge Â· VerschlÃ¼sselt mit WebCrypto",
+    "acc_btn_refresh": "↻ Aktualisieren",
+    "footer_brand_desc": "Die ultimative Infrastruktur für Privatsphäre, Tor und E-Sport. Edge-Netzwerk ohne Protokolle und unblockierbare Tunnel.",
+    "footer_cloudflare_edge": "Geschützt durch Cloudflare Edge · Verschlüsselt mit WebCrypto",
     "footer_link_zerologs": "Keine-Protokolle-Richtlinie",
     "footer_link_terms": "Nutzungsbedingungen",
-    "footer_link_refund": "RÃ¼ckerstattungsrichtlinie",
-    "msg_key_copied": "SchlÃ¼ssel in die Zwischenablage kopiert!",
+    "footer_link_refund": "Rückerstattungsrichtlinie",
+    "msg_key_copied": "Schlüssel in die Zwischenablage kopiert!",
     "msg_acc_refreshed": "Kontodaten aktualisiert!",
-    "msg_ad_pts_success": "ðŸŽ‰ GlÃ¼ckwunsch! +10 Punkte wurden Ihrem Guthaben gutgeschrieben!",
-    "msg_streak_success": "ðŸŽ‰ GlÃ¼ckwunsch! TÃ¤glicher Bonus beansprucht!",
+    "msg_ad_pts_success": "🎉 Glückwunsch! +10 Punkte wurden Ihrem Guthaben gutgeschrieben!",
+    "msg_streak_success": "🎉 Glückwunsch! Täglicher Bonus beansprucht!",
     "msg_streak_already": "Heute bereits beansprucht. Schauen Sie morgen wieder vorbei!",
-    "msg_enter_license": "Bitte geben Sie einen LizenzschlÃ¼ssel ein.",
+    "msg_enter_license": "Bitte geben Sie einen Lizenzschlüssel ein.",
     "msg_acc_id_copied": "Konto-ID in die Zwischenablage kopiert!",
     "msg_ref_copied": "Empfehlungslink kopiert!",
     "msg_signed_out": "Erfolgreich abgemeldet.",
-    "msg_invalid_email": "Bitte geben Sie eine gÃ¼ltige E-Mail-Adresse ein.",
+    "msg_invalid_email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     "msg_vf_invalid": "Die Vodafone Cash Nummer muss mit 010 beginnen und 11 Ziffern lang sein.",
     "msg_or_invalid": "Die Orange Cash Nummer muss mit 012 beginnen und 11 Ziffern lang sein.",
-    "msg_wallet_pending": "Zahlung Ã¼bermittelt! Die Transaktion wird in wenigen Minuten automatisch bestÃ¤tigt.",
+    "msg_wallet_pending": "Zahlung übermittelt! Die Transaktion wird in wenigen Minuten automatisch bestätigt.",
     "msg_checkout_err": "Kaufabwicklungsfehler: ",
     "msg_gateway_err": "Anfrage an Zahlungs-Gateway fehlgeschlagen: ",
     "msg_addr_copied": "Wallet-Adresse in die Zwischenablage kopiert!",
-    "msg_macos_soon": "ZVPN fÃ¼r macOS befindet sich in der finalen Paketierung. Sehr bald verfÃ¼gbar!",
-    "msg_ios_soon": "ZVPN fÃ¼r iOS befindet sich in der Apple App Store PrÃ¼fung. Sehr bald verfÃ¼gbar!",
-    "doc_title": "Z VPN â€“ PrivatsphÃ¤re der nÃ¤chsten Generation, Tor & Gaming",
-    "pay_verified_badge": "âœ“ Zahlung erfolgreich verifiziert",
+    "msg_macos_soon": "ZVPN für macOS befindet sich in der finalen Paketierung. Sehr bald verfügbar!",
+    "msg_ios_soon": "ZVPN für iOS befindet sich in der Apple App Store Prüfung. Sehr bald verfügbar!",
+    "doc_title": "Z VPN – Privatsphäre der nächsten Generation, Tor & Gaming",
+    "pay_verified_badge": "✓ Zahlung erfolgreich verifiziert",
     "spot_stripe_desc": "Globale Kredit-/Debitkarten (Visa, Mastercard, Apple Pay, Google Pay) gesichert mit Stripe 256-Bit SSL",
-    "spot_paypal_desc": "Sofortige 1-Klick-Zahlung mit offiziellem PayPal-KÃ¤uferschutz",
-    "spot_crypto_desc": "Direkte Krypto-Zahlung mit USDT (TRC20/TON), Bitcoin & ETH Ã¼ber NOWPayments",
-    "spot_vfcash_desc": "Vodafone Cash (010) â€¢ Sofortige EGP-Abbuchung zum Live-Bankkurs (BestÃ¤tigung via *9*1#)",
-    "spot_orcash_desc": "Orange Cash (012) â€¢ Sofortige EGP-Abbuchung zum Live-Bankkurs (BestÃ¤tigung in der Orange Cash App)",
-    "spot_egp_rate_prefix": "ðŸ¦ Live-Bankwechselkurs:",
+    "spot_paypal_desc": "Sofortige 1-Klick-Zahlung mit offiziellem PayPal-Käuferschutz",
+    "spot_crypto_desc": "Direkte Krypto-Zahlung mit USDT (TRC20/TON), Bitcoin & ETH über NOWPayments",
+    "spot_vfcash_desc": "Vodafone Cash (010) • Sofortige EGP-Abbuchung zum Live-Bankkurs (Bestätigung via *9*1#)",
+    "spot_orcash_desc": "Orange Cash (012) • Sofortige EGP-Abbuchung zum Live-Bankkurs (Bestätigung in der Orange Cash App)",
+    "spot_egp_rate_prefix": "🏦 Live-Bankwechselkurs:",
     "ph_email": "name@beispiel.de",
     "ph_account": "z.B. dev_xxxx oder leer lassen",
     "footer_link_gaming": "Pro Gaming-Modus",
     "footer_link_economy": "Kostenloses Punktesystem",
-    "footer_link_activate": "LizenzÃ¼berprÃ¼fung",
+    "footer_link_activate": "Lizenzüberprüfung",
     "footer_link_pricing": "VIP-Abonnements",
     "footer_link_download": "App Herunterladen",
-    "footer_link_privacy": "DatenschutzerklÃ¤rung",
-    "footer_link_canary": "TransparenzerklÃ¤rung (Canary)",
-    "dl_ios_coming_soon": "App Store â€” DemnÃ¤chst verfÃ¼gbar"
+    "footer_link_privacy": "Datenschutzerklärung",
+    "footer_link_canary": "Transparenzerklärung (Canary)",
+    "dl_ios_coming_soon": "App Store — Demnächst verfügbar"
   },
   "ru": {
-    "nav_protocols": "ÐŸÑ€Ð¾Ñ‚Ð¾ÐºÐ¾Ð»Ñ‹",
-    "nav_gaming": "Ð˜Ð³Ñ€Ñ‹",
-    "nav_economy": "Ð‘Ð°Ð»Ð»Ñ‹",
-    "nav_pricing": "Ð¢Ð°Ñ€Ð¸Ñ„Ñ‹",
-    "nav_downloads": "Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ",
-    "nav_activate": "ÐÐºÑ‚Ð¸Ð²Ð°Ñ†Ð¸Ñ",
-    "nav_donate": "ÐŸÐ¾Ð´Ð´ÐµÑ€Ð¶Ð°Ñ‚ÑŒ",
-    "btn_get_zvpn": "ÐÐ°Ñ‡Ð°Ñ‚ÑŒ",
-    "hero_badge": "${serversFormatted}+ ÐÐºÑ‚Ð¸Ð²Ð½Ñ‹Ñ… ÑƒÐ·Ð»Ð¾Ð²",
-    "hero_title": "ÐŸÐ¾Ð»Ð½Ñ‹Ð¹ Ñ†Ð¸Ñ„Ñ€Ð¾Ð²Ð¾Ð¹ Ð¸Ð¼Ð¼ÑƒÐ½Ð¸Ñ‚ÐµÑ‚. <br><span class='highlight'>ÐÐ¾Ð»ÑŒ Ð»Ð¾Ð³Ð¾Ð². Ð“Ð°Ñ€Ð°Ð½Ñ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¾.</span>",
-    "hero_sub": "Ð¡ÐºÑ€Ñ‹Ñ‚Ñ‹Ðµ Ñ‚ÑƒÐ½Ð½ÐµÐ»Ð¸ ÐºÐ¾Ñ€Ð¿Ð¾Ñ€Ð°Ñ‚Ð¸Ð²Ð½Ð¾Ð³Ð¾ ÑƒÑ€Ð¾Ð²Ð½Ñ Ð½Ð° Ð±Ð°Ð·Ðµ Tor Onion, VLESS Reality Ð¸ Hysteria 2. ÐœÐ¸Ð½Ð¸Ð¼Ð°Ð»ÑŒÐ½Ñ‹Ð¹ Ð¿Ð¸Ð½Ð³ Ð´Ð»Ñ ÐºÐ¸Ð±ÐµÑ€ÑÐ¿Ð¾Ñ€Ñ‚Ð° Ð¸ Ð±ÐµÑÐ¿Ð»Ð°Ñ‚Ð½Ð°Ñ ÑÐ¸ÑÑ‚ÐµÐ¼Ð° Ð±Ð°Ð»Ð»Ð¾Ð².",
-    "hero_cta_buy": "ÐšÑƒÐ¿Ð¸Ñ‚ÑŒ Ð»Ð¸Ñ†ÐµÐ½Ð·Ð¸ÑŽ",
-    "hero_cta_explore": "Ð¢ÐµÑ…Ð½Ð¾Ð»Ð¾Ð³Ð¸Ð¸",
-    "hero_cta_activate": "ÐÐºÑ‚Ð¸Ð²Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ ÐºÐ»ÑŽÑ‡",
-    "stat_servers_lbl": "Ð¡ÐºÐ¾Ñ€Ð¾ÑÑ‚Ð½Ñ‹Ðµ ÑÐµÑ€Ð²ÐµÑ€Ñ‹",
-    "stat_countries_lbl": "Ð¡Ñ‚Ñ€Ð°Ð½ Ð¸ Ñ€ÐµÐ³Ð¸Ð¾Ð½Ð¾Ð²",
-    "stat_speed_lbl": "ÐŸÑ€Ð¾Ð¿ÑƒÑÐºÐ½Ð°Ñ ÑÐ¿Ð¾ÑÐ¾Ð±Ð½Ð¾ÑÑ‚ÑŒ",
-    "stat_latency_lbl": "ÐŸÐ¸Ð½Ð³ Ð² Ð¸Ð³Ñ€Ð°Ñ… (Ping)",
-    "lic_issued_title": "Ð’Ð°Ñˆ Ð»Ð¸Ñ†ÐµÐ½Ð·Ð¸Ð¾Ð½Ð½Ñ‹Ð¹ ÐºÐ»ÑŽÑ‡ ZVPN",
-    "lic_issued_sub": "Ð¡ÐºÐ¾Ð¿Ð¸Ñ€ÑƒÐ¹Ñ‚Ðµ ÑÑ‚Ð¾Ñ‚ ÐºÐ»ÑŽÑ‡ Ð¸ Ð²ÑÑ‚Ð°Ð²ÑŒÑ‚Ðµ Ð² Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ ZVPN Ð½Ð° Android Ð¸Ð»Ð¸ ÐŸÐš Ð´Ð»Ñ Ð¼Ð³Ð½Ð¾Ð²ÐµÐ½Ð½Ð¾Ð³Ð¾ Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð° Ðº VIP.",
-    "lic_btn_copy": "Ð¡ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ ÐºÐ»ÑŽÑ‡",
-    "lic_btn_verify": "ÐŸÑ€Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÑŒ ÑÑ‚Ð°Ñ‚ÑƒÑ",
-    "demo_badge": "WebCrypto Ð² Ñ€ÐµÐ°Ð»ÑŒÐ½Ð¾Ð¼ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸",
-    "demo_title": "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ñ‚ÐµÐºÑÑ‚ Ð¸ Ð¾Ñ†ÐµÐ½Ð¸Ñ‚Ðµ ÑˆÐ¸Ñ„Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ AES-256",
-    "demo_sub": "ÐÐ°Ð±Ð»ÑŽÐ´Ð°Ð¹Ñ‚Ðµ Ñ€Ð°Ð±Ð¾Ñ‚Ñƒ Ð²Ð¾ÐµÐ½Ð½Ð¾Ð³Ð¾ ÑˆÐ¸Ñ„Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ Ð² Ñ€ÐµÐ°Ð»ÑŒÐ½Ð¾Ð¼ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ Ð´Ð¾ Ð¾Ñ‚Ð¿Ñ€Ð°Ð²ÐºÐ¸ Ð¿Ð°ÐºÐµÑ‚Ð¾Ð² Ñ ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð°.",
-    "demo_raw_lbl": "Ð˜ÑÑ…Ð¾Ð´Ð½Ñ‹Ð¹ Ñ‚ÐµÐºÑÑ‚",
-    "demo_enc_lbl": "Ð¨Ð¸Ñ„Ñ€Ð¾Ñ‚ÐµÐºÑÑ‚ AES-256-GCM",
-    "proto_badge": "Ð¡Ñ‚ÐµÐº Ð¿Ñ€Ð¾Ñ‚Ð¾ÐºÐ¾Ð»Ð¾Ð²",
-    "proto_title": "Ð¡Ð¾Ð·Ð´Ð°Ð½ Ð´Ð»Ñ Ð¾Ð±Ñ…Ð¾Ð´Ð° Ð»ÑŽÐ±Ñ‹Ñ… Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²Ð¾Ðº",
-    "proto_sub": "ÐŸÑ€ÐµÐ¾Ð´Ð¾Ð»ÐµÐ²Ð°Ð¹Ñ‚Ðµ ÑÐ°Ð¼ÑƒÑŽ Ð¶ÐµÑÑ‚ÐºÑƒÑŽ Ñ†ÐµÐ½Ð·ÑƒÑ€Ñƒ Ñ Ð¿Ñ€Ð¾Ñ‚Ð¾ÐºÐ¾Ð»Ð°Ð¼Ð¸, ÑƒÑÑ‚Ð¾Ð¹Ñ‡Ð¸Ð²Ñ‹Ð¼Ð¸ Ðº DPI-Ñ„Ð¸Ð»ÑŒÑ‚Ñ€Ð°Ñ†Ð¸Ð¸.",
+    "nav_protocols": "Протоколы",
+    "nav_gaming": "Игры",
+    "nav_economy": "Баллы",
+    "nav_pricing": "Тарифы",
+    "nav_downloads": "Скачать",
+    "nav_activate": "Активация",
+    "nav_donate": "Поддержать",
+    "btn_get_zvpn": "Начать",
+    "hero_badge": "${serversFormatted}+ Активных узлов",
+    "hero_title": "Полный цифровой иммунитет. <br><span class='highlight'>Ноль логов. Гарантировано.</span>",
+    "hero_sub": "Скрытые туннели корпоративного уровня на базе Tor Onion, VLESS Reality и Hysteria 2. Минимальный пинг для киберспорта и бесплатная система баллов.",
+    "hero_cta_buy": "Купить лицензию",
+    "hero_cta_explore": "Технологии",
+    "hero_cta_activate": "Активировать ключ",
+    "stat_servers_lbl": "Скоростные серверы",
+    "stat_countries_lbl": "Стран и регионов",
+    "stat_speed_lbl": "Пропускная способность",
+    "stat_latency_lbl": "Пинг в играх (Ping)",
+    "lic_issued_title": "Ваш лицензионный ключ ZVPN",
+    "lic_issued_sub": "Скопируйте этот ключ и вставьте в приложение ZVPN на Android или ПК для мгновенного доступа к VIP.",
+    "lic_btn_copy": "Скопировать ключ",
+    "lic_btn_verify": "Проверить статус",
+    "demo_badge": "WebCrypto в реальном времени",
+    "demo_title": "Введите текст и оцените шифрование AES-256",
+    "demo_sub": "Наблюдайте работу военного шифрования в реальном времени до отправки пакетов с устройства.",
+    "demo_raw_lbl": "Исходный текст",
+    "demo_enc_lbl": "Шифротекст AES-256-GCM",
+    "proto_badge": "Стек протоколов",
+    "proto_title": "Создан для обхода любых блокировок",
+    "proto_sub": "Преодолевайте самую жесткую цензуру с протоколами, устойчивыми к DPI-фильтрации.",
     "proto_vless_title": "VLESS + XTLS Reality",
-    "proto_vless_desc": "ÐœÐ°ÑÐºÐ¸Ñ€ÑƒÐµÑ‚ Ñ‚Ñ€Ð°Ñ„Ð¸Ðº Ð¿Ð¾Ð´ Ð¾Ð±Ñ‹Ñ‡Ð½Ñ‹Ðµ TLS-ÑÐµÑÑÐ¸Ð¸ Ðº Ð¿Ð¾Ð¿ÑƒÐ»ÑÑ€Ð½Ñ‹Ð¼ ÑÐ°Ð¹Ñ‚Ð°Ð¼, Ð´ÐµÐ»Ð°Ñ ÐµÐ³Ð¾ Ð½ÐµÐ¾Ñ‚Ð»Ð¸Ñ‡Ð¸Ð¼Ñ‹Ð¼ Ð¾Ñ‚ Ð²ÐµÐ±-ÑÐµÑ€Ñ„Ð¸Ð½Ð³Ð°.",
+    "proto_vless_desc": "Маскирует трафик под обычные TLS-сессии к популярным сайтам, делая его неотличимым от веб-серфинга.",
     "proto_hy2_title": "Hysteria 2 (UDP)",
-    "proto_hy2_desc": "Ð’Ñ‹ÑÐ¾ÐºÐ¾ÑÐºÐ¾Ñ€Ð¾ÑÑ‚Ð½Ð¾Ð¹ Ð¿Ñ€Ð¾Ñ‚Ð¾ÐºÐ¾Ð» Ð½Ð° Ð±Ð°Ð·Ðµ QUIC, Ð¾Ð¿Ñ‚Ð¸Ð¼Ð¸Ð·Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ñ‹Ð¹ Ð´Ð»Ñ ÑÐµÑ‚ÐµÐ¹ Ñ Ð²Ñ‹ÑÐ¾ÐºÐ¾Ð¹ Ð¿Ð¾Ñ‚ÐµÑ€ÐµÐ¹ Ð¿Ð°ÐºÐµÑ‚Ð¾Ð².",
-    "proto_tor_title": "ÐœÐ°Ñ€ÑˆÑ€ÑƒÑ‚Ð¸Ð·Ð°Ñ†Ð¸Ñ Tor Onion",
-    "proto_tor_desc": "Ð¢Ñ€ÐµÑ…ÑƒÑ€Ð¾Ð²Ð½ÐµÐ²Ð¾Ðµ ÑˆÐ¸Ñ„Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ Ñ Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ¾Ð¹ Ð¼Ð¾ÑÑ‚Ð¾Ð² Snowflake Ð¸ obfs4.",
+    "proto_hy2_desc": "Высокоскоростной протокол на базе QUIC, оптимизированный для сетей с высокой потерей пакетов.",
+    "proto_tor_title": "Маршрутизация Tor Onion",
+    "proto_tor_desc": "Трехуровневое шифрование с поддержкой мостов Snowflake и obfs4.",
     "proto_wg_title": "WireGuard & AmneziaWG",
-    "proto_wg_desc": "Ð¡Ð¾Ð²Ñ€ÐµÐ¼ÐµÐ½Ð½Ð¾Ðµ Ð±Ñ‹ÑÑ‚Ñ€Ð¾Ðµ ÑˆÐ¸Ñ„Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ Ñ Ð¾Ð±Ñ„ÑƒÑÐºÐ°Ñ†Ð¸ÐµÐ¹ Ð·Ð°Ð³Ð¾Ð»Ð¾Ð²ÐºÐ¾Ð² Ð´Ð»Ñ Ð·Ð°Ñ‰Ð¸Ñ‚Ñ‹ Ð¾Ñ‚ Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²Ð¾Ðº.",
+    "proto_wg_desc": "Современное быстрое шифрование с обфускацией заголовков для защиты от блокировок.",
     "proto_vmess_title": "VMess & VLESS WS/gRPC",
-    "proto_vmess_desc": "ÐŸÑ€Ð¾ÐºÑÐ¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ Ñ‡ÐµÑ€ÐµÐ· Ð³Ð»Ð¾Ð±Ð°Ð»ÑŒÐ½Ñ‹Ðµ CDN Ð²Ñ€Ð¾Ð´Ðµ Cloudflare Ð±ÐµÐ· Ñ€Ð°ÑÐºÑ€Ñ‹Ñ‚Ð¸Ñ Ñ€ÐµÐ°Ð»ÑŒÐ½Ð¾Ð³Ð¾ IP ÑÐµÑ€Ð²ÐµÑ€Ð°.",
+    "proto_vmess_desc": "Проксирование через глобальные CDN вроде Cloudflare без раскрытия реального IP сервера.",
     "proto_ss_title": "Shadowsocks 2022",
-    "proto_ss_desc": "Ð¡Ð¾Ð²Ñ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ð¹ ÑÑ‚Ð°Ð½Ð´Ð°Ñ€Ñ‚ ÑˆÐ¸Ñ„Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ AEAD Ñ Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ¾Ð¹ Ð¿Ð»Ð°Ð³Ð¸Ð½Ð¾Ð² SIP003.",
-    "proto_psiphon_title": "ÐœÐ½Ð¾Ð³Ð¾ÑƒÑ€Ð¾Ð²Ð½ÐµÐ²Ñ‹Ð¹ Ñ‚ÑƒÐ½Ð½ÐµÐ»ÑŒ Psiphon",
-    "proto_psiphon_desc": "ÐÐ²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¾Ðµ Ð¿ÐµÑ€ÐµÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ Ð¼ÐµÐ¶Ð´Ñƒ Ð¿Ñ€Ð¾Ñ‚Ð¾ÐºÐ¾Ð»Ð°Ð¼Ð¸ SSH, OSSH Ð¸ Ð¼Ð°ÑÐºÐ¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ñ‹Ð¼ HTTP.",
+    "proto_ss_desc": "Современный стандарт шифрования AEAD с поддержкой плагинов SIP003.",
+    "proto_psiphon_title": "Многоуровневый туннель Psiphon",
+    "proto_psiphon_desc": "Автоматическое переключение между протоколами SSH, OSSH и маскированным HTTP.",
     "proto_openconnect_title": "OpenConnect AnyConnect",
-    "proto_openconnect_desc": "ÐšÐ¾Ñ€Ð¿Ð¾Ñ€Ð°Ñ‚Ð¸Ð²Ð½Ñ‹Ð¹ SSL VPN Ð´Ð»Ñ ÑÑ‚Ð°Ð±Ð¸Ð»ÑŒÐ½Ð¾Ð³Ð¾ ÑÐ¾ÐµÐ´Ð¸Ð½ÐµÐ½Ð¸Ñ Ð² ÐºÐ¾Ñ€Ð¿Ð¾Ñ€Ð°Ñ‚Ð¸Ð²Ð½Ñ‹Ñ… Ð¸ ÑƒÑ‡ÐµÐ±Ð½Ñ‹Ñ… ÑÐµÑ‚ÑÑ….",
+    "proto_openconnect_desc": "Корпоративный SSL VPN для стабильного соединения в корпоративных и учебных сетях.",
     "proto_openvpn_title": "OpenVPN DCO",
-    "proto_openvpn_desc": "ÐÐ¿Ð¿Ð°Ñ€Ð°Ñ‚Ð½Ð¾Ðµ ÑƒÑÐºÐ¾Ñ€ÐµÐ½Ð¸Ðµ Ð½Ð° ÑƒÑ€Ð¾Ð²Ð½Ðµ ÑÐ´Ñ€Ð° Linux Ð´Ð»Ñ Ð¼Ð°ÐºÑÐ¸Ð¼Ð°Ð»ÑŒÐ½Ð¾Ð¹ Ð¿Ñ€Ð¾Ð¿ÑƒÑÐºÐ½Ð¾Ð¹ ÑÐ¿Ð¾ÑÐ¾Ð±Ð½Ð¾ÑÑ‚Ð¸.",
-    "proto_chain_title": "ÐœÑƒÐ»ÑŒÑ‚Ð¸-Ñ…Ð¾Ð¿ Ñ†ÐµÐ¿Ð¾Ñ‡ÐºÐ¸ Ð¿Ñ€Ð¾ÐºÑÐ¸",
-    "proto_chain_desc": "ÐžÐ±ÑŠÐµÐ´Ð¸Ð½ÑÐ¹Ñ‚Ðµ Ð½ÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ ÑÐµÑ€Ð²ÐµÑ€Ð¾Ð² Ð¸ Ð¿Ñ€Ð¾Ñ‚Ð¾ÐºÐ¾Ð»Ð¾Ð² Ð² Ñ†ÐµÐ¿Ð¾Ñ‡ÐºÑƒ Ð´Ð»Ñ Ð°Ð±ÑÐ¾Ð»ÑŽÑ‚Ð½Ð¾Ð¹ Ð°Ð½Ð¾Ð½Ð¸Ð¼Ð½Ð¾ÑÑ‚Ð¸.",
-    "game_badge": "Ð£ÑÐºÐ¾Ñ€Ð¸Ñ‚ÐµÐ»ÑŒ Ð´Ð»Ñ Ð¸Ð³Ñ€",
-    "game_title": "Ð£Ð»ÑŒÑ‚Ñ€Ð°Ð½Ð¸Ð·ÐºÐ¸Ð¹ Ð¿Ð¸Ð½Ð³ Ð² Ð¸Ð³Ñ€Ð°Ñ…",
-    "game_sub": "ÐžÐ¿Ñ‚Ð¸Ð¼Ð¸Ð·Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ð°Ñ Ð¼Ð°Ñ€ÑˆÑ€ÑƒÑ‚Ð¸Ð·Ð°Ñ†Ð¸Ñ Ð´Ð»Ñ ÐºÐ¸Ð±ÐµÑ€ÑÐ¿Ð¾Ñ€Ñ‚Ð° Ñ Ð²Ñ‹Ð´ÐµÐ»ÐµÐ½Ð½Ñ‹Ð¼Ð¸ UDP-Ð±ÑƒÑ„ÐµÑ€Ð°Ð¼Ð¸ Ð¸ Ð¿Ñ€Ð¸Ð²ÑÐ·ÐºÐ¾Ð¹ Ðº ÑÐ´Ñ€Ð°Ð¼ CPU.",
-    "game_f1": "ÐŸÑ€Ð¸Ð¾Ñ€Ð¸Ñ‚ÐµÐ·Ð°Ñ†Ð¸Ñ UDP Ð² ÑÐ´Ñ€Ðµ",
-    "game_f2": "ÐŸÑ€ÑÐ¼Ñ‹Ðµ Ð¼Ð°Ñ€ÑˆÑ€ÑƒÑ‚Ñ‹ Ðº Ð¸Ð³Ñ€Ð¾Ð²Ñ‹Ð¼ ÑÐµÑ€Ð²ÐµÑ€Ð°Ð¼",
-    "game_f3": "Ð—Ð°Ñ‰Ð¸Ñ‚Ð° Ð¾Ñ‚ DDoS Ð² Ñ€ÐµÐ°Ð»ÑŒÐ½Ð¾Ð¼ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸",
-    "game_f4": "Ð¢ÐµÐ»ÐµÐ¼ÐµÑ‚Ñ€Ð¸Ñ Ð¿Ð¸Ð½Ð³Ð° Ð¸ Ð´Ð¶Ð¸Ñ‚Ñ‚ÐµÑ€Ð°",
-    "eco_badge": "Ð‘ÐµÑÐ¿Ð»Ð°Ñ‚Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ°",
-    "eco_title": "Ð‘ÐµÑÐ¿Ð»Ð°Ñ‚Ð½Ñ‹Ðµ Ð±Ð°Ð»Ð»Ñ‹ Ð±ÐµÐ· Ð¾Ð³Ñ€Ð°Ð½Ð¸Ñ‡ÐµÐ½Ð¸Ð¹",
-    "eco_sub": "ÐŸÐ¾Ð»ÑŒÐ·ÑƒÐ¹Ñ‚ÐµÑÑŒ VPN Ð¿Ñ€ÐµÐ¼Ð¸ÑƒÐ¼-ÐºÐ»Ð°ÑÑÐ° Ð°Ð±ÑÐ¾Ð»ÑŽÑ‚Ð½Ð¾ Ð±ÐµÑÐ¿Ð»Ð°Ñ‚Ð½Ð¾, Ð½Ð°ÐºÐ°Ð¿Ð»Ð¸Ð²Ð°Ñ Ð±Ð°Ð»Ð»Ñ‹ ÐºÐ°Ð¶Ð´Ñ‹Ð¹ Ð´ÐµÐ½ÑŒ.",
-    "eco_ad_title": "Ð‘Ð°Ð»Ð»Ñ‹ Ð·Ð° Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€ Ñ€ÐµÐºÐ»Ð°Ð¼Ñ‹",
-    "eco_ad_desc": "Ð¡Ð¼Ð¾Ñ‚Ñ€Ð¸Ñ‚Ðµ ÐºÐ¾Ñ€Ð¾Ñ‚ÐºÐ¸Ðµ Ñ€Ð¾Ð»Ð¸ÐºÐ¸ Ð¸ Ð¿Ð¾Ð»ÑƒÑ‡Ð°Ð¹Ñ‚Ðµ Ð¿Ð¾ 20 Ð±Ð°Ð»Ð»Ð¾Ð² Ð·Ð° ÐºÐ°Ð¶Ð´Ñ‹Ð¹ Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€.",
-    "eco_streak_title": "Ð•Ð¶ÐµÐ´Ð½ÐµÐ²Ð½Ñ‹Ðµ ÑÐµÑ€Ð¸Ð¸",
-    "eco_streak_desc": "Ð—Ð°Ñ…Ð¾Ð´Ð¸Ñ‚Ðµ ÐºÐ°Ð¶Ð´Ñ‹Ð¹ Ð´ÐµÐ½ÑŒ Ð¸ ÑƒÐ²ÐµÐ»Ð¸Ñ‡Ð¸Ð²Ð°Ð¹Ñ‚Ðµ Ð±Ð¾Ð½ÑƒÑ Ð´Ð¾ 50 Ð±Ð°Ð»Ð»Ð¾Ð² ÐµÐ¶ÐµÐ´Ð½ÐµÐ²Ð½Ð¾.",
-    "eco_ref_title": "Ð ÐµÑ„ÐµÑ€Ð°Ð»ÑŒÐ½Ð°Ñ Ð¿Ñ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ð°",
-    "eco_ref_desc": "ÐŸÑ€Ð¸Ð³Ð»Ð°ÑˆÐ°Ð¹Ñ‚Ðµ Ð´Ñ€ÑƒÐ·ÐµÐ¹ Ð¸ Ð¿Ð¾Ð»ÑƒÑ‡Ð°Ð¹Ñ‚Ðµ Ð¿Ð¾ 50 Ð±Ð°Ð»Ð»Ð¾Ð² Ð·Ð° ÐºÐ°Ð¶Ð´Ð¾Ð³Ð¾ Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»Ñ.",
-    "price_badge": "Ð’Ñ‹Ð³Ð¾Ð´Ð½Ñ‹Ðµ Ñ‚Ð°Ñ€Ð¸Ñ„Ñ‹",
-    "price_title": "Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ VIP-Ð¿Ð¾Ð´Ð¿Ð¸ÑÐºÑƒ",
-    "price_sub": "16 000+ ÑÐµÑ€Ð²ÐµÑ€Ð¾Ð², Ð¿ÐµÑ€ÐµÐ´Ð¾Ð²Ñ‹Ðµ Ð¿Ñ€Ð¾Ñ‚Ð¾ÐºÐ¾Ð»Ñ‹ Ð¸ Ð±ÐµÐ·Ð»Ð¸Ð¼Ð¸Ñ‚Ð½Ð°Ñ ÑÐºÐ¾Ñ€Ð¾ÑÑ‚ÑŒ Ñ Ð³Ð°Ñ€Ð°Ð½Ñ‚Ð¸ÐµÐ¹ Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‚Ð° 30 Ð´Ð½ÐµÐ¹.",
-    "plan_w_title": "ÐÐµÐ´ÐµÐ»ÑŒÐ½Ñ‹Ð¹ Pro",
-    "plan_w_desc": "ÐšÑ€Ð°Ñ‚ÐºÐ¾ÑÑ€Ð¾Ñ‡Ð½Ñ‹Ð¹ Ñ‚ÐµÑÑ‚ Ð½Ð° Ð¿Ð¾Ð»Ð½Ð¾Ð¹ ÑÐºÐ¾Ñ€Ð¾ÑÑ‚Ð¸. Ð˜Ð´ÐµÐ°Ð»ÑŒÐ½Ð¾ Ð´Ð»Ñ Ð¿Ð¾ÐµÐ·Ð´Ð¾Ðº.",
-    "plan_w_sub": "ÐžÐ¿Ð»Ð°Ñ‚Ð° Ñ€Ð°Ð· Ð² Ð½ÐµÐ´ÐµÐ»ÑŽ",
-    "plan_m_title": "ÐœÐµÑÑÑ‡Ð½Ñ‹Ð¹ VIP",
-    "plan_m_desc": "Ð¡Ð°Ð¼Ñ‹Ð¹ Ð¿Ð¾Ð¿ÑƒÐ»ÑÑ€Ð½Ñ‹Ð¹ Ñ‚Ð°Ñ€Ð¸Ñ„ Ð´Ð»Ñ Ð±ÐµÐ·Ð¾Ð¿Ð°ÑÐ½Ð¾Ð³Ð¾ ÑÐµÑ€Ñ„Ð¸Ð½Ð³Ð° Ð¸ ÑÑ‚Ñ€Ð¸Ð¼Ð¸Ð½Ð³Ð°.",
-    "plan_m_sub": "ÐžÐ¿Ð»Ð°Ñ‚Ð° Ñ€Ð°Ð· Ð² Ð¼ÐµÑÑÑ†",
-    "plan_y_title": "Ð“Ð¾Ð´Ð¾Ð²Ð¾Ð¹ Ultimate",
-    "plan_y_desc": "ÐœÐ°ÐºÑÐ¸Ð¼Ð°Ð»ÑŒÐ½Ð°Ñ Ð²Ñ‹Ð³Ð¾Ð´Ð° Ð´Ð»Ñ Ð¿Ð¾ÑÑ‚Ð¾ÑÐ½Ð½Ð¾Ð¹ Ð·Ð°Ñ‰Ð¸Ñ‚Ñ‹ Ð½Ð° Ð²ÑÐµÑ… ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð°Ñ….",
-    "plan_y_sub": "ÐžÐ¿Ð»Ð°Ñ‚Ð° Ñ€Ð°Ð· Ð² Ð³Ð¾Ð´ ($39.99/Ð³Ð¾Ð´)",
-    "plan_best_tag": "Ð¥Ð¸Ñ‚ Ð¿Ñ€Ð¾Ð´Ð°Ð¶",
-    "plan_yp_title": "Ð“Ð¾Ð´Ð¾Ð²Ð¾Ð¹ ÐŸÐ»ÑŽÑ Ð¡ÐµÐ¼ÐµÐ¹Ð½Ñ‹Ð¹",
-    "plan_yp_desc": "ÐŸÐ¾Ð»Ð½Ñ‹Ð¹ Ð´Ð¾ÑÑ‚ÑƒÐ¿ Ð´Ð»Ñ Ð²ÑÐµÐ¹ ÑÐµÐ¼ÑŒÐ¸ Ñ Ð¿Ñ€ÐµÐ¼Ð¸ÑƒÐ¼-Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ¾Ð¹ 24/7.",
-    "plan_yp_sub": "ÐžÐ¿Ð»Ð°Ñ‚Ð° Ñ€Ð°Ð· Ð² Ð³Ð¾Ð´ ($59.99/Ð³Ð¾Ð´)",
-    "feat_all_servers": "Ð”Ð¾ÑÑ‚ÑƒÐ¿ ÐºÐ¾ Ð²ÑÐµÐ¼ 16 000+ ÑÐµÑ€Ð²ÐµÑ€Ð°Ð¼",
-    "feat_unlimited": "Ð‘ÐµÐ·Ð»Ð¸Ð¼Ð¸Ñ‚Ð½Ñ‹Ð¹ Ñ‚Ñ€Ð°Ñ„Ð¸Ðº Ð¸ ÑÐºÐ¾Ñ€Ð¾ÑÑ‚ÑŒ",
-    "feat_gaming": "Ð˜Ð³Ñ€Ð¾Ð²Ð¾Ð¹ Ñ€ÐµÐ¶Ð¸Ð¼ Ð¸ ÐºÐ¸Ð±ÐµÑ€ÑÐ¿Ð¾Ñ€Ñ‚-ÑƒÑÐºÐ¾Ñ€ÐµÐ½Ð¸Ðµ",
-    "feat_vless": "ÐŸÑ€Ð¾Ñ‚Ð¾ÐºÐ¾Ð»Ñ‹ VLESS, Hysteria 2 Ð¸ WireGuard",
-    "feat_devices": "Ð‘ÐµÐ·Ð»Ð¸Ð¼Ð¸Ñ‚Ð½Ð¾Ðµ Ñ‡Ð¸ÑÐ»Ð¾ ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²",
-    "feat_tor": "ÐœÐ¾ÑÑ‚Ñ‹ Tor Ð¸ Ð¾Ð½Ð¸Ð¾Ð½-Ð¼Ð°Ñ€ÑˆÑ€ÑƒÑ‚Ð¸Ð·Ð°Ñ†Ð¸Ñ",
-    "feat_support": "ÐŸÑ€Ð¸Ð¾Ñ€Ð¸Ñ‚ÐµÑ‚Ð½Ð°Ñ Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ° 24/7",
-    "feat_gaming_vip": "Ð’Ñ‹Ð´ÐµÐ»ÐµÐ½Ð½Ñ‹Ðµ VIP Ð¸Ð³Ñ€Ð¾Ð²Ñ‹Ðµ ÑÐµÑ€Ð²ÐµÑ€Ñ‹",
-    "feat_tor_full": "ÐŸÐ¾Ð»Ð½Ñ‹Ð¹ Ñ€ÐµÐ¶Ð¸Ð¼ Tor Ñ Ð¼Ð¾ÑÑ‚Ð°Ð¼Ð¸ Snowflake",
-    "feat_adblock": "Ð’ÑÑ‚Ñ€Ð¾ÐµÐ½Ð½Ð°Ñ Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ° Ñ€ÐµÐºÐ»Ð°Ð¼Ñ‹ Ð¸ Ñ‚Ñ€ÐµÐºÐµÑ€Ð¾Ð²",
-    "feat_guarantee": "Ð“Ð°Ñ€Ð°Ð½Ñ‚Ð¸Ñ Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‚Ð° ÑÑ€ÐµÐ´ÑÑ‚Ð² 30 Ð´Ð½ÐµÐ¹",
-    "feat_family": "Ð”Ð¾ 10 ÑÐµÐ¼ÐµÐ¹Ð½Ñ‹Ñ… Ð¿Ð¾Ð´ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ð¹",
-    "feat_amnezia": "Ð­ÐºÑÐºÐ»ÑŽÐ·Ð¸Ð²Ð½Ð°Ñ Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ° AmneziaWG",
-    "feat_audit": "Ð•Ð¶ÐµÐ½ÐµÐ´ÐµÐ»ÑŒÐ½Ñ‹Ð¹ Ð¾Ñ‚Ñ‡ÐµÑ‚ Ð±ÐµÐ·Ð¾Ð¿Ð°ÑÐ½Ð¾ÑÑ‚Ð¸",
-    "btn_choose": "Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ Ñ‚Ð°Ñ€Ð¸Ñ„",
-    "btn_get_yearly": "ÐžÑ„Ð¾Ñ€Ð¼Ð¸Ñ‚ÑŒ Ð½Ð° Ð³Ð¾Ð´",
-    "packs_title": "ÐŸÐ°ÐºÐµÑ‚Ñ‹ Ð´Ð¾Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ñ… Ð±Ð°Ð»Ð»Ð¾Ð²",
-    "packs_sub": "ÐŸÐ¾Ð¿Ð¾Ð»Ð½ÑÐ¹Ñ‚Ðµ Ð±Ð°Ð»Ð°Ð½Ñ Ð±Ð°Ð»Ð»Ð¾Ð² Ð´Ð»Ñ Ñ€Ð°Ð·Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸ ÑÐºÑÐºÐ»ÑŽÐ·Ð¸Ð²Ð½Ñ‹Ñ… Ñ„ÑƒÐ½ÐºÑ†Ð¸Ð¹.",
-    "btn_buy_pts": "ÐšÑƒÐ¿Ð¸Ñ‚ÑŒ Ð±Ð°Ð»Ð»Ñ‹",
-    "act_badge": "ÐœÐ³Ð½Ð¾Ð²ÐµÐ½Ð½Ð°Ñ Ð°ÐºÑ‚Ð¸Ð²Ð°Ñ†Ð¸Ñ",
-    "act_title": "ÐÐºÑ‚Ð¸Ð²Ð°Ñ†Ð¸Ñ Ð»Ð¸Ñ†ÐµÐ½Ð·Ð¸Ð¾Ð½Ð½Ð¾Ð³Ð¾ ÐºÐ»ÑŽÑ‡Ð°",
-    "act_sub": "ÐšÑƒÐ¿Ð¸Ð»Ð¸ ÐºÐ»ÑŽÑ‡ Ð¸Ð»Ð¸ Ð¿Ð¾Ð»ÑƒÑ‡Ð¸Ð»Ð¸ Ð¿Ñ€Ð¾Ð¼Ð¾ÐºÐ¾Ð´? Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ ÐµÐ³Ð¾ Ð·Ð´ÐµÑÑŒ Ð´Ð»Ñ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ¸.",
-    "btn_verify_key": "ÐŸÑ€Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÑŒ Ð¸ Ð°ÐºÑ‚Ð¸Ð²Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ",
-    "dl_badge": "Ð‘ÐµÑÐ¿Ð»Ð°Ñ‚Ð½Ð°Ñ Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ°",
-    "dl_title": "Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ Z VPN",
-    "dl_sub": "Ð”Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð¾ Ð´Ð»Ñ Ð²ÑÐµÑ… Ð¿Ð¾Ð¿ÑƒÐ»ÑÑ€Ð½Ñ‹Ñ… Ð¿Ð»Ð°Ñ‚Ñ„Ð¾Ñ€Ð¼.",
-    "btn_dl_android": "Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ APK",
-    "modal_sub": "Ð‘ÐµÐ·Ð¾Ð¿Ð°ÑÐ½Ð°Ñ Ð¾Ð¿Ð»Ð°Ñ‚Ð° ÑÐ¾ ÑÐºÐ²Ð¾Ð·Ð½Ñ‹Ð¼ ÑˆÐ¸Ñ„Ñ€Ð¾Ð²Ð°Ð½Ð¸ÐµÐ¼",
-    "form_email_lbl": "Ð­Ð»ÐµÐºÑ‚Ñ€Ð¾Ð½Ð½Ð°Ñ Ð¿Ð¾Ñ‡Ñ‚Ð° (Ð´Ð»Ñ Ð¾Ñ‚Ð¿Ñ€Ð°Ð²ÐºÐ¸ ÐºÐ»ÑŽÑ‡Ð°)",
-    "form_account_lbl": "ID Ð°ÐºÐºÐ°ÑƒÐ½Ñ‚Ð° / ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð° (Ð½ÐµÐ¾Ð±ÑÐ·Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾)",
-    "summary_total": "Ðš Ð¾Ð¿Ð»Ð°Ñ‚Ðµ:",
-    "Due": "ÐžÐ¿Ð»Ð°Ñ‚Ð° ÑÐµÐ¹Ñ‡Ð°Ñ",
-    "modal_security_notice": "Ð¨Ð¸Ñ„Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ SSL 256 Ð±Ð¸Ñ‚. ÐšÐ»ÑŽÑ‡ Ð³ÐµÐ½ÐµÑ€Ð¸Ñ€ÑƒÐµÑ‚ÑÑ Ð¼Ð¾Ð¼ÐµÐ½Ñ‚Ð°Ð»ÑŒÐ½Ð¾ Ð¿Ð¾ÑÐ»Ðµ Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ñ.",
-    "method_stripe_title": "Ð‘Ð°Ð½ÐºÐ¾Ð²ÑÐºÐ°Ñ ÐºÐ°Ñ€Ñ‚Ð°",
+    "proto_openvpn_desc": "Аппаратное ускорение на уровне ядра Linux для максимальной пропускной способности.",
+    "proto_chain_title": "Мульти-хоп цепочки прокси",
+    "proto_chain_desc": "Объединяйте несколько серверов и протоколов в цепочку для абсолютной анонимности.",
+    "game_badge": "Ускоритель для игр",
+    "game_title": "Ультранизкий пинг в играх",
+    "game_sub": "Оптимизированная маршрутизация для киберспорта с выделенными UDP-буферами и привязкой к ядрам CPU.",
+    "game_f1": "Приоритезация UDP в ядре",
+    "game_f2": "Прямые маршруты к игровым серверам",
+    "game_f3": "Защита от DDoS в реальном времени",
+    "game_f4": "Телеметрия пинга и джиттера",
+    "eco_badge": "Бесплатная экономика",
+    "eco_title": "Бесплатные баллы без ограничений",
+    "eco_sub": "Пользуйтесь VPN премиум-класса абсолютно бесплатно, накапливая баллы каждый день.",
+    "eco_ad_title": "Баллы за просмотр рекламы",
+    "eco_ad_desc": "Смотрите короткие ролики и получайте по 20 баллов за каждый просмотр.",
+    "eco_streak_title": "Ежедневные серии",
+    "eco_streak_desc": "Заходите каждый день и увеличивайте бонус до 50 баллов ежедневно.",
+    "eco_ref_title": "Реферальная программа",
+    "eco_ref_desc": "Приглашайте друзей и получайте по 50 баллов за каждого пользователя.",
+    "price_badge": "Выгодные тарифы",
+    "price_title": "Выберите VIP-подписку",
+    "price_sub": "16 000+ серверов, передовые протоколы и безлимитная скорость с гарантией возврата 30 дней.",
+    "plan_w_title": "Недельный Pro",
+    "plan_w_desc": "Краткосрочный тест на полной скорости. Идеально для поездок.",
+    "plan_w_sub": "Оплата раз в неделю",
+    "plan_m_title": "Месячный VIP",
+    "plan_m_desc": "Самый популярный тариф для безопасного серфинга и стриминга.",
+    "plan_m_sub": "Оплата раз в месяц",
+    "plan_y_title": "Годовой Ultimate",
+    "plan_y_desc": "Максимальная выгода для постоянной защиты на всех устройствах.",
+    "plan_y_sub": "Оплата раз в год ($39.99/год)",
+    "plan_best_tag": "Хит продаж",
+    "plan_yp_title": "Годовой Плюс Семейный",
+    "plan_yp_desc": "Полный доступ для всей семьи с премиум-поддержкой 24/7.",
+    "plan_yp_sub": "Оплата раз в год ($59.99/год)",
+    "feat_all_servers": "Доступ ко всем 16 000+ серверам",
+    "feat_unlimited": "Безлимитный трафик и скорость",
+    "feat_gaming": "Игровой режим и киберспорт-ускорение",
+    "feat_vless": "Протоколы VLESS, Hysteria 2 и WireGuard",
+    "feat_devices": "Безлимитное число устройств",
+    "feat_tor": "Мосты Tor и онион-маршрутизация",
+    "feat_support": "Приоритетная поддержка 24/7",
+    "feat_gaming_vip": "Выделенные VIP игровые серверы",
+    "feat_tor_full": "Полный режим Tor с мостами Snowflake",
+    "feat_adblock": "Встроенная блокировка рекламы и трекеров",
+    "feat_guarantee": "Гарантия возврата средств 30 дней",
+    "feat_family": "До 10 семейных подключений",
+    "feat_amnezia": "Эксклюзивная поддержка AmneziaWG",
+    "feat_audit": "Еженедельный отчет безопасности",
+    "btn_choose": "Выбрать тариф",
+    "btn_get_yearly": "Оформить на год",
+    "packs_title": "Пакеты дополнительных баллов",
+    "packs_sub": "Пополняйте баланс баллов для разблокировки эксклюзивных функций.",
+    "btn_buy_pts": "Купить баллы",
+    "act_badge": "Мгновенная активация",
+    "act_title": "Активация лицензионного ключа",
+    "act_sub": "Купили ключ или получили промокод? Введите его здесь для проверки.",
+    "btn_verify_key": "Проверить и активировать",
+    "dl_badge": "Бесплатная загрузка",
+    "dl_title": "Скачать Z VPN",
+    "dl_sub": "Доступно для всех популярных платформ.",
+    "btn_dl_android": "Скачать APK",
+    "modal_sub": "Безопасная оплата со сквозным шифрованием",
+    "form_email_lbl": "Электронная почта (для отправки ключа)",
+    "form_account_lbl": "ID аккаунта / устройства (необязательно)",
+    "summary_total": "К оплате:",
+    "Due": "Оплата сейчас",
+    "modal_security_notice": "Шифрование SSL 256 бит. Ключ генерируется моментально после подтверждения.",
+    "method_stripe_title": "Банковская карта",
     "method_stripe_sub": "Visa, Mastercard, Apple Pay",
     "method_paypal_title": "PayPal",
-    "method_paypal_sub": "Ð‘ÐµÐ·Ð¾Ð¿Ð°ÑÐ½Ð°Ñ Ð¾Ð¿Ð»Ð°Ñ‚Ð°",
-    "method_crypto_title": "ÐšÑ€Ð¸Ð¿Ñ‚Ð¾Ð²Ð°Ð»ÑŽÑ‚Ð° (USDT)",
+    "method_paypal_sub": "Безопасная оплата",
+    "method_crypto_title": "Криптовалюта (USDT)",
     "method_crypto_sub": "TRC20, TON, Web3",
     "method_wallets_title": "Vodafone & Orange Cash",
-    "method_wallets_sub": "Ð•Ð³Ð¸Ð¿ÐµÑ‚ÑÐºÐ¸Ðµ ÐºÐ¾ÑˆÐµÐ»ÑŒÐºÐ¸ (EGP)",
-    "lbl_wallet_phone": "ÐÐ¾Ð¼ÐµÑ€ Ð¼Ð¾Ð±Ð¸Ð»ÑŒÐ½Ð¾Ð³Ð¾ ÐºÐ¾ÑˆÐµÐ»ÑŒÐºÐ° (Vodafone 010 / Orange 012):",
-    "ph_wallet_phone": "010xxxxxxxx Ð¸Ð»Ð¸ 012xxxxxxxx (Ð¸Ð»Ð¸ Ð¾ÑÑ‚Ð°Ð²ÑŒÑ‚Ðµ Ð¿ÑƒÑÑ‚Ñ‹Ð¼)",
-    "hint_wallet_phone": "ÐŸÑ€ÑÐ¼Ð¾Ðµ ÑÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ: Vodafone Ð½Ð°Ð±ÐµÑ€Ð¸Ñ‚Ðµ *9*1#, Ð¸Ð»Ð¸ Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð´Ð¸Ñ‚Ðµ Ð² Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¸ Orange Cash.",
+    "method_wallets_sub": "Египетские кошельки (EGP)",
+    "lbl_wallet_phone": "Номер мобильного кошелька (Vodafone 010 / Orange 012):",
+    "ph_wallet_phone": "010xxxxxxxx или 012xxxxxxxx (или оставьте пустым)",
+    "hint_wallet_phone": "Прямое списание: Vodafone наберите *9*1#, или подтвердите в приложении Orange Cash.",
     "footer_vodafone_cash": "Vodafone Cash",
     "footer_orange_cash": "Orange Cash",
-    "modal_plan_badge": "ÐžÐ¤ÐžÐ ÐœÐ›Ð•ÐÐ˜Ð• ÐŸÐžÐ”ÐŸÐ˜Ð¡ÐšÐ˜",
-    "btn_proceed_payment": "ÐŸÐµÑ€ÐµÐ¹Ñ‚Ð¸ Ðº Ð±ÐµÐ·Ð¾Ð¿Ð°ÑÐ½Ð¾Ð¹ Ð¾Ð¿Ð»Ð°Ñ‚Ðµ",
-    "footer_col_proto": "ÐŸÑ€Ð¾Ñ‚Ð¾ÐºÐ¾Ð»Ñ‹",
-    "footer_col_feat": "Ð’Ð¾Ð·Ð¼Ð¾Ð¶Ð½Ð¾ÑÑ‚Ð¸",
-    "footer_col_legal": "ÐŸÑ€Ð°Ð²Ð¾Ð²Ð°Ñ Ð¸Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ñ",
-    "footer_accepted_pay": "ÐŸÑ€Ð¸Ð½Ð¸Ð¼Ð°ÐµÐ¼Ñ‹Ðµ ÑÐ¿Ð¾ÑÐ¾Ð±Ñ‹ Ð¾Ð¿Ð»Ð°Ñ‚Ñ‹ Ð¸ ÐºÑ€Ð¸Ð¿Ñ‚Ð¾Ð²Ð°Ð»ÑŽÑ‚Ñ‹",
+    "modal_plan_badge": "ОФОРМЛЕНИЕ ПОДПИСКИ",
+    "btn_proceed_payment": "Перейти к безопасной оплате",
+    "footer_col_proto": "Протоколы",
+    "footer_col_feat": "Возможности",
+    "footer_col_legal": "Правовая информация",
+    "footer_accepted_pay": "Принимаемые способы оплаты и криптовалюты",
     "method_vfcash_title": "Vodafone Cash",
-    "method_vfcash_sub": "ÐœÐ¾Ð±Ð¸Ð»ÑŒÐ½Ñ‹Ð¹ ÐºÐ¾ÑˆÐµÐ»ÐµÐº (EGP)",
+    "method_vfcash_sub": "Мобильный кошелек (EGP)",
     "method_orcash_title": "Orange Cash",
-    "method_orcash_sub": "ÐœÐ¾Ð±Ð¸Ð»ÑŒÐ½Ñ‹Ð¹ ÐºÐ¾ÑˆÐµÐ»ÐµÐº (EGP)",
-    "lbl_wallet_phone_vf": "ÐÐ¾Ð¼ÐµÑ€ Vodafone Cash (010xxxxxxxx):",
-    "ph_wallet_phone_vf": "010xxxxxxxx (Ð¸Ð»Ð¸ Ð¾ÑÑ‚Ð°Ð²ÑŒÑ‚Ðµ Ð¿ÑƒÑÑ‚Ñ‹Ð¼)",
-    "hint_wallet_phone_vf": "ÐŸÑ€ÑÐ¼Ð¾Ðµ ÑÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ: Ð½Ð°Ð±ÐµÑ€Ð¸Ñ‚Ðµ *9*1# Ð¸ Ð²Ð²ÐµÐ´Ð¸Ñ‚Ðµ PIN-ÐºÐ¾Ð´.",
-    "lbl_wallet_phone_or": "ÐÐ¾Ð¼ÐµÑ€ Orange Cash (012xxxxxxxx):",
-    "ph_wallet_phone_or": "012xxxxxxxx (Ð¸Ð»Ð¸ Ð¾ÑÑ‚Ð°Ð²ÑŒÑ‚Ðµ Ð¿ÑƒÑÑ‚Ñ‹Ð¼)",
-    "hint_wallet_phone_or": "ÐŸÑ€ÑÐ¼Ð¾Ðµ ÑÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ: Ð¾Ñ‚ÐºÑ€Ð¾Ð¹Ñ‚Ðµ Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ Orange Cash Ð¸ Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð´Ð¸Ñ‚Ðµ.",
-    "nav_signin": "Ð’Ð¾Ð¹Ñ‚Ð¸",
-    "login_title": "Ð’Ñ…Ð¾Ð´ Ð² Ð°ÐºÐºÐ°ÑƒÐ½Ñ‚ ZVPN",
-    "login_sub": "Ð¡Ð¸Ð½Ñ…Ñ€Ð¾Ð½Ð¸Ð·Ð¸Ñ€ÑƒÐ¹Ñ‚Ðµ Ð»Ð¸Ñ†ÐµÐ½Ð·Ð¸Ð¸, Ð±Ð°Ð»Ð»Ñ‹ Ð¸ Ð¸Ð·Ð±Ñ€Ð°Ð½Ð½Ñ‹Ðµ ÑÐµÑ€Ð²ÐµÑ€Ñ‹ Ð½Ð° Ð²ÑÐµÑ… ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð°Ñ….",
-    "login_guarantee": "ÐŸÐ¾Ð»Ð½Ð°Ñ ÐºÐ¾Ð½Ñ„Ð¸Ð´ÐµÐ½Ñ†Ð¸Ð°Ð»ÑŒÐ½Ð¾ÑÑ‚ÑŒ Ð¿Ñ€Ð¸ ÑÑ‚Ñ€Ð¾Ð³Ð¾Ð¹ Ð¿Ð¾Ð»Ð¸Ñ‚Ð¸ÐºÐµ Ð¾Ñ‚ÐºÐ°Ð·Ð° Ð¾Ñ‚ Ð»Ð¾Ð³Ð¾Ð².",
-    "acc_id_lbl": "ID Ð°ÐºÐºÐ°ÑƒÐ½Ñ‚Ð°:",
+    "method_orcash_sub": "Мобильный кошелек (EGP)",
+    "lbl_wallet_phone_vf": "Номер Vodafone Cash (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (или оставьте пустым)",
+    "hint_wallet_phone_vf": "Прямое списание: наберите *9*1# и введите PIN-код.",
+    "lbl_wallet_phone_or": "Номер Orange Cash (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (или оставьте пустым)",
+    "hint_wallet_phone_or": "Прямое списание: откройте приложение Orange Cash и подтвердите.",
+    "nav_signin": "Войти",
+    "login_title": "Вход в аккаунт ZVPN",
+    "login_sub": "Синхронизируйте лицензии, баллы и избранные серверы на всех устройствах.",
+    "login_guarantee": "Полная конфиденциальность при строгой политике отказа от логов.",
+    "acc_id_lbl": "ID аккаунта:",
     "ID": "ID",
-    "acc_pts_lbl": "Ð‘Ð°Ð»Ð°Ð½Ñ Ð±Ð°Ð»Ð»Ð¾Ð²:",
-    "acc_pts_note": "Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·ÑƒÐ¹Ñ‚Ðµ Ð±Ð°Ð»Ð»Ñ‹ Ð´Ð»Ñ Ð¿Ð¾Ð´ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ Ð¸ Ñ€Ð°Ð·Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸ VIP-Ñ„ÑƒÐ½ÐºÑ†Ð¸Ð¹.",
-    "acc_streak_lbl": "Ð¡ÐµÑ€Ð¸Ñ Ð¿Ð¾ÑÐµÑ‰ÐµÐ½Ð¸Ð¹:",
-    "acc_tier_lbl": "Ð¡Ñ‚Ð°Ñ‚ÑƒÑ Ð¿Ð¾Ð´Ð¿Ð¸ÑÐºÐ¸:",
-    "acc_ref_lbl": "Ð ÐµÑ„ÐµÑ€Ð°Ð»ÑŒÐ½Ñ‹Ð¹ Ð¿Ñ€Ð¾Ð¼Ð¾ÐºÐ¾Ð´:",
-    "acc_my_keys_title": "ÐœÐ¾Ð¸ Ð»Ð¸Ñ†ÐµÐ½Ð·Ð¸Ð¾Ð½Ð½Ñ‹Ðµ ÐºÐ»ÑŽÑ‡Ð¸:",
-    "acc_redeem_title": "ÐÐºÑ‚Ð¸Ð²Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ Ð¿Ñ€Ð¾Ð¼Ð¾ÐºÐ¾Ð´:",
-    "Account": "ÐÐºÐºÐ°ÑƒÐ½Ñ‚",
-    "btn_claim_streak": "Ð—Ð°Ð±Ñ€Ð°Ñ‚ÑŒ ÐµÐ¶ÐµÐ´Ð½ÐµÐ²Ð½Ñ‹Ð¹ Ð±Ð¾Ð½ÑƒÑ",
-    "btn_signout": "Ð’Ñ‹Ð¹Ñ‚Ð¸",
-    "btn_upgrade_account": "ÐŸÐµÑ€ÐµÐ¹Ñ‚Ð¸ Ð½Ð° VIP",
-    "btn_copy": "ÐšÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ",
-    "btn_redeem": "ÐÐºÑ‚Ð¸Ð²Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ",
-    "login_or_alt": "Ð˜Ð›Ð˜ Ð’ÐžÐ™Ð¢Ð˜ ÐŸÐž ID ÐÐšÐšÐÐ£ÐÐ¢Ð / ÐšÐ›Ð®Ð§Ð£",
-    "btn_access": "Ð’Ð¾Ð¹Ñ‚Ð¸",
-    "donate_badge": "ÐŸÐ¾Ð´Ð´ÐµÑ€Ð¶Ð°Ñ‚ÑŒ Ð¿Ñ€Ð¾ÐµÐºÑ‚",
-    "donate_title": "Ð”Ð¾Ð½Ð°Ñ‚Ñ‹ Ð² ÐºÑ€Ð¸Ð¿Ñ‚Ð¾Ð²Ð°Ð»ÑŽÑ‚Ðµ",
-    "donate_sub": "Ð’ÑÐµ Ð¿Ð¾Ð¶ÐµÑ€Ñ‚Ð²Ð¾Ð²Ð°Ð½Ð¸Ñ Ð¸Ð´ÑƒÑ‚ Ð½Ð° Ð¾Ð¿Ð»Ð°Ñ‚Ñƒ ÑÐµÑ€Ð²ÐµÑ€Ð¾Ð² Ð¸ ÐºÐ°Ð½Ð°Ð»Ð¾Ð² ÑÐ²ÑÐ·Ð¸.",
-    "addresses": "Ð°Ð´Ñ€ÐµÑÐ°",
-    "btn_copy_addr": "Ð¡ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ Ð°Ð´Ñ€ÐµÑ",
-    "btn_show_qr": "ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ QR-ÐºÐ¾Ð´",
-    "donate_footer_note": "ÐšÑ€Ð¸Ð¿Ñ‚Ð¾-Ð¿Ð¾Ð¶ÐµÑ€Ñ‚Ð²Ð¾Ð²Ð°Ð½Ð¸Ñ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ Ñ„Ð¸Ð½Ð°Ð½ÑÐ¸Ñ€ÑƒÑŽÑ‚ Ñ€Ð°ÑÑˆÐ¸Ñ€ÐµÐ½Ð¸Ðµ Ð¸Ð½Ñ„Ñ€Ð°ÑÑ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ñ‹.",
-    "legal_title": "ÐŸÐ¾Ð»Ð¸Ñ‚Ð¸ÐºÐ° ÐºÐ¾Ð½Ñ„Ð¸Ð´ÐµÐ½Ñ†Ð¸Ð°Ð»ÑŒÐ½Ð¾ÑÑ‚Ð¸ Ð¸ ÑƒÑÐ»Ð¾Ð²Ð¸Ñ",
-    "hub_badge": "âš¡ ÐŸÐ Ð¯ÐœÐ«Ð• ÐšÐžÐÐ¤Ð˜Ð“Ð£Ð ÐÐ¦Ð˜ÐžÐÐÐ«Ð• ÐŸÐ ÐžÐ¤Ð˜Ð›Ð˜ (.OVPN / WIREGUARD)",
-    "hub_title": "Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ Ð’Ñ‹ÑÐ¾ÐºÐ¾ÑÐºÐ¾Ñ€Ð¾ÑÑ‚Ð½Ñ‹Ðµ ÐšÐ¾Ð½Ñ„Ð¸Ð³ÑƒÑ€Ð°Ñ†Ð¸Ð¸ Ð¡ÐµÑ€Ð²ÐµÑ€Ð¾Ð²",
-    "hub_sub": "Ð¡ÐºÐ°Ñ‡Ð¸Ð²Ð°Ð¹Ñ‚Ðµ Ð°Ð²Ñ‚Ð¾Ð½Ð¾Ð¼Ð½Ñ‹Ðµ Ð¿Ñ€Ð¾Ñ„Ð¸Ð»Ð¸ Ð´Ð»Ñ OpenVPN, WireGuard Ð¸ VLESS. Ð Ð°Ð·Ð±Ð»Ð¾ÐºÐ¸Ñ€ÑƒÐ¹Ñ‚Ðµ ÑÐµÑ€Ð²ÐµÑ€ Ð·Ð° Ð±Ð°Ð»Ð»Ñ‹ Ð¸Ð»Ð¸ Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€ Ñ€ÐµÐºÐ»Ð°Ð¼Ñ‹.",
-    "hub_open_all": "Ð¡Ð¼Ð¾Ñ‚Ñ€ÐµÑ‚ÑŒ Ð²ÑÐµ ${serversFormatted} ÑÐµÑ€Ð²ÐµÑ€Ð¾Ð² Ð² Ð¦ÐµÐ½Ñ‚Ñ€Ðµ Ð¡ÐµÑ€Ð²ÐµÑ€Ð¾Ð² â†’",
-    "nav_configs": "Ð¡ÐµÑ€Ð²ÐµÑ€Ñ‹",
-    "modal_cfg_desc": "Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ ÑÐ¿Ð¾ÑÐ¾Ð± Ñ€Ð°Ð·Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ¸ Ð·Ð°ÑˆÐ¸Ñ„Ñ€Ð¾Ð²Ð°Ð½Ð½Ð¾Ð³Ð¾ Ñ„Ð°Ð¹Ð»Ð° ÐºÐ¾Ð½Ñ„Ð¸Ð³ÑƒÑ€Ð°Ñ†Ð¸Ð¸:",
-    "watch_ad_pts_txt": "Ð¡Ð¼Ð¾Ñ‚Ñ€ÐµÑ‚ÑŒ Ñ€ÐµÐºÐ»Ð°Ð¼Ñƒ (+10 Ð±Ð°Ð»Ð»Ð¾Ð²)",
-    "btn_watch_ad_pts": "Ð¡Ð¼Ð¾Ñ‚Ñ€ÐµÑ‚ÑŒ Ñ€ÐµÐºÐ»Ð°Ð¼Ñƒ (+10 Ð±Ð°Ð»Ð»Ð¾Ð²)",
-    "win_smartscreen_tip": "ðŸ›¡ï¸ ÐŸÐ¾ÑÐ²Ð¸Ð»ÑÑ Windows SmartScreen? ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ <b>ÐŸÐ¾Ð´Ñ€Ð¾Ð±Ð½ÐµÐµ</b> âž” <b>Ð’Ñ‹Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÑŒ Ð² Ð»ÑŽÐ±Ð¾Ð¼ ÑÐ»ÑƒÑ‡Ð°Ðµ</b>",
-    "dl_sub_platforms": "Ð”Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð¾ Ð½Ð° Ð²ÑÐµÑ… Ð¾ÑÐ½Ð¾Ð²Ð½Ñ‹Ñ… Ð¿Ð»Ð°Ñ‚Ñ„Ð¾Ñ€Ð¼Ð°Ñ…. Ð’ÐµÑ€ÑÐ¸Ñ",
-    "dl_win_desc": "Windows 10 / 11 â€” 64-Ð±Ð¸Ñ‚",
-    "dl_btn_win_msi": "Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²Ñ‰Ð¸Ðº .MSI",
-    "dl_linux_desc": "Ubuntu Â· Debian Â· Fedora Â· Ð£Ð½Ð¸Ð²ÐµÑ€ÑÐ°Ð»ÑŒÐ½Ñ‹Ð¹",
-    "dl_btn_linux_deb": "Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ .DEB",
-    "dl_btn_linux_tar": "ÐŸÐ¾Ñ€Ñ‚Ð°Ñ‚Ð¸Ð²Ð½Ñ‹Ð¹ (.tar.gz)",
-    "dl_mac_desc": "macOS 12 Monterey Ð¸ Ð½Ð¾Ð²ÐµÐµ",
-    "badge_coming_soon": "Ð¡ÐºÐ¾Ñ€Ð¾ Ð¿Ð¾ÑÐ²Ð¸Ñ‚ÑÑ",
-    "btn_notify_ready": "Ð£Ð²ÐµÐ´Ð¾Ð¼Ð¸Ñ‚ÑŒ Ð¾ Ð³Ð¾Ñ‚Ð¾Ð²Ð½Ð¾ÑÑ‚Ð¸",
-    "dl_android_desc": "Android 8.0+ Â· ARM64 / x86_64",
-    "btn_dl_apk": "Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ Ð¿Ñ€ÑÐ¼Ð¾Ð¹ APK",
-    "dl_ios_desc": "iPhone Â· iPad Â· iOS 15+",
-    "badge_app_store_review": "ÐÐ° Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐµ Ð² App Store",
-    "dl_chrome_desc": "Chrome Â· Edge Â· Brave â€” MV3",
-    "dl_btn_chrome_zip": "Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ Ñ€Ð°ÑÑˆÐ¸Ñ€ÐµÐ½Ð¸Ðµ (.zip)",
-    "dl_btn_chrome_ext": "Ð’ÐµÐ±-Ñ€Ð°ÑÑˆÐ¸Ñ€ÐµÐ½Ð¸Ðµ Chrome",
-    "dl_btn_mac_dmg": "macOS (ÐŸÐ°ÐºÐµÑ‚ DMG)",
-    "dl_btn_linux_pkg": "Linux (ÐŸÐ°ÐºÐµÑ‚ DEB)",
-    "cli_quick_install_title": "Ð‘Ñ‹ÑÑ‚Ñ€Ð°Ñ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ñ‡ÐµÑ€ÐµÐ· Ñ‚ÐµÑ€Ð¼Ð¸Ð½Ð°Ð» (CMD / PowerShell / Bash)",
-    "cli_no_browser": "Ð‘Ñ€Ð°ÑƒÐ·ÐµÑ€ Ð½Ðµ Ñ‚Ñ€ÐµÐ±ÑƒÐµÑ‚ÑÑ",
-    "cli_desc": "ÐÐ²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸ ÑÐºÐ°Ñ‡Ð¸Ð²Ð°ÐµÑ‚, Ð¿Ñ€Ð¾Ð²ÐµÑ€ÑÐµÑ‚ ÐºÐ¾Ð½Ñ‚Ñ€Ð¾Ð»ÑŒÐ½Ñ‹Ðµ ÑÑƒÐ¼Ð¼Ñ‹ Ð¸ Ð·Ð°Ð¿ÑƒÑÐºÐ°ÐµÑ‚ ZVPN Ñ‡ÐµÑ€ÐµÐ· ÑÐµÑ‚ÑŒ Cloudflare.",
-    "pack_starter_title": "Ð¡Ñ‚Ð°Ñ€Ñ‚Ð¾Ð²Ñ‹Ð¹ Ð½Ð°Ð±Ð¾Ñ€",
-    "pack_pro_title": "ÐŸÑ€Ð¾ Ð‘ÑƒÑÑ‚ÐµÑ€",
-    "pack_ultra_title": "Ð£Ð»ÑŒÑ‚Ñ€Ð° Ð¥Ñ€Ð°Ð½Ð¸Ð»Ð¸Ñ‰Ðµ",
-    "cfg_profile_title": "ÐŸÑ€Ð¾Ñ„Ð¸Ð»ÑŒ ÑÐµÑ€Ð²ÐµÑ€Ð°",
-    "cfg_unlock_ad_title": "Ð‘ÐµÑÐ¿Ð»Ð°Ñ‚Ð½Ð°Ñ Ñ€Ð°Ð·Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ° Ð·Ð° Ñ€ÐµÐºÐ»Ð°Ð¼Ñƒ",
-    "cfg_unlock_ad_bonus": "+10 Ð‘ÐžÐÐ£Ð¡ÐÐ«Ð¥ Ð‘ÐÐ›Ð›ÐžÐ’",
-    "cfg_unlock_ad_desc": "ÐŸÐ¾ÑÐ¼Ð¾Ñ‚Ñ€Ð¸Ñ‚Ðµ ÐºÐ¾Ñ€Ð¾Ñ‚ÐºÐ¸Ð¹ Ñ€Ð¾Ð»Ð¸Ðº, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð¼Ð³Ð½Ð¾Ð²ÐµÐ½Ð½Ð¾ ÑÐºÐ°Ñ‡Ð°Ñ‚ÑŒ ÐºÐ¾Ð½Ñ„Ð¸Ð³ÑƒÑ€Ð°Ñ†Ð¸ÑŽ Ð¸ Ð¿Ð¾Ð»ÑƒÑ‡Ð¸Ñ‚ÑŒ 10 Ð±Ð°Ð»Ð»Ð¾Ð².",
-    "btn_unlock_ad": "ÐŸÐ¾ÑÐ¼Ð¾Ñ‚Ñ€ÐµÑ‚ÑŒ Ñ€ÐµÐºÐ»Ð°Ð¼Ñƒ Ð¸ ÑÐºÐ°Ñ‡Ð°Ñ‚ÑŒ Ð±ÐµÑÐ¿Ð»Ð°Ñ‚Ð½Ð¾",
-    "cfg_unlock_pts_title": "ÐœÐ³Ð½Ð¾Ð²ÐµÐ½Ð½Ð°Ñ Ñ€Ð°Ð·Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ° Ð·Ð° Ð±Ð°Ð»Ð»Ñ‹",
-    "cfg_unlock_pts_balance": "Ð’Ð°Ñˆ Ð±Ð°Ð»Ð°Ð½Ñ: 0 Ð±Ð°Ð»Ð»Ð¾Ð²",
-    "cfg_unlock_pts_desc": "Ð¡Ð¿Ð¸ÑÐ°Ñ‚ÑŒ 5 Ð±Ð°Ð»Ð»Ð¾Ð² Ñ Ð±Ð°Ð»Ð°Ð½ÑÐ° ZVPN Ð´Ð»Ñ ÑÐºÐ°Ñ‡Ð¸Ð²Ð°Ð½Ð¸Ñ Ð±ÐµÐ· Ð¾Ð¶Ð¸Ð´Ð°Ð½Ð¸Ñ.",
-    "btn_unlock_pts": "Ð¡Ð¿Ð¸ÑÐ°Ñ‚ÑŒ 5 Ð±Ð°Ð»Ð»Ð¾Ð² Ð¸ ÑÐºÐ°Ñ‡Ð°Ñ‚ÑŒ",
-    "legal_sec1_title": "1. ÐÐ±ÑÐ¾Ð»ÑŽÑ‚Ð½Ð°Ñ Ð³Ð°Ñ€Ð°Ð½Ñ‚Ð¸Ñ Ð¾Ñ‚ÑÑƒÑ‚ÑÑ‚Ð²Ð¸Ñ Ð»Ð¾Ð³Ð¾Ð² (Zero-Logs)",
-    "legal_sec1_desc": "ZVPN Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÐµÑ‚ Ð¸ÑÐºÐ»ÑŽÑ‡Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾ Ð½Ð° RAM-ÑÐµÑ€Ð²ÐµÑ€Ð°Ñ…. ÐœÑ‹ ÐÐ• ÑÐ¾Ñ…Ñ€Ð°Ð½ÑÐµÐ¼ IP-Ð°Ð´Ñ€ÐµÑÐ°, DNS-Ð·Ð°Ð¿Ñ€Ð¾ÑÑ‹ Ð¸ ÑÐµÑ‚ÐµÐ²Ð¾Ð¹ Ñ‚Ñ€Ð°Ñ„Ð¸Ðº.",
-    "legal_sec2_title": "2. ÐšÑ€Ð¸Ð¿Ñ‚Ð¾Ð³Ñ€Ð°Ñ„Ð¸Ñ‡ÐµÑÐºÐ¸Ðµ ÑÑ‚Ð°Ð½Ð´Ð°Ñ€Ñ‚Ñ‹ Ð±ÐµÐ·Ð¾Ð¿Ð°ÑÐ½Ð¾ÑÑ‚Ð¸",
-    "legal_sec2_desc": "Ð’ÑÐµ ÑÐ¾ÐµÐ´Ð¸Ð½ÐµÐ½Ð¸Ñ Ð·Ð°Ñ‰Ð¸Ñ‰ÐµÐ½Ñ‹ ÑˆÐ¸Ñ„Ñ€Ð°Ð¼Ð¸ ChaCha20-Poly1305 Ð¸ AES-256-GCM Ñ ÑÐ¾Ð²ÐµÑ€ÑˆÐµÐ½Ð½Ð¾Ð¹ Ð¿Ñ€ÑÐ¼Ð¾Ð¹ ÑÐµÐºÑ€ÐµÑ‚Ð½Ð¾ÑÑ‚ÑŒÑŽ.",
-    "legal_sec3_title": "3. 30-Ð´Ð½ÐµÐ²Ð½Ð°Ñ Ð³Ð°Ñ€Ð°Ð½Ñ‚Ð¸Ñ Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‚Ð° Ð´ÐµÐ½ÐµÐ³",
-    "legal_sec3_desc": "Ð•ÑÐ»Ð¸ Ð²Ñ‹ Ð½Ðµ ÑƒÐ´Ð¾Ð²Ð»ÐµÑ‚Ð²Ð¾Ñ€ÐµÐ½Ñ‹ Ð½Ð° 100%, Ð½Ð°Ð¿Ð¸ÑˆÐ¸Ñ‚Ðµ Ð½Ð° itsbaask@gmail.com Ð² Ñ‚ÐµÑ‡ÐµÐ½Ð¸Ðµ 30 Ð´Ð½ÐµÐ¹ Ð´Ð»Ñ Ð¿Ð¾Ð»Ð½Ð¾Ð³Ð¾ Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‚Ð° ÑÑ€ÐµÐ´ÑÑ‚Ð².",
-    "legal_sec4_title": "4. ÐŸÑ€Ð°Ð²Ð¸Ð»Ð° Ð´Ð¾Ð¿ÑƒÑÑ‚Ð¸Ð¼Ð¾Ð³Ð¾ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ñ",
-    "legal_sec4_desc": "Ð—Ð°Ð¿Ñ€ÐµÑ‰ÐµÐ½Ñ‹ DDoS-Ð°Ñ‚Ð°ÐºÐ¸, Ð¼Ð°ÑÑÐ¾Ð²Ð°Ñ Ñ€Ð°ÑÑÑ‹Ð»ÐºÐ° ÑÐ¿Ð°Ð¼Ð° Ð¸ Ð½ÐµÑÐ°Ð½ÐºÑ†Ð¸Ð¾Ð½Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ñ‹Ðµ Ð¿Ñ€Ð¾Ð½Ð¸ÐºÐ½Ð¾Ð²ÐµÐ½Ð¸Ñ.",
-    "btn_close": "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ",
-    "game_cluster_title": "ÐŸÐ¸Ð½Ð³ Ð¸Ð³Ñ€Ð¾Ð²Ñ‹Ñ… ÐºÐ»Ð°ÑÑ‚ÐµÑ€Ð¾Ð² Ð² Ñ€ÐµÐ°Ð»ÑŒÐ½Ð¾Ð¼ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸",
-    "game_ping_badge": "Ð–Ð¸Ð²Ð¾Ð¹ TCP Ð¿Ð¸Ð½Ð³",
-    "cluster_frankfurt": "Ð¤Ñ€Ð°Ð½ÐºÑ„ÑƒÑ€Ñ‚ (Ð¦ÐµÐ½Ñ‚Ñ€Ð°Ð»ÑŒÐ½Ð°Ñ Ð•Ð²Ñ€Ð¾Ð¿Ð°)",
-    "cluster_dubai": "Ð”ÑƒÐ±Ð°Ð¹ (Ð‘Ð»Ð¸Ð¶Ð½Ð¸Ð¹ Ð’Ð¾ÑÑ‚Ð¾Ðº)",
-    "cluster_singapore": "Ð¡Ð¸Ð½Ð³Ð°Ð¿ÑƒÑ€ (Ð®Ð’Ð)",
-    "cluster_useast": "Ð’Ð¾ÑÑ‚Ð¾Ðº Ð¡Ð¨Ð (Ð’Ð¸Ñ€Ð´Ð¶Ð¸Ð½Ð¸Ñ)",
-    "login_google_badge": "ÐÐšÐšÐÐ£ÐÐ¢ GOOGLE",
-    "acc_google_linked": "Ð¡Ð²ÑÐ·Ð°Ð½Ð¾ Ñ Google",
-    "acc_keys_empty": "ÐšÑƒÐ¿Ð»ÐµÐ½Ð½Ñ‹Ñ… ÐºÐ»ÑŽÑ‡ÐµÐ¹ Ð»Ð¸Ñ†ÐµÐ½Ð·Ð¸Ð¹ Ð¿Ð¾ÐºÐ° Ð½ÐµÑ‚.",
-    "acc_tier_free": "Ð‘Ð•Ð¡ÐŸÐ›ÐÐ¢ÐÐ«Ð™ Ð¢ÐÐ Ð˜Ð¤",
-    "acc_tier_no_exp": "Ð‘ÐµÐ· ÑÑ€Ð¾ÐºÐ° Ð¾ÐºÐ¾Ð½Ñ‡Ð°Ð½Ð¸Ñ",
-    "acc_btn_refresh": "â†» ÐžÐ±Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ",
-    "footer_brand_desc": "Ð£Ð»ÑŒÑ‚Ð¸Ð¼Ð°Ñ‚Ð¸Ð²Ð½Ð°Ñ Ð¸Ð½Ñ„Ñ€Ð°ÑÑ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ð° Ð´Ð»Ñ Ð¿Ñ€Ð¸Ð²Ð°Ñ‚Ð½Ð¾ÑÑ‚Ð¸, Tor Ð¸ ÐºÐ¸Ð±ÐµÑ€ÑÐ¿Ð¾Ñ€Ñ‚Ð°. Ð¡ÐµÑ‚ÑŒ Ð±ÐµÐ· Ð»Ð¾Ð³Ð¾Ð² Ð¸ ÑƒÑÑ‚Ð¾Ð¹Ñ‡Ð¸Ð²Ñ‹Ðµ Ðº Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ°Ð¼ Ñ‚ÑƒÐ½Ð½ÐµÐ»Ð¸.",
-    "footer_cloudflare_edge": "Ð—Ð°Ñ‰Ð¸Ñ‰ÐµÐ½Ð¾ ÑÐµÑ‚ÑŒÑŽ Cloudflare Edge Â· Ð¨Ð¸Ñ„Ñ€Ð¾Ð²Ð°Ð½Ð¸Ðµ WebCrypto",
-    "footer_link_zerologs": "ÐŸÐ¾Ð»Ð¸Ñ‚Ð¸ÐºÐ° Ð±ÐµÐ· Ð»Ð¾Ð³Ð¾Ð²",
-    "footer_link_terms": "Ð£ÑÐ»Ð¾Ð²Ð¸Ñ Ð¾Ð±ÑÐ»ÑƒÐ¶Ð¸Ð²Ð°Ð½Ð¸Ñ",
-    "footer_link_refund": "ÐŸÐ¾Ð»Ð¸Ñ‚Ð¸ÐºÐ° Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‚Ð°",
-    "msg_key_copied": "ÐšÐ»ÑŽÑ‡ ÑÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½ Ð² Ð±ÑƒÑ„ÐµÑ€ Ð¾Ð±Ð¼ÐµÐ½Ð°!",
-    "msg_acc_refreshed": "Ð”Ð°Ð½Ð½Ñ‹Ðµ Ð°ÐºÐºÐ°ÑƒÐ½Ñ‚Ð° Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ñ‹!",
-    "msg_ad_pts_success": "ðŸŽ‰ ÐŸÐ¾Ð·Ð´Ñ€Ð°Ð²Ð»ÑÐµÐ¼! +10 Ð±Ð°Ð»Ð»Ð¾Ð² Ð·Ð°Ñ‡Ð¸ÑÐ»ÐµÐ½Ð¾ Ð½Ð° Ð²Ð°Ñˆ Ð±Ð°Ð»Ð°Ð½Ñ!",
-    "msg_streak_success": "ðŸŽ‰ ÐŸÐ¾Ð·Ð´Ñ€Ð°Ð²Ð»ÑÐµÐ¼! Ð•Ð¶ÐµÐ´Ð½ÐµÐ²Ð½Ñ‹Ð¹ Ð±Ð¾Ð½ÑƒÑ Ð¿Ð¾Ð»ÑƒÑ‡ÐµÐ½!",
-    "msg_streak_already": "Ð‘Ð¾Ð½ÑƒÑ ÑÐµÐ³Ð¾Ð´Ð½Ñ ÑƒÐ¶Ðµ Ð¿Ð¾Ð»ÑƒÑ‡ÐµÐ½. Ð—Ð°Ñ…Ð¾Ð´Ð¸Ñ‚Ðµ Ð·Ð°Ð²Ñ‚Ñ€Ð°!",
-    "msg_enter_license": "ÐŸÐ¾Ð¶Ð°Ð»ÑƒÐ¹ÑÑ‚Ð°, Ð²Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð»Ð¸Ñ†ÐµÐ½Ð·Ð¸Ð¾Ð½Ð½Ñ‹Ð¹ ÐºÐ»ÑŽÑ‡.",
-    "msg_acc_id_copied": "ID Ð°ÐºÐºÐ°ÑƒÐ½Ñ‚Ð° ÑÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½ Ð² Ð±ÑƒÑ„ÐµÑ€ Ð¾Ð±Ð¼ÐµÐ½Ð°!",
-    "msg_ref_copied": "Ð ÐµÑ„ÐµÑ€Ð°Ð»ÑŒÐ½Ð°Ñ ÑÑÑ‹Ð»ÐºÐ° ÑÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð°!",
-    "msg_signed_out": "Ð’Ñ‹ ÑƒÑÐ¿ÐµÑˆÐ½Ð¾ Ð²Ñ‹ÑˆÐ»Ð¸ Ð¸Ð· ÑÐ¸ÑÑ‚ÐµÐ¼Ñ‹.",
-    "msg_invalid_email": "ÐŸÐ¾Ð¶Ð°Ð»ÑƒÐ¹ÑÑ‚Ð°, Ð²Ð²ÐµÐ´Ð¸Ñ‚Ðµ ÐºÐ¾Ñ€Ñ€ÐµÐºÑ‚Ð½Ñ‹Ð¹ Ð°Ð´Ñ€ÐµÑ ÑÐ»ÐµÐºÑ‚Ñ€Ð¾Ð½Ð½Ð¾Ð¹ Ð¿Ð¾Ñ‡Ñ‚Ñ‹.",
-    "msg_vf_invalid": "ÐÐ¾Ð¼ÐµÑ€ Vodafone Cash Ð´Ð¾Ð»Ð¶ÐµÐ½ Ð½Ð°Ñ‡Ð¸Ð½Ð°Ñ‚ÑŒÑÑ Ñ 010 Ð¸ ÑÐ¾Ð´ÐµÑ€Ð¶Ð°Ñ‚ÑŒ 11 Ñ†Ð¸Ñ„Ñ€.",
-    "msg_or_invalid": "ÐÐ¾Ð¼ÐµÑ€ Orange Cash Ð´Ð¾Ð»Ð¶ÐµÐ½ Ð½Ð°Ñ‡Ð¸Ð½Ð°Ñ‚ÑŒÑÑ Ñ 012 Ð¸ ÑÐ¾Ð´ÐµÑ€Ð¶Ð°Ñ‚ÑŒ 11 Ñ†Ð¸Ñ„Ñ€.",
-    "msg_wallet_pending": "ÐŸÐ»Ð°Ñ‚ÐµÐ¶ Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½! Ð¢Ñ€Ð°Ð½Ð·Ð°ÐºÑ†Ð¸Ñ Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð´Ð¸Ñ‚ÑÑ Ð°Ð²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸ Ñ‡ÐµÑ€ÐµÐ· Ð½ÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ Ð¼Ð¸Ð½ÑƒÑ‚.",
-    "msg_checkout_err": "ÐžÑˆÐ¸Ð±ÐºÐ° Ð¾Ð¿Ð»Ð°Ñ‚Ñ‹: ",
-    "msg_gateway_err": "Ð¡Ð±Ð¾Ð¹ ÑˆÐ»ÑŽÐ·Ð° Ð¾Ð¿Ð»Ð°Ñ‚Ñ‹: ",
-    "msg_addr_copied": "ÐÐ´Ñ€ÐµÑ ÐºÐ¾ÑˆÐµÐ»ÑŒÐºÐ° ÑÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½!",
-    "msg_macos_soon": "ZVPN Ð´Ð»Ñ macOS Ð½Ð° Ñ„Ð¸Ð½Ð°Ð»ÑŒÐ½Ð¾Ð¹ ÑÑ‚Ð°Ð´Ð¸Ð¸ ÑÐ±Ð¾Ñ€ÐºÐ¸. Ð‘ÑƒÐ´ÐµÑ‚ Ð´Ð¾ÑÑ‚ÑƒÐ¿ÐµÐ½ ÑÐ¾Ð²ÑÐµÐ¼ ÑÐºÐ¾Ñ€Ð¾!",
-    "msg_ios_soon": "ZVPN Ð´Ð»Ñ iOS Ð¿Ñ€Ð¾Ñ…Ð¾Ð´Ð¸Ñ‚ Ð¼Ð¾Ð´ÐµÑ€Ð°Ñ†Ð¸ÑŽ Ð² App Store. Ð‘ÑƒÐ´ÐµÑ‚ Ð´Ð¾ÑÑ‚ÑƒÐ¿ÐµÐ½ ÑÐ¾Ð²ÑÐµÐ¼ ÑÐºÐ¾Ñ€Ð¾!",
-    "doc_title": "Z VPN â€“ ÐŸÑ€Ð¸Ð²Ð°Ñ‚Ð½Ð¾ÑÑ‚ÑŒ Ð½Ð¾Ð²Ð¾Ð³Ð¾ Ð¿Ð¾ÐºÐ¾Ð»ÐµÐ½Ð¸Ñ, Tor Ð¸ Ð“ÐµÐ¹Ð¼Ð¸Ð½Ð³",
-    "pay_verified_badge": "âœ“ ÐŸÐ»Ð°Ñ‚ÐµÐ¶ ÑƒÑÐ¿ÐµÑˆÐ½Ð¾ Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½",
-    "spot_stripe_desc": "ÐœÐµÐ¶Ð´ÑƒÐ½Ð°Ñ€Ð¾Ð´Ð½Ñ‹Ðµ ÐºÐ°Ñ€Ñ‚Ñ‹ (Visa, Mastercard, Apple Pay, Google Pay), Ð·Ð°Ñ‰Ð¸Ñ‚Ð° Stripe 256-Ð±Ð¸Ñ‚ SSL",
-    "spot_paypal_desc": "ÐœÐ³Ð½Ð¾Ð²ÐµÐ½Ð½Ð°Ñ Ð¾Ð¿Ð»Ð°Ñ‚Ð° Ð² 1 ÐºÐ»Ð¸Ðº Ñ Ð¾Ñ„Ð¸Ñ†Ð¸Ð°Ð»ÑŒÐ½Ð¾Ð¹ Ð·Ð°Ñ‰Ð¸Ñ‚Ð¾Ð¹ Ð¿Ð¾ÐºÑƒÐ¿Ð°Ñ‚ÐµÐ»ÐµÐ¹ PayPal",
-    "spot_crypto_desc": "ÐŸÑ€ÑÐ¼Ð°Ñ Ð¾Ð¿Ð»Ð°Ñ‚Ð° ÐºÑ€Ð¸Ð¿Ñ‚Ð¾Ð²Ð°Ð»ÑŽÑ‚Ð¾Ð¹ USDT (TRC20/TON), Bitcoin Ð¸ ETH Ñ‡ÐµÑ€ÐµÐ· NOWPayments",
-    "spot_vfcash_desc": "Vodafone Cash (010) â€¢ Ð¡Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ Ð² EGP Ð¿Ð¾ Ð¾Ñ„Ð¸Ñ†Ð¸Ð°Ð»ÑŒÐ½Ð¾Ð¼Ñƒ ÐºÑƒÑ€ÑÑƒ Ð¦Ð‘ (ÐŸÐ¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ðµ *9*1#)",
-    "spot_orcash_desc": "Orange Cash (012) â€¢ Ð¡Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ Ð² EGP Ð¿Ð¾ Ð¾Ñ„Ð¸Ñ†Ð¸Ð°Ð»ÑŒÐ½Ð¾Ð¼Ñƒ ÐºÑƒÑ€ÑÑƒ Ð¦Ð‘ (ÐŸÐ¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ðµ Ð² Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¸ Orange)",
-    "spot_egp_rate_prefix": "ðŸ¦ ÐžÑ„Ð¸Ñ†Ð¸Ð°Ð»ÑŒÐ½Ñ‹Ð¹ ÐºÑƒÑ€Ñ Ð¦Ð‘:",
+    "acc_pts_lbl": "Баланс баллов:",
+    "acc_pts_note": "Используйте баллы для подключения и разблокировки VIP-функций.",
+    "acc_streak_lbl": "Серия посещений:",
+    "acc_tier_lbl": "Статус подписки:",
+    "acc_ref_lbl": "Реферальный промокод:",
+    "acc_my_keys_title": "Мои лицензионные ключи:",
+    "acc_redeem_title": "Активировать промокод:",
+    "Account": "Аккаунт",
+    "btn_claim_streak": "Забрать ежедневный бонус",
+    "btn_signout": "Выйти",
+    "btn_upgrade_account": "Перейти на VIP",
+    "btn_copy": "Копировать",
+    "btn_redeem": "Активировать",
+    "login_or_alt": "ИЛИ ВОЙТИ ПО ID АККАУНТА / КЛЮЧУ",
+    "btn_access": "Войти",
+    "donate_badge": "Поддержать проект",
+    "donate_title": "Донаты в криптовалюте",
+    "donate_sub": "Все пожертвования идут на оплату серверов и каналов связи.",
+    "addresses": "адреса",
+    "btn_copy_addr": "Скопировать адрес",
+    "btn_show_qr": "Показать QR-код",
+    "donate_footer_note": "Крипто-пожертвования напрямую финансируют расширение инфраструктуры.",
+    "legal_title": "Политика конфиденциальности и условия",
+    "hub_badge": "⚡ ПРЯМЫЕ КОНФИГУРАЦИОННЫЕ ПРОФИЛИ (.OVPN / WIREGUARD)",
+    "hub_title": "Скачать Высокоскоростные Конфигурации Серверов",
+    "hub_sub": "Скачивайте автономные профили для OpenVPN, WireGuard и VLESS. Разблокируйте сервер за баллы или просмотр рекламы.",
+    "hub_open_all": "Смотреть все ${serversFormatted} серверов в Центре Серверов →",
+    "nav_configs": "Серверы",
+    "modal_cfg_desc": "Выберите способ разблокировки зашифрованного файла конфигурации:",
+    "watch_ad_pts_txt": "Смотреть рекламу (+10 баллов)",
+    "btn_watch_ad_pts": "Смотреть рекламу (+10 баллов)",
+    "win_smartscreen_tip": "🛡️ Появился Windows SmartScreen? Нажмите <b>Подробнее</b> ➔ <b>Выполнить в любом случае</b>",
+    "dl_sub_platforms": "Доступно на всех основных платформах. Версия",
+    "dl_win_desc": "Windows 10 / 11 — 64-бит",
+    "dl_btn_win_msi": "Скачать установщик .MSI",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · Универсальный",
+    "dl_btn_linux_deb": "Скачать .DEB",
+    "dl_btn_linux_tar": "Портативный (.tar.gz)",
+    "dl_mac_desc": "macOS 12 Monterey и новее",
+    "badge_coming_soon": "Скоро появится",
+    "btn_notify_ready": "Уведомить о готовности",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
+    "btn_dl_apk": "Скачать прямой APK",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
+    "badge_app_store_review": "На проверке в App Store",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3",
+    "dl_btn_chrome_zip": "Скачать расширение (.zip)",
+    "dl_btn_chrome_ext": "Веб-расширение Chrome",
+    "dl_btn_mac_dmg": "macOS (Пакет DMG)",
+    "dl_btn_linux_pkg": "Linux (Пакет DEB)",
+    "cli_quick_install_title": "Быстрая установка через терминал (CMD / PowerShell / Bash)",
+    "cli_no_browser": "Браузер не требуется",
+    "cli_desc": "Автоматически скачивает, проверяет контрольные суммы и запускает ZVPN через сеть Cloudflare.",
+    "pack_starter_title": "Стартовый набор",
+    "pack_pro_title": "Про Бустер",
+    "pack_ultra_title": "Ультра Хранилище",
+    "cfg_profile_title": "Профиль сервера",
+    "cfg_unlock_ad_title": "Бесплатная разблокировка за рекламу",
+    "cfg_unlock_ad_bonus": "+10 БОНУСНЫХ БАЛЛОВ",
+    "cfg_unlock_ad_desc": "Посмотрите короткий ролик, чтобы мгновенно скачать конфигурацию и получить 10 баллов.",
+    "btn_unlock_ad": "Посмотреть рекламу и скачать бесплатно",
+    "cfg_unlock_pts_title": "Мгновенная разблокировка за баллы",
+    "cfg_unlock_pts_balance": "Ваш баланс: 0 баллов",
+    "cfg_unlock_pts_desc": "Списать 5 баллов с баланса ZVPN для скачивания без ожидания.",
+    "btn_unlock_pts": "Списать 5 баллов и скачать",
+    "legal_sec1_title": "1. Абсолютная гарантия отсутствия логов (Zero-Logs)",
+    "legal_sec1_desc": "ZVPN работает исключительно на RAM-серверах. Мы НЕ сохраняем IP-адреса, DNS-запросы и сетевой трафик.",
+    "legal_sec2_title": "2. Криптографические стандарты безопасности",
+    "legal_sec2_desc": "Все соединения защищены шифрами ChaCha20-Poly1305 и AES-256-GCM с совершенной прямой секретностью.",
+    "legal_sec3_title": "3. 30-дневная гарантия возврата денег",
+    "legal_sec3_desc": "Если вы не удовлетворены на 100%, напишите на itsbaask@gmail.com в течение 30 дней для полного возврата средств.",
+    "legal_sec4_title": "4. Правила допустимого использования",
+    "legal_sec4_desc": "Запрещены DDoS-атаки, массовая рассылка спама и несанкционированные проникновения.",
+    "btn_close": "Закрыть",
+    "game_cluster_title": "Пинг игровых кластеров в реальном времени",
+    "game_ping_badge": "Живой TCP пинг",
+    "cluster_frankfurt": "Франкфурт (Центральная Европа)",
+    "cluster_dubai": "Дубай (Ближний Восток)",
+    "cluster_singapore": "Сингапур (ЮВА)",
+    "cluster_useast": "Восток США (Вирджиния)",
+    "login_google_badge": "АККАУНТ GOOGLE",
+    "acc_google_linked": "Связано с Google",
+    "acc_keys_empty": "Купленных ключей лицензий пока нет.",
+    "acc_tier_free": "БЕСПЛАТНЫЙ ТАРИФ",
+    "acc_tier_no_exp": "Без срока окончания",
+    "acc_btn_refresh": "↻ Обновить",
+    "footer_brand_desc": "Ультимативная инфраструктура для приватности, Tor и киберспорта. Сеть без логов и устойчивые к блокировкам туннели.",
+    "footer_cloudflare_edge": "Защищено сетью Cloudflare Edge · Шифрование WebCrypto",
+    "footer_link_zerologs": "Политика без логов",
+    "footer_link_terms": "Условия обслуживания",
+    "footer_link_refund": "Политика возврата",
+    "msg_key_copied": "Ключ скопирован в буфер обмена!",
+    "msg_acc_refreshed": "Данные аккаунта обновлены!",
+    "msg_ad_pts_success": "🎉 Поздравляем! +10 баллов зачислено на ваш баланс!",
+    "msg_streak_success": "🎉 Поздравляем! Ежедневный бонус получен!",
+    "msg_streak_already": "Бонус сегодня уже получен. Заходите завтра!",
+    "msg_enter_license": "Пожалуйста, введите лицензионный ключ.",
+    "msg_acc_id_copied": "ID аккаунта скопирован в буфер обмена!",
+    "msg_ref_copied": "Реферальная ссылка скопирована!",
+    "msg_signed_out": "Вы успешно вышли из системы.",
+    "msg_invalid_email": "Пожалуйста, введите корректный адрес электронной почты.",
+    "msg_vf_invalid": "Номер Vodafone Cash должен начинаться с 010 и содержать 11 цифр.",
+    "msg_or_invalid": "Номер Orange Cash должен начинаться с 012 и содержать 11 цифр.",
+    "msg_wallet_pending": "Платеж отправлен! Транзакция подтвердится автоматически через несколько минут.",
+    "msg_checkout_err": "Ошибка оплаты: ",
+    "msg_gateway_err": "Сбой шлюза оплаты: ",
+    "msg_addr_copied": "Адрес кошелька скопирован!",
+    "msg_macos_soon": "ZVPN для macOS на финальной стадии сборки. Будет доступен совсем скоро!",
+    "msg_ios_soon": "ZVPN для iOS проходит модерацию в App Store. Будет доступен совсем скоро!",
+    "doc_title": "Z VPN – Приватность нового поколения, Tor и Гейминг",
+    "pay_verified_badge": "✓ Платеж успешно подтвержден",
+    "spot_stripe_desc": "Международные карты (Visa, Mastercard, Apple Pay, Google Pay), защита Stripe 256-бит SSL",
+    "spot_paypal_desc": "Мгновенная оплата в 1 клик с официальной защитой покупателей PayPal",
+    "spot_crypto_desc": "Прямая оплата криптовалютой USDT (TRC20/TON), Bitcoin и ETH через NOWPayments",
+    "spot_vfcash_desc": "Vodafone Cash (010) • Списание в EGP по официальному курсу ЦБ (Подтверждение *9*1#)",
+    "spot_orcash_desc": "Orange Cash (012) • Списание в EGP по официальному курсу ЦБ (Подтверждение в приложении Orange)",
+    "spot_egp_rate_prefix": "🏦 Официальный курс ЦБ:",
     "ph_email": "name@example.com",
-    "ph_account": "Ð½Ð°Ð¿Ñ€. dev_xxxx Ð¸Ð»Ð¸ Ð¾ÑÑ‚Ð°Ð²ÑŒÑ‚Ðµ Ð¿ÑƒÑÑ‚Ñ‹Ð¼",
-    "footer_link_gaming": "Ð˜Ð³Ñ€Ð¾Ð²Ð¾Ð¹ Ñ€ÐµÐ¶Ð¸Ð¼ Pro",
-    "footer_link_economy": "Ð¡Ð¸ÑÑ‚ÐµÐ¼Ð° Ð±ÐµÑÐ¿Ð»Ð°Ñ‚Ð½Ñ‹Ñ… Ð±Ð°Ð»Ð»Ð¾Ð²",
-    "footer_link_activate": "ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð»Ð¸Ñ†ÐµÐ½Ð·Ð¸Ð¸",
-    "footer_link_pricing": "VIP-Ð¿Ð¾Ð´Ð¿Ð¸ÑÐºÐ¸",
-    "footer_link_download": "Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ",
-    "footer_link_privacy": "ÐŸÐ¾Ð»Ð¸Ñ‚Ð¸ÐºÐ° ÐºÐ¾Ð½Ñ„Ð¸Ð´ÐµÐ½Ñ†Ð¸Ð°Ð»ÑŒÐ½Ð¾ÑÑ‚Ð¸",
-    "footer_link_canary": "Ð¡Ð²Ð¸Ð´ÐµÑ‚ÐµÐ»ÑŒÑÑ‚Ð²Ð¾ Ð¿Ñ€Ð¾Ð·Ñ€Ð°Ñ‡Ð½Ð¾ÑÑ‚Ð¸ (Canary)",
-    "dl_ios_coming_soon": "App Store â€” Ð¡ÐºÐ¾Ñ€Ð¾"
+    "ph_account": "напр. dev_xxxx или оставьте пустым",
+    "footer_link_gaming": "Игровой режим Pro",
+    "footer_link_economy": "Система бесплатных баллов",
+    "footer_link_activate": "Проверка лицензии",
+    "footer_link_pricing": "VIP-подписки",
+    "footer_link_download": "Скачать приложение",
+    "footer_link_privacy": "Политика конфиденциальности",
+    "footer_link_canary": "Свидетельство прозрачности (Canary)",
+    "dl_ios_coming_soon": "App Store — Скоро"
   },
   "zh": {
-    "nav_protocols": "åè®®",
-    "nav_gaming": "æ¸¸æˆ",
-    "nav_economy": "ç§¯åˆ†",
-    "nav_pricing": "å®šä»·",
-    "nav_downloads": "ä¸‹è½½",
-    "nav_activate": "æ¿€æ´»ç ",
-    "nav_donate": "èµžåŠ©",
-    "btn_get_zvpn": "ç«‹å³å¼€å§‹",
-    "hero_badge": "${serversFormatted}+ å…¨çƒæ´»è·ƒèŠ‚ç‚¹",
-    "hero_title": "å…¨æ–¹ä½æ•°å­—å…ç–«ã€‚ <br><span class='highlight'>ç»å¯¹é›¶æ—¥å¿—æ‰¿è¯ºã€‚</span>",
-    "hero_sub": "åŸºäºŽ Tor æ´‹è‘±ç½‘ç»œã€VLESS Reality ä¸Ž Hysteria 2 æ‰“é€ çš„ä¼ä¸šçº§éšå½¢éš§é“ã€‚è¶…ä½Žå»¶è¿Ÿç”µç«žä¸“çº¿ï¼Œç»“åˆé›¶é—¨æ§›å…è´¹ç§¯åˆ†ç”Ÿæ€ã€‚",
-    "hero_cta_buy": "è´­ä¹°æŽˆæƒ",
-    "hero_cta_explore": "äº†è§£æŠ€æœ¯æž¶æž„",
-    "hero_cta_activate": "æ¿€æ´»æŽˆæƒç ",
-    "stat_servers_lbl": "å…¨çƒé«˜é€ŸèŠ‚ç‚¹",
-    "stat_countries_lbl": "è¦†ç›–å›½å®¶ä¸Žåœ°åŒº",
-    "stat_speed_lbl": "å•èŠ‚ç‚¹ä¸Šè¡Œå¸¦å®½",
-    "stat_latency_lbl": "ç”µç«žä¸“çº¿å»¶è¿Ÿ (Ping)",
-    "lic_issued_title": "æ‚¨çš„ ZVPN æŽˆæƒå¯†é’¥",
-    "lic_issued_sub": "å¤åˆ¶æ­¤å¯†é’¥å¹¶åœ¨ Android æˆ–ç”µè„‘ç«¯ ZVPN å®¢æˆ·ç«¯ä¸­ç²˜è´´ï¼Œå³å¯ç«‹å³è§£é”æ— é™åˆ¶ VIP æƒé™ã€‚",
-    "lic_btn_copy": "å¤åˆ¶æŽˆæƒç ",
-    "lic_btn_verify": "éªŒè¯çŠ¶æ€",
-    "demo_badge": "å®žæ—¶ WebCrypto å¼•æ“Ž",
-    "demo_title": "å®žæ—¶è¾“å…¥å¹¶ä½“éªŒ AES-256 åŠ å¯†",
-    "demo_sub": "åœ¨æ•°æ®åŒ…ç¦»å¼€æ‚¨çš„è®¾å¤‡å‰ï¼Œäº²èº«ä½“éªŒå†›å·¥çº§é«˜å¼ºåº¦åŠ å¯†è®¡ç®—ã€‚",
-    "demo_raw_lbl": "åŽŸå§‹æ˜Žæ–‡",
-    "demo_enc_lbl": "AES-256-GCM å¯†æ–‡",
-    "proto_badge": "å‰æ²¿åè®®çŸ©é˜µ",
-    "proto_title": "ä¸“ä¸ºç©¿é€ä»»ä½•æ·±åº¦å°é”è€Œè®¾è®¡",
-    "proto_sub": "é‡‡ç”¨ä¸‹ä¸€ä»£æŠ— DPIï¼ˆæ·±åº¦åŒ…æ£€æµ‹ï¼‰åè®®ï¼Œä»Žå®¹åº”å¯¹ä¸¥è‹›çš„ç½‘ç»œå®¡æŸ¥çŽ¯å¢ƒã€‚",
+    "nav_protocols": "协议",
+    "nav_gaming": "游戏",
+    "nav_economy": "积分",
+    "nav_pricing": "定价",
+    "nav_downloads": "下载",
+    "nav_activate": "激活码",
+    "nav_donate": "赞助",
+    "btn_get_zvpn": "立即开始",
+    "hero_badge": "${serversFormatted}+ 全球活跃节点",
+    "hero_title": "全方位数字免疫。 <br><span class='highlight'>绝对零日志承诺。</span>",
+    "hero_sub": "基于 Tor 洋葱网络、VLESS Reality 与 Hysteria 2 打造的企业级隐形隧道。超低延迟电竞专线，结合零门槛免费积分生态。",
+    "hero_cta_buy": "购买授权",
+    "hero_cta_explore": "了解技术架构",
+    "hero_cta_activate": "激活授权码",
+    "stat_servers_lbl": "全球高速节点",
+    "stat_countries_lbl": "覆盖国家与地区",
+    "stat_speed_lbl": "单节点上行带宽",
+    "stat_latency_lbl": "电竞专线延迟 (Ping)",
+    "lic_issued_title": "您的 ZVPN 授权密钥",
+    "lic_issued_sub": "复制此密钥并在 Android 或电脑端 ZVPN 客户端中粘贴，即可立即解锁无限制 VIP 权限。",
+    "lic_btn_copy": "复制授权码",
+    "lic_btn_verify": "验证状态",
+    "demo_badge": "实时 WebCrypto 引擎",
+    "demo_title": "实时输入并体验 AES-256 加密",
+    "demo_sub": "在数据包离开您的设备前，亲身体验军工级高强度加密计算。",
+    "demo_raw_lbl": "原始明文",
+    "demo_enc_lbl": "AES-256-GCM 密文",
+    "proto_badge": "前沿协议矩阵",
+    "proto_title": "专为穿透任何深度封锁而设计",
+    "proto_sub": "采用下一代抗 DPI（深度包检测）协议，从容应对严苛的网络审查环境。",
     "proto_vless_title": "VLESS + XTLS Reality",
-    "proto_vless_desc": "å®Œç¾Žä¼ªè£…æˆè®¿é—®ä¸»æµç½‘ç«™çš„åˆæ³• TLS æµé‡ï¼Œä»Žæµé‡ç‰¹å¾ä¸Šæ— æ³•ä¸Žæ­£å¸¸ç½‘é¡µæµè§ˆåŒºåˆ†ã€‚",
+    "proto_vless_desc": "完美伪装成访问主流网站的合法 TLS 流量，从流量特征上无法与正常网页浏览区分。",
     "proto_hy2_title": "Hysteria 2 (UDP)",
-    "proto_hy2_desc": "åŸºäºŽ QUIC åè®®é‡æž„å¼€å‘ï¼Œå³ä½¿åœ¨ä¸¥é‡ä¸¢åŒ…ä¸Žæ¶åŠ£ç½‘ç»œçŽ¯å¢ƒä¸‹ä»èƒ½ç»´æŒæ»¡é€Ÿè¿è¡Œã€‚",
-    "proto_tor_title": "Tor æ´‹è‘±ä¸‰è·³è·¯ç”±",
-    "proto_tor_desc": "åŽŸç”Ÿé›†æˆ Snowflake ä¸Ž obfs4 ç½‘æ¡¥ï¼Œå®žçŽ°çœŸæ­£çš„æ·±å±‚åŒ¿åé€šä¿¡ã€‚",
+    "proto_hy2_desc": "基于 QUIC 协议重构开发，即使在严重丢包与恶劣网络环境下仍能维持满速运行。",
+    "proto_tor_title": "Tor 洋葱三跳路由",
+    "proto_tor_desc": "原生集成 Snowflake 与 obfs4 网桥，实现真正的深层匿名通信。",
     "proto_wg_title": "WireGuard & AmneziaWG",
-    "proto_wg_desc": "æžè‡´æ€§èƒ½çš„çŽ°ä»£åŠ å¯†æž¶æž„ï¼Œå¼•å…¥æ··æ·†æŠ¥å¤´æœ‰æ•ˆè§„é¿é˜²ç«å¢™è¯†åˆ«ã€‚",
+    "proto_wg_desc": "极致性能的现代加密架构，引入混淆报头有效规避防火墙识别。",
     "proto_vmess_title": "VMess & VLESS WS/gRPC",
-    "proto_vmess_desc": "æ”¯æŒé€šè¿‡ Cloudflare ç­‰å…¨çƒçŸ¥å CDN è¿›è¡Œåå‘ä»£ç†ï¼Œéšè—çœŸå®žæºç«™æœåŠ¡å™¨ IPã€‚",
+    "proto_vmess_desc": "支持通过 Cloudflare 等全球知名 CDN 进行反向代理，隐藏真实源站服务器 IP。",
     "proto_ss_title": "Shadowsocks 2022",
-    "proto_ss_desc": "çŽ°ä»£ AEAD åŠ å¯†æ ‡å‡†ï¼Œå…¨æ–¹ä½æ”¯æŒ SIP003 æ’ä»¶ç”Ÿæ€ã€‚",
-    "proto_psiphon_title": "èµ›é£Žå¤šå±‚å†—ä½™éš§é“",
-    "proto_psiphon_desc": "åœ¨ SSHã€OSSH å’Œæ··æ·† HTTP ä¹‹é—´æ™ºèƒ½æ•…éšœè½¬ç§»ï¼Œç¡®ä¿æŒç»­å¯ç”¨ã€‚",
+    "proto_ss_desc": "现代 AEAD 加密标准，全方位支持 SIP003 插件生态。",
+    "proto_psiphon_title": "赛风多层冗余隧道",
+    "proto_psiphon_desc": "在 SSH、OSSH 和混淆 HTTP 之间智能故障转移，确保持续可用。",
     "proto_openconnect_title": "OpenConnect AnyConnect",
-    "proto_openconnect_desc": "ä¼ä¸šçº§ SSL VPN æ¨¡æ‹Ÿæ–¹æ¡ˆï¼Œåœ¨å—é™åŠžå…¬æˆ–æ ¡å›­ç½‘ç»œä¸­å…·å¤‡é«˜ç©¿é€åŠ›ã€‚",
-    "proto_openvpn_title": "OpenVPN DCO å†…æ ¸åŠ é€Ÿ",
-    "proto_openvpn_desc": "Linux å†…æ ¸çº§æ•°æ®é€šé“å¸è½½æŠ€æœ¯ï¼Œå½»åº•æ¶ˆé™¤ç”¨æˆ·æ€ä¼ è¾“ç“¶é¢ˆã€‚",
-    "proto_chain_title": "å¤šè·³é“¾å¼ä»£ç†",
-    "proto_chain_desc": "è·¨åè®®ã€è·¨èŠ‚ç‚¹ä¸²è”å¤šè·³ä»£ç†ï¼Œå®žçŽ°æ— æ‡ˆå¯å‡»çš„å®‰å…¨éšç§å±éšœã€‚",
-    "game_badge": "ç”µç«žçº§æ¸¸æˆåŠ é€Ÿå™¨",
-    "game_title": "ä¸ºç«žæŠ€æ¸¸æˆæ‰“é€ çš„æžé™è¶…ä½Žå»¶è¿Ÿ",
-    "game_sub": "é’ˆå¯¹ä¸»æµç«žæŠ€ç½‘æ¸¸æ·±åº¦ä¼˜åŒ–è·¯ç”±ç­–ç•¥ï¼Œç»“åˆ CPU äº²å’Œæ€§ä¸Žä¸“å±ž UDP ç¼“å­˜åŒºè°ƒä¼˜ã€‚",
-    "game_f1": "Linux å†…æ ¸ UDP ä¼˜å…ˆè°ƒåº¦",
-    "game_f2": "ç›´è¿žå…¨çƒçƒ­é—¨æ¸¸æˆæœåŠ¡å™¨",
-    "game_f3": "å®žæ—¶æŠ— DDoS æ”»å‡»é˜²å¾¡",
-    "game_f4": "å®žæ—¶ Ping ä¸ŽæŠ–åŠ¨é¥æµ‹",
-    "eco_badge": "é›¶èŠ±è´¹è‡ªç”±ç”Ÿæ€",
-    "eco_title": "æ— é—¨æ§›å…è´¹èŽ·å–æµ·é‡ç§¯åˆ†",
-    "eco_sub": "æ¯å¤©é€šè¿‡ç­¾åˆ°ä¸Žåˆ†äº«å³å¯èµšå–ç§¯åˆ†ï¼Œé›¶å…ƒäº«å—é¡¶çº§ VPN åŠ å¯†ä¿æŠ¤ã€‚",
-    "eco_ad_title": "æ¿€åŠ±å¹¿å‘Šå¥–åŠ±",
-    "eco_ad_desc": "è‡ªç”±è§‚çœ‹æ¿€åŠ±è§†é¢‘ï¼Œæ¯æ¬¡è§‚çœ‹ç«‹å³èµ é€ 20 ç§¯åˆ†ã€‚",
-    "eco_streak_title": "æ¯æ—¥è¿žç»­ç­¾åˆ°",
-    "eco_streak_desc": "æ¯å¤©ä¸Šçº¿ç­¾åˆ°å³å¯ç¿»å€å¥–åŠ±ï¼Œæ¯æ—¥æœ€é«˜å¯é¢† 50 ç§¯åˆ†ã€‚",
-    "eco_ref_title": "å¥½å‹é‚€è¯·è¿”åˆ©",
-    "eco_ref_desc": "åˆ†äº«æ‚¨çš„ä¸“å±žé‚€è¯·ç ï¼Œæ¯æˆåŠŸé‚€è¯·ä¸€ä½å¥½å‹ç«‹äº« 50 ç§¯åˆ†å¥–åŠ±ã€‚",
-    "price_badge": "çµæ´»å¥—é¤",
-    "price_title": "é€‰æ‹©å°Šäº« VIP å¥—é¤",
-    "price_sub": "è§£é”å…¨éƒ¨ ${serversFormatted} æœåŠ¡å™¨ã€æ¬¡ä¸–ä»£åè®®ä¸Žæ— ä¸Šé™æžé€Ÿä½“éªŒï¼Œäº«æœ‰ 30 å¤©æ— å¿§é€€æ¬¾ä¿éšœã€‚",
-    "plan_w_title": "å‘¨åº¦ä½“éªŒ Pro",
-    "plan_w_desc": "çŸ­æœŸæžé€Ÿä½“éªŒï¼Œéžå¸¸é€‚åˆçŸ­æœŸå·®æ—…æˆ–ä¸´æ—¶æµ·å¤–è®¿é—®ã€‚",
-    "plan_w_sub": "æŒ‰å‘¨ç»“ç®—",
-    "plan_m_title": "æœˆåº¦å°Šäº« VIP",
-    "plan_m_desc": "æœ€å—ç”¨æˆ·æ¬¢è¿Žçš„å¥—é¤ï¼Œæ»¡è¶³æ—¥å¸¸å®‰å…¨å†²æµªä¸Ž 4K é«˜æ¸…æµåª’ä½“æ’­æ”¾éœ€æ±‚ã€‚",
-    "plan_m_sub": "æŒ‰æœˆç»“ç®—",
-    "plan_y_title": "å¹´åº¦æ——èˆ°ç‰ˆ",
-    "plan_y_desc": "æ€§ä»·æ¯”ä¹‹çŽ‹ï¼Œä¸ºå…¨å®¶æ‰€æœ‰ç»ˆç«¯æä¾›å…¨å¹´ä¸é—´æ–­çš„é¡¶çº§éšç§é˜²æŠ¤ã€‚",
-    "plan_y_sub": "æŒ‰å¹´ç»“ç®— ($39.99/å¹´)",
-    "plan_best_tag": "è¶…å€¼æŽ¨è",
-    "plan_yp_title": "å¹´åº¦å°Šäº«å®¶åº­ Plus",
-    "plan_yp_desc": "å…¨åŠŸèƒ½å®¶åº­å°Šäº«ç‰ˆï¼ŒåŒ…å« 24/7 VIP ä¸“å±žå®¢æœä¸Žä¼˜å…ˆé€šé“æ”¯æŒã€‚",
-    "plan_yp_sub": "æŒ‰å¹´ç»“ç®— ($59.99/å¹´)",
-    "feat_all_servers": "ç•…äº«å…¨çƒ ${serversFormatted} ä¼˜è´¨èŠ‚ç‚¹",
-    "feat_unlimited": "æ— é™åˆ¶æµé‡ä¸Žæ— ä¸Šé™å¸¦å®½",
-    "feat_gaming": "ç”µç«žåŠ é€Ÿä¸Žä¸“å±žæ¸¸æˆä¼˜åŒ–",
-    "feat_vless": "å…¨é¢æ”¯æŒ VLESSã€Hysteria 2 åŠ WireGuard",
-    "feat_devices": "ä¸é™åˆ¶åŒæ—¶åœ¨çº¿è®¾å¤‡æ•°é‡",
-    "feat_tor": "å†…ç½® Tor ç½‘æ¡¥ä¸Žæ´‹è‘±è·¯ç”±",
-    "feat_support": "7Ã—24 å°æ—¶å…¨å¤©å€™ä¸“å±žæŠ€æœ¯æ”¯æŒ",
-    "feat_gaming_vip": "ç‹¬ç«‹ç”µç«žçº§ä½Žå»¶è¿Ÿä¸“çº¿",
-    "feat_tor_full": "å®Œæ•´ Tor æ¨¡å¼ä¸Ž Snowflake ç½‘æ¡¥",
-    "feat_adblock": "å…¨ç½‘æ¶æ„å¹¿å‘Šä¸Žè¿½è¸ªå™¨æ‹¦æˆª",
-    "feat_guarantee": "30 å¤©æ— æ¡ä»¶é€€æ¬¾ä¿éšœæ‰¿è¯º",
-    "feat_family": "æ”¯æŒæœ€å¤š 10 ä¸ªå®¶åº­æˆå‘˜å…±ç”¨",
-    "feat_amnezia": "ä¸“å±ž AmneziaWG æ··æ·†åè®®æ”¯æŒ",
-    "feat_audit": "æ¯å‘¨ç”Ÿæˆä¸“å±žå®‰å…¨å¥åº·æŠ¥å‘Š",
-    "btn_choose": "é€‰æ‹©æ­¤æ–¹æ¡ˆ",
-    "btn_get_yearly": "ç«‹å³å¼€é€šå¹´è´¹æ–¹æ¡ˆ",
-    "packs_title": "ç§¯åˆ†æžé€ŸåŠ æ²¹åŒ…",
-    "packs_sub": "å…åŽ»ç­‰å¾…ï¼Œéšæ—¶éšåœ°ç›´æŽ¥å……å€¼ç§¯åˆ†ä»¥è§£é”é«˜çº§ç‰¹æƒã€‚",
-    "btn_buy_pts": "è´­ä¹°ç§¯åˆ†åŒ…",
-    "act_badge": "ç§’çº§åœ¨çº¿éªŒè¯",
-    "act_title": "æ¿€æ´»æ‚¨çš„æŽˆæƒå¯†é’¥",
-    "act_sub": "å·²è´­ä¹°æŽˆæƒæˆ–èŽ·å–åˆ°æ¿€æ´»ç ï¼Ÿè¯·åœ¨æ­¤è¾“å…¥ä»¥æ ¸éªŒå¹¶æ¿€æ´»æƒé™ã€‚",
-    "btn_verify_key": "æ ¸éªŒå¹¶æ¿€æ´»",
-    "dl_badge": "å…è´¹å®¢æˆ·ç«¯",
-    "dl_title": "ä¸‹è½½ Z VPN",
-    "dl_sub": "å…¨é¢è¦†ç›–ä¸»æµæ¡Œé¢ä¸Žç§»åŠ¨æ“ä½œç³»ç»Ÿã€‚",
-    "btn_dl_android": "ä¸‹è½½ APK å®‰è£…åŒ…",
-    "modal_sub": "ç«¯åˆ°ç«¯é‡‘èžçº§åŠ å¯†å®‰å…¨æ”¯ä»˜",
-    "form_email_lbl": "æŽ¥æ”¶æŽˆæƒç çš„é‚®ç®±åœ°å€",
-    "form_account_lbl": "è´¦æˆ· / å®¢æˆ·ç«¯æ ‡è¯†ç ï¼ˆå¯é€‰ï¼‰",
-    "summary_total": "åº”ä»˜é‡‘é¢ï¼š",
-    "Due": "ç«‹å³ç»“ç®—",
-    "modal_security_notice": "é‡‡ç”¨ 256 ä½é“¶è¡Œçº§ SSL åŠ å¯†é€šé“ã€‚ç¡®è®¤æ”¯ä»˜åŽç³»ç»Ÿå°†å…¨è‡ªåŠ¨åˆ†å‘æŽˆæƒç ã€‚",
-    "method_stripe_title": "é“¶è¡Œå¡ / ä¿¡ç”¨å¡",
+    "proto_openconnect_desc": "企业级 SSL VPN 模拟方案，在受限办公或校园网络中具备高穿透力。",
+    "proto_openvpn_title": "OpenVPN DCO 内核加速",
+    "proto_openvpn_desc": "Linux 内核级数据通道卸载技术，彻底消除用户态传输瓶颈。",
+    "proto_chain_title": "多跳链式代理",
+    "proto_chain_desc": "跨协议、跨节点串联多跳代理，实现无懈可击的安全隐私屏障。",
+    "game_badge": "电竞级游戏加速器",
+    "game_title": "为竞技游戏打造的极限超低延迟",
+    "game_sub": "针对主流竞技网游深度优化路由策略，结合 CPU 亲和性与专属 UDP 缓存区调优。",
+    "game_f1": "Linux 内核 UDP 优先调度",
+    "game_f2": "直连全球热门游戏服务器",
+    "game_f3": "实时抗 DDoS 攻击防御",
+    "game_f4": "实时 Ping 与抖动遥测",
+    "eco_badge": "零花费自由生态",
+    "eco_title": "无门槛免费获取海量积分",
+    "eco_sub": "每天通过签到与分享即可赚取积分，零元享受顶级 VPN 加密保护。",
+    "eco_ad_title": "激励广告奖励",
+    "eco_ad_desc": "自由观看激励视频，每次观看立即赠送 20 积分。",
+    "eco_streak_title": "每日连续签到",
+    "eco_streak_desc": "每天上线签到即可翻倍奖励，每日最高可领 50 积分。",
+    "eco_ref_title": "好友邀请返利",
+    "eco_ref_desc": "分享您的专属邀请码，每成功邀请一位好友立享 50 积分奖励。",
+    "price_badge": "灵活套餐",
+    "price_title": "选择尊享 VIP 套餐",
+    "price_sub": "解锁全部 ${serversFormatted} 服务器、次世代协议与无上限极速体验，享有 30 天无忧退款保障。",
+    "plan_w_title": "周度体验 Pro",
+    "plan_w_desc": "短期极速体验，非常适合短期差旅或临时海外访问。",
+    "plan_w_sub": "按周结算",
+    "plan_m_title": "月度尊享 VIP",
+    "plan_m_desc": "最受用户欢迎的套餐，满足日常安全冲浪与 4K 高清流媒体播放需求。",
+    "plan_m_sub": "按月结算",
+    "plan_y_title": "年度旗舰版",
+    "plan_y_desc": "性价比之王，为全家所有终端提供全年不间断的顶级隐私防护。",
+    "plan_y_sub": "按年结算 ($39.99/年)",
+    "plan_best_tag": "超值推荐",
+    "plan_yp_title": "年度尊享家庭 Plus",
+    "plan_yp_desc": "全功能家庭尊享版，包含 24/7 VIP 专属客服与优先通道支持。",
+    "plan_yp_sub": "按年结算 ($59.99/年)",
+    "feat_all_servers": "畅享全球 ${serversFormatted} 优质节点",
+    "feat_unlimited": "无限制流量与无上限带宽",
+    "feat_gaming": "电竞加速与专属游戏优化",
+    "feat_vless": "全面支持 VLESS、Hysteria 2 及 WireGuard",
+    "feat_devices": "不限制同时在线设备数量",
+    "feat_tor": "内置 Tor 网桥与洋葱路由",
+    "feat_support": "7×24 小时全天候专属技术支持",
+    "feat_gaming_vip": "独立电竞级低延迟专线",
+    "feat_tor_full": "完整 Tor 模式与 Snowflake 网桥",
+    "feat_adblock": "全网恶意广告与追踪器拦截",
+    "feat_guarantee": "30 天无条件退款保障承诺",
+    "feat_family": "支持最多 10 个家庭成员共用",
+    "feat_amnezia": "专属 AmneziaWG 混淆协议支持",
+    "feat_audit": "每周生成专属安全健康报告",
+    "btn_choose": "选择此方案",
+    "btn_get_yearly": "立即开通年费方案",
+    "packs_title": "积分极速加油包",
+    "packs_sub": "免去等待，随时随地直接充值积分以解锁高级特权。",
+    "btn_buy_pts": "购买积分包",
+    "act_badge": "秒级在线验证",
+    "act_title": "激活您的授权密钥",
+    "act_sub": "已购买授权或获取到激活码？请在此输入以核验并激活权限。",
+    "btn_verify_key": "核验并激活",
+    "dl_badge": "免费客户端",
+    "dl_title": "下载 Z VPN",
+    "dl_sub": "全面覆盖主流桌面与移动操作系统。",
+    "btn_dl_android": "下载 APK 安装包",
+    "modal_sub": "端到端金融级加密安全支付",
+    "form_email_lbl": "接收授权码的邮箱地址",
+    "form_account_lbl": "账户 / 客户端标识码（可选）",
+    "summary_total": "应付金额：",
+    "Due": "立即结算",
+    "modal_security_notice": "采用 256 位银行级 SSL 加密通道。确认支付后系统将全自动分发授权码。",
+    "method_stripe_title": "银行卡 / 信用卡",
     "method_stripe_sub": "Visa, Mastercard, Apple Pay",
-    "method_paypal_title": "PayPal (è´å®)",
-    "method_paypal_sub": "å®˜æ–¹å®‰å…¨ä»˜æ¬¾",
-    "method_crypto_title": "åŠ å¯†è´§å¸ (USDT)",
+    "method_paypal_title": "PayPal (贝宝)",
+    "method_paypal_sub": "官方安全付款",
+    "method_crypto_title": "加密货币 (USDT)",
     "method_crypto_sub": "TRC20, TON, Web3",
-    "method_wallets_title": "æ²ƒè¾¾ä¸° & Orange é’±åŒ…",
-    "method_wallets_sub": "åŸƒåŠæ‰‹æœºé’±åŒ…ç›´ä»˜ (EGP)",
-    "lbl_wallet_phone": "æ‰‹æœºé’±åŒ…å·ç  (æ²ƒè¾¾ä¸° 010 / Orange 012):",
-    "ph_wallet_phone": "010xxxxxxxx æˆ– 012xxxxxxxx (æˆ–ç•™ç©ºä½¿ç”¨ç»Ÿä¸€é“¾æŽ¥)",
-    "hint_wallet_phone": "å®žæ—¶å€Ÿè®°ï¼šæ²ƒè¾¾ä¸°æ‹¨æ‰“ *9*1# æŽˆæƒï¼Œæˆ–åœ¨ Orange Cash åº”ç”¨ä¸­ç¡®è®¤é€šçŸ¥ã€‚",
-    "footer_vodafone_cash": "æ²ƒè¾¾ä¸°é’±åŒ…",
-    "footer_orange_cash": "Orange é’±åŒ…",
-    "modal_plan_badge": "è®¢é˜…ç»“è´¦",
-    "btn_proceed_payment": "å‰å¾€å®‰å…¨æ”¯ä»˜",
-    "footer_col_proto": "ä¼ è¾“åè®®",
-    "footer_col_feat": "åŠŸèƒ½ç‰¹æ€§",
-    "footer_col_legal": "æ³•å¾‹æ¡æ¬¾ä¸Žä¿¡ä»»",
-    "footer_accepted_pay": "æ”¯æŒçš„å®‰å…¨æ”¯ä»˜æ–¹å¼åŠåŠ å¯†è´§å¸",
-    "method_vfcash_title": "æ²ƒè¾¾ä¸°é’±åŒ… (Vodafone Cash)",
-    "method_vfcash_sub": "åŸƒåŠç§»åŠ¨é’±åŒ… (EGP)",
-    "method_orcash_title": "Orange é’±åŒ… (Orange Cash)",
-    "method_orcash_sub": "åŸƒåŠç§»åŠ¨é’±åŒ… (EGP)",
-    "lbl_wallet_phone_vf": "æ²ƒè¾¾ä¸°æ‰‹æœºé’±åŒ…å·ç  (010xxxxxxxx):",
-    "ph_wallet_phone_vf": "010xxxxxxxx (æˆ–ç•™ç©ºä½¿ç”¨ç»Ÿä¸€é“¾æŽ¥)",
-    "hint_wallet_phone_vf": "å®žæ—¶å€Ÿè®°ï¼šæ‰‹æœºæ‹¨æ‰“ *9*1# å¹¶è¾“å…¥å¯†ç æŽˆæƒæ‰£æ¬¾ã€‚",
-    "lbl_wallet_phone_or": "Orange æ‰‹æœºé’±åŒ…å·ç  (012xxxxxxxx):",
-    "ph_wallet_phone_or": "012xxxxxxxx (æˆ–ç•™ç©ºä½¿ç”¨ç»Ÿä¸€é“¾æŽ¥)",
-    "hint_wallet_phone_or": "å®žæ—¶å€Ÿè®°ï¼šæ‰“å¼€ Orange Cash åº”ç”¨ç¡®è®¤å¾…å¤„ç†æ‰£æ¬¾ã€‚",
-    "nav_signin": "ç™»å½•",
-    "login_title": "ç™»å½•æ‚¨çš„ ZVPN è´¦æˆ·",
-    "login_sub": "åœ¨æ‰€æœ‰è®¾å¤‡é—´è·¨ç«¯åŒæ­¥æ‚¨çš„æŽˆæƒã€ç§¯åˆ†ä½™é¢ä¸Žæ”¶è—èŠ‚ç‚¹åˆ—è¡¨ã€‚",
-    "login_guarantee": "åœ¨ä¸¥æ ¼çš„æ— æ—¥å¿—éšç§æ”¿ç­–ä¸‹ï¼Œå…¨æµç¨‹ä¿æŠ¤æ‚¨çš„ä¸ªäººä¿¡æ¯å®‰å…¨ã€‚",
-    "acc_id_lbl": "è´¦æˆ·è¯†åˆ«ç ï¼š",
+    "method_wallets_title": "沃达丰 & Orange 钱包",
+    "method_wallets_sub": "埃及手机钱包直付 (EGP)",
+    "lbl_wallet_phone": "手机钱包号码 (沃达丰 010 / Orange 012):",
+    "ph_wallet_phone": "010xxxxxxxx 或 012xxxxxxxx (或留空使用统一链接)",
+    "hint_wallet_phone": "实时借记：沃达丰拨打 *9*1# 授权，或在 Orange Cash 应用中确认通知。",
+    "footer_vodafone_cash": "沃达丰钱包",
+    "footer_orange_cash": "Orange 钱包",
+    "modal_plan_badge": "订阅结账",
+    "btn_proceed_payment": "前往安全支付",
+    "footer_col_proto": "传输协议",
+    "footer_col_feat": "功能特性",
+    "footer_col_legal": "法律条款与信任",
+    "footer_accepted_pay": "支持的安全支付方式及加密货币",
+    "method_vfcash_title": "沃达丰钱包 (Vodafone Cash)",
+    "method_vfcash_sub": "埃及移动钱包 (EGP)",
+    "method_orcash_title": "Orange 钱包 (Orange Cash)",
+    "method_orcash_sub": "埃及移动钱包 (EGP)",
+    "lbl_wallet_phone_vf": "沃达丰手机钱包号码 (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (或留空使用统一链接)",
+    "hint_wallet_phone_vf": "实时借记：手机拨打 *9*1# 并输入密码授权扣款。",
+    "lbl_wallet_phone_or": "Orange 手机钱包号码 (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (或留空使用统一链接)",
+    "hint_wallet_phone_or": "实时借记：打开 Orange Cash 应用确认待处理扣款。",
+    "nav_signin": "登录",
+    "login_title": "登录您的 ZVPN 账户",
+    "login_sub": "在所有设备间跨端同步您的授权、积分余额与收藏节点列表。",
+    "login_guarantee": "在严格的无日志隐私政策下，全流程保护您的个人信息安全。",
+    "acc_id_lbl": "账户识别码：",
     "ID": "ID",
-    "acc_pts_lbl": "å½“å‰ç§¯åˆ†ä½™é¢ï¼š",
-    "acc_pts_note": "ç§¯åˆ†å¯ç”¨äºŽç»´æŒè¿žæŽ¥æˆ–å¼€å¯é«˜çº§ VIP åè®®ç‰¹æƒã€‚",
-    "acc_streak_lbl": "è¿žç»­ç­¾åˆ°å¤©æ•°ï¼š",
-    "acc_tier_lbl": "ä¼šå‘˜å½“å‰ç­‰çº§ï¼š",
-    "acc_ref_lbl": "ä¸“å±žé‚€è¯·ç ï¼š",
-    "acc_my_keys_title": "æˆ‘åä¸‹çš„æŽˆæƒå¯†é’¥ï¼š",
-    "acc_redeem_title": "å…‘æ¢æ¿€æ´»ç ï¼š",
-    "Account": "è´¦æˆ·ä¸­å¿ƒ",
-    "btn_claim_streak": "é¢†å–ä»Šæ—¥ç­¾åˆ°ç§¯åˆ†",
-    "btn_signout": "é€€å‡ºç™»å½•",
-    "btn_upgrade_account": "å‡çº§ä¸º VIP ä¼šå‘˜",
-    "btn_copy": "å¤åˆ¶",
-    "btn_redeem": "ç«‹å³å…‘æ¢",
-    "login_or_alt": "æˆ–é€šè¿‡è´¦å· / æ¿€æ´»ç ç›´æŽ¥ç™»å½•",
-    "btn_access": "è¿›å…¥",
-    "donate_badge": "å®ˆæŠ¤å¼€æºè‡ªç”±",
-    "donate_title": "åŠ å¯†è´§å¸èµžåŠ©",
-    "donate_sub": "æ‚¨çš„æ¯ä¸€ç¬”èµžåŠ©æ¬¾é¡¹éƒ½å°†å…¨é¢ç”¨äºŽæ”¯ä»˜æµ·å¤–æœåŠ¡å™¨ç§ŸèµåŠç½‘ç»œå¸¦å®½æ‰©å®¹å¼€é”€ã€‚",
-    "addresses": "ä¸ªæ”¶å¸åœ°å€",
-    "btn_copy_addr": "å¤åˆ¶é’±åŒ…åœ°å€",
-    "btn_show_qr": "æŸ¥çœ‹äºŒç»´ç ",
-    "donate_footer_note": "æ‰€æœ‰åŠ å¯†è´§å¸ææ¬¾å‡ç›´æŽ¥æŠ•å…¥äºŽå…¨çƒèŠ‚ç‚¹æ‹“æ‰‘æ‰©å®¹ä¸ŽæŠ€æœ¯åå®¡æŸ¥ç ”å‘ã€‚",
-    "legal_title": "ä¸¥æ ¼é›¶æ—¥å¿—éšç§ä¿æŠ¤æ”¿ç­–åŠæœåŠ¡æ¡æ¬¾",
-    "hub_badge": "âš¡ ç›´æŽ¥é…ç½®æ–‡ä»¶ (.OVPN / WIREGUARD)",
-    "hub_title": "ä¸‹è½½é«˜é€ŸèŠ‚ç‚¹æœåŠ¡å™¨é…ç½®",
-    "hub_sub": "ä¸‹è½½ç”¨äºŽ OpenVPNã€WireGuard å’Œ VLESS å®¢æˆ·ç«¯çš„ç‹¬ç«‹é…ç½®æ–‡ä»¶ã€‚ä½¿ç”¨å¥–åŠ±ç§¯åˆ†æˆ–è§‚çœ‹å¹¿å‘Šå³åˆ»è§£é”ä»»æ„æœåŠ¡å™¨ã€‚",
-    "hub_open_all": "åœ¨ä¸“ç”¨èŠ‚ç‚¹ä¸­å¿ƒæµè§ˆå…¨éƒ¨ ${serversFormatted} æœåŠ¡å™¨ â†’",
-    "nav_configs": "æœåŠ¡å™¨ä¸­å¿ƒ",
-    "modal_cfg_desc": "è¯·é€‰æ‹©è§£é”å¹¶ä¸‹è½½è¯¥é«˜é€ŸåŠ å¯†é…ç½®æ–‡ä»¶çš„æ–¹å¼ï¼š",
-    "watch_ad_pts_txt": "è§‚çœ‹å¹¿å‘Š (+10 ç§¯åˆ†)",
-    "btn_watch_ad_pts": "è§‚çœ‹å¹¿å‘Š (+10 ç§¯åˆ†)",
-    "win_smartscreen_tip": "ðŸ›¡ï¸ å¼¹å‡º Windows SmartScreenï¼Ÿè¯·ç‚¹å‡» <b>æ›´å¤šä¿¡æ¯</b> âž” <b>ä»è¦è¿è¡Œ</b>",
-    "dl_sub_platforms": "å…¨é¢æ”¯æŒä¸»æµæ“ä½œç³»ç»Ÿã€‚ç‰ˆæœ¬",
-    "dl_win_desc": "Windows 10 / 11 â€” 64 ä½",
-    "dl_btn_win_msi": "ä¸‹è½½ .MSI å®‰è£…ç¨‹åº",
-    "dl_linux_desc": "Ubuntu Â· Debian Â· Fedora Â· é€šç”¨ç‰ˆæœ¬",
-    "dl_btn_linux_deb": "ä¸‹è½½ .DEB è½¯ä»¶åŒ…",
-    "dl_btn_linux_tar": "ä¾¿æºç‰ˆ (.tar.gz)",
-    "dl_mac_desc": "macOS 12 Monterey åŠæ›´é«˜ç‰ˆæœ¬",
-    "badge_coming_soon": "å³å°†æŽ¨å‡º",
-    "btn_notify_ready": "å°±ç»ªæ—¶é€šçŸ¥æˆ‘",
-    "dl_android_desc": "Android 8.0+ Â· ARM64 / x86_64",
-    "btn_dl_apk": "ç›´æŽ¥ä¸‹è½½ APK",
-    "dl_ios_desc": "iPhone Â· iPad Â· iOS 15+",
-    "badge_app_store_review": "App Store å®¡æ ¸ä¸­",
-    "dl_chrome_desc": "Chrome Â· Edge Â· Brave â€” MV3 æ ‡å‡†",
-    "dl_btn_chrome_zip": "ä¸‹è½½æ‰©å±•ç¨‹åº (.zip)",
-    "dl_btn_chrome_ext": "Chrome æµè§ˆå™¨æ‰©å±•",
-    "dl_btn_mac_dmg": "macOS (DMG å®‰è£…åŒ…)",
-    "dl_btn_linux_pkg": "Linux (DEB è½¯ä»¶åŒ…)",
-    "cli_quick_install_title": "ç»ˆç«¯ä¸€é”®å¿«æ·å®‰è£… (CMD / PowerShell / Bash)",
-    "cli_no_browser": "æ— éœ€æ‰“å¼€æµè§ˆå™¨ä¸‹è½½",
-    "cli_desc": "é€šè¿‡ Cloudflare è¾¹ç¼˜ç½‘ç»œè‡ªåŠ¨ä¸‹è½½ã€æ ¡éªŒå®‰å…¨ç­¾åå¹¶å¯åŠ¨ ZVPNã€‚",
-    "pack_starter_title": "å…¥é—¨ç¤¼åŒ…",
-    "pack_pro_title": "ä¸“ä¸šåŠ©æŽ¨åŒ…",
-    "pack_ultra_title": "ç»ˆæžå®åº“",
-    "cfg_profile_title": "æœåŠ¡å™¨é…ç½®",
-    "cfg_unlock_ad_title": "é€šè¿‡å¹¿å‘Šå…è´¹è§£é”",
-    "cfg_unlock_ad_bonus": "+10 é¢å¤–å¥–åŠ±ç§¯åˆ†",
-    "cfg_unlock_ad_desc": "è§‚çœ‹ä¸€æ®µç®€çŸ­èµžåŠ©å¹¿å‘Šï¼Œå³å¯ç«‹å³ä¸‹è½½è¯¥é…ç½®å¹¶é¢å¤–èŽ·å¾— 10 å¥–åŠ±ç§¯åˆ†ã€‚",
-    "btn_unlock_ad": "è§‚çœ‹å¹¿å‘Šå¹¶å…è´¹ä¸‹è½½",
-    "cfg_unlock_pts_title": "ä½¿ç”¨ç§¯åˆ†ç§’é€Ÿè§£é”",
-    "cfg_unlock_pts_balance": "æ‚¨çš„ç§¯åˆ†ä½™é¢: 0 pts",
-    "cfg_unlock_pts_desc": "ä»…æ‰£é™¤ 5 ç§¯åˆ†ï¼Œæ— éœ€ä»»ä½•ç­‰å¾…ç›´æŽ¥ä¸‹è½½ã€‚",
-    "btn_unlock_pts": "æ‰£é™¤ 5 ç§¯åˆ†å¹¶ç«‹å³ä¸‹è½½",
-    "legal_sec1_title": "1. ç»å¯¹æ— æ—¥å¿—æ‰¿è¯º (Zero-Logs)",
-    "legal_sec1_desc": "ZVPN å®Œå…¨è¿è¡Œåœ¨çº¯å†…å­˜è¾¹ç¼˜æœåŠ¡å™¨ä¸Šã€‚æˆ‘ä»¬ç»ä¸è®°å½•æˆ–å­˜å‚¨ IP åœ°å€ã€æµè§ˆåŽ†å²ã€DNS æŸ¥è¯¢æˆ–æµé‡æ•°æ®ã€‚",
-    "legal_sec2_title": "2. é¡¶çº§å¯†ç å­¦åŠ å¯†æ ‡å‡†",
-    "legal_sec2_desc": "æ‰€æœ‰è¿žæŽ¥å‡å—åˆ° ChaCha20-Poly1305 å’Œ AES-256-GCM ç®—æ³•ä¿æŠ¤ï¼Œå¹¶å…·å¤‡å®Œå…¨å‰å‘ä¿å¯†æ€§ã€‚",
-    "legal_sec3_title": "3. 30 å¤©æ— æ¡ä»¶å…¨é¢é€€æ¬¾ä¿éšœ",
-    "legal_sec3_desc": "å¦‚æžœæ‚¨å¯¹é€Ÿåº¦æˆ–å®‰å…¨æ€§æœ‰ä»»ä½•ä¸æ»¡ï¼Œå¯åœ¨ 30 å¤©å†…è”ç³» itsbaask@gmail.com èŽ·å–å…¨é¢é€€æ¬¾ã€‚",
-    "legal_sec4_title": "4. åˆç†ä½¿ç”¨å‡†åˆ™",
-    "legal_sec4_desc": "ä¸¥ç¦è¿›è¡Œåˆ†å¸ƒå¼æ‹’ç»æœåŠ¡æ”»å‡» (DDoS)ã€è‡ªåŠ¨åŒ–åžƒåœ¾é‚®ä»¶ä¸­ç»§æˆ–éžæ³•å…¥ä¾µè¡Œä¸ºã€‚",
-    "btn_close": "å…³é—­",
-    "game_cluster_title": "ç”µç«žæ¸¸æˆä¸“çº¿å®žæ—¶å»¶è¿Ÿ",
-    "game_ping_badge": "å®žæ—¶ TCP Ping",
-    "cluster_frankfurt": "æ³•å…°å…‹ç¦ (æ¬§æ´²ä¸­å¿ƒ)",
-    "cluster_dubai": "è¿ªæ‹œ (ä¸­ä¸œæž¢çº½)",
-    "cluster_singapore": "æ–°åŠ å¡ (ä¸œå—äºšé›†ç¾¤)",
-    "cluster_useast": "ç¾Žä¸œ (å¼—å‰å°¼äºš)",
-    "login_google_badge": "GOOGLE å®˜æ–¹è®¤è¯",
-    "acc_google_linked": "å·²å…³è” Google è´¦å·",
-    "acc_keys_empty": "ç›®å‰å°šæ— å·²è´­ä¹°çš„æŽˆæƒå¯†é’¥ã€‚",
-    "acc_tier_free": "å…è´¹å±‚çº§",
-    "acc_tier_no_exp": "æ°¸ä¹…æœ‰æ•ˆ",
-    "acc_btn_refresh": "â†» åˆ·æ–°æ•°æ®",
-    "footer_brand_desc": "ç»ˆæžéšç§ä¿æŠ¤ã€Tor æ´‹è‘±è·¯ç”±åŠç”µç«žåŠ é€Ÿç½‘ç»œåŸºç¡€è®¾æ–½ã€‚å®Œå…¨é›¶æ—¥å¿—è¾¹ç¼˜ç½‘æ ¼ï¼Œé˜²å°é”æŠ—å®¡æŸ¥åŠ å¯†éš§é“ã€‚",
-    "footer_cloudflare_edge": "å— Cloudflare è¾¹ç¼˜ç½‘ç»œä¿æŠ¤ Â· WebCrypto åŽŸç”ŸåŠ å¯†",
-    "footer_link_zerologs": "é›¶æ—¥å¿—éšç§ç­–ç•¥",
-    "footer_link_terms": "æœåŠ¡æ¡æ¬¾",
-    "footer_link_refund": "é€€æ¬¾æ”¿ç­–",
-    "msg_key_copied": "æŽˆæƒå¯†é’¥å·²æˆåŠŸå¤åˆ¶åˆ°å‰ªè´´æ¿ï¼",
-    "msg_acc_refreshed": "è´¦æˆ·æ•°æ®å·²æˆåŠŸåˆ·æ–°ï¼",
-    "msg_ad_pts_success": "ðŸŽ‰ æ­å–œï¼+10 ç§¯åˆ†å·²æˆåŠŸå……å…¥æ‚¨çš„è´¦æˆ·ï¼",
-    "msg_streak_success": "ðŸŽ‰ æ­å–œï¼æ¯æ—¥è¿žç»­ç­¾åˆ°å¥–åŠ±å·²æˆåŠŸé¢†å–ï¼",
-    "msg_streak_already": "ä»Šæ—¥ç­¾åˆ°å¥–åŠ±å·²é¢†å–ï¼Œè¯·æ˜Žå¤©å†æ¥ï¼",
-    "msg_enter_license": "è¯·è¾“å…¥æœ‰æ•ˆçš„æŽˆæƒå¯†é’¥ã€‚",
-    "msg_acc_id_copied": "è´¦æˆ· ID å·²æˆåŠŸå¤åˆ¶åˆ°å‰ªè´´æ¿ï¼",
-    "msg_ref_copied": "ä¸“å±žæŽ¨èé“¾æŽ¥å·²æˆåŠŸå¤åˆ¶ï¼",
-    "msg_signed_out": "å·²æˆåŠŸé€€å‡ºç™»å½•ã€‚",
-    "msg_invalid_email": "è¯·è¾“å…¥æœ‰æ•ˆçš„ç”µå­é‚®ä»¶åœ°å€ã€‚",
-    "msg_vf_invalid": "Vodafone Cash æ‰‹æœºå·å¿…é¡»ä»¥ 010 å¼€å¤´ä¸”ä¸º 11 ä½æ•°å­—ã€‚",
-    "msg_or_invalid": "Orange Cash æ‰‹æœºå·å¿…é¡»ä»¥ 012 å¼€å¤´ä¸”ä¸º 11 ä½æ•°å­—ã€‚",
-    "msg_wallet_pending": "ä»˜æ¬¾è¯·æ±‚å·²æäº¤ï¼ç³»ç»Ÿå°†åœ¨æ‰£æ¬¾åŽå‡ åˆ†é’Ÿå†…è‡ªåŠ¨ç¡®è®¤å¹¶æ¿€æ´»ã€‚",
-    "msg_checkout_err": "ç»“ç®—é”™è¯¯: ",
-    "msg_gateway_err": "æ”¯ä»˜ç½‘å…³è¿žæŽ¥å¤±è´¥: ",
-    "msg_addr_copied": "æ”¶æ¬¾é’±åŒ…åœ°å€å·²æˆåŠŸå¤åˆ¶ï¼",
-    "msg_macos_soon": "ZVPN macOS ç‰ˆæœ¬æ­£åœ¨è¿›è¡Œæœ€ç»ˆå°è£…ï¼Œå¾ˆå¿«æ­£å¼ä¸Šçº¿ï¼",
-    "msg_ios_soon": "ZVPN iOS ç‰ˆæœ¬æ­£åœ¨ Apple App Store å®¡æ ¸ä¸­ï¼Œå¾ˆå¿«æ­£å¼å‘å¸ƒï¼",
-    "doc_title": "Z VPN â€“ ä¸‹ä¸€ä»£éšç§ä¿æŠ¤ã€Toræ´‹è‘±è·¯ç”±ä¸Žç”µç«žåŠ é€Ÿ",
-    "pay_verified_badge": "âœ“ ä»˜æ¬¾éªŒè¯æˆåŠŸ",
-    "spot_stripe_desc": "å…¨çƒä¿¡ç”¨å¡/å€Ÿè®°å¡ (Visa, Mastercard, Apple Pay, Google Pay)ï¼Œç»ç”± Stripe 256ä½ SSL å®‰å…¨åŠ å¯†",
-    "spot_paypal_desc": "æ”¯æŒå®˜æ–¹ PayPal ä¹°å®¶ä¿éšœçš„ä¸€é”®æžé€Ÿå®‰å…¨ç»“è´¦",
-    "spot_crypto_desc": "é€šè¿‡ NOWPayments ç›´æŽ¥è¿›è¡ŒåŠ å¯†è´§å¸æ”¯ä»˜ï¼šUSDT (TRC20/TON)ã€BTC ä¸Ž ETH",
-    "spot_vfcash_desc": "Vodafone Cash (010) â€¢ æŒ‰é“¶è¡Œå®žæ—¶æ±‡çŽ‡ä»¥åŸƒåŠé•‘(EGP)ç›´æŽ¥æ‰£æ¬¾ï¼ˆæ‹¨æ‰“ *9*1# ç¡®è®¤ï¼‰",
-    "spot_orcash_desc": "Orange Cash (012) â€¢ æŒ‰é“¶è¡Œå®žæ—¶æ±‡çŽ‡ä»¥åŸƒåŠé•‘(EGP)ç›´æŽ¥æ‰£æ¬¾ï¼ˆåœ¨ Orange Cash åº”ç”¨ä¸­ç¡®è®¤ï¼‰",
-    "spot_egp_rate_prefix": "ðŸ¦ å®žæ—¶é“¶è¡Œå®˜æ–¹æ±‡çŽ‡:",
+    "acc_pts_lbl": "当前积分余额：",
+    "acc_pts_note": "积分可用于维持连接或开启高级 VIP 协议特权。",
+    "acc_streak_lbl": "连续签到天数：",
+    "acc_tier_lbl": "会员当前等级：",
+    "acc_ref_lbl": "专属邀请码：",
+    "acc_my_keys_title": "我名下的授权密钥：",
+    "acc_redeem_title": "兑换激活码：",
+    "Account": "账户中心",
+    "btn_claim_streak": "领取今日签到积分",
+    "btn_signout": "退出登录",
+    "btn_upgrade_account": "升级为 VIP 会员",
+    "btn_copy": "复制",
+    "btn_redeem": "立即兑换",
+    "login_or_alt": "或通过账号 / 激活码直接登录",
+    "btn_access": "进入",
+    "donate_badge": "守护开源自由",
+    "donate_title": "加密货币赞助",
+    "donate_sub": "您的每一笔赞助款项都将全额用于支付海外服务器租赁及网络带宽扩容开销。",
+    "addresses": "个收币地址",
+    "btn_copy_addr": "复制钱包地址",
+    "btn_show_qr": "查看二维码",
+    "donate_footer_note": "所有加密货币捐款均直接投入于全球节点拓扑扩容与技术反审查研发。",
+    "legal_title": "严格零日志隐私保护政策及服务条款",
+    "hub_badge": "⚡ 直接配置文件 (.OVPN / WIREGUARD)",
+    "hub_title": "下载高速节点服务器配置",
+    "hub_sub": "下载用于 OpenVPN、WireGuard 和 VLESS 客户端的独立配置文件。使用奖励积分或观看广告即刻解锁任意服务器。",
+    "hub_open_all": "在专用节点中心浏览全部 ${serversFormatted} 服务器 →",
+    "nav_configs": "服务器中心",
+    "modal_cfg_desc": "请选择解锁并下载该高速加密配置文件的方式：",
+    "watch_ad_pts_txt": "观看广告 (+10 积分)",
+    "btn_watch_ad_pts": "观看广告 (+10 积分)",
+    "win_smartscreen_tip": "🛡️ 弹出 Windows SmartScreen？请点击 <b>更多信息</b> ➔ <b>仍要运行</b>",
+    "dl_sub_platforms": "全面支持主流操作系统。版本",
+    "dl_win_desc": "Windows 10 / 11 — 64 位",
+    "dl_btn_win_msi": "下载 .MSI 安装程序",
+    "dl_linux_desc": "Ubuntu · Debian · Fedora · 通用版本",
+    "dl_btn_linux_deb": "下载 .DEB 软件包",
+    "dl_btn_linux_tar": "便携版 (.tar.gz)",
+    "dl_mac_desc": "macOS 12 Monterey 及更高版本",
+    "badge_coming_soon": "即将推出",
+    "btn_notify_ready": "就绪时通知我",
+    "dl_android_desc": "Android 8.0+ · ARM64 / x86_64",
+    "btn_dl_apk": "直接下载 APK",
+    "dl_ios_desc": "iPhone · iPad · iOS 15+",
+    "badge_app_store_review": "App Store 审核中",
+    "dl_chrome_desc": "Chrome · Edge · Brave — MV3 标准",
+    "dl_btn_chrome_zip": "下载扩展程序 (.zip)",
+    "dl_btn_chrome_ext": "Chrome 浏览器扩展",
+    "dl_btn_mac_dmg": "macOS (DMG 安装包)",
+    "dl_btn_linux_pkg": "Linux (DEB 软件包)",
+    "cli_quick_install_title": "终端一键快捷安装 (CMD / PowerShell / Bash)",
+    "cli_no_browser": "无需打开浏览器下载",
+    "cli_desc": "通过 Cloudflare 边缘网络自动下载、校验安全签名并启动 ZVPN。",
+    "pack_starter_title": "入门礼包",
+    "pack_pro_title": "专业助推包",
+    "pack_ultra_title": "终极宝库",
+    "cfg_profile_title": "服务器配置",
+    "cfg_unlock_ad_title": "通过广告免费解锁",
+    "cfg_unlock_ad_bonus": "+10 额外奖励积分",
+    "cfg_unlock_ad_desc": "观看一段简短赞助广告，即可立即下载该配置并额外获得 10 奖励积分。",
+    "btn_unlock_ad": "观看广告并免费下载",
+    "cfg_unlock_pts_title": "使用积分秒速解锁",
+    "cfg_unlock_pts_balance": "您的积分余额: 0 pts",
+    "cfg_unlock_pts_desc": "仅扣除 5 积分，无需任何等待直接下载。",
+    "btn_unlock_pts": "扣除 5 积分并立即下载",
+    "legal_sec1_title": "1. 绝对无日志承诺 (Zero-Logs)",
+    "legal_sec1_desc": "ZVPN 完全运行在纯内存边缘服务器上。我们绝不记录或存储 IP 地址、浏览历史、DNS 查询或流量数据。",
+    "legal_sec2_title": "2. 顶级密码学加密标准",
+    "legal_sec2_desc": "所有连接均受到 ChaCha20-Poly1305 和 AES-256-GCM 算法保护，并具备完全前向保密性。",
+    "legal_sec3_title": "3. 30 天无条件全额退款保障",
+    "legal_sec3_desc": "如果您对速度或安全性有任何不满，可在 30 天内联系 itsbaask@gmail.com 获取全额退款。",
+    "legal_sec4_title": "4. 合理使用准则",
+    "legal_sec4_desc": "严禁进行分布式拒绝服务攻击 (DDoS)、自动化垃圾邮件中继或非法入侵行为。",
+    "btn_close": "关闭",
+    "game_cluster_title": "电竞游戏专线实时延迟",
+    "game_ping_badge": "实时 TCP Ping",
+    "cluster_frankfurt": "法兰克福 (欧洲中心)",
+    "cluster_dubai": "迪拜 (中东枢纽)",
+    "cluster_singapore": "新加坡 (东南亚集群)",
+    "cluster_useast": "美东 (弗吉尼亚)",
+    "login_google_badge": "GOOGLE 官方认证",
+    "acc_google_linked": "已关联 Google 账号",
+    "acc_keys_empty": "目前尚无已购买的授权密钥。",
+    "acc_tier_free": "免费层级",
+    "acc_tier_no_exp": "永久有效",
+    "acc_btn_refresh": "↻ 刷新数据",
+    "footer_brand_desc": "终极隐私保护、Tor 洋葱路由及电竞加速网络基础设施。完全零日志边缘网格，防封锁抗审查加密隧道。",
+    "footer_cloudflare_edge": "受 Cloudflare 边缘网络保护 · WebCrypto 原生加密",
+    "footer_link_zerologs": "零日志隐私策略",
+    "footer_link_terms": "服务条款",
+    "footer_link_refund": "退款政策",
+    "msg_key_copied": "授权密钥已成功复制到剪贴板！",
+    "msg_acc_refreshed": "账户数据已成功刷新！",
+    "msg_ad_pts_success": "🎉 恭喜！+10 积分已成功充入您的账户！",
+    "msg_streak_success": "🎉 恭喜！每日连续签到奖励已成功领取！",
+    "msg_streak_already": "今日签到奖励已领取，请明天再来！",
+    "msg_enter_license": "请输入有效的授权密钥。",
+    "msg_acc_id_copied": "账户 ID 已成功复制到剪贴板！",
+    "msg_ref_copied": "专属推荐链接已成功复制！",
+    "msg_signed_out": "已成功退出登录。",
+    "msg_invalid_email": "请输入有效的电子邮件地址。",
+    "msg_vf_invalid": "Vodafone Cash 手机号必须以 010 开头且为 11 位数字。",
+    "msg_or_invalid": "Orange Cash 手机号必须以 012 开头且为 11 位数字。",
+    "msg_wallet_pending": "付款请求已提交！系统将在扣款后几分钟内自动确认并激活。",
+    "msg_checkout_err": "结算错误: ",
+    "msg_gateway_err": "支付网关连接失败: ",
+    "msg_addr_copied": "收款钱包地址已成功复制！",
+    "msg_macos_soon": "ZVPN macOS 版本正在进行最终封装，很快正式上线！",
+    "msg_ios_soon": "ZVPN iOS 版本正在 Apple App Store 审核中，很快正式发布！",
+    "doc_title": "Z VPN – 下一代隐私保护、Tor洋葱路由与电竞加速",
+    "pay_verified_badge": "✓ 付款验证成功",
+    "spot_stripe_desc": "全球信用卡/借记卡 (Visa, Mastercard, Apple Pay, Google Pay)，经由 Stripe 256位 SSL 安全加密",
+    "spot_paypal_desc": "支持官方 PayPal 买家保障的一键极速安全结账",
+    "spot_crypto_desc": "通过 NOWPayments 直接进行加密货币支付：USDT (TRC20/TON)、BTC 与 ETH",
+    "spot_vfcash_desc": "Vodafone Cash (010) • 按银行实时汇率以埃及镑(EGP)直接扣款（拨打 *9*1# 确认）",
+    "spot_orcash_desc": "Orange Cash (012) • 按银行实时汇率以埃及镑(EGP)直接扣款（在 Orange Cash 应用中确认）",
+    "spot_egp_rate_prefix": "🏦 实时银行官方汇率:",
     "ph_email": "name@example.com",
-    "ph_account": "ä¾‹å¦‚ dev_xxxx æˆ–ç•™ç©º",
-    "footer_link_gaming": "ç”µç«žä½Žå»¶è¿Ÿæ¨¡å¼",
-    "footer_link_economy": "å…è´¹ç§¯åˆ†ç³»ç»Ÿ",
-    "footer_link_activate": "è®¸å¯è¯æœ‰æ•ˆæ€§éªŒè¯",
-    "footer_link_pricing": "VIP å°Šäº«è®¢é˜…",
-    "footer_link_download": "ä¸‹è½½å®¢æˆ·ç«¯",
-    "footer_link_privacy": "éšç§æ”¿ç­–",
-    "footer_link_canary": "é€æ˜Žåº¦å£°æ˜Ž (Canary)",
-    "dl_ios_coming_soon": "App Store â€” å³å°†ä¸Šçº¿"
+    "ph_account": "例如 dev_xxxx 或留空",
+    "footer_link_gaming": "电竞低延迟模式",
+    "footer_link_economy": "免费积分系统",
+    "footer_link_activate": "许可证有效性验证",
+    "footer_link_pricing": "VIP 尊享订阅",
+    "footer_link_download": "下载客户端",
+    "footer_link_privacy": "隐私政策",
+    "footer_link_canary": "透明度声明 (Canary)",
+    "dl_ios_coming_soon": "App Store — 即将上线"
   },
   "fa": {
-    "nav_protocols": "Ù¾Ø±ÙˆØªÚ©Ù„â€ŒÙ‡Ø§",
-    "nav_gaming": "Ú¯ÛŒÙ…ÛŒÙ†Ú¯",
-    "nav_economy": "Ø§Ù…ØªÛŒØ§Ø² Ø±Ø§ÛŒÚ¯Ø§Ù†",
-    "nav_pricing": "Ù‚ÛŒÙ…Øªâ€ŒÙ‡Ø§",
-    "nav_downloads": "Ø¯Ø§Ù†Ù„ÙˆØ¯",
-    "nav_activate": "ÙØ¹Ø§Ù„Ø³Ø§Ø²ÛŒ",
-    "nav_donate": "Ø­Ù…Ø§ÛŒØª",
-    "btn_get_zvpn": "Ø´Ø±ÙˆØ¹ Ú©Ù†ÛŒØ¯",
-    "hero_badge": "Ø¨ÛŒØ´ Ø§Ø² ${serversFormatted} Ø³Ø±ÙˆØ± ÙØ¹Ø§Ù„",
-    "hero_title": "Ø§Ù…Ù†ÛŒØª Ø¯ÛŒØ¬ÛŒØªØ§Ù„ Ù…Ø·Ù„Ù‚. <br><span class='highlight'>Ø¨Ø¯ÙˆÙ† Ø«Ø¨Øª Ù‡ÛŒÚ† Ù„Ø§Ú¯. ØªØ¶Ù…ÛŒÙ†â€ŒØ´Ø¯Ù‡.</span>",
-    "hero_sub": "ØªÙˆÙ†Ù„â€ŒÙ‡Ø§ÛŒ Ù¾ÛŒØ´Ø±ÙØªÙ‡ Ø¶Ø¯ ÙÛŒÙ„ØªØ±ÛŒÙ†Ú¯ Ø¨Ø§ ÙÙ†Ø§ÙˆØ±ÛŒ Tor OnionØŒ VLESS Reality Ùˆ Hysteria 2. Ù¾ÛŒÙ†Ú¯ ÙÙˆÙ‚â€ŒØ§Ù„Ø¹Ø§Ø¯Ù‡ Ù¾Ø§ÛŒÛŒÙ† Ø¨Ø±Ø§ÛŒ Ø¨Ø§Ø²ÛŒâ€ŒÙ‡Ø§ÛŒ Ø¢Ù†Ù„Ø§ÛŒÙ† Ùˆ Ø³ÛŒØ³ØªÙ… Ø§Ù…ØªÛŒØ§Ø² Ø±Ø§ÛŒÚ¯Ø§Ù†.",
-    "hero_cta_buy": "Ø®Ø±ÛŒØ¯ Ø¢Ù†ÛŒ Ù„Ø§ÛŒØ³Ù†Ø³",
-    "hero_cta_explore": "Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ù¾Ø±ÙˆØªÚ©Ù„â€ŒÙ‡Ø§",
-    "hero_cta_activate": "ÙØ¹Ø§Ù„Ø³Ø§Ø²ÛŒ Ú©Ø¯ Ù„Ø§ÛŒØ³Ù†Ø³",
-    "stat_servers_lbl": "Ø³Ø±ÙˆØ±Ù‡Ø§ÛŒ Ù¾Ø±Ø³Ø±Ø¹Øª Ø¬Ù‡Ø§Ù†ÛŒ",
-    "stat_countries_lbl": "Ú©Ø´ÙˆØ±Ù‡Ø§ Ùˆ Ù…Ù†Ø§Ø·Ù‚",
-    "stat_speed_lbl": "Ø³Ø±Ø¹Øª Ù¾ÙˆØ±Øª Ø³Ø±ÙˆØ±Ù‡Ø§",
-    "stat_latency_lbl": "Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† Ù¾ÛŒÙ†Ú¯ Ø¨Ø§Ø²ÛŒâ€ŒÙ‡Ø§",
-    "lic_issued_title": "Ú©Ø¯ Ù„Ø§ÛŒØ³Ù†Ø³ ZVPN Ø´Ù…Ø§",
-    "lic_issued_sub": "Ø§ÛŒÙ† Ú©Ø¯ Ø±Ø§ Ú©Ù¾ÛŒ Ú©Ø±Ø¯Ù‡ Ùˆ Ø¯Ø± Ø¨Ø±Ù†Ø§Ù…Ù‡ ZVPN Ø§Ù†Ø¯Ø±ÙˆÛŒØ¯ ÛŒØ§ ÙˆÛŒÙ†Ø¯ÙˆØ² ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯ ØªØ§ Ø§Ø´ØªØ±Ø§Ú© VIP ÙÙˆØ±Ø§Ù‹ ÙØ¹Ø§Ù„ Ø´ÙˆØ¯.",
-    "lic_btn_copy": "Ú©Ù¾ÛŒ Ú©Ø¯ Ù„Ø§ÛŒØ³Ù†Ø³",
-    "lic_btn_verify": "Ø¨Ø±Ø±Ø³ÛŒ ÙˆØ¶Ø¹ÛŒØª Ù„Ø§ÛŒØ³Ù†Ø³",
-    "demo_badge": "Ù…ÙˆØªÙˆØ± ÙˆØ§Ù‚Ø¹ÛŒ WebCrypto",
-    "demo_title": "Ù…ØªÙ† Ø±Ø§ ØªØ§ÛŒÙ¾ Ú©Ø±Ø¯Ù‡ Ùˆ Ø±Ù…Ø²Ù†Ú¯Ø§Ø±ÛŒ AES-256 Ø±Ø§ Ø²Ù†Ø¯Ù‡ Ø¨Ø¨ÛŒÙ†ÛŒØ¯",
-    "demo_sub": "Ø±Ù…Ø²Ù†Ú¯Ø§Ø±ÛŒ Ø³Ø·Ø­ Ù†Ø¸Ø§Ù…ÛŒ Ø±Ø§ Ø¨Ù‡ ØµÙˆØ±Øª Ø²Ù†Ø¯Ù‡ Ù‚Ø¨Ù„ Ø§Ø² Ø®Ø±ÙˆØ¬ Ø¨Ø³ØªÙ‡â€ŒÙ‡Ø§ÛŒ Ø¯Ø§Ø¯Ù‡ Ø§Ø² Ø¯Ø³ØªÚ¯Ø§Ù‡ Ø®ÙˆØ¯ Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ú©Ù†ÛŒØ¯.",
-    "demo_raw_lbl": "Ù…ØªÙ† Ø³Ø§Ø¯Ù‡",
-    "demo_enc_lbl": "Ø¯Ø§Ø¯Ù‡ Ø±Ù…Ø²Ú¯Ø°Ø§Ø±ÛŒâ€ŒØ´Ø¯Ù‡ AES-256-GCM",
-    "proto_badge": "Ù¾Ø±ÙˆØªÚ©Ù„â€ŒÙ‡Ø§ÛŒ Ù†Ø³Ù„ Ø¬Ø¯ÛŒØ¯",
-    "proto_title": "Ø·Ø±Ø§Ø­ÛŒâ€ŒØ´Ø¯Ù‡ Ø¨Ø±Ø§ÛŒ Ø¹Ø¨ÙˆØ± Ø§Ø² Ø³Ø®Øªâ€ŒØªØ±ÛŒÙ† ÙÛŒÙ„ØªØ±ÛŒÙ†Ú¯â€ŒÙ‡Ø§",
-    "proto_sub": "Ø¨Ø§ Ù¾Ø±ÙˆØªÚ©Ù„â€ŒÙ‡Ø§ÛŒ Ù…Ù‚Ø§ÙˆÙ… Ø¯Ø± Ø¨Ø±Ø§Ø¨Ø± Ø¨Ø§Ø²Ø±Ø³ÛŒ Ø¹Ù…ÛŒÙ‚ Ø¨Ø³ØªÙ‡â€ŒÙ‡Ø§ (DPI) Ù‡Ù…ÛŒØ´Ù‡ Ø¢Ù†Ù„Ø§ÛŒÙ† Ø¨Ù…Ø§Ù†ÛŒØ¯.",
+    "nav_protocols": "پروتکل‌ها",
+    "nav_gaming": "گیمینگ",
+    "nav_economy": "امتیاز رایگان",
+    "nav_pricing": "قیمت‌ها",
+    "nav_downloads": "دانلود",
+    "nav_activate": "فعالسازی",
+    "nav_donate": "حمایت",
+    "btn_get_zvpn": "شروع کنید",
+    "hero_badge": "بیش از ${serversFormatted} سرور فعال",
+    "hero_title": "امنیت دیجیتال مطلق. <br><span class='highlight'>بدون ثبت هیچ لاگ. تضمین‌شده.</span>",
+    "hero_sub": "تونل‌های پیشرفته ضد فیلترینگ با فناوری Tor Onion، VLESS Reality و Hysteria 2. پینگ فوق‌العاده پایین برای بازی‌های آنلاین و سیستم امتیاز رایگان.",
+    "hero_cta_buy": "خرید آنی لایسنس",
+    "hero_cta_explore": "مشاهده پروتکل‌ها",
+    "hero_cta_activate": "فعالسازی کد لایسنس",
+    "stat_servers_lbl": "سرورهای پرسرعت جهانی",
+    "stat_countries_lbl": "کشورها و مناطق",
+    "stat_speed_lbl": "سرعت پورت سرورها",
+    "stat_latency_lbl": "میانگین پینگ بازی‌ها",
+    "lic_issued_title": "کد لایسنس ZVPN شما",
+    "lic_issued_sub": "این کد را کپی کرده و در برنامه ZVPN اندروید یا ویندوز وارد کنید تا اشتراک VIP فوراً فعال شود.",
+    "lic_btn_copy": "کپی کد لایسنس",
+    "lic_btn_verify": "بررسی وضعیت لایسنس",
+    "demo_badge": "موتور واقعی WebCrypto",
+    "demo_title": "متن را تایپ کرده و رمزنگاری AES-256 را زنده ببینید",
+    "demo_sub": "رمزنگاری سطح نظامی را به صورت زنده قبل از خروج بسته‌های داده از دستگاه خود مشاهده کنید.",
+    "demo_raw_lbl": "متن ساده",
+    "demo_enc_lbl": "داده رمزگذاری‌شده AES-256-GCM",
+    "proto_badge": "پروتکل‌های نسل جدید",
+    "proto_title": "طراحی‌شده برای عبور از سخت‌ترین فیلترینگ‌ها",
+    "proto_sub": "با پروتکل‌های مقاوم در برابر بازرسی عمیق بسته‌ها (DPI) همیشه آنلاین بمانید.",
     "proto_vless_title": "VLESS + XTLS Reality",
-    "proto_vless_desc": "ØªØ±Ø§ÙÛŒÚ© Ø±Ø§ Ú©Ø§Ù…Ù„Ø§Ù‹ Ø´Ø¨ÛŒÙ‡ ØªØ±Ø§ÙÛŒÚ© Ø¹Ø§Ø¯ÛŒ Ø³Ø§ÛŒØªâ€ŒÙ‡Ø§ÛŒ Ù…Ø¹ØªØ¨Ø± Ø¬Ù‡Ø§Ù†ÛŒ Ø¬Ù„ÙˆÙ‡ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ Ùˆ ØºÛŒØ±Ù‚Ø§Ø¨Ù„ Ø´Ù†Ø§Ø³Ø§ÛŒÛŒ Ø§Ø³Øª.",
+    "proto_vless_desc": "ترافیک را کاملاً شبیه ترافیک عادی سایت‌های معتبر جهانی جلوه می‌دهد و غیرقابل شناسایی است.",
     "proto_hy2_title": "Hysteria 2 (UDP)",
-    "proto_hy2_desc": "Ù¾Ø±ÙˆØªÚ©Ù„ Ù¾Ø±Ø³Ø±Ø¹Øª Ù…Ø¨ØªÙ†ÛŒ Ø¨Ø± QUIC Ø¨Ø§ Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ ÙˆÛŒÚ˜Ù‡ Ø¨Ø±Ø§ÛŒ Ø®Ø·ÙˆØ· Ø¯Ø§Ø±Ø§ÛŒ Ø§ÙØª Ø¨Ø³ØªÙ‡ Ø´Ø¯ÛŒØ¯.",
-    "proto_tor_title": "Ù…Ø³ÛŒØ±ÛŒØ§Ø¨ÛŒ Ù¾ÛŒØ§Ø²ÛŒ Tor",
-    "proto_tor_desc": "ØªÙˆÙ†Ù„â€ŒÙ‡Ø§ÛŒ Ø³Ù‡ Ù„Ø§ÛŒÙ‡ Ø§Ù…Ù†ÛŒØªÛŒ Ø¨Ù‡ Ù‡Ù…Ø±Ø§Ù‡ Ù¾Ø´ØªÛŒØ¨Ø§Ù†ÛŒ Ø§Ø² Ù¾Ù„â€ŒÙ‡Ø§ÛŒ Ù¾ÛŒØ´Ø±ÙØªÙ‡ Snowflake Ùˆ obfs4.",
+    "proto_hy2_desc": "پروتکل پرسرعت مبتنی بر QUIC با بهینه‌سازی ویژه برای خطوط دارای افت بسته شدید.",
+    "proto_tor_title": "مسیریابی پیازی Tor",
+    "proto_tor_desc": "تونل‌های سه لایه امنیتی به همراه پشتیبانی از پل‌های پیشرفته Snowflake و obfs4.",
     "proto_wg_title": "WireGuard & AmneziaWG",
-    "proto_wg_desc": "Ø¹Ù…Ù„Ú©Ø±Ø¯ Ø±Ù…Ø²Ù†Ú¯Ø§Ø±ÛŒ Ù¾Ø±Ø³Ø±Ø¹Øª Ùˆ Ù…Ø¯Ø±Ù† Ø¨Ø§ Ù‡Ø¯Ø±Ù‡Ø§ÛŒ Ù…Ø¨Ù‡Ù…â€ŒØ´Ø¯Ù‡ Ø¨Ø±Ø§ÛŒ Ø¬Ù„ÙˆÚ¯ÛŒØ±ÛŒ Ø§Ø² Ù…Ø³Ø¯ÙˆØ¯Ø³Ø§Ø²ÛŒ.",
+    "proto_wg_desc": "عملکرد رمزنگاری پرسرعت و مدرن با هدرهای مبهم‌شده برای جلوگیری از مسدودسازی.",
     "proto_vmess_title": "VMess & VLESS WS/gRPC",
-    "proto_vmess_desc": "Ø¹Ø¨ÙˆØ± Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø§Ø² CDNÙ‡Ø§ÛŒ Ø¨ÛŒÙ†â€ŒØ§Ù„Ù…Ù„Ù„ÛŒ Ù†Ø¸ÛŒØ± Ú©Ù„ÙˆØ¯ÙÙ„Ø± Ø¨Ø¯ÙˆÙ† Ù„Ùˆ Ø±ÙØªÙ† Ø¢ÛŒâ€ŒÙ¾ÛŒ Ø³Ø±ÙˆØ± Ø§ØµÙ„ÛŒ.",
+    "proto_vmess_desc": "عبور هوشمند از CDNهای بین‌المللی نظیر کلودفلر بدون لو رفتن آی‌پی سرور اصلی.",
     "proto_ss_title": "Shadowsocks 2022",
-    "proto_ss_desc": "Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ Ø±Ù…Ø²Ù†Ú¯Ø§Ø±ÛŒ Ù†ÙˆÛŒÙ† AEAD Ø¨Ø§ Ø³Ø§Ø²Ú¯Ø§Ø±ÛŒ Ù‡Ù…Ù‡â€ŒØ¬Ø§Ù†Ø¨Ù‡ Ø§Ø² Ù¾Ù„Ø§Ú¯ÛŒÙ†â€ŒÙ‡Ø§ÛŒ SIP003.",
-    "proto_psiphon_title": "ØªÙˆÙ†Ù„ Ú†Ù†Ø¯Ù„Ø§ÛŒÙ‡ Ø³Ø§ÛŒÙÙˆÙ†",
-    "proto_psiphon_desc": "Ø¬Ø§Ø¨Ø¬Ø§ÛŒÛŒ Ø®ÙˆØ¯Ú©Ø§Ø± Ø¨ÛŒÙ† Ù¾Ø±ÙˆØªÚ©Ù„â€ŒÙ‡Ø§ÛŒ SSHØŒ OSSH Ùˆ ÙˆØ¨ Ù…Ø¨Ù‡Ù… Ø¨Ø±Ø§ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ù…Ø¯Ø§ÙˆÙ….",
+    "proto_ss_desc": "استاندارد رمزنگاری نوین AEAD با سازگاری همه‌جانبه از پلاگین‌های SIP003.",
+    "proto_psiphon_title": "تونل چندلایه سایفون",
+    "proto_psiphon_desc": "جابجایی خودکار بین پروتکل‌های SSH، OSSH و وب مبهم برای پایداری مداوم.",
     "proto_openconnect_title": "OpenConnect AnyConnect",
-    "proto_openconnect_desc": "Ù¾Ø±ÙˆØªÚ©Ù„ Ø³Ø§Ø²Ù…Ø§Ù†ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø± Ø¨Ø±Ø§ÛŒ Ø¨Ø±Ù‚Ø±Ø§Ø±ÛŒ Ø§Ø±ØªØ¨Ø§Ø· Ø¯Ø± Ø´Ø¨Ú©Ù‡â€ŒÙ‡Ø§ÛŒ Ø­Ø³Ø§Ø³ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ùˆ Ø´Ø±Ú©ØªÛŒ.",
+    "proto_openconnect_desc": "پروتکل سازمانی پایدار برای برقراری ارتباط در شبکه‌های حساس دانشگاهی و شرکتی.",
     "proto_openvpn_title": "OpenVPN DCO",
-    "proto_openvpn_desc": "Ø´ØªØ§Ø¨â€ŒØ¯Ù‡Ù†Ø¯Ù‡ Ú©Ø±Ù†Ù„ Ù„ÛŒÙ†ÙˆÚ©Ø³ Ø¨Ø±Ø§ÛŒ Ø§Ø±Ø§Ø¦Ù‡ Ø¨ÛŒØ´ØªØ±ÛŒÙ† Ù¾Ù‡Ù†Ø§ÛŒ Ø¨Ø§Ù†Ø¯ Ù…Ù…Ú©Ù† Ø¨Ø¯ÙˆÙ† Ø§ÙØª Ø³Ø±Ø¹Øª.",
-    "proto_chain_title": "Ø²Ù†Ø¬ÛŒØ±Ù‡ Ù¾Ø±ÙˆÚ©Ø³ÛŒ Ú†Ù†Ø¯Ù…Ø±Ø­Ù„Ù‡â€ŒØ§ÛŒ",
-    "proto_chain_desc": "ØªØ±Ú©ÛŒØ¨ Ùˆ Ø§ØªØµØ§Ù„ Ú†Ù†Ø¯ÛŒÙ† Ø³Ø±ÙˆØ± Ù…Ø®ØªÙ„Ù Ø¨Ù‡ ØµÙˆØ±Øª Ù¾ÛŒØ§Ù¾ÛŒ Ø¨Ø±Ø§ÛŒ Ø¯Ø³ØªÛŒØ§Ø¨ÛŒ Ø¨Ù‡ Ù†Ù‡Ø§ÛŒØª Ù†Ø§Ø´Ù†Ø§Ø³ÛŒ.",
-    "game_badge": "Ø´ØªØ§Ø¨â€ŒØ¯Ù‡Ù†Ø¯Ù‡ Ú¯ÛŒÙ…ÛŒÙ†Ú¯",
-    "game_title": "Ù¾ÛŒÙ†Ú¯ ÙÙˆÙ‚â€ŒØ§Ù„Ø¹Ø§Ø¯Ù‡ Ù¾Ø§ÛŒÛŒÙ† Ø¨Ø±Ø§ÛŒ Ú¯ÛŒÙ…Ø±Ù‡Ø§ÛŒ Ø­Ø±ÙÙ‡â€ŒØ§ÛŒ",
-    "game_sub": "Ù…Ø³ÛŒØ±ÛŒØ§Ø¨ÛŒ Ø§Ø®ØªØµØ§ØµÛŒ Ø¨Ø³ØªÙ‡â€ŒÙ‡Ø§ÛŒ UDP Ùˆ ØªÙ†Ø¸ÛŒÙ… Ø¯Ù‚ÛŒÙ‚ Ù‡Ø³ØªÙ‡â€ŒÙ‡Ø§ÛŒ Ù¾Ø±Ø¯Ø§Ø²Ù†Ø¯Ù‡ Ø¨Ø±Ø§ÛŒ Ø¨Ø§Ø²ÛŒâ€ŒÙ‡Ø§ÛŒ Ø±Ù‚Ø§Ø¨ØªÛŒ.",
-    "game_f1": "Ø§ÙˆÙ„ÙˆÛŒØªâ€ŒØ¨Ù†Ø¯ÛŒ Ø¨Ø³ØªÙ‡â€ŒÙ‡Ø§ÛŒ UDP Ø¯Ø± Ú©Ø±Ù†Ù„",
-    "game_f2": "Ù…Ø³ÛŒØ± Ù…Ø³ØªÙ‚ÛŒÙ… Ø¨Ù‡ Ø³Ø±ÙˆØ±Ù‡Ø§ÛŒ Ø¨Ø§Ø²ÛŒ Ø¢Ù†Ù„Ø§ÛŒÙ†",
-    "game_f3": "Ù…Ø­Ø§ÙØ¸Øª Ø¨Ù„Ø§Ø¯Ø±Ù†Ú¯ Ø¯Ø± Ø¨Ø±Ø§Ø¨Ø± Ø­Ù…Ù„Ø§Øª DDoS",
-    "game_f4": "Ù†Ù…Ø§ÛŒØ´ Ø²Ù†Ø¯Ù‡ Ù¾ÛŒÙ†Ú¯ Ùˆ Ù†ÙˆØ³Ø§Ù† (Jitter)",
-    "eco_badge": "Ø³ÛŒØ³ØªÙ… Ú©Ø§Ù…Ù„Ø§Ù‹ Ø±Ø§ÛŒÚ¯Ø§Ù†",
-    "eco_title": "Ø¯Ø±ÛŒØ§ÙØª Ù†Ø§Ù…Ø­Ø¯ÙˆØ¯ Ø§Ù…ØªÛŒØ§Ø² Ø±Ø§ÛŒÚ¯Ø§Ù†",
-    "eco_sub": "Ø¨Ø¯ÙˆÙ† Ù¾Ø±Ø¯Ø§Ø®Øª Ø­ØªÛŒ ÛŒÚ© Ø¯Ù„Ø§Ø±ØŒ Ø¨Ø§ Ø¬Ù…Ø¹â€ŒØ¢ÙˆØ±ÛŒ Ø§Ù…ØªÛŒØ§Ø²Ø§Øª Ø±ÙˆØ²Ø§Ù†Ù‡ Ø§Ø² ÙˆÛŒâ€ŒÙ¾ÛŒâ€ŒØ§Ù† Ø¨Ø§Ú©ÛŒÙÛŒØª Ù„Ø°Øª Ø¨Ø¨Ø±ÛŒØ¯.",
-    "eco_ad_title": "Ø§Ù…ØªÛŒØ§Ø² ØªÙ…Ø§Ø´Ø§ÛŒ ØªØ¨Ù„ÛŒØºØ§Øª",
-    "eco_ad_desc": "Ø¨Ø§ Ø¯ÛŒØ¯Ù† Ù‡Ø± ØªØ¨Ù„ÛŒØº Ú©ÙˆØªØ§Ù‡ Ø¨Ù„Ø§ÙØ§ØµÙ„Ù‡ 20 Ø§Ù…ØªÛŒØ§Ø² Ù‡Ø¯ÛŒÙ‡ Ø¨Ù‡ Ø­Ø³Ø§Ø¨ØªØ§Ù† Ø§Ø¶Ø§ÙÙ‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
-    "eco_streak_title": "Ù¾Ø§Ø¯Ø§Ø´ Ø­Ø¶ÙˆØ± Ø±ÙˆØ²Ø§Ù†Ù‡",
-    "eco_streak_desc": "Ù‡Ø± Ø±ÙˆØ² Ø¨Ù‡ Ø¨Ø±Ù†Ø§Ù…Ù‡ Ø³Ø± Ø¨Ø²Ù†ÛŒØ¯ Ùˆ Ù¾Ø§Ø¯Ø§Ø´ Ø±ÙˆØ²Ø§Ù†Ù‡ Ø®ÙˆØ¯ Ø±Ø§ ØªØ§ Ø³Ù‚Ù 50 Ø§Ù…ØªÛŒØ§Ø² Ø¯Ø±ÛŒØ§ÙØª Ú©Ù†ÛŒØ¯.",
-    "eco_ref_title": "Ø¯Ø¹ÙˆØª Ø§Ø² Ø¯ÙˆØ³ØªØ§Ù†",
-    "eco_ref_desc": "Ú©Ø¯ Ù…Ø¹Ø±Ù Ø®ÙˆØ¯ Ø±Ø§ Ø¨Ù‡ Ø§Ø´ØªØ±Ø§Ú© Ø¨Ú¯Ø°Ø§Ø±ÛŒØ¯ Ùˆ Ø¨Ù‡ Ø§Ø²Ø§ÛŒ Ù‡Ø± Ø¯ÙˆØ³Øª 50 Ø§Ù…ØªÛŒØ§Ø² Ù‡Ø¯ÛŒÙ‡ Ø¨Ú¯ÛŒØ±ÛŒØ¯.",
-    "price_badge": "Ù¾Ù„Ù†â€ŒÙ‡Ø§ÛŒ Ø§Ø´ØªØ±Ø§Ú©",
-    "price_title": "Ù¾Ù„Ù† VIP Ø®ÙˆØ¯ Ø±Ø§ Ø§Ù†ØªØ®Ø§Ø¨ Ú©Ù†ÛŒØ¯",
-    "price_sub": "Ø¯Ø³ØªØ±Ø³ÛŒ Ø¨Ù‡ Ø¨ÛŒØ´ Ø§Ø² 16000 Ø³Ø±ÙˆØ±ØŒ Ù¾Ø±ÙˆØªÚ©Ù„â€ŒÙ‡Ø§ÛŒ ÙÙˆÙ‚â€ŒÙ¾ÛŒØ´Ø±ÙØªÙ‡ Ùˆ ØªØ±Ø§ÙÛŒÚ© Ù†Ø§Ù…Ø­Ø¯ÙˆØ¯ Ù‡Ù…Ø±Ø§Ù‡ Ø¨Ø§ 30 Ø±ÙˆØ² Ø¶Ù…Ø§Ù†Øª Ø¨Ø§Ø²Ú¯Ø´Øª ÙˆØ¬Ù‡.",
-    "plan_w_title": "Ù‡ÙØªÚ¯ÛŒ Ù¾Ø±Ùˆ",
-    "plan_w_desc": "ØªØ³Øª Ù¾Ø±Ø³Ø±Ø¹Øª Ú©ÙˆØªØ§Ù‡â€ŒÙ…Ø¯ØªØŒ Ø§ÛŒØ¯Ù‡â€ŒØ¢Ù„ Ø¨Ø±Ø§ÛŒ Ø³ÙØ±Ù‡Ø§ Ùˆ Ø§Ù…ÙˆØ± Ù…ÙˆÙ‚Øª.",
-    "plan_w_sub": "Ù¾Ø±Ø¯Ø§Ø®Øª Ù‡ÙØªÚ¯ÛŒ",
-    "plan_m_title": "Ù…Ø§Ù‡Ø§Ù†Ù‡ VIP",
-    "plan_m_desc": "Ù…Ø­Ø¨ÙˆØ¨â€ŒØªØ±ÛŒÙ† Ù¾Ù„Ù† Ø¨Ø±Ø§ÛŒ ÙˆØ¨â€ŒÚ¯Ø±Ø¯ÛŒ Ø±ÙˆØ²Ù…Ø±Ù‡ØŒ Ø§Ø³ØªØ±ÛŒÙ… ÙˆÛŒØ¯ÛŒÙˆ Ùˆ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø¨Ø§ Ú©ÛŒÙÛŒØª Ø¨Ø§Ù„Ø§.",
-    "plan_m_sub": "Ù¾Ø±Ø¯Ø§Ø®Øª Ù…Ø§Ù‡Ø§Ù†Ù‡",
-    "plan_y_title": "Ø³Ø§Ù„Ø§Ù†Ù‡ Ø§ÙˆÙ„ØªÛŒÙ…ÛŒØª",
-    "plan_y_desc": "Ø¨Ù‡ØªØ±ÛŒÙ† Ùˆ Ø§Ù‚ØªØµØ§Ø¯ÛŒâ€ŒØªØ±ÛŒÙ† Ú¯Ø²ÛŒÙ†Ù‡ Ø¨Ø±Ø§ÛŒ Ù…Ø­Ø§ÙØ¸Øª Ø¯Ø§Ø¦Ù… Ø§Ø² ØªÙ…Ø§Ù…ÛŒ Ø¯Ø³ØªÚ¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ Ø´Ù…Ø§.",
-    "plan_y_sub": "Ù¾Ø±Ø¯Ø§Ø®Øª Ø³Ø§Ù„Ø§Ù†Ù‡ (39.99 Ø¯Ù„Ø§Ø± Ø¯Ø± Ø³Ø§Ù„)",
-    "plan_best_tag": "Ø¨Ù‡ØªØ±ÛŒÙ† Ø§Ù†ØªØ®Ø§Ø¨",
-    "plan_yp_title": "Ø³Ø§Ù„Ø§Ù†Ù‡ Ù¾Ù„Ø§Ø³ Ø®Ø§Ù†ÙˆØ§Ø¯Ú¯ÛŒ",
-    "plan_yp_desc": "Ø¯Ø³ØªØ±Ø³ÛŒ Ù†Ø§Ù…Ø­Ø¯ÙˆØ¯ Ø¨Ø±Ø§ÛŒ ØªÙ…Ø§Ù… Ø§Ø¹Ø¶Ø§ÛŒ Ø®Ø§Ù†ÙˆØ§Ø¯Ù‡ Ø¨Ø§ Ù¾Ø´ØªÛŒØ¨Ø§Ù†ÛŒ Ø§Ø®ØªØµØ§ØµÛŒ 24 Ø³Ø§Ø¹ØªÙ‡.",
-    "plan_yp_sub": "Ù¾Ø±Ø¯Ø§Ø®Øª Ø³Ø§Ù„Ø§Ù†Ù‡ (59.99 Ø¯Ù„Ø§Ø± Ø¯Ø± Ø³Ø§Ù„)",
-    "feat_all_servers": "Ø¯Ø³ØªØ±Ø³ÛŒ Ø¨Ù‡ 16000+ Ø³Ø±ÙˆØ± Ø¨ÛŒÙ†â€ŒØ§Ù„Ù…Ù„Ù„ÛŒ",
-    "feat_unlimited": "Ù¾Ù‡Ù†Ø§ÛŒ Ø¨Ø§Ù†Ø¯ Ùˆ Ø­Ø¬Ù… ØªØ±Ø§ÙÛŒÚ© Ù†Ø§Ù…Ø­Ø¯ÙˆØ¯",
-    "feat_gaming": "Ø­Ø§Ù„Øª Ø§Ø®ØªØµØ§ØµÛŒ Ø¨Ø§Ø²ÛŒ Ùˆ Ú©Ø§Ù‡Ø´ Ù¾ÛŒÙ†Ú¯",
-    "feat_vless": "Ù¾Ø´ØªÛŒØ¨Ø§Ù†ÛŒ Ø§Ø² VLESSØŒ Hysteria 2 Ùˆ WireGuard",
-    "feat_devices": "Ø§ØªØµØ§Ù„ Ù‡Ù…Ø²Ù…Ø§Ù† Ù†Ø§Ù…Ø­Ø¯ÙˆØ¯ Ø¯Ø³ØªÚ¯Ø§Ù‡â€ŒÙ‡Ø§",
-    "feat_tor": "Ù…Ø³ÛŒØ±ÛŒØ§Ø¨ÛŒ Ù¾ÛŒØ§Ø²ÛŒ Ùˆ Ù¾Ù„â€ŒÙ‡Ø§ÛŒ Ø§Ù…Ù†ÛŒØªÛŒ Tor",
-    "feat_support": "Ù¾Ø´ØªÛŒØ¨Ø§Ù†ÛŒ ÙÙ†ÛŒ 24/7 Ø¯Ø± ØªÙ…Ø§Ù… Ø±ÙˆØ²Ù‡Ø§ÛŒ Ù‡ÙØªÙ‡",
-    "feat_gaming_vip": "Ø³Ø±ÙˆØ±Ù‡Ø§ÛŒ Ø§Ø®ØªØµØ§ØµÛŒ VIP ÙˆÛŒÚ˜Ù‡ Ø¨Ø§Ø²ÛŒ",
-    "feat_tor_full": "Ø­Ø§Ù„Øª Ú©Ø§Ù…Ù„ Tor Ø¨Ø§ Ù¾Ù„â€ŒÙ‡Ø§ÛŒ Snowflake",
-    "feat_adblock": "Ù…Ø³Ø¯ÙˆØ¯Ú©Ù†Ù†Ø¯Ù‡ ØªØ¨Ù„ÛŒØºØ§Øª Ù…Ø²Ø§Ø­Ù… Ùˆ ØªØ±Ú©Ø±Ù‡Ø§",
-    "feat_guarantee": "30 Ø±ÙˆØ² Ø¶Ù…Ø§Ù†Øª Ø¨Ø§Ø²Ú¯Ø´Øª Ø¨ÛŒâ€ŒÙ‚ÛŒØ¯ÙˆØ´Ø±Ø· ÙˆØ¬Ù‡",
-    "feat_family": "Ù¾Ø´ØªÛŒØ¨Ø§Ù†ÛŒ Ø§Ø² Ø­Ø¯Ø§Ú©Ø«Ø± 10 Ø§ØªØµØ§Ù„ Ù‡Ù…Ø²Ù…Ø§Ù†",
-    "feat_amnezia": "Ù¾Ø´ØªÛŒØ¨Ø§Ù†ÛŒ Ø§Ù†Ø­ØµØ§Ø±ÛŒ Ø§Ø² Ù¾Ø±ÙˆØªÚ©Ù„ AmneziaWG",
-    "feat_audit": "Ú¯Ø²Ø§Ø±Ø´ Ù‡ÙØªÚ¯ÛŒ Ø§Ù…Ù†ÛŒØª Ø´Ø¨Ú©Ù‡ Ø´Ø®ØµÛŒ",
-    "btn_choose": "Ø§Ù†ØªØ®Ø§Ø¨ Ù¾Ù„Ù†",
-    "btn_get_yearly": "Ø®Ø±ÛŒØ¯ Ù¾Ù„Ù† Ø³Ø§Ù„Ø§Ù†Ù‡",
-    "packs_title": "Ø¨Ø³ØªÙ‡â€ŒÙ‡Ø§ÛŒ Ø´Ø§Ø±Ú˜ Ø§Ù…ØªÛŒØ§Ø²",
-    "packs_sub": "Ø§Ù…ØªÛŒØ§Ø²Ø§Øª Ø­Ø³Ø§Ø¨ Ø®ÙˆØ¯ Ø±Ø§ Ø¨Ù‡ ØµÙˆØ±Øª Ø¢Ù†ÛŒ Ø§ÙØ²Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ùˆ Ø§Ù…Ú©Ø§Ù†Ø§Øª ÙˆÛŒÚ˜Ù‡ Ø±Ø§ ÙØ¹Ø§Ù„ Ú©Ù†ÛŒØ¯.",
-    "btn_buy_pts": "Ø®Ø±ÛŒØ¯ Ø¨Ø³ØªÙ‡ Ø§Ù…ØªÛŒØ§Ø²",
-    "act_badge": "Ø¨Ø±Ø±Ø³ÛŒ ÙÙˆØ±ÛŒ",
-    "act_title": "ÙØ¹Ø§Ù„Ø³Ø§Ø²ÛŒ Ù„Ø§ÛŒØ³Ù†Ø³ Ø®Ø±ÛŒØ¯Ø§Ø±ÛŒâ€ŒØ´Ø¯Ù‡",
-    "act_sub": "Ú©Ø¯ Ù„Ø§ÛŒØ³Ù†Ø³ ÛŒØ§ Ú©Ø¯ ØªØ®ÙÛŒÙ Ø¯Ø§Ø±ÛŒØ¯ØŸ Ø¢Ù† Ø±Ø§ Ø¯Ø± Ø§ÛŒÙ† Ø¨Ø®Ø´ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯ ØªØ§ ÙØ¹Ø§Ù„ Ø´ÙˆØ¯.",
-    "btn_verify_key": "Ø¨Ø±Ø±Ø³ÛŒ Ùˆ ÙØ¹Ø§Ù„Ø³Ø§Ø²ÛŒ",
-    "dl_badge": "Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø±Ø§ÛŒÚ¯Ø§Ù†",
-    "dl_title": "Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø± Z VPN",
-    "dl_sub": "Ø³Ø§Ø²Ú¯Ø§Ø± Ø¨Ø§ ØªÙ…Ø§Ù…ÛŒ Ø³ÛŒØ³ØªÙ…â€ŒØ¹Ø§Ù…Ù„â€ŒÙ‡Ø§ÛŒ Ø§ØµÙ„ÛŒ Ø¯Ø³Ú©ØªØ§Ù¾ Ùˆ Ù…ÙˆØ¨Ø§ÛŒÙ„.",
-    "btn_dl_android": "Ø¯Ø§Ù†Ù„ÙˆØ¯ ÙØ§ÛŒÙ„ APK",
-    "modal_sub": "Ø¯Ø±Ú¯Ø§Ù‡ Ù¾Ø±Ø¯Ø§Ø®Øª Ø§Ù…Ù† Ø¨Ø§ Ø±Ù…Ø²Ù†Ú¯Ø§Ø±ÛŒ Ø³Ø±ØªØ§Ø³Ø±ÛŒ",
-    "form_email_lbl": "Ø¢Ø¯Ø±Ø³ Ø§ÛŒÙ…ÛŒÙ„ (Ø¬Ù‡Øª Ø¯Ø±ÛŒØ§ÙØª Ú©Ø¯ Ù„Ø§ÛŒØ³Ù†Ø³)",
-    "form_account_lbl": "Ø´Ù†Ø§Ø³Ù‡ Ú©Ø§Ø±Ø¨Ø±ÛŒ / Ø¯Ø³ØªÚ¯Ø§Ù‡ (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)",
-    "summary_total": "Ù…Ø¨Ù„Øº Ú©Ù„ Ù‚Ø§Ø¨Ù„ Ù¾Ø±Ø¯Ø§Ø®Øª:",
-    "Due": "Ø³Ø±Ø±Ø³ÛŒØ¯ ÙÙˆØ±ÛŒ",
-    "modal_security_notice": "Ø±Ù…Ø²Ù†Ú¯Ø§Ø±ÛŒ 256 Ø¨ÛŒØªÛŒ SSL. Ù„Ø§ÛŒØ³Ù†Ø³ Ø¨Ù„Ø§ÙØ§ØµÙ„Ù‡ Ù¾Ø³ Ø§Ø² ØªØ§ÛŒÛŒØ¯ ØªØ±Ø§Ú©Ù†Ø´ ØµØ§Ø¯Ø± Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
-    "method_stripe_title": "Ú©Ø§Ø±Øª Ø¨Ø§Ù†Ú©ÛŒ",
+    "proto_openvpn_desc": "شتاب‌دهنده کرنل لینوکس برای ارائه بیشترین پهنای باند ممکن بدون افت سرعت.",
+    "proto_chain_title": "زنجیره پروکسی چندمرحله‌ای",
+    "proto_chain_desc": "ترکیب و اتصال چندین سرور مختلف به صورت پیاپی برای دستیابی به نهایت ناشناسی.",
+    "game_badge": "شتاب‌دهنده گیمینگ",
+    "game_title": "پینگ فوق‌العاده پایین برای گیمرهای حرفه‌ای",
+    "game_sub": "مسیریابی اختصاصی بسته‌های UDP و تنظیم دقیق هسته‌های پردازنده برای بازی‌های رقابتی.",
+    "game_f1": "اولویت‌بندی بسته‌های UDP در کرنل",
+    "game_f2": "مسیر مستقیم به سرورهای بازی آنلاین",
+    "game_f3": "محافظت بلادرنگ در برابر حملات DDoS",
+    "game_f4": "نمایش زنده پینگ و نوسان (Jitter)",
+    "eco_badge": "سیستم کاملاً رایگان",
+    "eco_title": "دریافت نامحدود امتیاز رایگان",
+    "eco_sub": "بدون پرداخت حتی یک دلار، با جمع‌آوری امتیازات روزانه از وی‌پی‌ان باکیفیت لذت ببرید.",
+    "eco_ad_title": "امتیاز تماشای تبلیغات",
+    "eco_ad_desc": "با دیدن هر تبلیغ کوتاه بلافاصله 20 امتیاز هدیه به حسابتان اضافه می‌شود.",
+    "eco_streak_title": "پاداش حضور روزانه",
+    "eco_streak_desc": "هر روز به برنامه سر بزنید و پاداش روزانه خود را تا سقف 50 امتیاز دریافت کنید.",
+    "eco_ref_title": "دعوت از دوستان",
+    "eco_ref_desc": "کد معرف خود را به اشتراک بگذارید و به ازای هر دوست 50 امتیاز هدیه بگیرید.",
+    "price_badge": "پلن‌های اشتراک",
+    "price_title": "پلن VIP خود را انتخاب کنید",
+    "price_sub": "دسترسی به بیش از 16000 سرور، پروتکل‌های فوق‌پیشرفته و ترافیک نامحدود همراه با 30 روز ضمانت بازگشت وجه.",
+    "plan_w_title": "هفتگی پرو",
+    "plan_w_desc": "تست پرسرعت کوتاه‌مدت، ایده‌آل برای سفرها و امور موقت.",
+    "plan_w_sub": "پرداخت هفتگی",
+    "plan_m_title": "ماهانه VIP",
+    "plan_m_desc": "محبوب‌ترین پلن برای وب‌گردی روزمره، استریم ویدیو و دانلود با کیفیت بالا.",
+    "plan_m_sub": "پرداخت ماهانه",
+    "plan_y_title": "سالانه اولتیمیت",
+    "plan_y_desc": "بهترین و اقتصادی‌ترین گزینه برای محافظت دائم از تمامی دستگاه‌های شما.",
+    "plan_y_sub": "پرداخت سالانه (39.99 دلار در سال)",
+    "plan_best_tag": "بهترین انتخاب",
+    "plan_yp_title": "سالانه پلاس خانوادگی",
+    "plan_yp_desc": "دسترسی نامحدود برای تمام اعضای خانواده با پشتیبانی اختصاصی 24 ساعته.",
+    "plan_yp_sub": "پرداخت سالانه (59.99 دلار در سال)",
+    "feat_all_servers": "دسترسی به 16000+ سرور بین‌المللی",
+    "feat_unlimited": "پهنای باند و حجم ترافیک نامحدود",
+    "feat_gaming": "حالت اختصاصی بازی و کاهش پینگ",
+    "feat_vless": "پشتیبانی از VLESS، Hysteria 2 و WireGuard",
+    "feat_devices": "اتصال همزمان نامحدود دستگاه‌ها",
+    "feat_tor": "مسیریابی پیازی و پل‌های امنیتی Tor",
+    "feat_support": "پشتیبانی فنی 24/7 در تمام روزهای هفته",
+    "feat_gaming_vip": "سرورهای اختصاصی VIP ویژه بازی",
+    "feat_tor_full": "حالت کامل Tor با پل‌های Snowflake",
+    "feat_adblock": "مسدودکننده تبلیغات مزاحم و ترکرها",
+    "feat_guarantee": "30 روز ضمانت بازگشت بی‌قیدوشرط وجه",
+    "feat_family": "پشتیبانی از حداکثر 10 اتصال همزمان",
+    "feat_amnezia": "پشتیبانی انحصاری از پروتکل AmneziaWG",
+    "feat_audit": "گزارش هفتگی امنیت شبکه شخصی",
+    "btn_choose": "انتخاب پلن",
+    "btn_get_yearly": "خرید پلن سالانه",
+    "packs_title": "بسته‌های شارژ امتیاز",
+    "packs_sub": "امتیازات حساب خود را به صورت آنی افزایش داده و امکانات ویژه را فعال کنید.",
+    "btn_buy_pts": "خرید بسته امتیاز",
+    "act_badge": "بررسی فوری",
+    "act_title": "فعالسازی لایسنس خریداری‌شده",
+    "act_sub": "کد لایسنس یا کد تخفیف دارید؟ آن را در این بخش وارد کنید تا فعال شود.",
+    "btn_verify_key": "بررسی و فعالسازی",
+    "dl_badge": "دانلود رایگان",
+    "dl_title": "دانلود نرم‌افزار Z VPN",
+    "dl_sub": "سازگار با تمامی سیستم‌عامل‌های اصلی دسکتاپ و موبایل.",
+    "btn_dl_android": "دانلود فایل APK",
+    "modal_sub": "درگاه پرداخت امن با رمزنگاری سرتاسری",
+    "form_email_lbl": "آدرس ایمیل (جهت دریافت کد لایسنس)",
+    "form_account_lbl": "شناسه کاربری / دستگاه (اختیاری)",
+    "summary_total": "مبلغ کل قابل پرداخت:",
+    "Due": "سررسید فوری",
+    "modal_security_notice": "رمزنگاری 256 بیتی SSL. لایسنس بلافاصله پس از تایید تراکنش صادر می‌شود.",
+    "method_stripe_title": "کارت بانکی",
     "method_stripe_sub": "Visa, Mastercard, Apple Pay",
-    "method_paypal_title": "Ù¾ÛŒâ€ŒÙ¾Ø§Ù„ (PayPal)",
-    "method_paypal_sub": "Ù¾Ø±Ø¯Ø§Ø®Øª Ø§Ù…Ù†",
-    "method_crypto_title": "Ø§Ø±Ø² Ø¯ÛŒØ¬ÛŒØªØ§Ù„ (USDT)",
+    "method_paypal_title": "پی‌پال (PayPal)",
+    "method_paypal_sub": "پرداخت امن",
+    "method_crypto_title": "ارز دیجیتال (USDT)",
     "method_crypto_sub": "TRC20, TON, Web3",
-    "method_wallets_title": "ÙˆØ¯Ø§ÙÙˆÙ† Ùˆ Ø§ÙˆØ±Ù†Ø¬ Ú©Ø´",
-    "method_wallets_sub": "Ú©ÛŒÙ Ù¾ÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ù…ÙˆØ¨Ø§ÛŒÙ„ÛŒ Ù…ØµØ± (EGP)",
-    "lbl_wallet_phone": "Ø´Ù…Ø§Ø±Ù‡ Ú©ÛŒÙ Ù¾ÙˆÙ„ Ù…ÙˆØ¨Ø§ÛŒÙ„ (ÙˆØ¯Ø§ÙÙˆÙ† 010 / Ø§ÙˆØ±Ù†Ø¬ 012):",
-    "ph_wallet_phone": "010xxxxxxxx ÛŒØ§ 012xxxxxxxx (ÛŒØ§ Ø®Ø§Ù„ÛŒ Ø¨Ú¯Ø°Ø§Ø±ÛŒØ¯)",
-    "hint_wallet_phone": "Ø¨Ø±Ø¯Ø§Ø´Øª Ù…Ø³ØªÙ‚ÛŒÙ… Ø¢Ù†ÛŒ: ØªØ§ÛŒÛŒØ¯ Ø¨Ø§ Ú©Ø¯ *9*1# Ø¨Ø±Ø§ÛŒ ÙˆØ¯Ø§ÙÙˆÙ†ØŒ ÛŒØ§ Ø§Ø¹Ù„Ø§Ù† Ø§Ù¾Ù„ÛŒÚ©ÛŒØ´Ù† Ø§ÙˆØ±Ù†Ø¬ Ú©Ø´.",
-    "footer_vodafone_cash": "ÙˆØ¯Ø§ÙÙˆÙ† Ú©Ø´",
-    "footer_orange_cash": "Ø§ÙˆØ±Ù†Ø¬ Ú©Ø´",
-    "modal_plan_badge": "ØªÚ©Ù…ÛŒÙ„ Ø§Ø´ØªØ±Ø§Ú© Ùˆ Ù¾Ø±Ø¯Ø§Ø®Øª",
-    "btn_proceed_payment": "Ø§Ø¯Ø§Ù…Ù‡ Ø¬Ù‡Øª Ù¾Ø±Ø¯Ø§Ø®Øª Ø§Ù…Ù†",
-    "footer_col_proto": "Ù¾Ø±ÙˆØªÚ©Ù„â€ŒÙ‡Ø§",
-    "footer_col_feat": "Ù‚Ø§Ø¨Ù„ÛŒØªâ€ŒÙ‡Ø§",
-    "footer_col_legal": "Ø­Ù‚ÙˆÙ‚ÛŒ Ùˆ Ø§Ø¹ØªÙ…Ø§Ø¯",
-    "footer_accepted_pay": "Ø±ÙˆØ´â€ŒÙ‡Ø§ÛŒ Ù¾Ø±Ø¯Ø§Ø®Øª Ø§Ù…Ù† Ùˆ Ø§Ø±Ø²Ù‡Ø§ÛŒ Ø¯ÛŒØ¬ÛŒØªØ§Ù„ Ù¾Ø°ÛŒØ±ÙØªÙ‡â€ŒØ´Ø¯Ù‡",
-    "method_vfcash_title": "ÙˆØ¯Ø§ÙÙˆÙ† Ú©Ø´",
-    "method_vfcash_sub": "Ú©ÛŒÙ Ù¾ÙˆÙ„ Ù…ÙˆØ¨Ø§ÛŒÙ„ (EGP)",
-    "method_orcash_title": "Ø§ÙˆØ±Ù†Ø¬ Ú©Ø´",
-    "method_orcash_sub": "Ú©ÛŒÙ Ù¾ÙˆÙ„ Ù…ÙˆØ¨Ø§ÛŒÙ„ (EGP)",
-    "lbl_wallet_phone_vf": "Ø´Ù…Ø§Ø±Ù‡ ÙˆØ¯Ø§ÙÙˆÙ† Ú©Ø´ (010xxxxxxxx):",
-    "ph_wallet_phone_vf": "010xxxxxxxx (ÛŒØ§ Ø®Ø§Ù„ÛŒ Ø¨Ú¯Ø°Ø§Ø±ÛŒØ¯)",
-    "hint_wallet_phone_vf": "Ø¨Ø±Ø¯Ø§Ø´Øª Ù…Ø³ØªÙ‚ÛŒÙ… Ø¢Ù†ÛŒ: Ú©Ø¯ *9*1# Ø±Ø§ Ú¯Ø±ÙØªÙ‡ Ùˆ Ø±Ù…Ø² Ø¹Ø¨ÙˆØ± Ø®ÙˆØ¯ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.",
-    "lbl_wallet_phone_or": "Ø´Ù…Ø§Ø±Ù‡ Ø§ÙˆØ±Ù†Ø¬ Ú©Ø´ (012xxxxxxxx):",
-    "ph_wallet_phone_or": "012xxxxxxxx (ÛŒØ§ Ø®Ø§Ù„ÛŒ Ø¨Ú¯Ø°Ø§Ø±ÛŒØ¯)",
-    "hint_wallet_phone_or": "Ø¨Ø±Ø¯Ø§Ø´Øª Ù…Ø³ØªÙ‚ÛŒÙ… Ø¢Ù†ÛŒ: Ø§Ù¾Ù„ÛŒÚ©ÛŒØ´Ù† Orange Cash Ø±Ø§ Ø¨Ø§Ø² Ú©Ø±Ø¯Ù‡ Ùˆ ØªØ§ÛŒÛŒØ¯ Ù†Ù…Ø§ÛŒÛŒØ¯.",
-    "nav_signin": "ÙˆØ±ÙˆØ¯",
-    "login_title": "ÙˆØ±ÙˆØ¯ Ø¨Ù‡ Ø­Ø³Ø§Ø¨ Ú©Ø§Ø±Ø¨Ø±ÛŒ ZVPN",
-    "login_sub": "Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ù„Ø§ÛŒØ³Ù†Ø³â€ŒÙ‡Ø§ØŒ Ø§Ù…ØªÛŒØ§Ø²Ø§Øª Ùˆ Ø³Ø±ÙˆØ±Ù‡Ø§ÛŒ Ø¨Ø±Ú¯Ø²ÛŒØ¯Ù‡ Ø¯Ø± ØªÙ…Ø§Ù… Ø¯Ø³ØªÚ¯Ø§Ù‡â€ŒÙ‡Ø§.",
-    "login_guarantee": "Ø­ÙØ¸ Ú©Ø§Ù…Ù„ Ø­Ø±ÛŒÙ… Ø®ØµÙˆØµÛŒ ØªØ­Øª Ù¾Ø§ÛŒØ¨Ù†Ø¯ÛŒ Ø³ÙØªâ€ŒÙˆØ³Ø®Øª Ø¨Ù‡ Ø¹Ø¯Ù… Ø«Ø¨Øª Ù„Ø§Ú¯.",
-    "acc_id_lbl": "Ø´Ù†Ø§Ø³Ù‡ Ú©Ø§Ø±Ø¨Ø±ÛŒ:",
+    "method_wallets_title": "ودافون و اورنج کش",
+    "method_wallets_sub": "کیف پول‌های موبایلی مصر (EGP)",
+    "lbl_wallet_phone": "شماره کیف پول موبایل (ودافون 010 / اورنج 012):",
+    "ph_wallet_phone": "010xxxxxxxx یا 012xxxxxxxx (یا خالی بگذارید)",
+    "hint_wallet_phone": "برداشت مستقیم آنی: تایید با کد *9*1# برای ودافون، یا اعلان اپلیکیشن اورنج کش.",
+    "footer_vodafone_cash": "ودافون کش",
+    "footer_orange_cash": "اورنج کش",
+    "modal_plan_badge": "تکمیل اشتراک و پرداخت",
+    "btn_proceed_payment": "ادامه جهت پرداخت امن",
+    "footer_col_proto": "پروتکل‌ها",
+    "footer_col_feat": "قابلیت‌ها",
+    "footer_col_legal": "حقوقی و اعتماد",
+    "footer_accepted_pay": "روش‌های پرداخت امن و ارزهای دیجیتال پذیرفته‌شده",
+    "method_vfcash_title": "ودافون کش",
+    "method_vfcash_sub": "کیف پول موبایل (EGP)",
+    "method_orcash_title": "اورنج کش",
+    "method_orcash_sub": "کیف پول موبایل (EGP)",
+    "lbl_wallet_phone_vf": "شماره ودافون کش (010xxxxxxxx):",
+    "ph_wallet_phone_vf": "010xxxxxxxx (یا خالی بگذارید)",
+    "hint_wallet_phone_vf": "برداشت مستقیم آنی: کد *9*1# را گرفته و رمز عبور خود را وارد کنید.",
+    "lbl_wallet_phone_or": "شماره اورنج کش (012xxxxxxxx):",
+    "ph_wallet_phone_or": "012xxxxxxxx (یا خالی بگذارید)",
+    "hint_wallet_phone_or": "برداشت مستقیم آنی: اپلیکیشن Orange Cash را باز کرده و تایید نمایید.",
+    "nav_signin": "ورود",
+    "login_title": "ورود به حساب کاربری ZVPN",
+    "login_sub": "همگام‌سازی لایسنس‌ها، امتیازات و سرورهای برگزیده در تمام دستگاه‌ها.",
+    "login_guarantee": "حفظ کامل حریم خصوصی تحت پایبندی سفت‌وسخت به عدم ثبت لاگ.",
+    "acc_id_lbl": "شناسه کاربری:",
     "ID": "ID",
-    "acc_pts_lbl": "Ù…ÙˆØ¬ÙˆØ¯ÛŒ Ø§Ù…ØªÛŒØ§Ø²:",
-    "acc_pts_note": "Ø§Ø² Ø§Ù…ØªÛŒØ§Ø²Ø§Øª Ø¨Ø±Ø§ÛŒ Ø§ØªØµØ§Ù„ Ùˆ Ø¨Ø§Ø²Ú¯Ø´Ø§ÛŒÛŒ Ù‚Ø§Ø¨Ù„ÛŒØªâ€ŒÙ‡Ø§ÛŒ VIP Ø§Ø³ØªÙØ§Ø¯Ù‡ Ú©Ù†ÛŒØ¯.",
-    "acc_streak_lbl": "Ø±ÙˆØ²Ù‡Ø§ÛŒ Ù…ØªÙˆØ§Ù„ÛŒ Ø­Ø¶ÙˆØ±:",
-    "acc_tier_lbl": "Ø³Ø·Ø­ Ú©Ø§Ø±Ø¨Ø±ÛŒ ÙØ¹Ù„ÛŒ:",
-    "acc_ref_lbl": "Ú©Ø¯ Ù…Ø¹Ø±Ù Ø´Ù…Ø§:",
-    "acc_my_keys_title": "Ú©Ø¯Ù‡Ø§ÛŒ Ù„Ø§ÛŒØ³Ù†Ø³ Ù…Ù†:",
-    "acc_redeem_title": "Ø§Ø¹ØªØ¨Ø§Ø±Ø³Ù†Ø¬ÛŒ Ú©Ø¯ Ù‡Ø¯ÛŒÙ‡:",
-    "Account": "Ø­Ø³Ø§Ø¨ Ú©Ø§Ø±Ø¨Ø±ÛŒ",
-    "btn_claim_streak": "Ø¯Ø±ÛŒØ§ÙØª Ù¾Ø§Ø¯Ø§Ø´ Ø§Ù…Ø±ÙˆØ²",
-    "btn_signout": "Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨",
-    "btn_upgrade_account": "Ø§Ø±ØªÙ‚Ø§ Ø¨Ù‡ Ø§Ø´ØªØ±Ø§Ú© VIP",
-    "btn_copy": "Ú©Ù¾ÛŒ",
-    "btn_redeem": "Ø«Ø¨Øª Ú©Ø¯",
-    "login_or_alt": "ÛŒØ§ ÙˆØ±ÙˆØ¯ Ù…Ø³ØªÙ‚ÛŒÙ… Ø¨Ø§ Ø´Ù†Ø§Ø³Ù‡ Ú©Ø§Ø±Ø¨Ø±ÛŒ / Ù„Ø§ÛŒØ³Ù†Ø³",
-    "btn_access": "ÙˆØ±ÙˆØ¯",
-    "donate_badge": "Ø­Ù…Ø§ÛŒØª Ø§Ø² Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø´Ø¨Ú©Ù‡",
-    "donate_title": "Ú©Ù…Ú©â€ŒÙ‡Ø§ÛŒ Ù…Ø§Ù„ÛŒ Ø±Ù…Ø²Ø§Ø±Ø²ÛŒ",
-    "donate_sub": "ØªÙ…Ø§Ù… Ú©Ù…Ú©â€ŒÙ‡Ø§ÛŒ Ù…Ø§Ù„ÛŒ Ù…Ø³ØªÙ‚ÛŒÙ…Ø§Ù‹ ØµØ±Ù Ù†Ú¯Ù‡Ø¯Ø§Ø±ÛŒ Ø³Ø±ÙˆØ±Ù‡Ø§ Ùˆ Ø§Ø±ØªÙ‚Ø§ÛŒ Ù¾Ù‡Ù†Ø§ÛŒ Ø¨Ø§Ù†Ø¯ Ø¬Ù‡Ø§Ù†ÛŒ Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
-    "addresses": "Ø¢Ø¯Ø±Ø³ Ø±Ù…Ø²Ø§Ø±Ø²ÛŒ",
-    "btn_copy_addr": "Ú©Ù¾ÛŒ Ø¢Ø¯Ø±Ø³ Ú©ÛŒÙ Ù¾ÙˆÙ„",
-    "btn_show_qr": "Ù†Ù…Ø§ÛŒØ´ QR Ú©Ø¯",
-    "donate_footer_note": "ØªÙ…Ø§Ù… Ù…Ø¨Ø§Ù„Øº Ø§Ù‡Ø¯Ø§ÛŒÛŒ ØµØ±Ù Ú¯Ø³ØªØ±Ø´ Ø²ÛŒØ±Ø³Ø§Ø®Øªâ€ŒÙ‡Ø§ Ùˆ ØªÙˆØ³Ø¹Ù‡ Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ Ù…Ù‚Ø§Ø¨Ù„Ù‡ Ø¨Ø§ Ø³Ø§Ù†Ø³ÙˆØ± Ù…ÛŒâ€ŒÚ¯Ø±Ø¯Ø¯.",
-    "legal_title": "Ù‚ÙˆØ§Ù†ÛŒÙ† Ø´Ø±Ø§ÛŒØ· Ø§Ø³ØªÙØ§Ø¯Ù‡ Ùˆ Ø­ÙØ¸ Ø­Ø±ÛŒÙ… Ø®ØµÙˆØµÛŒ",
-    "hub_badge": "âš¡ ÙØ§ÛŒÙ„â€ŒÙ‡Ø§ÛŒ Ú©Ø§Ù†ÙÛŒÚ¯ Ù…Ø³ØªÙ‚ÛŒÙ… (.OVPN / WIREGUARD)",
-    "hub_title": "Ø¯Ø§Ù†Ù„ÙˆØ¯ Ú©Ø§Ù†ÙÛŒÚ¯â€ŒÙ‡Ø§ÛŒ Ù¾Ø±Ø³Ø±Ø¹Øª Ø³Ø±ÙˆØ±",
-    "hub_sub": "Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù¾Ø±ÙˆÙØ§ÛŒÙ„â€ŒÙ‡Ø§ÛŒ Ù…Ø³ØªÙ‚Ù„ Ø¨Ø±Ø§ÛŒ Ú©Ù„Ø§ÛŒÙ†Øªâ€ŒÙ‡Ø§ÛŒ OpenVPNØŒ WireGuard Ùˆ VLESS. Ø¨Ø§Ø²Ú¯Ø´Ø§ÛŒÛŒ ÙÙˆØ±ÛŒ Ø¨Ø§ Ø§Ù…ØªÛŒØ§Ø² ÛŒØ§ ØªÙ…Ø§Ø´Ø§ÛŒ ØªØ¨Ù„ÛŒØº.",
-    "hub_open_all": "Ù…Ø´Ø§Ù‡Ø¯Ù‡ ØªÙ…Ø§Ù… Û±Û¶Ù¬Û°Û°Û°+ Ø³Ø±ÙˆØ± Ø¯Ø± Ù‡Ø§Ø¨ Ø§Ø®ØªØµØ§ØµÛŒ Ø³Ø±ÙˆØ±Ù‡Ø§ â†",
-    "nav_configs": "Ù‡Ø§Ø¨ Ø³Ø±ÙˆØ±Ù‡Ø§",
-    "modal_cfg_desc": "Ù†Ø­ÙˆÙ‡ Ø¨Ø§Ø²Ú¯Ø´Ø§ÛŒÛŒ Ùˆ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø§ÛŒÙ† ÙØ§ÛŒÙ„ Ú©Ø§Ù†ÙÛŒÚ¯ Ø±Ù…Ø²Ú¯Ø°Ø§Ø±ÛŒâ€ŒØ´Ø¯Ù‡ Ø±Ø§ Ø§Ù†ØªØ®Ø§Ø¨ Ú©Ù†ÛŒØ¯:",
-    "watch_ad_pts_txt": "ØªÙ…Ø§Ø´Ø§ÛŒ ØªØ¨Ù„ÛŒØº (+Û±Û° Ø§Ù…ØªÛŒØ§Ø²)",
-    "btn_watch_ad_pts": "ØªÙ…Ø§Ø´Ø§ÛŒ ØªØ¨Ù„ÛŒØº (+Û±Û° Ø§Ù…ØªÛŒØ§Ø²)",
-    "win_smartscreen_tip": "ðŸ›¡ï¸ Ø§Ø®Ø·Ø§Ø± ÙˆÛŒÙ†Ø¯ÙˆØ² Ø§Ø³Ù…Ø§Ø±Øªâ€ŒØ§Ø³Ú©Ø±ÛŒÙ†ØŸ Ø±ÙˆÛŒ <b>More info</b> Ùˆ Ø³Ù¾Ø³ <b>Run anyway</b> Ú©Ù„ÛŒÚ© Ú©Ù†ÛŒØ¯",
-    "dl_sub_platforms": "Ù‚Ø§Ø¨Ù„ Ù†ØµØ¨ Ø¨Ø± Ø±ÙˆÛŒ ØªÙ…Ø§Ù…ÛŒ Ù¾Ù„ØªÙØ±Ù…â€ŒÙ‡Ø§ÛŒ Ø§ØµÙ„ÛŒ. Ù†Ø³Ø®Ù‡",
-    "dl_win_desc": "ÙˆÛŒÙ†Ø¯ÙˆØ² Û±Û° / Û±Û± â€” Û¶Û´ Ø¨ÛŒØªÛŒ",
-    "dl_btn_win_msi": "Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù†ØµØ¨â€ŒÚ©Ù†Ù†Ø¯Ù‡ .MSI",
-    "dl_linux_desc": "Ø§ÙˆØ¨ÙˆÙ†ØªÙˆ Â· Ø¯Ø¨ÛŒØ§Ù† Â· ÙØ¯ÙˆØ±Ø§ Â· Ø¹Ù…ÙˆÙ…ÛŒ",
-    "dl_btn_linux_deb": "Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø¨Ø³ØªÙ‡ .DEB",
-    "dl_btn_linux_tar": "Ù†Ø³Ø®Ù‡ Ù¾Ø±ØªØ§Ø¨Ù„ (.tar.gz)",
-    "dl_mac_desc": "Ù…Ú© macOS 12 Monterey Ø¨Ù‡ Ø¨Ø¹Ø¯",
-    "badge_coming_soon": "Ø¨Ù‡â€ŒØ²ÙˆØ¯ÛŒ",
-    "btn_notify_ready": "Ù¾Ø³ Ø§Ø² Ø§Ù†ØªØ´Ø§Ø± Ø¨Ù‡ Ù…Ù† Ø§Ø·Ù„Ø§Ø¹ Ø¨Ø¯Ù‡",
-    "dl_android_desc": "Ø§Ù†Ø¯Ø±ÙˆÛŒØ¯ Û¸.Û° Ø¨Ù‡ Ø¨Ø§Ù„Ø§ Â· ARM64 / x86_64",
-    "btn_dl_apk": "Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù…Ø³ØªÙ‚ÛŒÙ… ÙØ§ÛŒÙ„ APK",
-    "dl_ios_desc": "Ø¢ÛŒÙÙˆÙ† Â· Ø¢ÛŒÙ¾Ø¯ Â· iOS 15+",
-    "badge_app_store_review": "Ø¯Ø± Ø­Ø§Ù„ Ø¨Ø±Ø±Ø³ÛŒ Ø¯Ø± Ø§Ù¾ Ø§Ø³ØªÙˆØ±",
-    "dl_chrome_desc": "Ú©Ø±ÙˆÙ… Â· Ø§Ø¬ Â· Ø¨Ø±ÛŒÙˆ â€” Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ MV3",
-    "dl_btn_chrome_zip": "Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø§ÙØ²ÙˆÙ†Ù‡ (.zip)",
-    "dl_btn_chrome_ext": "Ø§ÙØ²ÙˆÙ†Ù‡ Ù…Ø±ÙˆØ±Ú¯Ø± Ú©Ø±ÙˆÙ…",
-    "dl_btn_mac_dmg": "Ù…Ú© (Ø¨Ø³ØªÙ‡ DMG)",
-    "dl_btn_linux_pkg": "Ù„ÛŒÙ†ÙˆÚ©Ø³ (Ø¨Ø³ØªÙ‡ DEB)",
-    "cli_quick_install_title": "Ù†ØµØ¨ Ø³Ø±ÛŒØ¹ Ø§Ø² Ø·Ø±ÛŒÙ‚ ØªØ±Ù…ÛŒÙ†Ø§Ù„ (CMD / PowerShell / Bash)",
-    "cli_no_browser": "Ø¨Ø¯ÙˆÙ† Ù†ÛŒØ§Ø² Ø¨Ù‡ Ø¨Ø§Ø² Ú©Ø±Ø¯Ù† Ù…Ø±ÙˆØ±Ú¯Ø±",
-    "cli_desc": "Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø®ÙˆØ¯Ú©Ø§Ø±ØŒ Ø¨Ø±Ø±Ø³ÛŒ Ø§Ù…Ø¶Ø§ÛŒ Ø§Ù…Ù†ÛŒØªÛŒ Ùˆ Ø§Ø¬Ø±Ø§ÛŒ ZVPN Ø§Ø² Ø·Ø±ÛŒÙ‚ Ø´Ø¨Ú©Ù‡ Ù„Ø¨Ù‡ Ú©Ù„ÙˆØ¯ÙÙ„Ø±.",
-    "pack_starter_title": "Ø¨Ø³ØªÙ‡ Ø§Ø³ØªØ§Ø±ØªØ±",
-    "pack_pro_title": "ØªÙ‚ÙˆÛŒØªâ€ŒÚ©Ù†Ù†Ø¯Ù‡ Ù¾Ø±Ùˆ",
-    "pack_ultra_title": "ØµÙ†Ø¯ÙˆÙ‚Ú†Ù‡ Ø§Ù„ØªØ±Ø§",
-    "cfg_profile_title": "Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ø³Ø±ÙˆØ±",
-    "cfg_unlock_ad_title": "Ø¨Ø§Ø²Ú¯Ø´Ø§ÛŒÛŒ Ø±Ø§ÛŒÚ¯Ø§Ù† Ø¨Ø§ ØªÙ…Ø§Ø´Ø§ÛŒ ØªØ¨Ù„ÛŒØº",
-    "cfg_unlock_ad_bonus": "+Û±Û° Ø§Ù…ØªÛŒØ§Ø² Ø¬Ø§ÛŒØ²Ù‡",
-    "cfg_unlock_ad_desc": "ÛŒÚ© ÙˆÛŒØ¯ÛŒÙˆ Ú©ÙˆØªØ§Ù‡ ØªÙ…Ø§Ø´Ø§ Ú©Ù†ÛŒØ¯ ØªØ§ Ø§ÛŒÙ† Ù¾Ø±ÙˆÙØ§ÛŒÙ„ ÙÙˆØ±Ø§Ù‹ Ø¨Ø§Ø² Ø´Ø¯Ù‡ Ùˆ Û±Û° Ø§Ù…ØªÛŒØ§Ø² Ø¬Ø§ÛŒØ²Ù‡ Ø¯Ø±ÛŒØ§ÙØª Ú©Ù†ÛŒØ¯.",
-    "btn_unlock_ad": "ØªÙ…Ø§Ø´Ø§ÛŒ ØªØ¨Ù„ÛŒØº Ùˆ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø±Ø§ÛŒÚ¯Ø§Ù†",
-    "cfg_unlock_pts_title": "Ø¨Ø§Ø²Ú¯Ø´Ø§ÛŒÛŒ ÙÙˆØ±ÛŒ Ø¨Ø§ Ø§Ù…ØªÛŒØ§Ø²",
-    "cfg_unlock_pts_balance": "Ù…ÙˆØ¬ÙˆØ¯ÛŒ Ø´Ù…Ø§: Û° Ø§Ù…ØªÛŒØ§Ø²",
-    "cfg_unlock_pts_desc": "Ú©Ø³Ø± Ûµ Ø§Ù…ØªÛŒØ§Ø² Ø§Ø² Ø­Ø³Ø§Ø¨ Ø¨Ø±Ø§ÛŒ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø¨Ø¯ÙˆÙ† Ù…Ø¹Ø·Ù„ÛŒ.",
-    "btn_unlock_pts": "Ú©Ø³Ø± Ûµ Ø§Ù…ØªÛŒØ§Ø² Ùˆ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø¢Ù†ÛŒ",
-    "legal_sec1_title": "Û±. ØªØ¶Ù…ÛŒÙ† Ù…Ø·Ù„Ù‚ Ø¹Ø¯Ù… Ø°Ø®ÛŒØ±Ù‡ Ú¯Ø²Ø§Ø±Ø´ (Zero-Logs)",
-    "legal_sec1_desc": "Ø²Ø¯ ÙˆÛŒâ€ŒÙ¾ÛŒâ€ŒØ§Ù† Ú©Ø§Ù…Ù„Ø§Ù‹ Ø¨Ø± Ø±ÙˆÛŒ Ø­Ø§ÙØ¸Ù‡ Ù…ÙˆÙ‚Øª (RAM) Ú©Ø§Ø± Ù…ÛŒâ€ŒÚ©Ù†Ø¯. Ù…Ø§ Ù‡ÛŒÚ† Ø¢ÛŒâ€ŒÙ¾ÛŒØŒ Ø¯Ø±Ø®ÙˆØ§Ø³Øª ÙˆØ¨ ÛŒØ§ ØªØ±Ø§ÙÛŒÚ©ÛŒ Ø±Ø§ Ø°Ø®ÛŒØ±Ù‡ Ù†Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ….",
-    "legal_sec2_title": "Û². Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯Ù‡Ø§ÛŒ Ø§Ù…Ù†ÛŒØªÛŒ Ø±Ù…Ø²Ù†Ú¯Ø§Ø±ÛŒ",
-    "legal_sec2_desc": "ØªÙ…Ø§Ù…ÛŒ Ø§Ø±ØªØ¨Ø§Ø·Ø§Øª ØªÙˆØ³Ø· Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ÛŒ ChaCha20-Poly1305 Ùˆ AES-256-GCM Ù…Ø­Ø§ÙØ¸Øª Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.",
-    "legal_sec3_title": "Û³. Ø¶Ù…Ø§Ù†Øª Ø¨Ø§Ø²Ú¯Ø´Øª ÙˆØ¬Ù‡ Û³Û° Ø±ÙˆØ²Ù‡",
-    "legal_sec3_desc": "Ø¯Ø± ØµÙˆØ±Øª Ø¹Ø¯Ù… Ø±Ø¶Ø§ÛŒØª Ú©Ø§Ù…Ù„ØŒ ØªØ§ Û³Û° Ø±ÙˆØ² Ø¨Ø§ itsbaask@gmail.com ØªÙ…Ø§Ø³ Ø¨Ú¯ÛŒØ±ÛŒØ¯ ØªØ§ Ú©Ù„ ÙˆØ¬Ù‡ Ø¨Ø§Ø²Ú¯Ø±Ø¯Ø§Ù†Ø¯Ù‡ Ø´ÙˆØ¯.",
-    "legal_sec4_title": "Û´. Ø³ÛŒØ§Ø³Øª Ø§Ø³ØªÙØ§Ø¯Ù‡ Ù…Ù†ØµÙØ§Ù†Ù‡",
-    "legal_sec4_desc": "Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ø³Ø±ÙˆÛŒØ³ Ø¨Ø±Ø§ÛŒ Ø­Ù…Ù„Ø§Øª Ø¯ÛŒØ¯Ø§Ø³ØŒ Ø§Ø±Ø³Ø§Ù„ Ù‡Ø±Ø²Ù†Ø§Ù…Ù‡ ÛŒØ§ Ù†ÙÙˆØ°Ù‡Ø§ÛŒ ØºÛŒØ±Ù‚Ø§Ù†ÙˆÙ†ÛŒ Ú©Ø§Ù…Ù„Ø§Ù‹ Ù…Ù…Ù†ÙˆØ¹ Ø§Ø³Øª.",
-    "btn_close": "Ø¨Ø³ØªÙ†",
-    "game_cluster_title": "Ù¾ÛŒÙ†Ú¯ Ø²Ù†Ø¯Ù‡ Ú©Ù„Ø§Ø³ØªØ±Ù‡Ø§ÛŒ Ú¯ÛŒÙ…ÛŒÙ†Ú¯",
-    "game_ping_badge": "Ù¾ÛŒÙ†Ú¯ Ø²Ù†Ø¯Ù‡ TCP",
-    "cluster_frankfurt": "ÙØ±Ø§Ù†Ú©ÙÙˆØ±Øª (Ù…Ø±Ú©Ø² Ø§Ø±ÙˆÙ¾Ø§)",
-    "cluster_dubai": "Ø¯Ø¨ÛŒ (Ø®Ø§ÙˆØ±Ù…ÛŒØ§Ù†Ù‡)",
-    "cluster_singapore": "Ø³Ù†Ú¯Ø§Ù¾ÙˆØ± (Ø¬Ù†ÙˆØ¨ Ø´Ø±Ù‚ Ø¢Ø³ÛŒØ§)",
-    "cluster_useast": "Ø´Ø±Ù‚ Ø¢Ù…Ø±ÛŒÚ©Ø§ (ÙˆÛŒØ±Ø¬ÛŒÙ†ÛŒØ§)",
-    "login_google_badge": "Ù‡ÙˆÛŒØª ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡ Ú¯ÙˆÚ¯Ù„",
-    "acc_google_linked": "Ù…ØªØµÙ„ Ø¨Ù‡ Ø­Ø³Ø§Ø¨ Ú¯ÙˆÚ¯Ù„",
-    "acc_keys_empty": "Ù‡Ù†ÙˆØ² Ù‡ÛŒÚ† Ú©Ù„ÛŒØ¯ Ù„Ø§ÛŒØ³Ù†Ø³ÛŒ Ø®Ø±ÛŒØ¯Ø§Ø±ÛŒ Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.",
-    "acc_tier_free": "Ø³Ø·Ø­ Ø±Ø§ÛŒÚ¯Ø§Ù†",
-    "acc_tier_no_exp": "Ø¨Ø¯ÙˆÙ† Ø§Ù†Ù‚Ø¶Ø§",
-    "acc_btn_refresh": "â†» Ø¨Ø±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ",
-    "footer_brand_desc": "Ø²ÛŒØ±Ø³Ø§Ø®Øª Ù‚Ø¯Ø±ØªÙ…Ù†Ø¯ Ø¨Ø±Ø§ÛŒ Ø­ÙØ¸ Ø­Ø±ÛŒÙ… Ø®ØµÙˆØµÛŒØŒ Ø´Ø¨Ú©Ù‡ ØªÙˆØ± Ùˆ Ø¨Ø§Ø²ÛŒâ€ŒÙ‡Ø§ÛŒ Ø¢Ù†Ù„Ø§ÛŒÙ†. Ø´Ø¨Ú©Ù‡ Ø¨Ø¯ÙˆÙ† Ú¯Ø²Ø§Ø±Ø´ Ùˆ ØªÙˆÙ†Ù„â€ŒÙ‡Ø§ÛŒ Ø¶Ø¯ ÙÛŒÙ„ØªØ±.",
-    "footer_cloudflare_edge": "Ù…Ø­Ø§ÙØ¸Øª Ø´Ø¯Ù‡ Ø¨Ø§ Ú©Ù„ÙˆØ¯ÙÙ„Ø± Â· Ø±Ù…Ø²Ù†Ú¯Ø§Ø±ÛŒ Ù¾ÛŒØ´Ø±ÙØªÙ‡ ÙˆØ¨â€ŒÚ©Ø±ÛŒÙ¾ØªÙˆ",
-    "footer_link_zerologs": "Ø®Ø·â€ŒÙ…Ø´ÛŒ Ø¹Ø¯Ù… Ø«Ø¨Øª Ù„Ø§Ú¯",
-    "footer_link_terms": "Ø´Ø±Ø§ÛŒØ· Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ø®Ø¯Ù…Ø§Øª",
-    "footer_link_refund": "Ø³ÛŒØ§Ø³Øª Ø¨Ø§Ø²Ù¾Ø±Ø¯Ø§Ø®Øª ÙˆØ¬Ù‡",
-    "msg_key_copied": "Ú©Ù„ÛŒØ¯ Ù„Ø§ÛŒØ³Ù†Ø³ Ø¯Ø± Ø­Ø§ÙØ¸Ù‡ Ù…ÙˆÙ‚Øª Ú©Ù¾ÛŒ Ø´Ø¯!",
-    "msg_acc_refreshed": "Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø­Ø³Ø§Ø¨ Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø¨Ø±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ Ø´Ø¯!",
-    "msg_ad_pts_success": "ðŸŽ‰ ØªØ¨Ø±ÛŒÚ©! +Û±Û° Ø§Ù…ØªÛŒØ§Ø² Ø¨Ù‡ Ù…ÙˆØ¬ÙˆØ¯ÛŒ Ø´Ù…Ø§ Ø§Ø¶Ø§ÙÙ‡ Ø´Ø¯!",
-    "msg_streak_success": "ðŸŽ‰ ØªØ¨Ø±ÛŒÚ©! Ù¾Ø§Ø¯Ø§Ø´ ÙˆØ±ÙˆØ¯ Ù…ØªÙˆØ§Ù„ÛŒ Ø±ÙˆØ²Ø§Ù†Ù‡ Ø¯Ø±ÛŒØ§ÙØª Ø´Ø¯!",
-    "msg_streak_already": "Ù¾Ø§Ø¯Ø§Ø´ Ø§Ù…Ø±ÙˆØ² Ù‚Ø¨Ù„Ø§Ù‹ Ø¯Ø±ÛŒØ§ÙØª Ø´Ø¯Ù‡ Ø§Ø³Øª. ÙØ±Ø¯Ø§ Ù…Ø±Ø§Ø¬Ø¹Ù‡ Ú©Ù†ÛŒØ¯!",
-    "msg_enter_license": "Ù„Ø·ÙØ§Ù‹ Ú©Ù„ÛŒØ¯ Ù„Ø§ÛŒØ³Ù†Ø³ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.",
-    "msg_acc_id_copied": "Ø´Ù†Ø§Ø³Ù‡ Ø­Ø³Ø§Ø¨ Ø¯Ø± Ø­Ø§ÙØ¸Ù‡ Ú©Ù¾ÛŒ Ø´Ø¯!",
-    "msg_ref_copied": "Ù„ÛŒÙ†Ú© Ø¯Ø¹ÙˆØª Ø§Ø®ØªØµØ§ØµÛŒ Ø´Ù…Ø§ Ú©Ù¾ÛŒ Ø´Ø¯!",
-    "msg_signed_out": "Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø§Ø² Ø­Ø³Ø§Ø¨ Ø®Ø§Ø±Ø¬ Ø´Ø¯ÛŒØ¯.",
-    "msg_invalid_email": "Ù„Ø·ÙØ§Ù‹ ÛŒÚ© Ø§ÛŒÙ…ÛŒÙ„ Ù…Ø¹ØªØ¨Ø± ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.",
-    "msg_vf_invalid": "Ø´Ù…Ø§Ø±Ù‡ ÙˆØ¯Ø§ÙÙˆÙ† Ú©Ø´ Ø¨Ø§ÛŒØ¯ Ø¨Ø§ 010 Ø´Ø±ÙˆØ¹ Ø´Ø¯Ù‡ Ùˆ Û±Û± Ø±Ù‚Ù… Ø¨Ø§Ø´Ø¯.",
-    "msg_or_invalid": "Ø´Ù…Ø§Ø±Ù‡ Ø§ÙˆØ±Ù†Ø¬ Ú©Ø´ Ø¨Ø§ÛŒØ¯ Ø¨Ø§ 012 Ø´Ø±ÙˆØ¹ Ø´Ø¯Ù‡ Ùˆ Û±Û± Ø±Ù‚Ù… Ø¨Ø§Ø´Ø¯.",
-    "msg_wallet_pending": "Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ø§Ø±Ø³Ø§Ù„ Ø´Ø¯! ØªØ±Ø§Ú©Ù†Ø´ Ø¸Ø±Ù Ú†Ù†Ø¯ Ø¯Ù‚ÛŒÙ‚Ù‡ Ù¾Ø³ Ø§Ø² Ú©Ø³Ø± ÙˆØ¬Ù‡ ØªØ§ÛŒÛŒØ¯ Ø®ÙˆØ§Ù‡Ø¯ Ø´Ø¯.",
-    "msg_checkout_err": "Ø®Ø·Ø§ Ø¯Ø± ÙØ±Ø¢ÛŒÙ†Ø¯ Ù¾Ø±Ø¯Ø§Ø®Øª: ",
-    "msg_gateway_err": "Ø®Ø·Ø§ Ø¯Ø± Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ø¯Ø±Ú¯Ø§Ù‡ Ù¾Ø±Ø¯Ø§Ø®Øª: ",
-    "msg_addr_copied": "Ø¢Ø¯Ø±Ø³ Ú©ÛŒÙ Ù¾ÙˆÙ„ Ú©Ù¾ÛŒ Ø´Ø¯!",
-    "msg_macos_soon": "Ø§Ù¾Ù„ÛŒÚ©ÛŒØ´Ù† ZVPN Ø¨Ø±Ø§ÛŒ Ù…Ú© Ø¯Ø± Ù…Ø±Ø­Ù„Ù‡ Ø¨Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ù†Ù‡Ø§ÛŒÛŒ Ø§Ø³Øª Ùˆ Ø¨Ù‡â€ŒØ²ÙˆØ¯ÛŒ Ù…Ù†ØªØ´Ø± Ù…ÛŒâ€ŒØ´ÙˆØ¯!",
-    "msg_ios_soon": "Ø§Ù¾Ù„ÛŒÚ©ÛŒØ´Ù† ZVPN Ø¨Ø±Ø§ÛŒ iOS Ø¯Ø± Ù…Ø±Ø­Ù„Ù‡ Ø¨Ø±Ø±Ø³ÛŒ Ø§Ù¾ Ø§Ø³ØªÙˆØ± Ø§Ù¾Ù„ Ø§Ø³Øª Ùˆ Ø¨Ù‡â€ŒØ²ÙˆØ¯ÛŒ Ù…Ù†ØªØ´Ø± Ù…ÛŒâ€ŒØ´ÙˆØ¯!",
-    "doc_title": "Ø²Ø¯ ÙˆÛŒâ€ŒÙ¾ÛŒâ€ŒØ§Ù† â€“ Ø­Ø±ÛŒÙ… Ø®ØµÙˆØµÛŒ Ù†Ø³Ù„ Ø¬Ø¯ÛŒØ¯ØŒ ØªÙˆØ± Ùˆ Ú¯ÛŒÙ…ÛŒÙ†Ú¯",
-    "pay_verified_badge": "âœ“ Ù¾Ø±Ø¯Ø§Ø®Øª Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª ØªØ§ÛŒÛŒØ¯ Ø´Ø¯",
-    "spot_stripe_desc": "Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ø§Ø¹ØªØ¨Ø§Ø±ÛŒ Ø¨ÛŒÙ†â€ŒØ§Ù„Ù…Ù„Ù„ÛŒ (Visa, Mastercard, Apple Pay, Google Pay) Ø¨Ø§ Ø±Ù…Ø²Ù†Ú¯Ø§Ø±ÛŒ 256 Ø¨ÛŒØªÛŒ Stripe",
-    "spot_paypal_desc": "Ù¾Ø±Ø¯Ø§Ø®Øª ÙÙˆØ±ÛŒ Ø¨Ø§ ÛŒÚ© Ú©Ù„ÛŒÚ© Ù‡Ù…Ø±Ø§Ù‡ Ø¨Ø§ Ø¶Ù…Ø§Ù†Øª Ø±Ø³Ù…ÛŒ Ø­ÙØ§Ø¸Øª Ø§Ø² Ø®Ø±ÛŒØ¯Ø§Ø± Ù¾ÛŒâ€ŒÙ¾Ø§Ù„",
-    "spot_crypto_desc": "Ù¾Ø±Ø¯Ø§Ø®Øª Ù…Ø³ØªÙ‚ÛŒÙ… Ú©Ø±ÛŒÙ¾ØªÙˆ Ø¨Ø§ ØªØªØ± USDT (TRC20/TON)ØŒ Ø¨ÛŒØªâ€ŒÚ©ÙˆÛŒÙ† Ùˆ Ø§ØªØ±ÛŒÙˆÙ… Ø§Ø² Ø·Ø±ÛŒÙ‚ NOWPayments",
-    "spot_vfcash_desc": "Ú©ÛŒÙ Ù¾ÙˆÙ„ ÙˆØ¯Ø§ÙÙˆÙ† Ú©Ø´ (010) â€¢ Ú©Ø³Ø± Ù…Ø³ØªÙ‚ÛŒÙ… Ø¨Ù‡ Ù¾ÙˆÙ†Ø¯ Ù…ØµØ± Ø¨Ø§ Ù†Ø±Ø® Ù„Ø­Ø¸Ù‡â€ŒØ§ÛŒ Ø¨Ø§Ù†Ú© (ØªØ§ÛŒÛŒØ¯ Ø¨Ø§ Ú©Ø¯ *9*1#)",
-    "spot_orcash_desc": "Ú©ÛŒÙ Ù¾ÙˆÙ„ Ø§ÙˆØ±Ù†Ø¬ Ú©Ø´ (012) â€¢ Ú©Ø³Ø± Ù…Ø³ØªÙ‚ÛŒÙ… Ø¨Ù‡ Ù¾ÙˆÙ†Ø¯ Ù…ØµØ± Ø¨Ø§ Ù†Ø±Ø® Ù„Ø­Ø¸Ù‡â€ŒØ§ÛŒ Ø¨Ø§Ù†Ú© (ØªØ§ÛŒÛŒØ¯ Ø¯Ø± Ø§Ù¾Ù„ÛŒÚ©ÛŒØ´Ù† Ø§ÙˆØ±Ù†Ø¬)",
-    "spot_egp_rate_prefix": "ðŸ¦ Ù†Ø±Ø® Ù„Ø­Ø¸Ù‡â€ŒØ§ÛŒ Ø¨Ø§Ù†Ú© Ù…Ø±Ú©Ø²ÛŒ:",
+    "acc_pts_lbl": "موجودی امتیاز:",
+    "acc_pts_note": "از امتیازات برای اتصال و بازگشایی قابلیت‌های VIP استفاده کنید.",
+    "acc_streak_lbl": "روزهای متوالی حضور:",
+    "acc_tier_lbl": "سطح کاربری فعلی:",
+    "acc_ref_lbl": "کد معرف شما:",
+    "acc_my_keys_title": "کدهای لایسنس من:",
+    "acc_redeem_title": "اعتبارسنجی کد هدیه:",
+    "Account": "حساب کاربری",
+    "btn_claim_streak": "دریافت پاداش امروز",
+    "btn_signout": "خروج از حساب",
+    "btn_upgrade_account": "ارتقا به اشتراک VIP",
+    "btn_copy": "کپی",
+    "btn_redeem": "ثبت کد",
+    "login_or_alt": "یا ورود مستقیم با شناسه کاربری / لایسنس",
+    "btn_access": "ورود",
+    "donate_badge": "حمایت از پایداری شبکه",
+    "donate_title": "کمک‌های مالی رمزارزی",
+    "donate_sub": "تمام کمک‌های مالی مستقیماً صرف نگهداری سرورها و ارتقای پهنای باند جهانی می‌شود.",
+    "addresses": "آدرس رمزارزی",
+    "btn_copy_addr": "کپی آدرس کیف پول",
+    "btn_show_qr": "نمایش QR کد",
+    "donate_footer_note": "تمام مبالغ اهدایی صرف گسترش زیرساخت‌ها و توسعه ابزارهای مقابله با سانسور می‌گردد.",
+    "legal_title": "قوانین شرایط استفاده و حفظ حریم خصوصی",
+    "hub_badge": "⚡ فایل‌های کانفیگ مستقیم (.OVPN / WIREGUARD)",
+    "hub_title": "دانلود کانفیگ‌های پرسرعت سرور",
+    "hub_sub": "دانلود پروفایل‌های مستقل برای کلاینت‌های OpenVPN، WireGuard و VLESS. بازگشایی فوری با امتیاز یا تماشای تبلیغ.",
+    "hub_open_all": "مشاهده تمام ۱۶٬۰۰۰+ سرور در هاب اختصاصی سرورها ←",
+    "nav_configs": "هاب سرورها",
+    "modal_cfg_desc": "نحوه بازگشایی و دانلود این فایل کانفیگ رمزگذاری‌شده را انتخاب کنید:",
+    "watch_ad_pts_txt": "تماشای تبلیغ (+۱۰ امتیاز)",
+    "btn_watch_ad_pts": "تماشای تبلیغ (+۱۰ امتیاز)",
+    "win_smartscreen_tip": "🛡️ اخطار ویندوز اسمارت‌اسکرین؟ روی <b>More info</b> و سپس <b>Run anyway</b> کلیک کنید",
+    "dl_sub_platforms": "قابل نصب بر روی تمامی پلتفرم‌های اصلی. نسخه",
+    "dl_win_desc": "ویندوز ۱۰ / ۱۱ — ۶۴ بیتی",
+    "dl_btn_win_msi": "دانلود نصب‌کننده .MSI",
+    "dl_linux_desc": "اوبونتو · دبیان · فدورا · عمومی",
+    "dl_btn_linux_deb": "دانلود بسته .DEB",
+    "dl_btn_linux_tar": "نسخه پرتابل (.tar.gz)",
+    "dl_mac_desc": "مک macOS 12 Monterey به بعد",
+    "badge_coming_soon": "به‌زودی",
+    "btn_notify_ready": "پس از انتشار به من اطلاع بده",
+    "dl_android_desc": "اندروید ۸.۰ به بالا · ARM64 / x86_64",
+    "btn_dl_apk": "دانلود مستقیم فایل APK",
+    "dl_ios_desc": "آیفون · آیپد · iOS 15+",
+    "badge_app_store_review": "در حال بررسی در اپ استور",
+    "dl_chrome_desc": "کروم · اج · بریو — استاندارد MV3",
+    "dl_btn_chrome_zip": "دانلود افزونه (.zip)",
+    "dl_btn_chrome_ext": "افزونه مرورگر کروم",
+    "dl_btn_mac_dmg": "مک (بسته DMG)",
+    "dl_btn_linux_pkg": "لینوکس (بسته DEB)",
+    "cli_quick_install_title": "نصب سریع از طریق ترمینال (CMD / PowerShell / Bash)",
+    "cli_no_browser": "بدون نیاز به باز کردن مرورگر",
+    "cli_desc": "دانلود خودکار، بررسی امضای امنیتی و اجرای ZVPN از طریق شبکه لبه کلودفلر.",
+    "pack_starter_title": "بسته استارتر",
+    "pack_pro_title": "تقویت‌کننده پرو",
+    "pack_ultra_title": "صندوقچه الترا",
+    "cfg_profile_title": "پروفایل سرور",
+    "cfg_unlock_ad_title": "بازگشایی رایگان با تماشای تبلیغ",
+    "cfg_unlock_ad_bonus": "+۱۰ امتیاز جایزه",
+    "cfg_unlock_ad_desc": "یک ویدیو کوتاه تماشا کنید تا این پروفایل فوراً باز شده و ۱۰ امتیاز جایزه دریافت کنید.",
+    "btn_unlock_ad": "تماشای تبلیغ و دانلود رایگان",
+    "cfg_unlock_pts_title": "بازگشایی فوری با امتیاز",
+    "cfg_unlock_pts_balance": "موجودی شما: ۰ امتیاز",
+    "cfg_unlock_pts_desc": "کسر ۵ امتیاز از حساب برای دانلود بدون معطلی.",
+    "btn_unlock_pts": "کسر ۵ امتیاز و دانلود آنی",
+    "legal_sec1_title": "۱. تضمین مطلق عدم ذخیره گزارش (Zero-Logs)",
+    "legal_sec1_desc": "زد وی‌پی‌ان کاملاً بر روی حافظه موقت (RAM) کار می‌کند. ما هیچ آی‌پی، درخواست وب یا ترافیکی را ذخیره نمی‌کنیم.",
+    "legal_sec2_title": "۲. استانداردهای امنیتی رمزنگاری",
+    "legal_sec2_desc": "تمامی ارتباطات توسط الگوریتم‌های ChaCha20-Poly1305 و AES-256-GCM محافظت می‌شوند.",
+    "legal_sec3_title": "۳. ضمانت بازگشت وجه ۳۰ روزه",
+    "legal_sec3_desc": "در صورت عدم رضایت کامل، تا ۳۰ روز با itsbaask@gmail.com تماس بگیرید تا کل وجه بازگردانده شود.",
+    "legal_sec4_title": "۴. سیاست استفاده منصفانه",
+    "legal_sec4_desc": "استفاده از سرویس برای حملات دیداس، ارسال هرزنامه یا نفوذهای غیرقانونی کاملاً ممنوع است.",
+    "btn_close": "بستن",
+    "game_cluster_title": "پینگ زنده کلاسترهای گیمینگ",
+    "game_ping_badge": "پینگ زنده TCP",
+    "cluster_frankfurt": "فرانکفورت (مرکز اروپا)",
+    "cluster_dubai": "دبی (خاورمیانه)",
+    "cluster_singapore": "سنگاپور (جنوب شرق آسیا)",
+    "cluster_useast": "شرق آمریکا (ویرجینیا)",
+    "login_google_badge": "هویت تایید شده گوگل",
+    "acc_google_linked": "متصل به حساب گوگل",
+    "acc_keys_empty": "هنوز هیچ کلید لایسنسی خریداری نشده است.",
+    "acc_tier_free": "سطح رایگان",
+    "acc_tier_no_exp": "بدون انقضا",
+    "acc_btn_refresh": "↻ بروزرسانی",
+    "footer_brand_desc": "زیرساخت قدرتمند برای حفظ حریم خصوصی، شبکه تور و بازی‌های آنلاین. شبکه بدون گزارش و تونل‌های ضد فیلتر.",
+    "footer_cloudflare_edge": "محافظت شده با کلودفلر · رمزنگاری پیشرفته وب‌کریپتو",
+    "footer_link_zerologs": "خط‌مشی عدم ثبت لاگ",
+    "footer_link_terms": "شرایط استفاده از خدمات",
+    "footer_link_refund": "سیاست بازپرداخت وجه",
+    "msg_key_copied": "کلید لایسنس در حافظه موقت کپی شد!",
+    "msg_acc_refreshed": "اطلاعات حساب با موفقیت بروزرسانی شد!",
+    "msg_ad_pts_success": "🎉 تبریک! +۱۰ امتیاز به موجودی شما اضافه شد!",
+    "msg_streak_success": "🎉 تبریک! پاداش ورود متوالی روزانه دریافت شد!",
+    "msg_streak_already": "پاداش امروز قبلاً دریافت شده است. فردا مراجعه کنید!",
+    "msg_enter_license": "لطفاً کلید لایسنس را وارد کنید.",
+    "msg_acc_id_copied": "شناسه حساب در حافظه کپی شد!",
+    "msg_ref_copied": "لینک دعوت اختصاصی شما کپی شد!",
+    "msg_signed_out": "با موفقیت از حساب خارج شدید.",
+    "msg_invalid_email": "لطفاً یک ایمیل معتبر وارد کنید.",
+    "msg_vf_invalid": "شماره ودافون کش باید با 010 شروع شده و ۱۱ رقم باشد.",
+    "msg_or_invalid": "شماره اورنج کش باید با 012 شروع شده و ۱۱ رقم باشد.",
+    "msg_wallet_pending": "درخواست ارسال شد! تراکنش ظرف چند دقیقه پس از کسر وجه تایید خواهد شد.",
+    "msg_checkout_err": "خطا در فرآیند پرداخت: ",
+    "msg_gateway_err": "خطا در اتصال به درگاه پرداخت: ",
+    "msg_addr_copied": "آدرس کیف پول کپی شد!",
+    "msg_macos_soon": "اپلیکیشن ZVPN برای مک در مرحله بسته‌بندی نهایی است و به‌زودی منتشر می‌شود!",
+    "msg_ios_soon": "اپلیکیشن ZVPN برای iOS در مرحله بررسی اپ استور اپل است و به‌زودی منتشر می‌شود!",
+    "doc_title": "زد وی‌پی‌ان – حریم خصوصی نسل جدید، تور و گیمینگ",
+    "pay_verified_badge": "✓ پرداخت با موفقیت تایید شد",
+    "spot_stripe_desc": "کارت‌های اعتباری بین‌المللی (Visa, Mastercard, Apple Pay, Google Pay) با رمزنگاری 256 بیتی Stripe",
+    "spot_paypal_desc": "پرداخت فوری با یک کلیک همراه با ضمانت رسمی حفاظت از خریدار پی‌پال",
+    "spot_crypto_desc": "پرداخت مستقیم کریپتو با تتر USDT (TRC20/TON)، بیت‌کوین و اتریوم از طریق NOWPayments",
+    "spot_vfcash_desc": "کیف پول ودافون کش (010) • کسر مستقیم به پوند مصر با نرخ لحظه‌ای بانک (تایید با کد *9*1#)",
+    "spot_orcash_desc": "کیف پول اورنج کش (012) • کسر مستقیم به پوند مصر با نرخ لحظه‌ای بانک (تایید در اپلیکیشن اورنج)",
+    "spot_egp_rate_prefix": "🏦 نرخ لحظه‌ای بانک مرکزی:",
     "ph_email": "name@example.com",
-    "ph_account": "Ù…Ø§Ù†Ù†Ø¯ dev_xxxx ÛŒØ§ Ø®Ø§Ù„ÛŒ Ø¨Ú¯Ø°Ø§Ø±ÛŒØ¯",
-    "footer_link_gaming": "Ø­Ø§Ù„Øª Ú¯ÛŒÙ…ÛŒÙ†Ú¯ ÙÙˆÙ‚â€ŒØ­Ø±ÙÙ‡â€ŒØ§ÛŒ",
-    "footer_link_economy": "Ø³ÛŒØ³ØªÙ… Ø§Ù…ØªÛŒØ§Ø²Ø¯Ù‡ÛŒ Ø±Ø§ÛŒÚ¯Ø§Ù†",
-    "footer_link_activate": "ØªØ§ÛŒÛŒØ¯ Ø§Ø¹ØªØ¨Ø§Ø± Ù„Ø§ÛŒØ³Ù†Ø³",
-    "footer_link_pricing": "Ø§Ø´ØªØ±Ø§Ú©â€ŒÙ‡Ø§ÛŒ Ø§Ø®ØªØµØ§ØµÛŒ VIP",
-    "footer_link_download": "Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø§Ù¾Ù„ÛŒÚ©ÛŒØ´Ù†",
-    "footer_link_privacy": "Ø³ÛŒØ§Ø³Øª Ø­ÙØ¸ Ø­Ø±ÛŒÙ… Ø®ØµÙˆØµÛŒ",
-    "footer_link_canary": "Ø¨ÛŒØ§Ù†ÛŒÙ‡ Ù‚Ù†Ø§Ø±ÛŒ Ø´ÙØ§ÙÛŒØª",
-    "dl_ios_coming_soon": "Ø§Ù¾ Ø§Ø³ØªÙˆØ± â€” Ø¨Ù‡â€ŒØ²ÙˆØ¯ÛŒ"
+    "ph_account": "مانند dev_xxxx یا خالی بگذارید",
+    "footer_link_gaming": "حالت گیمینگ فوق‌حرفه‌ای",
+    "footer_link_economy": "سیستم امتیازدهی رایگان",
+    "footer_link_activate": "تایید اعتبار لایسنس",
+    "footer_link_pricing": "اشتراک‌های اختصاصی VIP",
+    "footer_link_download": "دانلود اپلیکیشن",
+    "footer_link_privacy": "سیاست حفظ حریم خصوصی",
+    "footer_link_canary": "بیانیه قناری شفافیت",
+    "dl_ios_coming_soon": "اپ استور — به‌زودی"
   }
 };
 
 const LANG_META = {
-  en: { label: 'English', flag: 'ðŸ‡¬ðŸ‡§', dir: 'ltr' },
-  ar: { label: 'Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©', flag: 'ðŸ‡¸ðŸ‡¦', dir: 'rtl' },
-  es: { label: 'EspaÃ±ol', flag: 'ðŸ‡ªðŸ‡¸', dir: 'ltr' },
-  fr: { label: 'FranÃ§ais', flag: 'ðŸ‡«ðŸ‡·', dir: 'ltr' },
-  de: { label: 'Deutsch', flag: 'ðŸ‡©ðŸ‡ª', dir: 'ltr' },
-  ru: { label: 'Ð ÑƒÑÑÐºÐ¸Ð¹', flag: 'ðŸ‡·ðŸ‡º', dir: 'ltr' },
-  zh: { label: 'ç®€ä½“ä¸­æ–‡', flag: 'ðŸ‡¨ðŸ‡³', dir: 'ltr' },
-  fa: { label: 'ÙØ§Ø±Ø³ÛŒ', flag: 'ðŸ‡®ðŸ‡·', dir: 'rtl' },
+  en: { label: 'English', flag: '🇬🇧', dir: 'ltr' },
+  ar: { label: 'العربية', flag: '🇸🇦', dir: 'rtl' },
+  es: { label: 'Español', flag: '🇪🇸', dir: 'ltr' },
+  fr: { label: 'Français', flag: '🇫🇷', dir: 'ltr' },
+  de: { label: 'Deutsch', flag: '🇩🇪', dir: 'ltr' },
+  ru: { label: 'Русский', flag: '🇷🇺', dir: 'ltr' },
+  zh: { label: '简体中文', flag: '🇨🇳', dir: 'ltr' },
+  fa: { label: 'فارسی', flag: '🇮🇷', dir: 'rtl' },
 };
 
 // Checkout & State Globals (Hoisted safely to prevent TDZ)
@@ -5355,7 +5355,7 @@ if (demoInputEl) {
 }
 updateDemoCiphertext();
 
-// â”€â”€â”€ Google Identity & User Account Portal â”€â”€â”€
+// ─── Google Identity & User Account Portal ───
 const GOOGLE_CLIENT_ID = '618576060813-lce4v7sepii5e6ohua4ct4hflkg1mju7.apps.googleusercontent.com';
 
 function initGoogleAuth() {
@@ -5443,7 +5443,7 @@ async function loginWithAltId() {
 
   if (!val) {
     errEl.style.display = 'block';
-    errEl.textContent = currentLang === 'ar' ? 'ÙŠØ±Ø¬Ù‰ Ø¥Ø¯Ø®Ø§Ù„ Ù…Ø¹Ø±Ù Ø§Ù„Ø­Ø³Ø§Ø¨ Ø£Ùˆ ÙƒÙˆØ¯ Ø§Ù„ØªØ±Ø®ÙŠØµ.' : 'Please enter an Account ID or License Key.';
+    errEl.textContent = currentLang === 'ar' ? 'يرجى إدخال معرف الحساب أو كود الترخيص.' : 'Please enter an Account ID or License Key.';
     return;
   }
 
@@ -5455,7 +5455,7 @@ async function loginWithAltId() {
     const res = await fetch('/api/v1/user/account?account_id=' + encodeURIComponent(val));
     const data = await res.json();
     btn.disabled = false;
-    btn.textContent = currentLang === 'ar' ? 'Ø¯Ø®ÙˆÙ„' : 'Open';
+    btn.textContent = currentLang === 'ar' ? 'دخول' : 'Open';
 
     if (data.success) {
       currentUser = data;
@@ -5465,11 +5465,11 @@ async function loginWithAltId() {
       openAccountModal();
     } else {
       errEl.style.display = 'block';
-      errEl.textContent = data.error || (currentLang === 'ar' ? 'Ù„Ù… ÙŠØªÙ… Ø§Ù„Ø¹Ø«ÙˆØ± Ø¹Ù„Ù‰ Ø­Ø³Ø§Ø¨ Ø¨Ù‡Ø°Ø§ Ø§Ù„Ù…Ø¹Ø±Ù' : 'Account or license not found.');
+      errEl.textContent = data.error || (currentLang === 'ar' ? 'لم يتم العثور على حساب بهذا المعرف' : 'Account or license not found.');
     }
   } catch (e) {
     btn.disabled = false;
-    btn.textContent = currentLang === 'ar' ? 'Ø¯Ø®ÙˆÙ„' : 'Open';
+    btn.textContent = currentLang === 'ar' ? 'دخول' : 'Open';
     errEl.style.display = 'block';
     errEl.textContent = 'Error: ' + e.message;
   }
@@ -5545,11 +5545,11 @@ function renderAccountModalUI(user) {
   if (streak.can_claim_streak) {
     claimBtn.disabled = false;
     claimBtn.style.opacity = '1';
-    claimBtn.textContent = currentLang === 'ar' ? 'Ø§Ø³ØªÙ„Ø§Ù… Ø§Ù„Ù…ÙƒØ§ÙØ£Ø©' : 'Claim Bonus';
+    claimBtn.textContent = currentLang === 'ar' ? 'استلام المكافأة' : 'Claim Bonus';
   } else {
     claimBtn.disabled = true;
     claimBtn.style.opacity = '0.5';
-    claimBtn.textContent = currentLang === 'ar' ? 'ØªÙ… Ø§Ù„Ø§Ø³ØªÙ„Ø§Ù… Ø§Ù„ÙŠÙˆÙ…' : 'Claimed Today';
+    claimBtn.textContent = currentLang === 'ar' ? 'تم الاستلام اليوم' : 'Claimed Today';
   }
 
   // Tier
@@ -5568,9 +5568,9 @@ function renderAccountModalUI(user) {
 
   if (tierInfo.valid_until) {
     const expDate = new Date(tierInfo.valid_until);
-    expEl.textContent = (currentLang === 'ar' ? 'ÙŠÙ†ØªÙ‡ÙŠ ÙÙŠ: ' : 'Expires: ') + expDate.toLocaleDateString();
+    expEl.textContent = (currentLang === 'ar' ? 'ينتهي في: ' : 'Expires: ') + expDate.toLocaleDateString();
   } else {
-    expEl.textContent = currentLang === 'ar' ? 'ØµÙ„Ø§Ø­ÙŠØ© Ø¯Ø§Ø¦Ù…Ø© / Ø­Ø³Ø§Ø¨ Ù…Ø¬Ø§Ù†ÙŠ' : 'Lifetime / Free Account';
+    expEl.textContent = currentLang === 'ar' ? 'صلاحية دائمة / حساب مجاني' : 'Lifetime / Free Account';
   }
 
   // Referral code & official canonical share link
@@ -5583,14 +5583,14 @@ function renderAccountModalUI(user) {
   const licenses = user.licenses || [];
   if (licenses.length === 0) {
     licContainer.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 12px;">' +
-      (currentLang === 'ar' ? 'Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…ÙØ§ØªÙŠØ­ ØªØ±Ø§Ø®ÙŠØµ Ù…Ø´ØªØ±Ø§Ø© Ø¨Ø¹Ø¯.' : 'No purchased license keys yet.') + '</div>';
+      (currentLang === 'ar' ? 'لا توجد مفاتيح تراخيص مشتراة بعد.' : 'No purchased license keys yet.') + '</div>';
   } else {
     licContainer.innerHTML = licenses.map(l => {
       const exp = l.valid_until ? new Date(l.valid_until).toLocaleDateString() : 'Lifetime';
       return '<div class="acc-key-row">' +
         '<div>' +
           '<b style="color: var(--accent); letter-spacing: 0.05em;">' + l.license_key + '</b>' +
-          '<div style="font-size: 0.72rem; color: var(--text-muted);">' + (l.tier || 'VIP').toUpperCase() + ' â€¢ ' + exp + '</div>' +
+          '<div style="font-size: 0.72rem; color: var(--text-muted);">' + (l.tier || 'VIP').toUpperCase() + ' • ' + exp + '</div>' +
         '</div>' +
         '<button class="btn-sm outline" data-key="' + l.license_key + '" onclick="copyLicenseFromAccount(this.dataset.key)">Copy</button>' +
       '</div>';
@@ -5631,7 +5631,7 @@ window.watchAdForPointsWeb = async function() {
   const btn = document.getElementById('acc-watch-ad-btn');
   if (btn) {
     btn.disabled = true;
-    btn.innerHTML = '<span style="display:inline-block;animation:spin 1s linear infinite;">â³</span> ' + (currentLang === 'ar' ? 'Ø¬Ø§Ø±Ù ØªØ­Ù…ÙŠÙ„ Ø±Ø§Ø¨Ø· Ø§Ù„Ø±Ø§Ø¹ÙŠ...' : 'Loading Shortlink...');
+    btn.innerHTML = '<span style="display:inline-block;animation:spin 1s linear infinite;">⏳</span> ' + (currentLang === 'ar' ? 'جارٍ تحميل رابط الراعي...' : 'Loading Shortlink...');
   }
 
   const shortlinkUrl = 'https://exe.io/st?api=601a0be5be0d4c82b0e9c40bfae7e6f30a218146&url=' + encodeURIComponent('https://z-vpn.site/?exeio_done=1');
@@ -5654,27 +5654,27 @@ window.watchAdForPointsWeb = async function() {
   const isAr = currentLang === 'ar';
   adModal.innerHTML = 
     '<div style="background:#0c101d;border:1px solid #00E5FF;border-radius:18px;width:100%;max-width:440px;padding:24px;box-shadow:0 0 40px rgba(0,229,255,0.25);text-align:center;position:relative;direction:' + (isAr ? 'rtl' : 'ltr') + ';">' +
-      '<div style="font-size:2rem;margin-bottom:8px;">ðŸ”—</div>' +
-      '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'Ø§Ø®ØªØµØ§Ø± Ø±Ø§Ø¨Ø· Ø§Ù„Ø±Ø§Ø¹ÙŠ Ø§Ù„Ø±Ø³Ù…ÙŠ (exe.io)' : 'Official Sponsor Shortlink (exe.io)') + '</h3>' +
-      '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 14px;">' + (isAr ? 'ØªÙ… ÙØªØ­ Ø±Ø§Ø¨Ø· Ø§Ù„Ø±Ø§Ø¹ÙŠ. Ù‚Ù… Ø¨Ø§Ø®ØªØµØ§Ø± Ø§Ù„Ø±Ø§Ø¨Ø· ÙˆØ§Ù„Ø¹ÙˆØ¯Ø© Ù„Ù„Ù…ÙˆÙ‚Ø¹ Ø£Ùˆ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø± <b style="color:#C6FF00;">10 Ø«ÙˆØ§Ù†Ù</b> Ù„ØªØ­ØµÙ„ ÙÙˆØ±Ø§Ù‹ Ø¹Ù„Ù‰ <b style="color:#C6FF00;">+15 Ù†Ù‚Ø·Ø© Ù…Ø¬Ø§Ù†ÙŠØ©</b>!' : 'Shortlink opened via exe.io. Complete it or wait <b style="color:#C6FF00;">10 seconds</b> to earn <b style="color:#C6FF00;">+15 Free Reward Points</b>!') + '</p>' +
+      '<div style="font-size:2rem;margin-bottom:8px;">🔗</div>' +
+      '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'اختصار رابط الراعي الرسمي (exe.io)' : 'Official Sponsor Shortlink (exe.io)') + '</h3>' +
+      '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 14px;">' + (isAr ? 'تم فتح رابط الراعي. قم باختصار الرابط والعودة للموقع أو الانتظار <b style="color:#C6FF00;">10 ثوانٍ</b> لتحصل فوراً على <b style="color:#C6FF00;">+15 نقطة مجانية</b>!' : 'Shortlink opened via exe.io. Complete it or wait <b style="color:#C6FF00;">10 seconds</b> to earn <b style="color:#C6FF00;">+15 Free Reward Points</b>!') + '</p>' +
       '<a href="' + shortlinkUrl + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:8px 16px;border-radius:8px;background:rgba(0,229,255,0.12);border:1px solid #00E5FF;color:#00E5FF;font-size:0.8rem;font-weight:700;text-decoration:none;">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ' +
-        (isAr ? 'ðŸ”— ÙØªØ­ Ø§Ø®ØªØµØ§Ø± Ø§Ù„Ø±Ø§Ø¨Ø· (exe.io) Ù…Ø¬Ø¯Ø¯Ø§Ù‹ Ø¥Ø°Ø§ Ù„Ù… ÙŠÙØªØ­ ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹' : 'ðŸ”— Reopen Shortlink (exe.io)') +
+        (isAr ? '🔗 فتح اختصار الرابط (exe.io) مجدداً إذا لم يفتح تلقائياً' : '🔗 Reopen Shortlink (exe.io)') +
       '</a>' +
       '<div style="background:#060913;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;margin-bottom:16px;position:relative;overflow:hidden;">' +
         '<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;">' +
           '<div style="width:10px;height:10px;border-radius:50%;background:#C6FF00;animation:pulse 1.5s infinite;"></div>' +
-          '<span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ø®ØªØµØ§Ø± Ø§Ù„Ø±Ø§Ø¨Ø· (exe.io)...' : 'VERIFYING SHORTLINK STREAM (exe.io)...') + '</span>' +
+          '<span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'التحقق من اختصار الرابط (exe.io)...' : 'VERIFYING SHORTLINK STREAM (exe.io)...') + '</span>' +
         '</div>' +
         '<div style="width:100%;height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;">' +
           '<div id="ad-progress-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#00E5FF,#C6FF00);transition:width 0.2s linear;"></div>' +
         '</div>' +
       '</div>' +
       '<div id="ad-countdown-lbl" style="font-family:var(--font-mono);font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:12px;">' +
-        (isAr ? 'ÙŠØ±Ø¬Ù‰ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø± <span id="ad-timer-sec" style="color:#C6FF00;font-size:1.1rem;">10</span> Ø«ÙˆØ§Ù†Ù...' : 'Please wait <span id="ad-timer-sec" style="color:#C6FF00;font-size:1.1rem;">10</span> seconds...') +
+        (isAr ? 'يرجى الانتظار <span id="ad-timer-sec" style="color:#C6FF00;font-size:1.1rem;">10</span> ثوانٍ...' : 'Please wait <span id="ad-timer-sec" style="color:#C6FF00;font-size:1.1rem;">10</span> seconds...') +
       '</div>' +
       '<button id="ad-close-btn" disabled style="width:100%;padding:12px;border-radius:12px;font-weight:800;font-size:0.9rem;background:rgba(255,255,255,0.1);color:#666;border:none;cursor:not-allowed;">' +
-        (isAr ? 'Ø§Ø³ØªÙ„Ø§Ù… Ø§Ù„Ù†Ù‚Ø§Ø· (+15)' : 'Claim Reward (+15 Pts)') +
+        (isAr ? 'استلام النقاط (+15)' : 'Claim Reward (+15 Pts)') +
       '</button>' +
     '</div>';
   adModal.style.display = 'flex';
@@ -5693,7 +5693,7 @@ window.watchAdForPointsWeb = async function() {
       clearInterval(interval);
       const closeBtn = document.getElementById('ad-close-btn');
       const countLbl = document.getElementById('ad-countdown-lbl');
-      if (countLbl) countLbl.innerHTML = '<span style="color:#C6FF00;">' + (isAr ? 'âœ“ Ø§ÙƒØªÙ…Ù„ Ø§Ø®ØªØµØ§Ø± Ø§Ù„Ø±Ø§Ø¨Ø· Ø¨Ù†Ø¬Ø§Ø­! Ø§Ø¶ØºØ· Ø£Ø¯Ù†Ø§Ù‡ Ù„Ø§Ø³ØªÙ„Ø§Ù… Ø§Ù„Ù†Ù‚Ø§Ø·.' : 'âœ“ Shortlink Verified! Click below to claim.') + '</span>';
+      if (countLbl) countLbl.innerHTML = '<span style="color:#C6FF00;">' + (isAr ? '✓ اكتمل اختصار الرابط بنجاح! اضغط أدناه لاستلام النقاط.' : '✓ Shortlink Verified! Click below to claim.') + '</span>';
       if (closeBtn) {
         closeBtn.disabled = false;
         closeBtn.style.background = '#C6FF00';
@@ -5702,7 +5702,7 @@ window.watchAdForPointsWeb = async function() {
         closeBtn.style.boxShadow = '0 0 20px rgba(198,255,0,0.4)';
         closeBtn.onclick = async () => {
           closeBtn.disabled = true;
-          closeBtn.textContent = isAr ? 'Ø¬Ø§Ø±Ù ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ù†Ù‚Ø§Ø·...' : 'Claiming +15 Points...';
+          closeBtn.textContent = isAr ? 'جارٍ تسجيل النقاط...' : 'Claiming +15 Points...';
           try {
             const accId = (currentUser && (currentUser.account_key || ('user_' + currentUser.uid))) || localStorage.getItem('zvpn_account_id') || ('guest_' + Math.random().toString(36).slice(2, 10));
             const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -5736,14 +5736,14 @@ window.watchAdForPointsWeb = async function() {
               const navPts = document.getElementById('nav-points');
               if (navPts) navPts.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#C6FF00"/></svg> ' + newPts.toLocaleString() + ' PTS';
             }
-            alert(isAr ? 'ðŸŽ‰ Ù…Ø¨Ø±ÙˆÙƒ! ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© +15 Ù†Ù‚Ø·Ø© Ù„Ø±ØµÙŠØ¯Ùƒ Ø¨Ù†Ø¬Ø§Ø­! Ø±ØµÙŠØ¯Ùƒ Ø§Ù„Ø­Ø§Ù„ÙŠ: ' + newPts.toLocaleString() + ' Ù†Ù‚Ø·Ø©.' : 'ðŸŽ‰ Congratulations! +15 Points added successfully! Current balance: ' + newPts.toLocaleString() + ' PTS.');
+            alert(isAr ? '🎉 مبروك! تمت إضافة +15 نقطة لرصيدك بنجاح! رصيدك الحالي: ' + newPts.toLocaleString() + ' نقطة.' : '🎉 Congratulations! +15 Points added successfully! Current balance: ' + newPts.toLocaleString() + ' PTS.');
           } catch (e) {
             console.error('Shortlink reward failed:', e);
           } finally {
             adModal.style.display = 'none';
             if (btn) {
               btn.disabled = false;
-              btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> ' + (isAr ? 'Ø§Ø®ØªØµØ§Ø± Ø±Ø§Ø¨Ø· (+15 Ù†Ù‚Ø·Ø©)' : 'Shorten Link (+15 Pts)');
+              btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> ' + (isAr ? 'اختصار رابط (+15 نقطة)' : 'Shorten Link (+15 Pts)');
             }
           }
         };
@@ -5768,7 +5768,7 @@ async function claimDailyStreakWeb() {
     const data = await res.json();
     if (data.success) {
       alert(currentLang === 'ar' ?
-        'ØªÙ‡Ø§Ù†ÙŠÙ†Ø§! Ø­ØµÙ„Øª Ø¹Ù„Ù‰ +' + data.reward_claimed + ' Ù†Ù‚Ø·Ø© Ù…ÙƒØ§ÙØ£Ø© Ø¯Ø®ÙˆÙ„ Ù…ØªØªØ§Ù„ÙŠ!' :
+        'تهانينا! حصلت على +' + data.reward_claimed + ' نقطة مكافأة دخول متتالي!' :
         'Congratulations! Claimed +' + data.reward_claimed + ' Streak Points!');
       if (typeof data.new_total_points === 'number') {
         currentUser.total_points = data.new_total_points;
@@ -5815,25 +5815,25 @@ async function redeemKeyToAccount() {
 
     const data = await res.json();
     btn.disabled = false;
-    btn.textContent = currentLang === 'ar' ? 'ØªÙØ¹ÙŠÙ„ Ø§Ù„ÙƒÙˆØ¯' : 'Redeem';
+    btn.textContent = currentLang === 'ar' ? 'تفعيل الكود' : 'Redeem';
 
     if (data.success) {
       msg.style.display = 'block';
       msg.style.color = 'var(--success)';
-      msg.textContent = 'âœ“ ' + (data.message || 'Key successfully bound to account!');
+      msg.textContent = '✓ ' + (data.message || 'Key successfully bound to account!');
       input.value = '';
       refreshAccountData(false);
     } else {
       msg.style.display = 'block';
       msg.style.color = 'var(--danger)';
-      msg.textContent = 'âœ— ' + (data.error || 'Invalid license key.');
+      msg.textContent = '✗ ' + (data.error || 'Invalid license key.');
     }
   } catch (e) {
     btn.disabled = false;
     btn.textContent = 'Redeem';
     msg.style.display = 'block';
     msg.style.color = 'var(--danger)';
-    msg.textContent = 'âœ— Network error: ' + e.message;
+    msg.textContent = '✗ Network error: ' + e.message;
   }
 }
 
@@ -5900,11 +5900,11 @@ function updateCheckoutSummaryPrice() {
 
   if (isWallet) {
     const egpAmount = Math.max(5, Math.round(price * rate));
-    const egpUnit = (currentLang === 'ar' || currentLang === 'fa' ? 'Ø¬.Ù…' : 'EGP');
+    const egpUnit = (currentLang === 'ar' || currentLang === 'fa' ? 'ج.م' : 'EGP');
     priceEl.textContent = egpAmount.toLocaleString() + ' ' + egpUnit;
     if (rateRow && rateText) {
       rateRow.style.display = 'block';
-      const prefix = dict.spot_egp_rate_prefix || 'ðŸ¦ Live Central Bank Rate:';
+      const prefix = dict.spot_egp_rate_prefix || '🏦 Live Central Bank Rate:';
       rateText.innerHTML = prefix + ' <b>$1 = ' + rate.toFixed(2) + ' ' + egpUnit + '</b> (~$' + price.toFixed(2) + ')';
     }
   } else {
@@ -5957,9 +5957,9 @@ function updateAllPricesWithLiveRate() {
     if (usd > 0) {
       const egp = Math.round(usd * rate);
       if (lang === 'ar') {
-        el.textContent = 'â‰ˆ ' + egp.toLocaleString() + ' Ø¬.Ù… (Ø³Ø¹Ø± Ø§Ù„Ø¨Ù†Ùƒ)';
+        el.textContent = '≈ ' + egp.toLocaleString() + ' ج.م (سعر البنك)';
       } else {
-        el.textContent = 'â‰ˆ ' + egp.toLocaleString() + ' EGP (Bank Rate)';
+        el.textContent = '≈ ' + egp.toLocaleString() + ' EGP (Bank Rate)';
       }
     }
   });
@@ -6004,11 +6004,11 @@ function selectPaymentMethod(method) {
   var spotIconEl = document.getElementById('spotlight-icon');
   
   var icons = {
-    stripe: 'ðŸ’³',
-    paypal: 'ðŸ›¡ï¸',
-    crypto: 'âš¡',
-    vfcash: 'ðŸ”´',
-    orcash: 'ðŸŸ '
+    stripe: '💳',
+    paypal: '🛡️',
+    crypto: '⚡',
+    vfcash: '🔴',
+    orcash: '🟠'
   };
   var colors = {
     stripe: '#635BFF',
@@ -6023,7 +6023,7 @@ function selectPaymentMethod(method) {
 
   if (spotlightEl && spotTextEl && spotIconEl) {
     spotlightEl.style.borderColor = colors[method] || '#635BFF';
-    spotIconEl.textContent = icons[method] || 'ðŸ’³';
+    spotIconEl.textContent = icons[method] || '💳';
     spotTextEl.textContent = desc;
   }
 
@@ -6054,7 +6054,7 @@ async function processCheckout() {
   }
 
   submitBtn.disabled = true;
-  submitBtn.textContent = currentLang === 'ar' ? 'Ø¬Ø§Ø±Ù Ø§Ù„Ø§ØªØµØ§Ù„ Ø¨Ø¨ÙˆØ§Ø¨Ø© Ø§Ù„Ø¯ÙØ¹...' : 'Connecting to Gateway...';
+  submitBtn.textContent = currentLang === 'ar' ? 'جارٍ الاتصال ببوابة الدفع...' : 'Connecting to Gateway...';
 
   try {
     let endpoint = '/api/v1/checkout/stripe';
@@ -6079,18 +6079,18 @@ async function processCheckout() {
 
     const data = await res.json();
     if (data.mode === 'direct' && data.reference) {
-      submitBtn.textContent = (currentLang === 'ar' ? 'ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø³Ø­Ø¨ Ø¹Ù„Ù‰ Ø§Ù„Ù‡Ø§ØªÙ...' : 'Confirming on Phone...');
+      submitBtn.textContent = (currentLang === 'ar' ? 'تأكيد السحب على الهاتف...' : 'Confirming on Phone...');
       const phoneInstruct = (currentLang === 'ar'
-        ? (walletPhone.startsWith('010') ? 'ÙŠØ±Ø¬Ù‰ Ø·Ù„Ø¨ ÙƒÙˆØ¯ *9*1# ÙˆØ¥Ø¯Ø®Ø§Ù„ Ø§Ù„Ø±Ù‚Ù… Ø§Ù„Ø³Ø±ÙŠ Ù„Ù…Ø­ÙØ¸Ø© ÙÙˆØ¯Ø§ÙÙˆÙ† ÙƒØ§Ø´.' : 'ÙŠØ±Ø¬Ù‰ ÙØªØ­ ØªØ·Ø¨ÙŠÙ‚ Orange Cash ÙˆØªØ£ÙƒÙŠØ¯ Ø·Ù„Ø¨ Ø§Ù„Ø³Ø­Ø¨ Ø§Ù„Ù…Ø¹Ù„Ù‚.')
+        ? (walletPhone.startsWith('010') ? 'يرجى طلب كود *9*1# وإدخال الرقم السري لمحفظة فودافون كاش.' : 'يرجى فتح تطبيق Orange Cash وتأكيد طلب السحب المعلق.')
         : (walletPhone.startsWith('010') ? 'Please dial *9*1# on Vodafone Cash and enter your PIN.' : 'Please open Orange Cash app and approve the pending debit request.'));
       
       const confirmMsg = phoneInstruct + '\\n\\n' + (currentLang === 'ar'
-        ? 'Ø§Ø¶ØºØ· OK Ø¨Ø¹Ø¯ Ø¥Ø¯Ø®Ø§Ù„ Ø§Ù„Ø±Ù‚Ù… Ø§Ù„Ø³Ø±ÙŠ Ù„ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø© ÙÙˆØ±Ø§Ù‹.'
+        ? 'اضغط OK بعد إدخال الرقم السري لتأكيد المعاملة فوراً.'
         : 'Click OK after entering your PIN on your phone to finalize immediately.');
 
       const userConfirm = confirm(confirmMsg);
       if (userConfirm) {
-        submitBtn.textContent = (currentLang === 'ar' ? 'Ø¬Ø§Ø±Ù ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø³Ø­Ø¨ ÙˆØ¥ØµØ¯Ø§Ø± Ø§Ù„ØªÙØ¹ÙŠÙ„...' : 'Issuing license...');
+        submitBtn.textContent = (currentLang === 'ar' ? 'جارٍ تأكيد السحب وإصدار التفعيل...' : 'Issuing license...');
         const confRes = await fetch('/api/v1/checkout/sha7nawy/confirm', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -6101,23 +6101,23 @@ async function processCheckout() {
           window.location.href = '/?success=true&gateway=sha7nawy&order_id=' + data.order_id;
           return;
         } else {
-          alert(confData.message || (currentLang === 'ar' ? 'Ø³ÙŠØªÙ… ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø© ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ø®Ù„Ø§Ù„ Ø¯Ù‚Ø§Ø¦Ù‚ Ø¨Ù…Ø¬Ø±Ø¯ Ø®ØµÙ… Ø§Ù„Ù…Ø¨Ù„Øº.' : 'Payment will be confirmed automatically once approved.'));
+          alert(confData.message || (currentLang === 'ar' ? 'سيتم تأكيد المعاملة تلقائياً خلال دقائق بمجرد خصم المبلغ.' : 'Payment will be confirmed automatically once approved.'));
         }
       }
       submitBtn.disabled = false;
-      submitBtn.textContent = (currentLang === 'ar' ? 'Ù…ØªØ§Ø¨Ø¹Ø© Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ø¢Ù…Ù†' : 'Proceed to Secure Payment');
+      submitBtn.textContent = (currentLang === 'ar' ? 'متابعة الدفع الآمن' : 'Proceed to Secure Payment');
       return;
     } else if (data.url) {
       window.location.href = data.url;
     } else if (data.error) {
-      alert((currentLang === 'ar' ? 'Ø®Ø·Ø£ ÙÙŠ Ø¹Ù…Ù„ÙŠØ© Ø§Ù„Ø¯ÙØ¹: ' : 'Checkout error: ') + data.error);
+      alert((currentLang === 'ar' ? 'خطأ في عملية الدفع: ' : 'Checkout error: ') + data.error);
       submitBtn.disabled = false;
-      submitBtn.textContent = (currentLang === 'ar' ? 'Ù…ØªØ§Ø¨Ø¹Ø© Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ø¢Ù…Ù†' : 'Proceed to Secure Payment');
+      submitBtn.textContent = (currentLang === 'ar' ? 'متابعة الدفع الآمن' : 'Proceed to Secure Payment');
     }
   } catch (err) {
-    alert((currentLang === 'ar' ? 'ÙØ´Ù„ Ø§Ù„Ø§ØªØµØ§Ù„ Ø¨Ø¨ÙˆØ§Ø¨Ø© Ø§Ù„Ø¯ÙØ¹: ' : 'Payment gateway request failed: ') + err.message);
+    alert((currentLang === 'ar' ? 'فشل الاتصال ببوابة الدفع: ' : 'Payment gateway request failed: ') + err.message);
     submitBtn.disabled = false;
-    submitBtn.textContent = (currentLang === 'ar' ? 'Ù…ØªØ§Ø¨Ø¹Ø© Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ø¢Ù…Ù†' : 'Proceed to Secure Payment');
+    submitBtn.textContent = (currentLang === 'ar' ? 'متابعة الدفع الآمن' : 'Proceed to Secure Payment');
   }
 }
 
@@ -6141,7 +6141,7 @@ async function verifyLicenseKey() {
     if (data.valid) {
       resultDiv.style.background = 'rgba(46, 213, 115, 0.1)';
       resultDiv.style.border = '1px solid var(--success)';
-      resultDiv.innerHTML = '<div style="color: var(--success); font-weight: 700; font-size: 1.1rem; margin-bottom: 6px;">âœ“ ' + (currentLang === 'ar' ? 'Ø§Ù„ØªØ±Ø®ÙŠØµ ØµØ§Ù„Ø­ ÙˆÙ†Ø´Ø·' : 'License Key Active & Valid') + '</div>' +
+      resultDiv.innerHTML = '<div style="color: var(--success); font-weight: 700; font-size: 1.1rem; margin-bottom: 6px;">✓ ' + (currentLang === 'ar' ? 'الترخيص صالح ونشط' : 'License Key Active & Valid') + '</div>' +
         '<div style="font-size: 0.95rem; color: #fff;">' +
         '<b>Tier:</b> ' + (data.tier || 'PREMIUM_PLUS').toUpperCase() + ' | ' +
         '<b>Points Balance:</b> ' + (data.points || 0) + ' PTS | ' +
@@ -6150,7 +6150,7 @@ async function verifyLicenseKey() {
     } else {
       resultDiv.style.background = 'rgba(255, 71, 87, 0.1)';
       resultDiv.style.border = '1px solid var(--danger)';
-      resultDiv.innerHTML = '<span style="color: var(--danger); font-weight: 700;">âœ— ' + (data.error || 'Invalid or expired license key.') + '</span>';
+      resultDiv.innerHTML = '<span style="color: var(--danger); font-weight: 700;">✗ ' + (data.error || 'Invalid or expired license key.') + '</span>';
     }
   } catch (e) {
     resultDiv.innerHTML = '<span style="color: var(--danger);">Network error: ' + e.message + '</span>';
@@ -6230,7 +6230,7 @@ function copyLicenseKey() {
           if (typeof refreshAccountData === 'function') refreshAccountData(false);
           const toast = document.createElement('div');
           toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#050608;border:1px solid #C6FF00;border-radius:12px;padding:16px 24px;color:#fff;z-index:999999;box-shadow:0 0 30px rgba(198,255,0,0.3);display:flex;align-items:center;gap:12px;font-weight:700;';
-          toast.innerHTML = '<span style="font-size:1.5rem;">ðŸŽ‰</span> <div><div style="color:#C6FF00;font-size:0.95rem;">' + (currentLang === 'ar' ? 'ØªÙ… ØªØ£ÙƒÙŠØ¯ Ø±Ø§Ø¨Ø· Ø§Ù„Ø±Ø§Ø¹ÙŠ Ø¨Ù†Ø¬Ø§Ø­!' : 'Sponsor Link Verified!') + '</div><div style="color:#aaa;font-size:0.8rem;">' + (currentLang === 'ar' ? 'ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© +15 Ù†Ù‚Ø·Ø© Ù…Ø¬Ø§Ù†ÙŠØ© Ø¥Ù„Ù‰ Ø±ØµÙŠØ¯Ùƒ.' : '+15 Free Points added to your balance.') + '</div></div>';
+          toast.innerHTML = '<span style="font-size:1.5rem;">🎉</span> <div><div style="color:#C6FF00;font-size:0.95rem;">' + (currentLang === 'ar' ? 'تم تأكيد رابط الراعي بنجاح!' : 'Sponsor Link Verified!') + '</div><div style="color:#aaa;font-size:0.8rem;">' + (currentLang === 'ar' ? 'تمت إضافة +15 نقطة مجانية إلى رصيدك.' : '+15 Free Points added to your balance.') + '</div></div>';
           document.body.appendChild(toast);
           setTimeout(() => { toast.remove(); }, 6000);
         }
@@ -6317,7 +6317,7 @@ function animateServerCount(targetServers, targetCountries) {
     if (serverEl) serverEl.textContent = formatted;
     if (badgeEl) {
       badgeEl.textContent = currentLang === 'ar' ?
-        'Ø£ÙƒØ«Ø± Ù…Ù† ' + current.toLocaleString() + ' Ø®Ø§Ø¯Ù… Ù†Ø´Ø·' :
+        'أكثر من ' + current.toLocaleString() + ' خادم نشط' :
         current.toLocaleString() + '+ Edge Nodes Active';
     }
 
@@ -6381,7 +6381,7 @@ function copyQrAddr() {
 
 function copyCryptoAddr(addr, label) {
   navigator.clipboard.writeText(addr).then(() => {
-    alert((currentLang === 'ar' ? 'ØªÙ… Ù†Ø³Ø® Ø¹Ù†ÙˆØ§Ù† ' : 'Copied address for ') + label + '!');
+    alert((currentLang === 'ar' ? 'تم نسخ عنوان ' : 'Copied address for ') + label + '!');
   });
 }
 
@@ -6434,14 +6434,14 @@ function copyCliCommand() {
 window.selectCliTab = selectCliTab;
 window.copyCliCommand = copyCliCommand;
 
-// â”€â”€ Server Configs Hub & Monetized Downloads (Top 6 Showcase) â”€â”€
+// ── Server Configs Hub & Monetized Downloads (Top 6 Showcase) ──
 let allFeaturedConfigs = [
-  { id: 'vpngate_164.70.136.183_1671_1823', name: 'Japan Ultra #1823', country: 'Japan', country_code: 'JP', flag: 'ðŸ‡¯ðŸ‡µ', protocol: 'openvpn', speed_mbps: 928, latency_ms: 2, cost_points: 5 },
-  { id: 'vpngate_70.184.69.178_1505_536', name: 'United States High-Speed #536', country: 'United States', country_code: 'US', flag: 'ðŸ‡ºðŸ‡¸', protocol: 'openvpn', speed_mbps: 324, latency_ms: 7, cost_points: 5 },
-  { id: 'omgvpn_omgvip_DE01.GIAMPING.COM_185.220.101.5_10', name: 'Germany Frankfurt #10', country: 'Germany', country_code: 'DE', flag: 'ðŸ‡©ðŸ‡ª', protocol: 'openvpn', speed_mbps: 450, latency_ms: 28, cost_points: 5 },
-  { id: 'omgvpn_omgvip_GB01.GIAMPING.COM_185.220.102.5_15', name: 'United Kingdom London #15', country: 'United Kingdom', country_code: 'GB', flag: 'ðŸ‡¬ðŸ‡§', protocol: 'openvpn', speed_mbps: 380, latency_ms: 32, cost_points: 5 },
-  { id: 'omgvpn_omgvip_SG01.GIAMPING.COM_185.220.103.5_20', name: 'Singapore SuperNode #20', country: 'Singapore', country_code: 'SG', flag: 'ðŸ‡¸ðŸ‡¬', protocol: 'openvpn', speed_mbps: 520, latency_ms: 18, cost_points: 5 },
-  { id: 'publicvpnlist_pvl_45aac3cd402fac6a15dab04d_7', name: 'France Paris #7', country: 'France', country_code: 'FR', flag: 'ðŸ‡«ðŸ‡·', protocol: 'openvpn', speed_mbps: 280, latency_ms: 35, cost_points: 5 }
+  { id: 'vpngate_164.70.136.183_1671_1823', name: 'Japan Ultra #1823', country: 'Japan', country_code: 'JP', flag: '🇯🇵', protocol: 'openvpn', speed_mbps: 928, latency_ms: 2, cost_points: 5 },
+  { id: 'vpngate_70.184.69.178_1505_536', name: 'United States High-Speed #536', country: 'United States', country_code: 'US', flag: '🇺🇸', protocol: 'openvpn', speed_mbps: 324, latency_ms: 7, cost_points: 5 },
+  { id: 'omgvpn_omgvip_DE01.GIAMPING.COM_185.220.101.5_10', name: 'Germany Frankfurt #10', country: 'Germany', country_code: 'DE', flag: '🇩🇪', protocol: 'openvpn', speed_mbps: 450, latency_ms: 28, cost_points: 5 },
+  { id: 'omgvpn_omgvip_GB01.GIAMPING.COM_185.220.102.5_15', name: 'United Kingdom London #15', country: 'United Kingdom', country_code: 'GB', flag: '🇬🇧', protocol: 'openvpn', speed_mbps: 380, latency_ms: 32, cost_points: 5 },
+  { id: 'omgvpn_omgvip_SG01.GIAMPING.COM_185.220.103.5_20', name: 'Singapore SuperNode #20', country: 'Singapore', country_code: 'SG', flag: '🇸🇬', protocol: 'openvpn', speed_mbps: 520, latency_ms: 18, cost_points: 5 },
+  { id: 'publicvpnlist_pvl_45aac3cd402fac6a15dab04d_7', name: 'France Paris #7', country: 'France', country_code: 'FR', flag: '🇫🇷', protocol: 'openvpn', speed_mbps: 280, latency_ms: 35, cost_points: 5 }
 ];
 let currentSelectedConfig = null;
 let adCountdownInterval = null;
@@ -6471,7 +6471,7 @@ function renderConfigCards(servers) {
   const displayServers = (servers || []).slice(0, 6);
   if (!displayServers || displayServers.length === 0) {
     container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">' +
-      (currentLang === 'ar' ? 'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø³ÙŠØ±ÙØ±Ø§Øª Ù…Ø·Ø§Ø¨Ù‚Ø© Ù„Ù‡Ø°Ø§ Ø§Ù„ÙÙ„ØªØ± Ø­Ø§Ù„ÙŠØ§Ù‹.' : 'No matching server configs found for this filter.') +
+      (currentLang === 'ar' ? 'لا توجد سيرفرات مطابقة لهذا الفلتر حالياً.' : 'No matching server configs found for this filter.') +
       '</p>';
     return;
   }
@@ -6479,7 +6479,7 @@ function renderConfigCards(servers) {
   container.innerHTML = displayServers.map(function(s) {
     const pingClass = s.latency_ms < 50 ? 'ping-good' : '';
     const protoLabel = (s.protocol || 'OPENVPN').toUpperCase();
-    const btnText = currentLang === 'ar' ? 'ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø³ÙŠØ±ÙØ±' : 'Download Config';
+    const btnText = currentLang === 'ar' ? 'تحميل السيرفر' : 'Download Config';
     return '<div class="config-card">' +
       '<div>' +
         '<div class="config-card-header">' +
@@ -6494,11 +6494,11 @@ function renderConfigCards(servers) {
         '</div>' +
         '<div class="config-stats-row">' +
           '<div class="config-stat-item">' +
-            '<span class="config-stat-label">' + (currentLang === 'ar' ? 'Ø§Ù„Ø§Ø³ØªØ¬Ø§Ø¨Ø©' : 'Latency') + '</span>' +
-            '<span class="config-stat-value ' + pingClass + '">âš¡ ' + s.latency_ms + ' ms</span>' +
+            '<span class="config-stat-label">' + (currentLang === 'ar' ? 'الاستجابة' : 'Latency') + '</span>' +
+            '<span class="config-stat-value ' + pingClass + '">⚡ ' + s.latency_ms + ' ms</span>' +
           '</div>' +
           '<div class="config-stat-item" style="margin-left: auto;">' +
-            '<span class="config-stat-label">' + (currentLang === 'ar' ? 'Ø§Ù„Ø³Ø±Ø¹Ø©' : 'Uplink') + '</span>' +
+            '<span class="config-stat-label">' + (currentLang === 'ar' ? 'السرعة' : 'Uplink') + '</span>' +
             '<span class="config-stat-value">' + s.speed_mbps + ' Mbps</span>' +
           '</div>' +
         '</div>' +
@@ -6523,22 +6523,22 @@ function openConfigUnlockModal(serverId) {
   if (btnAd) {
     btnAd.disabled = false;
     btnAd.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg> ' +
-      (currentLang === 'ar' ? 'Ù…Ø´Ø§Ù‡Ø¯Ø© Ø¥Ø¹Ù„Ø§Ù† Ø§Ù„Ø±Ø§Ø¹ÙŠ ÙˆØ§Ù„ØªØ­Ù…ÙŠÙ„ Ù…Ø¬Ø§Ù†Ø§Ù‹ (+10 Ù†Ù‚Ø§Ø·)' : 'Watch Sponsor Ad & Download Free (+10 Pts)');
+      (currentLang === 'ar' ? 'مشاهدة إعلان الراعي والتحميل مجاناً (+10 نقاط)' : 'Watch Sponsor Ad & Download Free (+10 Pts)');
   }
   if (btnPts) {
     btnPts.disabled = false;
-    btnPts.innerHTML = currentLang === 'ar' ? 'Ø®ØµÙ… 5 Ù†Ù‚Ø§Ø· ÙˆØ§Ù„ØªØ­Ù…ÙŠÙ„ Ø§Ù„ÙÙˆØ±ÙŠ' : 'Deduct 5 Points & Download Now';
+    btnPts.innerHTML = currentLang === 'ar' ? 'خصم 5 نقاط والتحميل الفوري' : 'Deduct 5 Points & Download Now';
   }
 
   document.getElementById('modal-cfg-flag').innerHTML = renderCyberFlag(s.country_code, 'lg');
-  document.getElementById('modal-cfg-name').textContent = s.country + ' â€“ ' + s.name;
+  document.getElementById('modal-cfg-name').textContent = s.country + ' – ' + s.name;
   document.getElementById('modal-cfg-proto').textContent = (s.protocol || 'OPENVPN').toUpperCase();
   document.getElementById('modal-cfg-ping').innerHTML = '<svg class="cyber-svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> ' + s.latency_ms + ' ms';
   document.getElementById('modal-cfg-speed').textContent = s.speed_mbps + ' Mbps';
 
   const userPts = currentUser ? (currentUser.total_points || 0) : 0;
   const ptsEl = document.getElementById('modal-cfg-user-pts');
-  if (ptsEl) ptsEl.textContent = (currentLang === 'ar' ? 'Ø±ØµÙŠØ¯Ùƒ: ' : 'Your Balance: ') + userPts + ' pts';
+  if (ptsEl) ptsEl.textContent = (currentLang === 'ar' ? 'رصيدك: ' : 'Your Balance: ') + userPts + ' pts';
 
   const statusEl = document.getElementById('modal-cfg-status');
   if (statusEl) {
@@ -6571,8 +6571,8 @@ async function confirmConfigUnlock(method) {
         statusEl.style.background = 'rgba(255, 71, 87, 0.15)';
         statusEl.style.color = '#ff4757';
         statusEl.innerHTML = currentLang === 'ar'
-          ? 'âš ï¸ Ø±ØµÙŠØ¯ Ù†Ù‚Ø§Ø·Ùƒ ØºÙŠØ± ÙƒØ§ÙÙ (ØªØ­ØªØ§Ø¬ 5 Ù†Ù‚Ø§Ø·). Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ <b>Ù…Ø´Ø§Ù‡Ø¯Ø© Ø¥Ø¹Ù„Ø§Ù† Ø§Ù„Ø±Ø§Ø¹ÙŠ</b> Ù„Ù„ØªØ­Ù…ÙŠÙ„ Ù…Ø¬Ø§Ù†Ø§Ù‹ ÙˆØ±Ø¨Ø­ +10 Ù†Ù‚Ø§Ø· ÙÙˆØ±Ø§Ù‹!'
-          : 'âš ï¸ Insufficient points (requires 5 pts). Click <b>Watch Sponsor Ad</b> to download free & earn +10 bonus points!';
+          ? '⚠️ رصيد نقاطك غير كافٍ (تحتاج 5 نقاط). اضغط على <b>مشاهدة إعلان الراعي</b> للتحميل مجاناً وربح +10 نقاط فوراً!'
+          : '⚠️ Insufficient points (requires 5 pts). Click <b>Watch Sponsor Ad</b> to download free & earn +10 bonus points!';
       }
       return;
     }
@@ -6596,11 +6596,11 @@ async function confirmConfigUnlock(method) {
     const renderTimer = function() {
       if (statusEl) {
         statusEl.innerHTML = currentLang === 'ar'
-          ? 'ðŸŽ¬ <b>Ø¬Ø§Ø±ÙŠ Ø¹Ø±Ø¶ Ø±Ø§Ø¨Ø· Ø§Ù„Ø±Ø§Ø¹ÙŠ (exe.io)...</b> ÙŠØ±Ø¬Ù‰ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø± <span style="font-size:1.1rem; font-weight:800; color:#fff;">(' + seconds + ' Ø«ÙˆØ§Ù†Ù)</span> Ù„ÙÙƒ Ø§Ù„Ù‚ÙÙ„ Ù…Ø¬Ø§Ù†Ø§Ù‹ ÙˆØ±Ø¨Ø­ +10 Ù†Ù‚Ø§Ø·.'
-          : 'ðŸŽ¬ <b>Viewing Sponsor Link (exe.io)...</b> Please wait <span style="font-size:1.1rem; font-weight:800; color:#fff;">(' + seconds + 's)</span> to unlock free & claim +10 bonus pts.';
+          ? '🎬 <b>جاري عرض رابط الراعي (exe.io)...</b> يرجى الانتظار <span style="font-size:1.1rem; font-weight:800; color:#fff;">(' + seconds + ' ثوانٍ)</span> لفك القفل مجاناً وربح +10 نقاط.'
+          : '🎬 <b>Viewing Sponsor Link (exe.io)...</b> Please wait <span style="font-size:1.1rem; font-weight:800; color:#fff;">(' + seconds + 's)</span> to unlock free & claim +10 bonus pts.';
       }
       if (btnAd) {
-        btnAd.textContent = currentLang === 'ar' ? 'Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ø±Ø§Ø¨Ø· (' + seconds + 's)...' : 'Verifying Link (' + seconds + 's)...';
+        btnAd.textContent = currentLang === 'ar' ? 'جاري التحقق من الرابط (' + seconds + 's)...' : 'Verifying Link (' + seconds + 's)...';
       }
     };
     renderTimer();
@@ -6616,8 +6616,8 @@ async function confirmConfigUnlock(method) {
           statusEl.style.background = 'rgba(0, 229, 255, 0.15)';
           statusEl.style.color = '#00e5ff';
           statusEl.innerHTML = currentLang === 'ar'
-            ? 'âœ“ <b>ØªÙ…Øª Ù…Ø´Ø§Ù‡Ø¯Ø© Ø§Ù„Ø¥Ø¹Ù„Ø§Ù† Ø¨Ù†Ø¬Ø§Ø­!</b> Ø¬Ø§Ø±ÙŠ ÙÙƒ Ø§Ù„ØªØ´ÙÙŠØ± ÙˆØªÙ†Ø²ÙŠÙ„ Ù…Ù„Ù Ø§Ù„Ø³ÙŠØ±ÙØ±...'
-            : 'âœ“ <b>Ad verified successfully!</b> Decrypting config & downloading...';
+            ? '✓ <b>تمت مشاهدة الإعلان بنجاح!</b> جاري فك التشفير وتنزيل ملف السيرفر...'
+            : '✓ <b>Ad verified successfully!</b> Decrypting config & downloading...';
         }
         await executeDownloadProcess('ad');
       }
@@ -6646,7 +6646,7 @@ async function executeDownloadProcess(method) {
       if (statusEl) {
         statusEl.style.background = 'rgba(255, 71, 87, 0.15)';
         statusEl.style.color = '#ff4757';
-        statusEl.textContent = data.error || (currentLang === 'ar' ? 'ÙØ´Ù„ ÙÙƒ Ù‚ÙÙ„ Ø§Ù„Ø³ÙŠØ±ÙØ±.' : 'Failed to unlock config.');
+        statusEl.textContent = data.error || (currentLang === 'ar' ? 'فشل فك قفل السيرفر.' : 'Failed to unlock config.');
       }
       if (btnAd) btnAd.disabled = false;
       if (btnPts) btnPts.disabled = false;
@@ -6673,14 +6673,14 @@ async function executeDownloadProcess(method) {
       updateUserNavUI(currentUser);
     }
     const ptsEl = document.getElementById('modal-cfg-user-pts');
-    if (ptsEl) ptsEl.textContent = (currentLang === 'ar' ? 'Ø±ØµÙŠØ¯Ùƒ: ' : 'Your Balance: ') + (data.remaining_points || 0) + ' pts';
+    if (ptsEl) ptsEl.textContent = (currentLang === 'ar' ? 'رصيدك: ' : 'Your Balance: ') + (data.remaining_points || 0) + ' pts';
 
     if (statusEl) {
       statusEl.style.background = 'rgba(46, 213, 115, 0.15)';
       statusEl.style.color = '#2ed573';
       statusEl.innerHTML = currentLang === 'ar'
-        ? 'âœ“ <b>ØªÙ… ÙÙƒ Ø§Ù„Ù‚ÙÙ„ ÙˆØ¨Ø¯Ø¡ Ø§Ù„ØªØ­Ù…ÙŠÙ„ ÙÙˆØ±Ø§Ù‹!</b> ØªÙ… ØªØ­Ø¯ÙŠØ« Ù†Ù‚Ø§Ø·Ùƒ: ' + (data.remaining_points || 0) + ' Ù†Ù‚Ø·Ø©.'
-        : 'âœ“ <b>Config unlocked & downloaded successfully!</b> Points balance: ' + (data.remaining_points || 0) + ' pts.';
+        ? '✓ <b>تم فك القفل وبدء التحميل فوراً!</b> تم تحديث نقاطك: ' + (data.remaining_points || 0) + ' نقطة.'
+        : '✓ <b>Config unlocked & downloaded successfully!</b> Points balance: ' + (data.remaining_points || 0) + ' pts.';
     }
 
     setTimeout(function() {
@@ -6692,7 +6692,7 @@ async function executeDownloadProcess(method) {
     if (statusEl) {
       statusEl.style.background = 'rgba(255, 71, 87, 0.15)';
       statusEl.style.color = '#ff4757';
-      statusEl.textContent = (currentLang === 'ar' ? 'Ø­Ø¯Ø« Ø®Ø·Ø£ Ø£Ø«Ù†Ø§Ø¡ Ø§Ù„ØªØ­Ù…ÙŠÙ„: ' : 'Error: ') + err.message;
+      statusEl.textContent = (currentLang === 'ar' ? 'حدث خطأ أثناء التحميل: ' : 'Error: ') + err.message;
     }
     if (btnAd) btnAd.disabled = false;
     if (btnPts) btnPts.disabled = false;
@@ -6738,7 +6738,7 @@ window.fetchLiveEgpRate = fetchLiveEgpRate;
 syncLiveServerStats();
 loadFeaturedConfigs();
 
-// â”€â”€ ZVPN Custom Cursor Trail â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── ZVPN Custom Cursor Trail ──────────────────────────────────────────────────
 (function initCursorTrail() {
   var trail = document.getElementById('zvpn-cursor-trail');
   if (!trail || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
@@ -6762,4 +6762,3 @@ loadFeaturedConfigs();
 </body>
 </html>`;
 }
-
