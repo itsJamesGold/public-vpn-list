@@ -51,13 +51,13 @@ img, svg {
 
 :root {
   --bg: #060608;
-  --bg-card: #0d0d12;
-  --bg-elevated: #14141c;
+  --bg-card: #0f1117;
+  --bg-elevated: #161922;
   --text: #f0f0f5;
   --text-muted: #8e8ea0;
-  --accent: #c6ff00;
-  --accent-glow: rgba(198, 255, 0, 0.28);
-  --accent-cyan: #00e5ff;
+  --accent: #10b981;
+  --accent-glow: rgba(16, 185, 129, 0.12);
+  --accent-cyan: #38bdf8;
   --border: #1f1f2e;
   --border-active: #3a3a52;
   --danger: #ff4757;
@@ -147,7 +147,7 @@ nav {
   height: 32px;
   display: inline-block;
   vertical-align: middle;
-  filter: drop-shadow(0 0 10px var(--accent-glow));
+  filter: none;
   transition: transform 0.25s ease;
   flex-shrink: 0;
 }
@@ -207,23 +207,23 @@ nav {
   white-space: nowrap;
   flex-shrink: 0;
   line-height: 1;
-  box-shadow: 0 0 14px var(--accent-glow);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   transition: all 0.2s ease;
   text-decoration: none;
 }
 .nav-actions .btn:hover {
   background: #d7ff33;
   transform: translateY(-1px);
-  box-shadow: 0 0 20px var(--accent-glow);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   background: var(--accent); color: #000; border: 1px solid var(--accent);
   font-weight: 700; font-size: 0.95rem; padding: 11px 22px; border-radius: 10px;
-  cursor: pointer; transition: all 0.25s ease; box-shadow: 0 0 16px var(--accent-glow);
+  cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
-.btn:hover { background: #d7ff33; transform: translateY(-2px); box-shadow: 0 0 24px var(--accent-glow); }
+.btn:hover { background: #059669; color: #fff; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
 .btn.outline {
   background: transparent; color: #fff; border: 1px solid var(--border-active);
   box-shadow: none;
@@ -454,7 +454,7 @@ nav {
 .proto-card:hover .proto-icon {
   background: rgba(198, 255, 0, 0.16);
   border-color: var(--accent);
-  box-shadow: 0 0 20px var(--accent-glow);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   transform: translateY(-2px);
 }
 .proto-icon svg {
@@ -483,7 +483,7 @@ nav {
 .economy-card:hover .eco-icon-box {
   background: rgba(198, 255, 0, 0.16);
   border-color: var(--accent);
-  box-shadow: 0 0 20px var(--accent-glow);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   transform: translateY(-2px);
 }
 .eco-icon-box svg {
@@ -845,7 +845,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   white-space: nowrap; flex-shrink: 0; box-sizing: border-box;
   transition: all 0.2s ease;
 }
-.user-pill-btn:hover { border-color: var(--accent); box-shadow: 0 0 14px var(--accent-glow); }
+.user-pill-btn:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
 .user-pill-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--accent); flex-shrink: 0; }
 .user-pill-name { font-size: 0.84rem; font-weight: 700; color: #fff; max-width: 85px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .user-pill-pts {
@@ -857,7 +857,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
 .account-modal-card { max-width: 580px; width: 95%; max-height: 90vh; overflow-y: auto; }
 .account-header { display: flex; align-items: center; gap: 16px; margin-bottom: 1.5rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
-.acc-avatar-large { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+.acc-avatar-large { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
 .account-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.2rem; }
 .acc-stat-box { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
 .acc-stat-box .stat-lbl { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-bottom: 4px; }
