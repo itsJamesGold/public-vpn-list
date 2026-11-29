@@ -51,13 +51,13 @@ img, svg {
 
 :root {
   --bg: #060608;
-  --bg-card: #0f1117;
-  --bg-elevated: #161922;
+  --bg-card: #0d0d12;
+  --bg-elevated: #14141c;
   --text: #f0f0f5;
   --text-muted: #8e8ea0;
-  --accent: #10b981;
-  --accent-glow: rgba(16, 185, 129, 0.12);
-  --accent-cyan: #38bdf8;
+  --accent: #c6ff00;
+  --accent-glow: rgba(198, 255, 0, 0.08);
+  --accent-cyan: #00e5ff;
   --border: #1f1f2e;
   --border-active: #3a3a52;
   --danger: #ff4757;
@@ -223,7 +223,7 @@ nav {
   font-weight: 700; font-size: 0.95rem; padding: 11px 22px; border-radius: 10px;
   cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
-.btn:hover { background: #059669; color: #fff; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.btn:hover { background: #d4ff33; color: #000; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
 .btn.outline {
   background: transparent; color: #fff; border: 1px solid var(--border-active);
   box-shadow: none;
@@ -1206,7 +1206,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       <ul class="nav-links">
         <li><a href="#protocols" data-t="nav_protocols">Protocols</a></li>
         <li><a href="#gaming" data-t="nav_gaming">Gaming</a></li>
-        <li><a href="/servers" data-t="nav_configs">Server Hub (16k+)</a></li>
+        <li><a href="/servers" data-t="nav_configs">Server Hub</a></li>
         <li><a href="#economy" data-t="nav_economy">Free Points</a></li>
         <li><a href="#pricing" data-t="nav_pricing">Pricing</a></li>
         <li><a href="#downloads" data-t="nav_downloads">Downloads</a></li>
@@ -1890,11 +1890,11 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         </div>
       </div>
 
-      <!-- Jump to Full Hub (16,000+ Servers) -->
+      <!-- Jump to Full Hub ({{LIVE_SERVERS_COUNT}} Servers) -->
       <div style="text-align: center; margin-top: 2.5rem;">
         <a href="/servers" style="padding: 15px 36px; font-size: 1.05rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(198,255,0,0.18)); border: 1.5px solid #00E5FF; color: #fff; border-radius: 14px; box-shadow: 0 0 32px rgba(0,229,255,0.25); transition: all 0.3s ease;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span data-t="hub_open_all">Explore All 16,000+ Servers in Server Hub →</span>
+          <span data-t="hub_open_all">Explore All {{LIVE_SERVERS_COUNT}} Servers in Server Hub →</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
       </div>
@@ -2967,7 +2967,7 @@ const I18N = {
   "en": {
     "nav_protocols": "Protocols",
     "nav_gaming": "Gaming",
-    "nav_configs": "Server Hub (16k+)",
+    "nav_configs": "Server Hub",
     "nav_economy": "Free Points",
     "nav_pricing": "Pricing",
     "nav_downloads": "Downloads",
@@ -2976,7 +2976,7 @@ const I18N = {
     "hub_badge": "⚡ DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)",
     "hub_title": "Download High-Speed Server Configs",
     "hub_sub": "Download standalone profiles for OpenVPN, WireGuard, and VLESS clients. Unlock any server instantly using 5 reward points or watch a quick sponsor ad.",
-    "hub_open_all": "Explore All 16,000+ Servers in Dedicated Server Hub →",
+    "hub_open_all": "Explore All {{LIVE_SERVERS_COUNT}} Servers in Dedicated Server Hub →",
     "modal_cfg_desc": "Choose how you want to unlock this high-speed encrypted configuration file:",
     "btn_get_zvpn": "Get ZVPN",
     "hero_badge": "${serversFormatted}+ Edge Nodes Active",
@@ -3242,7 +3242,7 @@ const I18N = {
   "ar": {
     "nav_protocols": "البروتوكولات",
     "nav_gaming": "الألعاب",
-    "nav_configs": "مركز السيرفرات (16k+)",
+    "nav_configs": "مركز السيرفرات",
     "nav_economy": "نقاط مجانية",
     "nav_pricing": "الأسعار",
     "nav_downloads": "التحميل",
@@ -3251,7 +3251,7 @@ const I18N = {
     "hub_badge": "⚡ ملفات التكوين المباشرة (.OVPN / WIREGUARD)",
     "hub_title": "تحميل ملفات تكوين السيرفرات فائقة السرعة",
     "hub_sub": "قم بتحميل ملفات مستقلة للاستخدام في تطبيقات OpenVPN وWireGuard وVLESS الرسمية. افتح أي سيرفر فورياً بنقاط المكافأة أو شاهد إعلاناً قصيراً.",
-    "hub_open_all": "استكشف أكثر من 16,000+ سيرفر في مركز السيرفرات المخصص ←",
+    "hub_open_all": "استكشف أكثر من {{LIVE_SERVERS_COUNT}} سيرفر في مركز السيرفرات المخصص ←",
     "modal_cfg_desc": "اختر طريقة فتح وتحميل ملف التكوين المشفر فائق السرعة:",
     "btn_get_zvpn": "ابدأ الآن",
     "hero_badge": "أكثر من ${serversFormatted} خادم نشط",
@@ -3597,7 +3597,7 @@ const I18N = {
     "plan_yp_title": "Anual Plus Familiar",
     "plan_yp_desc": "Acceso total para toda la familia con soporte premium 24/7.",
     "plan_yp_sub": "Facturado anualmente ($59.99/año)",
-    "feat_all_servers": "Acceso a 16,000+ Servidores Globales",
+    "feat_all_servers": "Acceso a {{LIVE_SERVERS_COUNT}} Servidores Globales",
     "feat_unlimited": "Ancho de Banda y Velocidad Ilimitados",
     "feat_gaming": "Modo Gaming y Aceleración Esports",
     "feat_vless": "Protocolos VLESS, Hysteria 2 y WireGuard",
@@ -3692,7 +3692,7 @@ const I18N = {
     "hub_title": "Descargar Configuraciones de Servidores de Alta Velocidad",
     "hub_sub": "Descargue perfiles independientes para OpenVPN, WireGuard y clientes VLESS. Desbloquee cualquier servidor con puntos o viendo un anuncio.",
     "hub_open_all": "Explorar los más de 16,000 servidores en el Hub Dedicado →",
-    "nav_configs": "Servidores (16k+)",
+    "nav_configs": "Servidores",
     "modal_cfg_desc": "Elija cómo desea desbloquear este archivo de configuración cifrado:",
     "watch_ad_pts_txt": "Ver Anuncio (+10 Pts)",
     "btn_watch_ad_pts": "Ver Anuncio (+10 Pts)",
@@ -3971,7 +3971,7 @@ const I18N = {
     "hub_title": "Télécharger les Configurations de Serveurs Haute Vitesse",
     "hub_sub": "Téléchargez des profils autonomes pour OpenVPN, WireGuard et VLESS. Débloquez instantanément avec des points ou une courte annonce.",
     "hub_open_all": "Explorer plus de 16 000 serveurs dans le Hub Dédié →",
-    "nav_configs": "Serveurs (16k+)",
+    "nav_configs": "Serveurs",
     "modal_cfg_desc": "Choisissez comment débloquer ce fichier de configuration chiffré :",
     "watch_ad_pts_txt": "Voir Pub (+10 Pts)",
     "btn_watch_ad_pts": "Voir Pub (+10 Pts)",
@@ -4141,7 +4141,7 @@ const I18N = {
     "eco_ref_desc": "Laden Sie Freunde ein und erhalten Sie 50 Punkte pro Empfehlung.",
     "price_badge": "Flexible Tarife",
     "price_title": "Wählen Sie Ihren VIP-Plan",
-    "price_sub": "16.000+ Server, modernste Protokolle und unbegrenzte Bandbreite mit 30 Tagen Geld-zurück-Garantie.",
+    "price_sub": "{{LIVE_SERVERS_COUNT}} Server, modernste Protokolle und unbegrenzte Bandbreite mit 30 Tagen Geld-zurück-Garantie.",
     "plan_w_title": "Wöchentlich Pro",
     "plan_w_desc": "Kurzzeit-Highspeed-Test. Perfekt für Reisen oder Events.",
     "plan_w_sub": "Wöchentlich abgerechnet",
@@ -4249,8 +4249,8 @@ const I18N = {
     "hub_badge": "⚡ DIREKTE KONFIGURATIONSPROFILE (.OVPN / WIREGUARD)",
     "hub_title": "Hochgeschwindigkeits-Serverprofile Herunterladen",
     "hub_sub": "Laden Sie eigenständige Profile für OpenVPN, WireGuard und VLESS herunter. Sofort mit Punkten oder kurzer Werbung freischalten.",
-    "hub_open_all": "Alle 16.000+ Server im Server-Hub entdecken →",
-    "nav_configs": "Server-Hub (16k+)",
+    "hub_open_all": "Alle {{LIVE_SERVERS_COUNT}} Server im Server-Hub entdecken →",
+    "nav_configs": "Server-Hub",
     "modal_cfg_desc": "Wählen Sie, wie Sie diese verschlüsselte Konfigurationsdatei freischalten möchten:",
     "watch_ad_pts_txt": "Werbung ansehen (+10 Pkt)",
     "btn_watch_ad_pts": "Werbung ansehen (+10 Pkt)",
@@ -4528,8 +4528,8 @@ const I18N = {
     "hub_badge": "⚡ ПРЯМЫЕ КОНФИГУРАЦИОННЫЕ ПРОФИЛИ (.OVPN / WIREGUARD)",
     "hub_title": "Скачать Высокоскоростные Конфигурации Серверов",
     "hub_sub": "Скачивайте автономные профили для OpenVPN, WireGuard и VLESS. Разблокируйте сервер за баллы или просмотр рекламы.",
-    "hub_open_all": "Смотреть все 16,000+ серверов в Центре Серверов →",
-    "nav_configs": "Серверы (16k+)",
+    "hub_open_all": "Смотреть все {{LIVE_SERVERS_COUNT}} серверов в Центре Серверов →",
+    "nav_configs": "Серверы",
     "modal_cfg_desc": "Выберите способ разблокировки зашифрованного файла конфигурации:",
     "watch_ad_pts_txt": "Смотреть рекламу (+10 баллов)",
     "btn_watch_ad_pts": "Смотреть рекламу (+10 баллов)",
@@ -4699,7 +4699,7 @@ const I18N = {
     "eco_ref_desc": "分享您的专属邀请码，每成功邀请一位好友立享 50 积分奖励。",
     "price_badge": "灵活套餐",
     "price_title": "选择尊享 VIP 套餐",
-    "price_sub": "解锁全部 16,000+ 服务器、次世代协议与无上限极速体验，享有 30 天无忧退款保障。",
+    "price_sub": "解锁全部 {{LIVE_SERVERS_COUNT}} 服务器、次世代协议与无上限极速体验，享有 30 天无忧退款保障。",
     "plan_w_title": "周度体验 Pro",
     "plan_w_desc": "短期极速体验，非常适合短期差旅或临时海外访问。",
     "plan_w_sub": "按周结算",
@@ -4713,7 +4713,7 @@ const I18N = {
     "plan_yp_title": "年度尊享家庭 Plus",
     "plan_yp_desc": "全功能家庭尊享版，包含 24/7 VIP 专属客服与优先通道支持。",
     "plan_yp_sub": "按年结算 ($59.99/年)",
-    "feat_all_servers": "畅享全球 16,000+ 优质节点",
+    "feat_all_servers": "畅享全球 {{LIVE_SERVERS_COUNT}} 优质节点",
     "feat_unlimited": "无限制流量与无上限带宽",
     "feat_gaming": "电竞加速与专属游戏优化",
     "feat_vless": "全面支持 VLESS、Hysteria 2 及 WireGuard",
@@ -4807,8 +4807,8 @@ const I18N = {
     "hub_badge": "⚡ 直接配置文件 (.OVPN / WIREGUARD)",
     "hub_title": "下载高速节点服务器配置",
     "hub_sub": "下载用于 OpenVPN、WireGuard 和 VLESS 客户端的独立配置文件。使用奖励积分或观看广告即刻解锁任意服务器。",
-    "hub_open_all": "在专用节点中心浏览全部 16,000+ 服务器 →",
-    "nav_configs": "服务器中心 (16k+)",
+    "hub_open_all": "在专用节点中心浏览全部 {{LIVE_SERVERS_COUNT}} 服务器 →",
+    "nav_configs": "服务器中心",
     "modal_cfg_desc": "请选择解锁并下载该高速加密配置文件的方式：",
     "watch_ad_pts_txt": "观看广告 (+10 积分)",
     "btn_watch_ad_pts": "观看广告 (+10 积分)",
@@ -5087,7 +5087,7 @@ const I18N = {
     "hub_title": "دانلود کانفیگ‌های پرسرعت سرور",
     "hub_sub": "دانلود پروفایل‌های مستقل برای کلاینت‌های OpenVPN، WireGuard و VLESS. بازگشایی فوری با امتیاز یا تماشای تبلیغ.",
     "hub_open_all": "مشاهده تمام ۱۶٬۰۰۰+ سرور در هاب اختصاصی سرورها ←",
-    "nav_configs": "هاب سرورها (16k+)",
+    "nav_configs": "هاب سرورها",
     "modal_cfg_desc": "نحوه بازگشایی و دانلود این فایل کانفیگ رمزگذاری‌شده را انتخاب کنید:",
     "watch_ad_pts_txt": "تماشای تبلیغ (+۱۰ امتیاز)",
     "btn_watch_ad_pts": "تماشای تبلیغ (+۱۰ امتیاز)",

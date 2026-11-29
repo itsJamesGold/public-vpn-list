@@ -88,7 +88,7 @@ export function getServersPageHtml(config = {}) {
     }
     #zvpn-cursor-trail {
       position: fixed; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%;
-      border: 1.5px solid rgba(198, 255, 0, 0.5); box-shadow: 0 0 12px rgba(198, 255, 0, 0.25);
+      border: 1.5px solid rgba(198, 255, 0, 0.5); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       pointer-events: none; z-index: 999999; transform: translate(-50%, -50%);
       transition: width 0.2s cubic-bezier(0.2,0,0.2,1), height 0.2s cubic-bezier(0.2,0,0.2,1), border-color 0.2s;
       will-change: transform;
@@ -113,7 +113,7 @@ export function getServersPageHtml(config = {}) {
       font-size: 1.35rem; font-weight: 900; letter-spacing: -0.02em; color: #fff;
       flex-shrink: 0;
     }
-    .logo-mark { width: 32px; height: 32px; filter: drop-shadow(0 0 10px var(--accent-glow)); }
+    .logo-mark { width: 32px; height: 32px; filter: none); }
     .nav-badge {
       font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
       background: rgba(198, 255, 0, 0.12); color: var(--accent); border: 1px solid var(--border-accent);
@@ -221,7 +221,7 @@ export function getServersPageHtml(config = {}) {
       cursor: pointer; transition: all 0.25s ease;
     }
     .proto-tab:hover { background: rgba(255, 255, 255, 0.07); color: #fff; border-color: rgba(255, 255, 255, 0.2); }
-    .proto-tab.active { background: rgba(198, 255, 0, 0.1); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 16px rgba(198, 255, 0, 0.18); }
+    .proto-tab.active { background: rgba(198, 255, 0, 0.1); border-color: var(--accent); color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
     .proto-tab.active.purple { background: rgba(157, 78, 221, 0.14); border-color: var(--accent-purple); color: #c77dff; }
     .proto-tab.active.cyan { background: rgba(0, 229, 255, 0.14); border-color: var(--accent-cyan); color: var(--accent-cyan); }
     .proto-tab.active.green { background: rgba(0, 245, 212, 0.14); border-color: var(--accent-green); color: var(--accent-green); }
@@ -413,7 +413,7 @@ export function getServersPageHtml(config = {}) {
     .map-node-group:focus { outline: none; }
     .map-node-core { vector-effect: non-scaling-stroke; transition: fill 0.2s; }
     .map-node-group:hover .map-node-core, .map-node-group:focus-visible .map-node-core,
-    .map-node-group.active-node .map-node-core { fill: #C6FF00; stroke: #C6FF00; stroke-width: 3; filter: drop-shadow(0 0 10px #C6FF00); }
+    .map-node-group.active-node .map-node-core { fill: #C6FF00; stroke: #C6FF00; stroke-width: 3; filter: none; }
 
     .radar-pulse-ring { transform-box: fill-box; transform-origin: center; pointer-events: none;
       vector-effect: non-scaling-stroke; stroke-width: 2; animation: cyber-radar-pulse 2.4s infinite cubic-bezier(0.2, 0, 0.4, 1); }
@@ -486,7 +486,7 @@ export function getServersPageHtml(config = {}) {
 
     @keyframes cardCascadeIn { 0% { opacity: 0; transform: translateY(20px) scale(0.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     .server-card { animation: cardCascadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-    .server-card.fastest-in-region { border-color: var(--accent) !important; box-shadow: 0 0 24px rgba(198, 255, 0, 0.2) !important; }
+    .server-card.fastest-in-region { border-color: var(--accent) !important; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important; }
 
     .map-legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 24px; align-items: center; justify-content: space-between;
       border-top: 1px solid rgba(255,255,255,0.06); background: rgba(6, 9, 16, 0.88); position: relative; z-index: 5; }
@@ -1444,7 +1444,7 @@ export function getServersPageHtml(config = {}) {
   <!-- AdBlock Modal -->
   <div class="modal-backdrop" id="adblock-modal">
     <div class="adblock-card">
-      <div style="margin-bottom: 16px;"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ff4757" stroke-width="2" style="filter:drop-shadow(0 0 16px rgba(255,71,87,0.4));"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
+      <div style="margin-bottom: 16px;"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ff4757" stroke-width="2" style="filter: none);"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
       <h2 style="font-size: 1.4rem; font-weight: 900; color: #ff4757; margin-bottom: 10px;" data-t="ab_title">
         AdBlocker / Blocking DNS Detected
       </h2>
