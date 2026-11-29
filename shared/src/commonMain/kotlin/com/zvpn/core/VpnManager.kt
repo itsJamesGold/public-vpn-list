@@ -30,6 +30,10 @@ object VpnManager {
     @Volatile
     var activeServerTier: String = "free"
 
+    /** Server ID of the active connection — used by ServerHealthTracker for 3-fail dead-server removal. */
+    @Volatile
+    var activeServerId: String? = null
+
     /** Protocol of the active connection — used by point-metering tick in ZVpnService. */
     @Volatile
     var activeProtocol: String = "xray"
@@ -101,6 +105,7 @@ object VpnManager {
     }
 
     fun onConnected(remark: String?) {
+        ServerHealthTracker.recordSuccess(activeServerId)
         _status.value = _status.value.copy(
             state = ConnectionState.Connected,
             serverName = remark ?: _status.value.serverName,
@@ -121,6 +126,7 @@ object VpnManager {
     }
 
     fun onError(reason: String) {
+        ServerHealthTracker.recordFailure(activeServerId)
         _status.value = Status(
             state = ConnectionState.Error,
             error = reason,

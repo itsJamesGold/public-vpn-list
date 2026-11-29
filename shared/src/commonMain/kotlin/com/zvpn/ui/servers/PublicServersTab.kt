@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zvpn.core.ServerHealthTracker
 import com.zvpn.data.net.PingCoordinator
 import com.zvpn.domain.billing.UserTier
 import com.zvpn.shared.resources.*
@@ -198,7 +199,8 @@ private fun matchesProtocol(s: PublicServer, p: ProtocolFilter): Boolean {
 }
 
 private fun buildModel(
-    servers: List<PublicServer>,
+    rawServers: List<PublicServer>,
+    removedIds: Set<String>,
     userTier: UserTier,
     tier: ServerTier,
     protocol: ProtocolFilter,
@@ -206,6 +208,7 @@ private fun buildModel(
     query: String,
     sort: SortOption,
 ): ListModel {
+    val servers = if (removedIds.isEmpty()) rawServers else rawServers.filterNot { it.id in removedIds }
     val tierCounts = servers.groupingBy { it.tier }.eachCount()
     val inTier = servers.filter { it.tier == tier }
     val protoCounts = inTier.groupingBy { ProtocolFilter.fromId(it.protocolLabel) }.eachCount()
@@ -365,11 +368,14 @@ fun PublicServersTab(
         expandedCountries = expandedCountries + countryKey(cont, current.countryName.ifBlank { "Global" })
     }
 
+    val removedIds by ServerHealthTracker.removedServerIds.collectAsStateWithLifecycle()
+    val giftNotice by ServerHealthTracker.giftNotice.collectAsStateWithLifecycle()
+
     val model by produceState<ListModel?>(
-        null, stableServers, userTier, activeTierTab, selectedProtocol, selectedContinent, debouncedQuery, currentSort,
+        null, stableServers, removedIds, userTier, activeTierTab, selectedProtocol, selectedContinent, debouncedQuery, currentSort,
     ) {
         value = withContext(Dispatchers.Default) {
-            buildModel(stableServers, userTier, activeTierTab, selectedProtocol, selectedContinent, debouncedQuery, currentSort)
+            buildModel(stableServers, removedIds, userTier, activeTierTab, selectedProtocol, selectedContinent, debouncedQuery, currentSort)
         }
     }
 
@@ -411,6 +417,24 @@ fun PublicServersTab(
     }
 
     Column(modifier = modifier.fillMaxSize()) {
+        if (giftNotice != null) {
+            Surface(
+                color = Color(0xFF1A2408),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .clickable { ServerHealthTracker.clearGiftNotice() },
+            ) {
+                Text(
+                    text = giftNotice.orEmpty(),
+                    color = Color(0xFFC6FF00),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                )
+            }
+        }
         SearchRow(
             query = searchQuery,
             onQueryChange = { searchQuery = it },
