@@ -18,49 +18,85 @@ async function getProcessedServers(env) {
   let payload = await object.json();
   let servers = payload.servers || [];
 
-  const RATIO_PREMIUM_PLUS = 0.65;
-  const RATIO_FREE = 0.10;
-
-  const NEXT_GEN_PROTOS = new Set(['hysteria2', 'hy2', 'tuic', 'juicity']);
-  const SECURE_PROTOS = new Set([
-    'vless', 'vmess', 'trojan', 'wireguard', 'amneziawg', 'wg', 'awg',
-    'ikev2', 'sstp', 'openconnect', 'shadowsocks', 'ss', 'ssr'
-  ]);
-
-  const scoredServers = servers.map(s => {
+  // Edge Completeness Safety Filter: never serve incomplete/broken servers
+  servers = servers.filter(s => {
     const proto = (s.protocol || '').toLowerCase().trim();
-    const speed = parseFloat(s.speed_mbps || 0);
-    const latency = parseInt(s.latency_ms || 150);
-    const rawUri = (s.raw_uri || '').toLowerCase();
-    const isReality = rawUri.includes('reality') || rawUri.includes('xtls');
-
-    let score = speed * 10;
-    if (latency > 0) score += Math.max(0, 300 - latency);
-    if (NEXT_GEN_PROTOS.has(proto) || isReality) score += 500;
-    else if (SECURE_PROTOS.has(proto)) score += 200;
-
-    return { server: s, score };
+    if (proto === 'openvpn') {
+      const cfg = (s.config_data || '').toLowerCase();
+      return cfg.includes('remote ') && (cfg.includes('dev tun') || cfg.includes('dev tap')) && cfg.includes('<ca>') && cfg.includes('-----begin certificate-----');
+    }
+    return Boolean(s.raw_uri && s.raw_uri.includes('://'));
   });
 
-  scoredServers.sort((a, b) => b.score - a.score);
+  const NEXT_GEN_PROTOS = new Set(['hysteria2', 'hy2', 'tuic', 'juicity', 'wireguard', 'amneziawg', 'wg', 'awg']);
+  const SECURE_PROTOS = new Set([
+    'vless', 'vmess', 'trojan', 'ikev2', 'sstp', 'openconnect', 'shadowsocks', 'ss', 'ssr'
+  ]);
 
-  const total = scoredServers.length;
-  const plusCount = Math.floor(total * RATIO_PREMIUM_PLUS);
-  const freeCount = Math.max(1, Math.floor(total * RATIO_FREE));
-  const freeStartIndex = total - freeCount;
+  // Group by country_code so EVERY country is represented in Free tier
+  const byCountry = new Map();
+  for (const s of servers) {
+    const cc = (s.country_code || s.country || 'XX').toUpperCase();
+    if (!byCountry.has(cc)) byCountry.set(cc, []);
+    byCountry.get(cc).push(s);
+  }
 
-  const finalServers = scoredServers.map((item, idx) => {
-    let assignedTier = 'premium';
-    if (idx < plusCount) assignedTier = 'premium_plus';
-    else if (idx >= freeStartIndex) assignedTier = 'free';
-    else assignedTier = 'premium';
+  const finalServers = [];
+  const freePriorityRank = (s) => {
+    const srcName = (s.source_name || '').toLowerCase();
+    if (srcName === 'publicvpnlist') return 0;
+    if (srcName === 'vpngate' || srcName === 'proxyfreeonly' || srcName === 'omgvpn') return 1;
+    return 2;
+  };
 
-    const pointsCost = assignedTier === 'premium_plus' ? 10 : (assignedTier === 'premium' ? 4 : 1);
-    return {
-      ...item.server,
-      tier: assignedTier,
-      points_cost_per_min: pointsCost,
-    };
+  for (const [, list] of byCountry.entries()) {
+    const n = list.length;
+    const freeQuota = n <= 3 ? 1 : Math.max(2, Math.min(15, Math.round(n * 0.25)));
+
+    // Sort candidates for Free: publicvpnlist FIRST, then vpngate/proxyfreeonly, then lowest latency
+    const freeSorted = [...list].sort((a, b) => {
+      const rA = freePriorityRank(a);
+      const rB = freePriorityRank(b);
+      if (rA !== rB) return rA - rB;
+      return (parseInt(a.latency_ms || 150) - parseInt(b.latency_ms || 150)) ||
+             (parseFloat(b.speed_mbps || 0) - parseFloat(a.speed_mbps || 0));
+    });
+    const freeSet = new Set(freeSorted.slice(0, freeQuota));
+
+    // Remaining servers split between premium_plus (fastest / next-gen) and premium
+    const remaining = list.filter(s => !freeSet.has(s)).sort((a, b) => {
+      const pA = (a.protocol || '').toLowerCase();
+      const pB = (b.protocol || '').toLowerCase();
+      const uA = (a.raw_uri || '').toLowerCase();
+      const uB = (b.raw_uri || '').toLowerCase();
+      const scA = (NEXT_GEN_PROTOS.has(pA) || uA.includes('reality') ? 500 : (SECURE_PROTOS.has(pA) ? 200 : 0)) + (parseFloat(a.speed_mbps || 0) * 5) - parseInt(a.latency_ms || 150);
+      const scB = (NEXT_GEN_PROTOS.has(pB) || uB.includes('reality') ? 500 : (SECURE_PROTOS.has(pB) ? 200 : 0)) + (parseFloat(b.speed_mbps || 0) * 5) - parseInt(b.latency_ms || 150);
+      return scB - scA;
+    });
+    const plusQuota = remaining.length >= 2 ? Math.max(1, Math.floor(remaining.length / 2)) : 0;
+    const plusSet = new Set(remaining.slice(0, plusQuota));
+
+    for (const s of list) {
+      let assignedTier = 'premium';
+      if (freeSet.has(s)) assignedTier = 'free';
+      else if (plusSet.has(s)) assignedTier = 'premium_plus';
+      const pointsCost = assignedTier === 'premium_plus' ? 10 : (assignedTier === 'premium' ? 4 : 1);
+      finalServers.push({
+        ...s,
+        tier: assignedTier,
+        points_cost_per_min: pointsCost,
+      });
+    }
+  }
+
+  // Sort final catalog: Free publicvpnlist first, then by tier & latency
+  const tierOrder = { free: 0, premium: 1, premium_plus: 2 };
+  finalServers.sort((a, b) => {
+    const tDiff = (tierOrder[a.tier] ?? 1) - (tierOrder[b.tier] ?? 1);
+    if (tDiff !== 0) return tDiff;
+    const pDiff = freePriorityRank(a) - freePriorityRank(b);
+    if (pDiff !== 0) return pDiff;
+    return parseInt(a.latency_ms || 150) - parseInt(b.latency_ms || 150);
   });
 
   const version = payload.version || new Date().toISOString();
