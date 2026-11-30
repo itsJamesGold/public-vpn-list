@@ -1209,6 +1209,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <li><a href="/servers" data-t="nav_configs">Server Hub</a></li>
         <li><a href="#economy" data-t="nav_economy">Free Points</a></li>
         <li><a href="#pricing" data-t="nav_pricing">Pricing</a></li>
+        <li><a href="#partner-api" data-t="nav_api">Partner API</a></li>
         <li><a href="#downloads" data-t="nav_downloads">Downloads</a></li>
         <li><a href="#activate" data-t="nav_activate">Activate Key</a></li>
         <li class="nav-secondary"><a href="#donate" data-t="nav_donate">Support</a></li>
@@ -1846,6 +1847,49 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
             <div class="pack-price">$7.99</div>
             <button class="btn outline" style="width: 100%;" onclick="openCheckout('pts_3000', '3,000 Points Pack', 7.99)" data-t="btn_buy_pts">Buy 3,000 Pts</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Server API ($50/month) Section -->
+  <section class="pricing-section" id="partner-api" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <div class="container">
+      <div style="background: linear-gradient(155deg, rgba(20, 24, 38, 0.96), rgba(13, 16, 26, 0.98)); border: 1px solid rgba(198, 255, 0, 0.22); border-radius: 22px; padding: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; align-items: center;">
+        <div>
+          <div class="badge" data-t="api_badge">Enterprise Partner API</div>
+          <h2 style="font-size: 2rem; font-weight: 800; margin: 0.75rem 0;" data-t="api_title">Direct Server Feed API — $50/mo</h2>
+          <p style="color: var(--text-muted); line-height: 1.65; margin-bottom: 1.25rem;" data-t="api_desc">
+            Pull all ${serversFormatted}+ verified servers across ${totalCountries} countries directly into your own app, router, or infrastructure. Your private API key is generated automatically only after verified payment.
+          </p>
+          <ul class="price-features" style="margin-bottom: 1.5rem;">
+            <li><span>✓</span> <span data-t="api_feat_1">Full access to ${serversFormatted}+ live servers (Free, Premium &amp; Premium+)</span></li>
+            <li><span>✓</span> <span data-t="api_feat_2">Auto-synced every 6 hours directly from upstream sources</span></li>
+            <li><span>✓</span> <span data-t="api_feat_3">Filter by country, protocol, and custom limit (up to 30,000 nodes)</span></li>
+            <li><span>✓</span> <span data-t="api_feat_4">Instant private API key (zvpn_api_...) issued upon payment</span></li>
+          </ul>
+          <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn" onclick="openCheckout('api_50_monthly', 'Partner API Access (Monthly)', 50.00)" data-t="api_cta_btn">Subscribe to Partner API — $50/mo</button>
+            <span style="font-size: 0.85rem; color: var(--text-muted);" data-t="api_note">30-day active key • Instant activation</span>
+          </div>
+        </div>
+        <div style="background: #080a12; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.25rem; font-family: var(--font-mono); font-size: 0.82rem; color: #d8e1f0; overflow-x: auto;" dir="ltr">
+          <div style="color: var(--accent); font-weight: 700; margin-bottom: 0.6rem;"># Authenticated Partner Endpoint ($50/mo)</div>
+          <div style="color: #93c5fd; margin-bottom: 0.75rem; word-break: break-all;">GET https://z-vpn.site/api/v1/partner/servers?country=US&amp;limit=5000</div>
+          <div style="color: #9ca3af; margin-bottom: 0.75rem;">Header: <span style="color: #c6ff00;">X-Partner-API-Key: zvpn_api_xxxxxxxx</span></div>
+          <pre style="margin: 0; color: #a7f3d0; line-height: 1.5; white-space: pre-wrap;">{
+  "success": true,
+  "total_returned": 5000,
+  "servers": [
+    {
+      "id": "vless_us_01",
+      "country_code": "US",
+      "protocol": "vless",
+      "tier": "premium_plus",
+      "config": "vless://..."
+    }
+  ]
+}</pre>
         </div>
       </div>
     </div>
@@ -2965,6 +3009,16 @@ function openExternalLink(target) {
 // Multilingual Translations Dictionary
 const I18N = {
   "en": {
+    "nav_api": "Partner API",
+    "api_badge": "Enterprise Partner API",
+    "api_title": "Direct Server Feed API — $50/mo",
+    "api_desc": "Pull all ${serversFormatted}+ verified servers across ${totalCountries} countries directly into your own app, router, or infrastructure. Your private API key is generated automatically only after verified payment.",
+    "api_feat_1": "Full access to ${serversFormatted}+ live servers (Free, Premium & Premium+)",
+    "api_feat_2": "Auto-synced every 6 hours directly from upstream sources",
+    "api_feat_3": "Filter by country, protocol, and custom limit (up to 30,000 nodes)",
+    "api_feat_4": "Instant private API key (zvpn_api_...) issued upon payment",
+    "api_cta_btn": "Subscribe to Partner API — $50/mo",
+    "api_note": "30-day active key • Instant activation",
     "nav_protocols": "Protocols",
     "nav_gaming": "Gaming",
     "nav_configs": "Server Hub",
@@ -3240,6 +3294,16 @@ const I18N = {
     "dl_ios_coming_soon": "App Store — Coming Soon"
   },
   "ar": {
+    "nav_api": "واجهة API",
+    "api_badge": "واجهة برمجة التطبيقات للشركاء",
+    "api_title": "اشتراك API لسحب السيرفرات مباشرة — 50 دولار/شهرياً",
+    "api_desc": "اسحب جميع السيرفرات الموثقة (${serversFormatted}+ سيرفر عبر ${totalCountries} دولة) مباشرة إلى تطبيقك أو خوادمك. لا يتم إنشاء مفتاح الـ API الخاص بك إلا بعد إتمام الدفع بنجاح.",
+    "api_feat_1": "وصول كامل إلى ${serversFormatted}+ سيرفر نشط (المجاني وبريميوم وبريميوم بلس)",
+    "api_feat_2": "تحديث تلقائي كل 6 ساعات اعتماداً على المصادر مباشرة",
+    "api_feat_3": "تصفية حسب الدولة والبروتوكول والعدد المطلوب (حتى 30,000 سيرفر)",
+    "api_feat_4": "إنشاء مفتاح API خاص (zvpn_api_...) وتفعيله فوراً بعد الدفع",
+    "api_cta_btn": "اشترك في API الشركاء — 50$ شهرياً",
+    "api_note": "صالح لمدة 30 يوماً • تفعيل فوري بعد الدفع",
     "nav_protocols": "البروتوكولات",
     "nav_gaming": "الألعاب",
     "nav_configs": "مركز السيرفرات",
@@ -3515,6 +3579,16 @@ const I18N = {
     "dl_ios_coming_soon": "متجر App Store — قريباً"
   },
   "es": {
+    "nav_api": "API Socios",
+    "api_badge": "API Empresarial",
+    "api_title": "API Directa de Servidores — $50/mes",
+    "api_desc": "Obtén todos los ${serversFormatted}+ servidores verificados en ${totalCountries} países directamente en tu app o infraestructura. Tu clave API privada se genera automáticamente solo tras verificar el pago.",
+    "api_feat_1": "Acceso total a ${serversFormatted}+ servidores activos (Free, Premium y Premium+)",
+    "api_feat_2": "Sincronización automática cada 6 horas desde las fuentes",
+    "api_feat_3": "Filtra por país, protocolo y límite (hasta 30,000 nodos)",
+    "api_feat_4": "Clave API privada instantánea (zvpn_api_...) tras el pago",
+    "api_cta_btn": "Suscribirse a la API — $50/mes",
+    "api_note": "Clave activa 30 días • Activación inmediata",
     "nav_protocols": "Protocolos",
     "nav_gaming": "Gaming",
     "nav_economy": "Puntos Gratis",
@@ -3794,6 +3868,16 @@ const I18N = {
     "dl_ios_coming_soon": "App Store — Próximamente"
   },
   "fr": {
+    "nav_api": "API Partenaire",
+    "api_badge": "API Entreprise",
+    "api_title": "API Directe des Serveurs — 50$/mois",
+    "api_desc": "Récupérez les ${serversFormatted}+ serveurs vérifiés dans ${totalCountries} pays directement dans votre application. Votre clé API privée est générée uniquement après paiement vérifié.",
+    "api_feat_1": "Accès complet aux ${serversFormatted}+ serveurs actifs (Free, Premium, Premium+)",
+    "api_feat_2": "Synchronisation automatique toutes les 6 heures",
+    "api_feat_3": "Filtre par pays, protocole et limite (jusqu’à 30 000 nœuds)",
+    "api_feat_4": "Clé API privée instantanée (zvpn_api_...) après paiement",
+    "api_cta_btn": "S’abonner à l’API — 50$/mois",
+    "api_note": "Clé active 30 jours • Activation immédiate",
     "nav_protocols": "Protocoles",
     "nav_gaming": "Gaming",
     "nav_economy": "Points Gratuits",
@@ -4073,6 +4157,16 @@ const I18N = {
     "dl_ios_coming_soon": "App Store — Bientôt disponible"
   },
   "de": {
+    "nav_api": "Partner-API",
+    "api_badge": "Enterprise Partner-API",
+    "api_title": "Direkte Server-Feed-API — 50 $/Monat",
+    "api_desc": "Rufen Sie alle ${serversFormatted}+ verifizierten Server in ${totalCountries} Ländern direkt in Ihrer App ab. Ihr privater API-Schlüssel wird erst nach erfolgreicher Zahlung generiert.",
+    "api_feat_1": "Voller Zugriff auf ${serversFormatted}+ aktive Server (Free, Premium & Premium+)",
+    "api_feat_2": "Automatische Synchronisierung alle 6 Stunden",
+    "api_feat_3": "Filter nach Land, Protokoll und Limit (bis zu 30.000 Knoten)",
+    "api_feat_4": "Sofortiger privater API-Schlüssel (zvpn_api_...) nach Zahlung",
+    "api_cta_btn": "Partner-API abonnieren — 50 $/Monat",
+    "api_note": "30 Tage aktiv • Sofortige Aktivierung",
     "nav_protocols": "Protokolle",
     "nav_gaming": "Gaming",
     "nav_economy": "Punkte",
@@ -4352,6 +4446,16 @@ const I18N = {
     "dl_ios_coming_soon": "App Store — Demnächst verfügbar"
   },
   "ru": {
+    "nav_api": "Partner API",
+    "api_badge": "Корпоративный API",
+    "api_title": "Прямой API серверов — $50/мес",
+    "api_desc": "Получайте все ${serversFormatted}+ проверенных серверов в ${totalCountries} странах напрямую в ваше приложение. Приватный API-ключ создаётся автоматически только после оплаты.",
+    "api_feat_1": "Полный доступ к ${serversFormatted}+ серверам (Free, Premium и Premium+)",
+    "api_feat_2": "Автообновление каждые 6 часов напрямую из источников",
+    "api_feat_3": "Фильтр по стране, протоколу и лимиту (до 30 000 узлов)",
+    "api_feat_4": "Мгновенный API-ключ (zvpn_api_...) после оплаты",
+    "api_cta_btn": "Подключить Partner API — $50/мес",
+    "api_note": "Ключ на 30 дней • Мгновенная активация",
     "nav_protocols": "Протоколы",
     "nav_gaming": "Игры",
     "nav_economy": "Баллы",
@@ -4631,6 +4735,16 @@ const I18N = {
     "dl_ios_coming_soon": "App Store — Скоро"
   },
   "zh": {
+    "nav_api": "合作伙伴 API",
+    "api_badge": "企业级 API",
+    "api_title": "直接节点拉取 API — $50/月",
+    "api_desc": "将 ${totalCountries} 个国家的全部 ${serversFormatted}+ 已验证节点直接拉取至您的应用或基础设施。私有 API 密钥仅在验证付款后自动生成。",
+    "api_feat_1": "完整访问 ${serversFormatted}+ 在线节点（免费、Premium、Premium+）",
+    "api_feat_2": "每 6 小时从上游数据源自动同步更新",
+    "api_feat_3": "支持按国家、协议与数量过滤（最高 30,000 节点）",
+    "api_feat_4": "付款后立即生成私有 API 密钥（zvpn_api_...）",
+    "api_cta_btn": "订阅合作伙伴 API — $50/月",
+    "api_note": "30 天有效 • 付款即激活",
     "nav_protocols": "协议",
     "nav_gaming": "游戏",
     "nav_economy": "积分",
@@ -4910,6 +5024,16 @@ const I18N = {
     "dl_ios_coming_soon": "App Store — 即将上线"
   },
   "fa": {
+    "nav_api": "API همکاران",
+    "api_badge": "API سازمانی همکاران",
+    "api_title": "API دریافت مستقیم سرورها — ۵۰ دلار/ماهانه",
+    "api_desc": "تمامی ${serversFormatted}+ سرور تأییدشده در ${totalCountries} کشور را مستقیماً در برنامه یا زیرساخت خود دریافت کنید. کلید اختصاصی API تنها پس از پرداخت تأییدشده ایجاد می‌شود.",
+    "api_feat_1": "دسترسی کامل به ${serversFormatted}+ سرور فعال (رایگان، پریمیوم و پریمیوم پلاس)",
+    "api_feat_2": "همگام‌سازی خودکار هر ۶ ساعت مستقیماً از منابع اصلی",
+    "api_feat_3": "فیلتر بر اساس کشور، پروتکل و تعداد (تا ۳۰,۰۰۰ سرور)",
+    "api_feat_4": "صدور فوری کلید اختصاصی API (zvpn_api_...) پس از پرداخت",
+    "api_cta_btn": "اشتراک API همکاران — ۵۰ دلار/ماه",
+    "api_note": "کلید ۳۰ روزه • فعال‌سازی فوری",
     "nav_protocols": "پروتکل‌ها",
     "nav_gaming": "گیمینگ",
     "nav_economy": "امتیاز رایگان",
@@ -5925,7 +6049,8 @@ function openCheckout(planId, title, price) {
     yearly_plus: 'plan_yp_title',
     pts_500: 'pack_starter_title',
     pts_1200: 'pack_pro_title',
-    pts_3000: 'pack_ultra_title'
+    pts_3000: 'pack_ultra_title',
+    api_50_monthly: 'api_title'
   };
   const dict = I18N[currentLang] || I18N.en;
   const localizedTitle = (planKeyMap[planId] && dict[planKeyMap[planId]]) ? dict[planKeyMap[planId]] : title;
@@ -6187,8 +6312,14 @@ function copyLicenseKey() {
       const verifyUrl = '/api/v1/checkout/verify-session?' + query;
       const res = await fetch(verifyUrl);
       const data = await res.json();
-      if (data.paid && data.license_key) {
-        issuedKeyEl.textContent = data.license_key;
+      if (data.paid && (data.partner_api_key || data.license_key)) {
+        if (data.partner_api_key) {
+          issuedKeyEl.textContent = data.partner_api_key;
+          const subEl = document.querySelector('[data-t="lic_issued_sub"]');
+          if (subEl) subEl.textContent = 'Partner API Key active! Use header X-Partner-API-Key on GET https://z-vpn.site/api/v1/partner/servers';
+        } else {
+          issuedKeyEl.textContent = data.license_key;
+        }
         if (currentUser) {
           refreshAccountData(false);
         }

@@ -2826,7 +2826,7 @@ fi
                 const licData = provisionLicenseData(planId, email, key);
                 await setStorage(env, `license_${key}`, licData);
                 await setStorage(env, `sha7nawy_order_key_${orderId}`, key);
-                if (accountId) await creditUserAccount(env, accountId, licData);
+                if (accountId || licData.partner_api_key) await creditUserAccount(env, accountId, licData);
                 return jsonResponse({ success: true, confirmed: true, license_key: key, ...licData }, 200, corsHeaders);
               } else {
                 const lic = await getStorage(env, `license_${existingKey}`, null);
@@ -2871,7 +2871,7 @@ fi
             await setStorage(env, `license_${key}`, licData);
             await setStorage(env, `stripe_session_key_${sessionId}`, key);
 
-            if (accountId) {
+            if (accountId || licData.partner_api_key) {
               await creditUserAccount(env, accountId, licData);
             }
 
@@ -2927,7 +2927,7 @@ fi
               await setStorage(env, `license_${key}`, licData);
               await setStorage(env, `paypal_order_key_${paypalOrderId}`, key);
 
-              if (accountId) {
+              if (accountId || licData.partner_api_key) {
                 await creditUserAccount(env, accountId, licData);
               }
 
@@ -2968,7 +2968,7 @@ fi
               await setStorage(env, `license_${key}`, licData);
               await setStorage(env, `nowpayments_order_key_${orderId}`, key);
 
-              if (accountId) {
+              if (accountId || licData.partner_api_key) {
                 await creditUserAccount(env, accountId, licData);
               }
 
@@ -3007,7 +3007,7 @@ fi
               await setStorage(env, `license_${key}`, licData);
               await setStorage(env, `sha7nawy_order_key_${orderId}`, key);
 
-              if (accountId) {
+              if (accountId || licData.partner_api_key) {
                 await creditUserAccount(env, accountId, licData);
               }
 
@@ -3088,7 +3088,7 @@ fi
             await setStorage(env, `license_${key}`, licData);
             await setStorage(env, `nowpayments_order_key_${orderId}`, key);
 
-            if (accountId) {
+            if (accountId || licData.partner_api_key) {
               await creditUserAccount(env, accountId, licData);
             }
           }
@@ -3135,7 +3135,7 @@ fi
             await setStorage(env, `license_${key}`, licData);
             await setStorage(env, `sha7nawy_order_key_${orderId}`, key);
 
-            if (accountId) {
+            if (accountId || licData.partner_api_key) {
               await creditUserAccount(env, accountId, licData);
             }
           }
@@ -3554,6 +3554,7 @@ async function creditUserAccount(env, accountId, licData) {
       created_at: Date.now()
     });
   }
+  if (!accountId) return;
   if (licData.points > 0) {
     const curPts = await getStorage(env, `user_pts_${accountId}`, 0);
     await setStorage(env, `user_pts_${accountId}`, curPts + licData.points);
