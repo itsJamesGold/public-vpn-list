@@ -31,7 +31,7 @@ export function getServersPageHtml(config = {}) {
 
   <style>
     :root {
-      --bg: #050608;
+      --bg: #0b0e14;
       --bg-surface: #0a0c11;
       --bg-card: rgba(13, 16, 23, 0.78);
       --bg-card-hover: rgba(18, 23, 34, 0.92);
@@ -39,9 +39,9 @@ export function getServersPageHtml(config = {}) {
       --border-accent: rgba(198, 255, 0, 0.4);
       --accent: #C6FF00;
       --accent-glow: rgba(198, 255, 0, 0.28);
-      --accent-cyan: #00E5FF;
-      --accent-purple: #9D4EDD;
-      --accent-green: #00F5D4;
+      --accent-cyan: #94a3b8;
+      --accent-purple: #64748b;
+      --accent-green: #22c55e;
       --accent-blue: #3A86FF;
       --accent-crimson: #FF006E;
       --text: #F1F3F7;
@@ -73,11 +73,8 @@ export function getServersPageHtml(config = {}) {
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 10% 5%, rgba(198, 255, 0, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 90% 25%, rgba(0, 229, 255, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(157, 78, 221, 0.05) 0%, transparent 60%);
-    }
+      background-color: #0b0e14;
+      }
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; border: none; background: none; }
@@ -100,7 +97,7 @@ export function getServersPageHtml(config = {}) {
     /* ── Header ── */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(5, 6, 8, 0.9);
+      background: rgba(11, 14, 20, 0.92);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
@@ -194,7 +191,7 @@ export function getServersPageHtml(config = {}) {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;
       letter-spacing: 0.06em; text-transform: uppercase;
-      background: rgba(0, 229, 255, 0.1); color: var(--accent-cyan); border: 1px solid rgba(0, 229, 255, 0.3);
+      background: rgba(198, 255, 0, 0.08); color: var(--accent); border: 1px solid rgba(198, 255, 0, 0.24);
       margin-bottom: 1.25rem;
     }
     .hub-title {
@@ -383,7 +380,7 @@ export function getServersPageHtml(config = {}) {
       background: rgba(7, 11, 20, 0.75); border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       scrollbar-width: thin; scrollbar-color: rgba(0, 229, 255, 0.3) transparent; }
     .globe-country-bar::-webkit-scrollbar { height: 4px; }
-    .globe-country-bar::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.35); border-radius: 2px; }
+    .globe-country-bar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 2px; }
     .gcb-item { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; flex-shrink: 0; white-space: nowrap;
       background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px;
       font-size: 0.78rem; font-weight: 700; color: #fff; cursor: pointer; transition: all 0.2s; }
@@ -392,20 +389,20 @@ export function getServersPageHtml(config = {}) {
     .gcb-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.8; }
     .gcb-item:focus-visible, .map-zoom-btn:focus-visible, .hud-reset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    .cyber-map-viewport { position: relative; width: 100%; overflow: hidden; background: #060913; user-select: none; }
+    .cyber-map-viewport { position: relative; width: 100%; overflow: hidden; background: #0d1119; user-select: none; }
     #world-vector-svg { width: 100%; height: auto; display: block; cursor: grab; touch-action: pan-y; }
     #world-vector-svg.zoomed { touch-action: none; }
     #world-vector-svg:active { cursor: grabbing; }
 
     .map-radar-sweep-beam { position: absolute; top: 0; bottom: 0; left: -120px; width: 120px; pointer-events: none; z-index: 2;
-      background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.07), rgba(198, 255, 0, 0.12), transparent);
+      background: linear-gradient(90deg, transparent, rgba(198, 255, 0, 0.05), transparent);
       animation: radar-sweep 9s linear infinite; mix-blend-mode: screen; }
     @keyframes radar-sweep { to { left: 100%; } }
 
-    .country-poly { fill: rgba(16, 26, 46, 0.96); stroke: rgba(0, 229, 255, 0.38); stroke-width: 0.7;
+    .country-poly { fill: #1a2232; stroke: rgba(148, 163, 184, 0.32); stroke-width: 0.7;
       vector-effect: non-scaling-stroke; cursor: pointer; transition: fill 0.22s, stroke 0.22s; }
-    .country-poly.no-servers { fill: rgba(14, 22, 38, 0.6); stroke: rgba(0, 229, 255, 0.15); cursor: default; }
-    .country-poly.has-servers:hover { fill: rgba(0, 229, 255, 0.28); stroke: #00E5FF; stroke-width: 1.4; }
+    .country-poly.no-servers { fill: #121722; stroke: rgba(148, 163, 184, 0.14); cursor: default; }
+    .country-poly.has-servers:hover { fill: rgba(198, 255, 0, 0.22); stroke: #C6FF00; stroke-width: 1.3; }
     .country-poly.active-country { fill: rgba(198, 255, 0, 0.3) !important; stroke: #C6FF00 !important; stroke-width: 1.8; }
     #backbone-arcs-layer path { stroke-dasharray: 8 4; vector-effect: non-scaling-stroke; }
 
@@ -480,7 +477,7 @@ export function getServersPageHtml(config = {}) {
 
     .map-zoom-controls { position: absolute; right: 18px; top: 18px; z-index: 8; display: flex; flex-direction: column; gap: 6px; }
     .map-zoom-btn { width: 34px; height: 34px; border-radius: 8px; background: rgba(10, 16, 28, 0.85);
-      border: 1px solid rgba(0, 229, 255, 0.35); color: var(--accent-cyan); font-size: 1.1rem; font-weight: 900;
+      border: 1px solid rgba(148, 163, 184, 0.28); color: var(--accent-cyan); font-size: 1.1rem; font-weight: 900;
       display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(8px); transition: all 0.2s; }
     .map-zoom-btn:hover { background: var(--accent-cyan); color: #000; box-shadow: 0 0 12px var(--accent-cyan); }
 
@@ -508,14 +505,14 @@ export function getServersPageHtml(config = {}) {
     .cyber-corner-bracket, .map-radar-sweep-beam, .radar-pulse-ring { display: none; }
     .map-container { border-color: rgba(255,255,255,0.09); box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
     .map-hud-header { padding: 12px 20px; }
-    .country-poly { fill: var(--heat, #00E5FF); fill-opacity: 0.12; stroke: rgba(255,255,255,0.2); stroke-width: 0.7; }
+    .country-poly { fill: var(--heat, #94a3b8); fill-opacity: 0.12; stroke: rgba(255,255,255,0.2); stroke-width: 0.7; }
     .country-poly.h1 { fill-opacity: 0.2; } .country-poly.h2 { fill-opacity: 0.34; } .country-poly.h3 { fill-opacity: 0.5; }
     .country-poly.h4 { fill-opacity: 0.68; } .country-poly.h5 { fill-opacity: 0.88; }
     .country-poly.no-servers { fill: #0e1626; fill-opacity: 1; stroke: rgba(255,255,255,0.07); cursor: default; }
-    .country-poly.has-servers:hover, .country-poly.has-servers:focus-visible { fill: var(--heat, #00E5FF); fill-opacity: 0.95; stroke: #fff; stroke-width: 1.3; outline: none; }
+    .country-poly.has-servers:hover, .country-poly.has-servers:focus-visible { fill: var(--heat, #94a3b8); fill-opacity: 0.95; stroke: #fff; stroke-width: 1.3; outline: none; }
     .country-poly.active-country { fill: #C6FF00 !important; fill-opacity: 0.6 !important; stroke: #C6FF00 !important; stroke-width: 1.6; }
     .micro-hit { fill: transparent; stroke: none; }
-    .map-node-group.micro .map-node-core { fill: rgba(6,9,19,0.6); stroke: var(--heat, #00E5FF); stroke-width: 1.6; filter: none; }
+    .map-node-group.micro .map-node-core { fill: rgba(6,9,19,0.6); stroke: var(--heat, #94a3b8); stroke-width: 1.6; filter: none; }
     .map-node-group.micro:hover .map-node-core, .map-node-group.micro:focus-visible .map-node-core, .map-node-group.micro.active-node .map-node-core { fill: rgba(198,255,0,0.3); stroke: #C6FF00; filter: none; }
 
     .map-tooltip { transform: none; min-width: 0; width: 230px; padding: 12px 14px; border-radius: 12px; border-color: rgba(255,255,255,0.18); }
@@ -529,7 +526,7 @@ export function getServersPageHtml(config = {}) {
     .mt-chip { padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); cursor: pointer;
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); transition: all 0.2s; white-space: nowrap; }
     .mt-chip:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
-    .mt-chip.active { color: #000; background: var(--heat, #00E5FF); border-color: var(--heat, #00E5FF); }
+    .mt-chip.active { color: #000; background: var(--heat, #94a3b8); border-color: var(--heat, #94a3b8); }
     .mt-chip:focus-visible, .mt-btn:focus-visible, #mt-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .mt-tools { display: flex; gap: 8px; align-items: center; margin-inline-start: auto; }
     .mt-search { position: relative; }
@@ -548,11 +545,11 @@ export function getServersPageHtml(config = {}) {
     .map-legend { padding: 10px 20px; }
     .legend-lbl { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
     .legend-step { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--text-muted); font-family: var(--font-mono); }
-    .legend-swatch { width: 22px; height: 10px; border-radius: 2px; background: var(--heat, #00E5FF); }
+    .legend-swatch { width: 22px; height: 10px; border-radius: 2px; background: var(--heat, #94a3b8); }
     .legend-swatch.h1 { opacity: 0.2; } .legend-swatch.h2 { opacity: 0.34; } .legend-swatch.h3 { opacity: 0.5; }
     .legend-swatch.h4 { opacity: 0.68; } .legend-swatch.h5 { opacity: 0.88; }
-    .legend-ring { width: 10px; height: 10px; border-radius: 50%; border: 1.6px solid var(--heat, #00E5FF); }
-    #servers-map-container:fullscreen { border-radius: 0; overflow: auto; background: #060913; }
+    .legend-ring { width: 10px; height: 10px; border-radius: 50%; border: 1.6px solid var(--heat, #94a3b8); }
+    #servers-map-container:fullscreen { border-radius: 0; overflow: auto; background: #0d1119; }
 
     @media (max-width: 700px) {
       .mt-group { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
@@ -881,7 +878,7 @@ export function getServersPageHtml(config = {}) {
 
           <!-- View Mode Toggle: Grid | Table | Map -->
           <div class="view-mode-toggle">
-            <button class="view-btn" id="btn-view-grid" onclick="setViewMode('grid')" title="Grid View" data-t="view_grid">
+            <button class="view-btn active" id="btn-view-grid" onclick="setViewMode('grid')" title="Grid View" data-t="view_grid">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
               Grid
             </button>
@@ -889,7 +886,7 @@ export function getServersPageHtml(config = {}) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
               Table
             </button>
-            <button class="view-btn active" id="btn-view-map" onclick="setViewMode('map')" title="Map View" data-t="view_map">
+            <button class="view-btn" id="btn-view-map" onclick="setViewMode('map')" title="Map View" data-t="view_map">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
               Map
             </button>
@@ -1487,7 +1484,7 @@ export function getServersPageHtml(config = {}) {
     var currentCategory = 'all';
     var currentSort = 'ping';
     var currentSearch = '';
-    var currentViewMode = 'map';
+    var currentViewMode = 'grid';
     var searchDebounceTimer = null;
     var activeModalServer = null;
     var activeUnlockedData = null;
@@ -1882,7 +1879,7 @@ export function getServersPageHtml(config = {}) {
 
       var flagEl = document.getElementById('lang-current-flag');
       var labelEl = document.getElementById('lang-current-label');
-      if (flagEl) flagEl.textContent = langFlags[lang] || '';
+      if (flagEl) flagEl.innerHTML = '<img class="cyber-flag-img" src="https://flagcdn.com/w40/' + (langFlags[lang] || 'gb') + '.png" width="20" height="14" alt="' + lang + '" />'; 
       if (labelEl) labelEl.textContent = langLabels[lang] || lang.toUpperCase();
 
       document.querySelectorAll('.lang-option').forEach(function(opt) {
