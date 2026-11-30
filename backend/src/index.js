@@ -2238,8 +2238,8 @@ self.addEventListener('fetch', (e) => {
         const secretHeader = request.headers.get('X-API-Secret') || '';
         const token = authHeader.replace('Bearer ', '').trim() || secretHeader;
 
-        const expectedSecret = env.API_SECRET || env.BACKEND_SECRET_KEY || 'zvpn_admin_sec_997321_xocqoc';
-        if (!token || token !== expectedSecret) {
+        const expectedSecret = env.API_SECRET || env.BACKEND_SECRET_KEY;
+        if (!expectedSecret || !token || token !== expectedSecret) {
           return jsonResponse({ error: 'Unauthorized: Invalid access secret.' }, 401, corsHeaders);
         }
 
@@ -3366,8 +3366,8 @@ fi
       if (pathname === '/api/v1/admin/devices') {
         const authHeader = request.headers.get('Authorization') || '';
         const secret = authHeader.replace('Bearer ', '').trim() || request.headers.get('X-API-Secret') || url.searchParams.get('secret') || '';
-        const expectedSecret = env.API_SECRET || env.BACKEND_SECRET_KEY || 'zvpn_admin_sec_997321_xocqoc';
-        if (secret !== expectedSecret) {
+        const expectedSecret = env.API_SECRET || env.BACKEND_SECRET_KEY;
+        if (!expectedSecret || secret !== expectedSecret) {
           return jsonResponse({ error: 'Admin access required.' }, 401, corsHeaders);
         }
 
