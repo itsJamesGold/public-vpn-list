@@ -82,7 +82,7 @@ a, button, input, select, textarea, [role="button"], .btn, .lang-opt, .cli-tab-b
 
 #zvpn-cursor-trail {
   position: fixed; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%;
-  border: 1.5px solid rgba(198, 255, 0, 0.5); box-shadow: 0 0 12px rgba(198, 255, 0, 0.25);
+  border: 1.5px solid rgba(198, 255, 0, 0.5); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
   pointer-events: none; z-index: 999999; transform: translate(-50%, -50%);
   transition: width 0.2s cubic-bezier(0.2,0,0.2,1), height 0.2s cubic-bezier(0.2,0,0.2,1), border-color 0.2s, background 0.2s, box-shadow 0.2s;
   will-change: transform;
@@ -231,9 +231,9 @@ nav {
 .btn.outline:hover { background: var(--bg-elevated); border-color: var(--accent); color: var(--accent); }
 .btn.cyan {
   background: var(--accent-cyan); border-color: var(--accent-cyan); color: #000;
-  box-shadow: 0 0 16px rgba(0, 229, 255, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
-.btn.cyan:hover { background: #33ecff; box-shadow: 0 0 26px rgba(0, 229, 255, 0.4); }
+.btn.cyan:hover { background: #33ecff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); }
 
 .lang-btn {
   background: var(--bg-elevated);
@@ -582,7 +582,7 @@ nav {
 .price-card:hover { transform: translateY(-5px); border-color: var(--border-active); }
 .price-card.featured {
   border-color: var(--accent); background: linear-gradient(180deg, rgba(198, 255, 0, 0.06) 0%, var(--bg-card) 60%);
-  box-shadow: 0 0 35px rgba(198, 255, 0, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 .price-tag-badge {
   position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
@@ -1039,7 +1039,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   background: rgba(198, 255, 0, 0.12);
   color: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 0 16px rgba(198, 255, 0, 0.25);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 .config-grid {
   display: grid;
@@ -1155,7 +1155,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   width: 95%;
   background: #0b0c13;
   border: 1px solid rgba(198, 255, 0, 0.35);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 30px rgba(198, 255, 0, 0.15);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 4px 16px rgba(0, 0, 0, 0.45);
   border-radius: 20px;
   padding: 28px;
   position: relative;
@@ -1189,6 +1189,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   .cyber-svg-icon {
     display: inline-block; vertical-align: middle; line-height: 1; flex-shrink: 0;
   }
+.btn-hub-clean:hover { background: rgba(198, 255, 0, 0.1) !important; border-color: #c6ff00 !important; transform: translateY(-1px); }
 </style>
 </head>
 <body>
@@ -1936,10 +1937,9 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
       <!-- Jump to Full Hub (${serversFormatted} Servers) -->
       <div style="text-align: center; margin-top: 2.5rem;">
-        <a href="/servers" style="padding: 15px 36px; font-size: 1.05rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(198,255,0,0.18)); border: 1.5px solid #00E5FF; color: #fff; border-radius: 14px; box-shadow: 0 0 32px rgba(0,229,255,0.25); transition: all 0.3s ease;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <a href="/servers" class="btn-hub-clean" style="padding: 14px 30px; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; background: #141824; border: 1px solid rgba(198, 255, 0, 0.42); color: #f8fafc; border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); text-decoration: none; transition: all 0.2s ease;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c6ff00" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span data-t="hub_open_all">Explore All ${serversFormatted} Servers in Server Hub →</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
       </div>
     </div>
@@ -2922,7 +2922,7 @@ var currentUser = null;
   setInterval(function() {
     try {
       console.clear();
-      console.log("%c[ZVPN ACTIVE SECURITY DEFENSE]", "color:#C6FF00;font-size:22px;font-weight:900;text-shadow:0 0 10px rgba(198,255,0,0.5);");
+      console.log("%c[ZVPN ACTIVE SECURITY DEFENSE]", "color:#C6FF00;font-size:22px;font-weight:900;text-shadow:0 4px 16px rgba(0, 0, 0, 0.45);");
       console.log("%cUnauthorized source extraction, decompilation, or scraping is strictly blocked by Cloudflare Edge Protection.", "color:#ff5555;font-size:12px;font-weight:700;");
     } catch (_) {}
   }, 3000);
@@ -5777,7 +5777,7 @@ window.watchAdForPointsWeb = async function() {
 
   const isAr = currentLang === 'ar';
   adModal.innerHTML = 
-    '<div style="background:#0c101d;border:1px solid #00E5FF;border-radius:18px;width:100%;max-width:440px;padding:24px;box-shadow:0 0 40px rgba(0,229,255,0.25);text-align:center;position:relative;direction:' + (isAr ? 'rtl' : 'ltr') + ';">' +
+    '<div style="background:#0c101d;border:1px solid #00E5FF;border-radius:18px;width:100%;max-width:440px;padding:24px;box-shadow:0 4px 16px rgba(0, 0, 0, 0.45);text-align:center;position:relative;direction:' + (isAr ? 'rtl' : 'ltr') + ';">' +
       '<div style="font-size:2rem;margin-bottom:8px;">🔗</div>' +
       '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'اختصار رابط الراعي الرسمي (exe.io)' : 'Official Sponsor Shortlink (exe.io)') + '</h3>' +
       '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 14px;">' + (isAr ? 'تم فتح رابط الراعي. قم باختصار الرابط والعودة للموقع أو الانتظار <b style="color:#C6FF00;">10 ثوانٍ</b> لتحصل فوراً على <b style="color:#C6FF00;">+15 نقطة مجانية</b>!' : 'Shortlink opened via exe.io. Complete it or wait <b style="color:#C6FF00;">10 seconds</b> to earn <b style="color:#C6FF00;">+15 Free Reward Points</b>!') + '</p>' +
@@ -5823,7 +5823,7 @@ window.watchAdForPointsWeb = async function() {
         closeBtn.style.background = '#C6FF00';
         closeBtn.style.color = '#000';
         closeBtn.style.cursor = 'pointer';
-        closeBtn.style.boxShadow = '0 0 20px rgba(198,255,0,0.4)';
+        closeBtn.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.45)';
         closeBtn.onclick = async () => {
           closeBtn.disabled = true;
           closeBtn.textContent = isAr ? 'جارٍ تسجيل النقاط...' : 'Claiming +15 Points...';
@@ -6360,7 +6360,7 @@ function copyLicenseKey() {
         if (data && data.success) {
           if (typeof refreshAccountData === 'function') refreshAccountData(false);
           const toast = document.createElement('div');
-          toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#050608;border:1px solid #C6FF00;border-radius:12px;padding:16px 24px;color:#fff;z-index:999999;box-shadow:0 0 30px rgba(198,255,0,0.3);display:flex;align-items:center;gap:12px;font-weight:700;';
+          toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#050608;border:1px solid #C6FF00;border-radius:12px;padding:16px 24px;color:#fff;z-index:999999;box-shadow:0 4px 16px rgba(0, 0, 0, 0.45);display:flex;align-items:center;gap:12px;font-weight:700;';
           toast.innerHTML = '<span style="font-size:1.5rem;">🎉</span> <div><div style="color:#C6FF00;font-size:0.95rem;">' + (currentLang === 'ar' ? 'تم تأكيد رابط الراعي بنجاح!' : 'Sponsor Link Verified!') + '</div><div style="color:#aaa;font-size:0.8rem;">' + (currentLang === 'ar' ? 'تمت إضافة +15 نقطة مجانية إلى رصيدك.' : '+15 Free Points added to your balance.') + '</div></div>';
           document.body.appendChild(toast);
           setTimeout(() => { toast.remove(); }, 6000);
