@@ -57,7 +57,7 @@ img, svg {
   --text-muted: #8e8ea0;
   --accent: #c6ff00;
   --accent-glow: rgba(198, 255, 0, 0.08);
-  --accent-cyan: #00e5ff;
+  --accent-cyan: #94a3b8;
   --border: #1f1f2e;
   --border-active: #3a3a52;
   --danger: #ff4757;
@@ -107,7 +107,7 @@ button { font-family: inherit; }
   color: var(--accent); padding: 4px 12px; border-radius: 999px;
   font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
 }
-.badge.cyan { background: rgba(0, 229, 255, 0.1); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+.badge.cyan { background: rgba(198, 255, 0, 0.08); border-color: rgba(198, 255, 0, 0.28); color: var(--accent); }
 
 /* Navigation */
 header {
@@ -539,7 +539,7 @@ nav {
 /* Gaming Section */
 .gaming-section {
   padding: 6rem 0; border-top: 1px solid var(--border);
-  background: radial-gradient(circle at 80% 50%, rgba(0, 229, 255, 0.06), transparent 50%), #07070b;
+  background: #07070b;
 }
 .gaming-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
 .gaming-features { list-style: none; margin-top: 1.8rem; display: flex; flex-direction: column; gap: 14px; }
@@ -1006,7 +1006,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 .server-hub-section {
   padding: 6rem 0;
   border-top: 1px solid var(--border);
-  background: radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.05) 0%, transparent 60%), #060609;
+  background: #060609;
   position: relative;
 }
 .config-filter-tabs {
@@ -1060,9 +1060,9 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   overflow: hidden;
 }
 .config-card:hover {
-  border-color: rgba(0, 229, 255, 0.4);
+  border-color: rgba(198, 255, 0, 0.35);
   transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(0, 229, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 .config-card-header {
   display: flex;
@@ -1095,9 +1095,9 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   letter-spacing: 0.05em;
   padding: 4px 10px;
   border-radius: 6px;
-  background: rgba(0, 229, 255, 0.1);
-  color: var(--accent-cyan);
-  border: 1px solid rgba(0, 229, 255, 0.25);
+  background: rgba(148, 163, 184, 0.1);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.22);
 }
 .config-stats-row {
   display: flex;
@@ -1182,8 +1182,8 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   .cyber-flag-fallback {
     display: inline-flex; align-items: center; justify-content: center;
     font-family: var(--font-mono); font-size: 0.65rem; font-weight: 900;
-    color: var(--accent-cyan); background: rgba(0, 229, 255, 0.12);
-    border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 3px;
+    color: var(--accent); background: rgba(198, 255, 0, 0.1);
+    border: 1px solid rgba(198, 255, 0, 0.25); border-radius: 3px;
     padding: 1px 4px; line-height: 1; vertical-align: middle;
   }
   .cyber-svg-icon {
@@ -1916,7 +1916,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   <section class="server-hub-section" id="server-configs">
     <div class="container">
       <div class="section-head" style="text-align: center; margin-bottom: 2.5rem;">
-        <div class="badge" style="background: rgba(0, 229, 255, 0.12); border-color: var(--accent-cyan); color: var(--accent-cyan);" data-t="hub_badge">
+        <div class="badge" style="background: rgba(198, 255, 0, 0.08); border-color: rgba(198, 255, 0, 0.28); color: #c6ff00;" data-t="hub_badge">
           <svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> DIRECT CONFIG PROFILES (.OVPN / WIREGUARD)
         </div>
         <h2 style="font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; margin: 12px 0;" data-t="hub_title">
@@ -2223,7 +2223,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
     <div class="form-group" id="group-wallet-phone" style="display: none; margin-bottom: 0.8rem;">
       <label class="form-label" id="lbl-wallet-phone" data-t="lbl_wallet_phone_vf">Vodafone Cash Number (010xxxxxxxx):</label>
       <input type="tel" id="checkout-wallet-phone" class="form-input" data-t-placeholder="ph_wallet_phone_vf" placeholder="010xxxxxxxx (or leave blank for payment link)" style="padding: 10px 12px; font-size: 0.9rem;">
-      <small id="wallet-phone-hint" style="color: #00E5FF; display: block; margin-top: 4px; font-size: 0.8rem;" data-t="hint_wallet_phone_vf">Direct debit: dial *9*1# on your phone and enter your PIN to approve.</small>
+      <small id="wallet-phone-hint" style="color: #94a3b8; display: block; margin-top: 4px; font-size: 0.8rem;" data-t="hint_wallet_phone_vf">Direct debit: dial *9*1# on your phone and enter your PIN to approve.</small>
     </div>
 
     <!-- 2-Column Inputs: Email & Account ID -->
@@ -2244,7 +2244,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <span style="font-size: 0.85rem; color: var(--text-muted);" data-t="summary_total">Total Due:</span>
         <b id="modal-total-price" style="font-size: 1.3rem; color: #C6FF00; margin-inline-start: 8px;">$0.00</b>
       </div>
-      <div id="checkout-egp-rate-row" style="display: none; font-size: 0.8rem; color: #00E5FF; background: rgba(0,229,255,0.08); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(0,229,255,0.2);">
+      <div id="checkout-egp-rate-row" style="display: none; font-size: 0.8rem; color: #cbd5e1; background: rgba(148,163,184,0.08); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(148,163,184,0.2);">
         <span id="checkout-egp-rate-text">Live Rate: $1 ≈ 54.82 EGP</span>
       </div>
     </div>
@@ -2378,7 +2378,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
         <div class="stat-lbl" data-t="acc_pts_lbl">Point Balance</div>
         <div class="stat-val" id="acc-pts" style="color: var(--accent);">0 PTS</div>
         <div style="font-size: 0.75rem; color: var(--text-muted);" data-t="acc_pts_note">Never Expiring</div>
-        <button class="btn-sm" id="acc-watch-ad-btn" onclick="watchAdForPointsWeb()" style="margin-top: 6px; background: linear-gradient(135deg, #00E5FF, #00B0FF); color: #000; font-weight: 800; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%; border-radius: 8px; padding: 4px 8px; font-size: 0.75rem;" data-t="btn_watch_ad_pts">
+        <button class="btn-sm" id="acc-watch-ad-btn" onclick="watchAdForPointsWeb()" style="margin-top: 6px; background: #c6ff00; color: #0b0e14; font-weight: 800; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%; border-radius: 8px; padding: 4px 8px; font-size: 0.75rem;" data-t="btn_watch_ad_pts">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           <span data-t="watch_ad_pts_txt">Watch Ad (+10 Pts)</span>
         </button>
@@ -5777,21 +5777,21 @@ window.watchAdForPointsWeb = async function() {
 
   const isAr = currentLang === 'ar';
   adModal.innerHTML = 
-    '<div style="background:#0c101d;border:1px solid #00E5FF;border-radius:18px;width:100%;max-width:440px;padding:24px;box-shadow:0 4px 16px rgba(0, 0, 0, 0.45);text-align:center;position:relative;direction:' + (isAr ? 'rtl' : 'ltr') + ';">' +
+    '<div style="background:#0c101d;border:1px solid rgba(198,255,0,0.35);border-radius:18px;width:100%;max-width:440px;padding:24px;box-shadow:0 4px 16px rgba(0, 0, 0, 0.45);text-align:center;position:relative;direction:' + (isAr ? 'rtl' : 'ltr') + ';">' +
       '<div style="font-size:2rem;margin-bottom:8px;">🔗</div>' +
       '<h3 style="font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 6px;">' + (isAr ? 'اختصار رابط الراعي الرسمي (exe.io)' : 'Official Sponsor Shortlink (exe.io)') + '</h3>' +
       '<p style="font-size:0.85rem;color:#8E9BAE;margin:0 0 14px;">' + (isAr ? 'تم فتح رابط الراعي. قم باختصار الرابط والعودة للموقع أو الانتظار <b style="color:#C6FF00;">10 ثوانٍ</b> لتحصل فوراً على <b style="color:#C6FF00;">+15 نقطة مجانية</b>!' : 'Shortlink opened via exe.io. Complete it or wait <b style="color:#C6FF00;">10 seconds</b> to earn <b style="color:#C6FF00;">+15 Free Reward Points</b>!') + '</p>' +
-      '<a href="' + shortlinkUrl + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:8px 16px;border-radius:8px;background:rgba(0,229,255,0.12);border:1px solid #00E5FF;color:#00E5FF;font-size:0.8rem;font-weight:700;text-decoration:none;">' +
+      '<a href="' + shortlinkUrl + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:8px 16px;border-radius:8px;background:rgba(198,255,0,0.1);border:1px solid rgba(198,255,0,0.35);color:#c6ff00;font-size:0.8rem;font-weight:700;text-decoration:none;">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ' +
         (isAr ? '🔗 فتح اختصار الرابط (exe.io) مجدداً إذا لم يفتح تلقائياً' : '🔗 Reopen Shortlink (exe.io)') +
       '</a>' +
       '<div style="background:#060913;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;margin-bottom:16px;position:relative;overflow:hidden;">' +
         '<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;">' +
           '<div style="width:10px;height:10px;border-radius:50%;background:#C6FF00;animation:pulse 1.5s infinite;"></div>' +
-          '<span style="font-size:0.8rem;color:#00E5FF;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'التحقق من اختصار الرابط (exe.io)...' : 'VERIFYING SHORTLINK STREAM (exe.io)...') + '</span>' +
+          '<span style="font-size:0.8rem;color:#c6ff00;font-weight:700;font-family:var(--font-mono);">' + (isAr ? 'التحقق من اختصار الرابط (exe.io)...' : 'VERIFYING SHORTLINK STREAM (exe.io)...') + '</span>' +
         '</div>' +
         '<div style="width:100%;height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;">' +
-          '<div id="ad-progress-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#00E5FF,#C6FF00);transition:width 0.2s linear;"></div>' +
+          '<div id="ad-progress-bar" style="width:0%;height:100%;background:#c6ff00;transition:width 0.2s linear;"></div>' +
         '</div>' +
       '</div>' +
       '<div id="ad-countdown-lbl" style="font-family:var(--font-mono);font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:12px;">' +
@@ -6744,8 +6744,8 @@ async function confirmConfigUnlock(method) {
         clearInterval(adCountdownInterval);
         adCountdownInterval = null;
         if (statusEl) {
-          statusEl.style.background = 'rgba(0, 229, 255, 0.15)';
-          statusEl.style.color = '#00e5ff';
+          statusEl.style.background = 'rgba(198, 255, 0, 0.12)';
+          statusEl.style.color = '#c6ff00';
           statusEl.innerHTML = currentLang === 'ar'
             ? '✓ <b>تمت مشاهدة الإعلان بنجاح!</b> جاري فك التشفير وتنزيل ملف السيرفر...'
             : '✓ <b>Ad verified successfully!</b> Decrypting config & downloading...';
@@ -6877,7 +6877,7 @@ loadFeaturedConfigs();
   document.addEventListener('pointermove', function(e) { tx = e.clientX; ty = e.clientY; trail.style.opacity = '1'; });
   document.addEventListener('pointerdown', function() {
     trail.style.width = '20px'; trail.style.height = '20px';
-    trail.style.borderColor = 'rgba(0,229,255,0.9)';
+    trail.style.borderColor = 'rgba(198,255,0,0.75)';
   });
   document.addEventListener('pointerup', function() {
     trail.style.width = '34px'; trail.style.height = '34px';

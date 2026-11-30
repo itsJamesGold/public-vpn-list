@@ -38,12 +38,12 @@ export function getServersPageHtml(config = {}) {
       --border: rgba(255, 255, 255, 0.08);
       --border-accent: rgba(198, 255, 0, 0.4);
       --accent: #C6FF00;
-      --accent-glow: rgba(198, 255, 0, 0.28);
+      --accent-glow: rgba(198, 255, 0, 0.15);
       --accent-cyan: #94a3b8;
       --accent-purple: #64748b;
       --accent-green: #22c55e;
-      --accent-blue: #3A86FF;
-      --accent-crimson: #FF006E;
+      --accent-blue: #64748b;
+      --accent-crimson: #ef4444;
       --text: #F1F3F7;
       --text-muted: #8E98A8;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -178,7 +178,7 @@ export function getServersPageHtml(config = {}) {
       transition: all 0.2s;
     }
     .continent-pill:hover, .continent-pill.active {
-      background: rgba(0, 229, 255, 0.1); border-color: var(--accent-cyan); color: var(--accent-cyan);
+      background: rgba(198, 255, 0, 0.1); border-color: rgba(198, 255, 0, 0.4); color: var(--accent);
     }
     .continent-num {
       font-family: var(--font-mono); font-size: 0.74rem; background: rgba(255,255,255,0.08);
@@ -219,15 +219,16 @@ export function getServersPageHtml(config = {}) {
     }
     .proto-tab:hover { background: rgba(255, 255, 255, 0.07); color: #fff; border-color: rgba(255, 255, 255, 0.2); }
     .proto-tab.active { background: rgba(198, 255, 0, 0.1); border-color: var(--accent); color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
-    .proto-tab.active.purple { background: rgba(157, 78, 221, 0.14); border-color: var(--accent-purple); color: #c77dff; }
-    .proto-tab.active.cyan { background: rgba(0, 229, 255, 0.14); border-color: var(--accent-cyan); color: var(--accent-cyan); }
-    .proto-tab.active.green { background: rgba(0, 245, 212, 0.14); border-color: var(--accent-green); color: var(--accent-green); }
+    .proto-tab.active.purple { background: rgba(198, 255, 0, 0.12); border-color: rgba(198, 255, 0, 0.45); color: var(--accent); }
+    .proto-tab.active.cyan { background: rgba(198, 255, 0, 0.12); border-color: rgba(198, 255, 0, 0.45); color: var(--accent); }
+    .proto-tab.active.green { background: rgba(198, 255, 0, 0.12); border-color: rgba(198, 255, 0, 0.45); color: var(--accent); }
     .proto-tab.active.blue { background: rgba(58, 134, 255, 0.14); border-color: var(--accent-blue); color: var(--accent-blue); }
     .proto-tab.active.crimson { background: rgba(255, 0, 110, 0.14); border-color: var(--accent-crimson); color: var(--accent-crimson); }
     .proto-count { font-size: 0.74rem; font-family: var(--font-mono); padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: inherit; }
 
     /* ── Category Pills ── */
-    .category-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 1.8rem; }
+    .category-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 1.8rem; scrollbar-width: none; -ms-overflow-style: none; }
+    .category-pills::-webkit-scrollbar { display: none; }
     .cat-btn {
       padding: 7px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border); color: var(--text-muted); font-size: 0.82rem;
@@ -298,9 +299,9 @@ export function getServersPageHtml(config = {}) {
     .server-id-sub { font-size: 0.74rem; font-family: var(--font-mono); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
 
     .badge-proto { font-size: 0.7rem; font-weight: 900; font-family: var(--font-mono); padding: 3px 8px; border-radius: 6px; letter-spacing: 0.05em; text-transform: uppercase; }
-    .badge-proto.openvpn { background: rgba(0, 229, 255, 0.12); color: var(--accent-cyan); border: 1px solid rgba(0, 229, 255, 0.3); }
-    .badge-proto.vless { background: rgba(157, 78, 221, 0.15); color: #c77dff; border: 1px solid rgba(157, 78, 221, 0.4); }
-    .badge-proto.shadowsocks { background: rgba(0, 245, 212, 0.12); color: var(--accent-green); border: 1px solid rgba(0, 245, 212, 0.3); }
+    .badge-proto.openvpn { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .badge-proto.vless { background: rgba(198, 255, 0, 0.1); color: #d9f99d; border: 1px solid rgba(198, 255, 0, 0.25); }
+    .badge-proto.shadowsocks { background: rgba(34, 197, 94, 0.1); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.25); }
     .badge-proto.vmess { background: rgba(58, 134, 255, 0.12); color: var(--accent-blue); border: 1px solid rgba(58, 134, 255, 0.3); }
     .badge-proto.trojan { background: rgba(255, 0, 110, 0.12); color: var(--accent-crimson); border: 1px solid rgba(255, 0, 110, 0.3); }
 
@@ -318,7 +319,7 @@ export function getServersPageHtml(config = {}) {
 
     .feature-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
     .ftag { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.04); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.06); }
-    .ftag.cyan { color: var(--accent-cyan); border-color: rgba(0, 229, 255, 0.2); }
+    .ftag.cyan { color: #94a3b8; border-color: rgba(148, 163, 184, 0.2); }
     .ftag.lime { color: var(--accent); border-color: rgba(198, 255, 0, 0.2); }
 
     .action-btn {
@@ -328,7 +329,7 @@ export function getServersPageHtml(config = {}) {
       cursor: pointer; transition: all 0.2s ease;
     }
     .action-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 16px var(--accent-glow); }
-    .action-btn.purple { background: rgba(157, 78, 221, 0.12); border-color: var(--accent-purple); color: #c77dff; }
+    .action-btn.purple { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.14); color: #e2e8f0; }
     .action-btn.purple:hover { background: var(--accent-purple); color: #fff; }
 
     /* ── Table View ── */
@@ -344,8 +345,8 @@ export function getServersPageHtml(config = {}) {
             /* ── Masterpiece High-Tech Cyber Radar World Map (v3) ── */
     .map-container { display: none; position: relative; overflow: hidden; margin-bottom: 2.5rem; border-radius: 24px;
       background: radial-gradient(ellipse at 50% 50%, #0d1527 0%, #060913 75%, #020408 100%);
-      border: 1px solid rgba(0, 229, 255, 0.4);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), inset 0 0 100px rgba(0, 229, 255, 0.05); }
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); }
     .map-container.active { display: block; }
 
     .cyber-corner-bracket { position: absolute; width: 18px; height: 18px; pointer-events: none; z-index: 10;
@@ -360,8 +361,8 @@ export function getServersPageHtml(config = {}) {
       background: rgba(10, 15, 28, 0.88); backdrop-filter: blur(14px); position: relative; z-index: 5; }
     .map-hud-title { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 0.92rem;
       letter-spacing: 0.08em; color: var(--accent-cyan); text-transform: uppercase; }
-    .hud-status-beacon { width: 12px; height: 12px; border-radius: 50%; background: #00E5FF;
-      box-shadow: 0 0 16px #00E5FF, 0 0 30px #00E5FF; animation: pulse-beacon 1.8s infinite; }
+    .hud-status-beacon { width: 9px; height: 9px; border-radius: 50%; background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.45); animation: pulse-beacon 2.4s infinite; }
     @keyframes pulse-beacon { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
     .hud-telemetry-stats { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.78rem;
       font-family: var(--font-mono); color: var(--text-muted); }
@@ -378,13 +379,13 @@ export function getServersPageHtml(config = {}) {
 
     .globe-country-bar { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; position: relative; z-index: 5;
       background: rgba(7, 11, 20, 0.75); border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      scrollbar-width: thin; scrollbar-color: rgba(0, 229, 255, 0.3) transparent; }
+      scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.25) transparent; }
     .globe-country-bar::-webkit-scrollbar { height: 4px; }
     .globe-country-bar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 2px; }
     .gcb-item { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; flex-shrink: 0; white-space: nowrap;
       background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px;
       font-size: 0.78rem; font-weight: 700; color: #fff; cursor: pointer; transition: all 0.2s; }
-    .gcb-item:hover { background: rgba(0, 229, 255, 0.14); border-color: var(--accent-cyan); color: var(--accent-cyan); transform: translateY(-1px); }
+    .gcb-item:hover { background: rgba(148, 163, 184, 0.14); border-color: var(--accent-cyan); color: var(--accent-cyan); transform: translateY(-1px); }
     .gcb-item.active { background: rgba(198, 255, 0, 0.18); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 14px var(--accent-glow); }
     .gcb-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.8; }
     .gcb-item:focus-visible, .map-zoom-btn:focus-visible, .hud-reset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -394,7 +395,7 @@ export function getServersPageHtml(config = {}) {
     #world-vector-svg.zoomed { touch-action: none; }
     #world-vector-svg:active { cursor: grabbing; }
 
-    .map-radar-sweep-beam { position: absolute; top: 0; bottom: 0; left: -120px; width: 120px; pointer-events: none; z-index: 2;
+    .map-radar-sweep-beam { display: none; position: absolute; top: 0; bottom: 0; left: -120px; width: 120px; pointer-events: none; z-index: 2;
       background: linear-gradient(90deg, transparent, rgba(198, 255, 0, 0.05), transparent);
       animation: radar-sweep 9s linear infinite; mix-blend-mode: screen; }
     @keyframes radar-sweep { to { left: 100%; } }
@@ -425,18 +426,18 @@ export function getServersPageHtml(config = {}) {
     .tactical-reticle-inner { animation: reticle-spin 5s linear infinite reverse; }
     @keyframes reticle-spin { to { transform: rotate(360deg); } }
 
-    .cyber-laser-beam { fill: none; stroke: #00E5FF; stroke-width: 1.4; stroke-dasharray: 8 4; vector-effect: non-scaling-stroke;
+    .cyber-laser-beam { fill: none; stroke: rgba(198, 255, 0, 0.45); stroke-width: 1.4; stroke-dasharray: 8 4; vector-effect: non-scaling-stroke;
       animation: laser-flow 1.2s linear infinite; pointer-events: none; }
     @keyframes laser-flow { to { stroke-dashoffset: -24; } }
 
     .map-tooltip { position: absolute; pointer-events: none; display: none; z-index: 999; min-width: 240px;
       background: rgba(10, 16, 28, 0.96); border: 1px solid var(--accent-cyan); border-radius: 14px; padding: 14px 18px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 26px rgba(0, 229, 255, 0.3); backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8); backdrop-filter: blur(16px);
       transform: translate(-50%, -100%); }
     .map-tooltip.visible { display: block; animation: fadeIn 0.15s ease-out; }
     .tt-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; font-family: var(--font-mono);
       font-weight: 800; color: var(--accent-cyan); letter-spacing: 0.08em; margin-bottom: 6px; }
-    .tt-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #00E5FF; box-shadow: 0 0 6px #00E5FF; }
+    .tt-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #c6ff00; box-shadow: none; }
     .tt-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
     .tt-flag { font-size: 2rem; line-height: 1; }
     .tt-title-wrap { display: flex; flex-direction: column; }
@@ -526,7 +527,7 @@ export function getServersPageHtml(config = {}) {
     .mt-chip { padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); cursor: pointer;
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); transition: all 0.2s; white-space: nowrap; }
     .mt-chip:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
-    .mt-chip.active { color: #000; background: var(--heat, #94a3b8); border-color: var(--heat, #94a3b8); }
+    .mt-chip.active { color: #0b0e14; background: #c6ff00; border-color: #c6ff00; }
     .mt-chip:focus-visible, .mt-btn:focus-visible, #mt-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .mt-tools { display: flex; gap: 8px; align-items: center; margin-inline-start: auto; }
     .mt-search { position: relative; }
@@ -616,7 +617,7 @@ export function getServersPageHtml(config = {}) {
     }
     .pro-footer::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(198,255,0,0.5), rgba(0,229,255,0.4), transparent);
+      background: linear-gradient(90deg, transparent, rgba(198,255,0,0.5), rgba(148,163,184,0.2), transparent);
     }
     .footer-grid {
       display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 2.5rem;
@@ -670,8 +671,8 @@ export function getServersPageHtml(config = {}) {
     .cyber-flag-fallback {
       display: inline-flex; align-items: center; justify-content: center;
       font-family: var(--font-mono); font-size: 0.65rem; font-weight: 900;
-      color: var(--accent-cyan); background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 3px;
+      color: var(--accent); background: rgba(198, 255, 0, 0.1);
+      border: 1px solid rgba(198, 255, 0, 0.25); border-radius: 3px;
       padding: 1px 4px; line-height: 1; vertical-align: middle;
     }
     .cyber-svg-icon {
@@ -694,7 +695,7 @@ export function getServersPageHtml(config = {}) {
             <defs>
               <linearGradient id="zvpn-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#C6FF00" />
-                <stop offset="100%" stop-color="#00E5FF" />
+                <stop offset="100%" stop-color="#94a3b8" />
               </linearGradient>
             </defs>
           </svg>
@@ -914,7 +915,7 @@ export function getServersPageHtml(config = {}) {
         <div class="map-hud-header">
           <div class="map-hud-title">
             <span class="hud-status-beacon"></span>
-            <span data-t="map_hud_title">LIVE CYBER RADAR // GLOBAL SERVER NETWORK</span>
+            <span data-t="map_hud_title">GLOBAL SERVER NETWORK // LIVE INFRASTRUCTURE</span>
           </div>
 
           <div class="hud-telemetry-stats">
@@ -985,9 +986,9 @@ export function getServersPageHtml(config = {}) {
                 <stop offset="100%" stop-color="#020408" />
               </radialGradient>
               <linearGradient id="cyber-arc-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.8" />
+                <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.8" />
                 <stop offset="50%" stop-color="#C6FF00" stop-opacity="1" />
-                <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.8" />
+                <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.8" />
               </linearGradient>
             </defs>
 
@@ -996,23 +997,23 @@ export function getServersPageHtml(config = {}) {
 
             <!-- High-Tech Coordinate Grid -->
             <!-- Latitudes -->
-            <line x1="0" y1="80" x2="1000" y2="80" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
-            <line x1="0" y1="160" x2="1000" y2="160" stroke="rgba(0,229,255,0.08)" stroke-width="0.8" stroke-dasharray="3,6"/>
-            <line x1="0" y1="240" x2="1000" y2="240" stroke="rgba(0,229,255,0.15)" stroke-width="1.2"/>
-            <line x1="0" y1="320" x2="1000" y2="320" stroke="rgba(0,229,255,0.08)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="0" y1="80" x2="1000" y2="80" stroke="rgba(148, 163, 184,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="0" y1="160" x2="1000" y2="160" stroke="rgba(148, 163, 184,0.08)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="0" y1="240" x2="1000" y2="240" stroke="rgba(148, 163, 184,0.15)" stroke-width="1.2"/>
+            <line x1="0" y1="320" x2="1000" y2="320" stroke="rgba(148, 163, 184,0.08)" stroke-width="0.8" stroke-dasharray="3,6"/>
             <!-- Longitudes -->
-            <line x1="200" y1="8" x2="200" y2="413" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
-            <line x1="400" y1="8" x2="400" y2="413" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
-            <line x1="500" y1="8" x2="500" y2="413" stroke="rgba(0,229,255,0.15)" stroke-width="1.2"/>
-            <line x1="600" y1="8" x2="600" y2="413" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
-            <line x1="800" y1="8" x2="800" y2="413" stroke="rgba(0,229,255,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="200" y1="8" x2="200" y2="413" stroke="rgba(148, 163, 184,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="400" y1="8" x2="400" y2="413" stroke="rgba(148, 163, 184,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="500" y1="8" x2="500" y2="413" stroke="rgba(148, 163, 184,0.15)" stroke-width="1.2"/>
+            <line x1="600" y1="8" x2="600" y2="413" stroke="rgba(148, 163, 184,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
+            <line x1="800" y1="8" x2="800" y2="413" stroke="rgba(148, 163, 184,0.06)" stroke-width="0.8" stroke-dasharray="3,6"/>
 
             <!-- Coordinate Labels on Edges -->
-            <text x="8" y="243" fill="rgba(0,229,255,0.3)" font-size="8" font-family="monospace">0° EQ</text>
-            <text x="8" y="163" fill="rgba(0,229,255,0.25)" font-size="8" font-family="monospace">+30°N</text>
-            <text x="8" y="83" fill="rgba(0,229,255,0.25)" font-size="8" font-family="monospace">+60°N</text>
-            <text x="8" y="323" fill="rgba(0,229,255,0.25)" font-size="8" font-family="monospace">-30°S</text>
-            <text x="502" y="20" fill="rgba(0,229,255,0.3)" font-size="8" font-family="monospace">0° MERIDIAN</text>
+            <text x="8" y="243" fill="rgba(148, 163, 184,0.3)" font-size="8" font-family="monospace">0° EQ</text>
+            <text x="8" y="163" fill="rgba(148, 163, 184,0.25)" font-size="8" font-family="monospace">+30°N</text>
+            <text x="8" y="83" fill="rgba(148, 163, 184,0.25)" font-size="8" font-family="monospace">+60°N</text>
+            <text x="8" y="323" fill="rgba(148, 163, 184,0.25)" font-size="8" font-family="monospace">-30°S</text>
+            <text x="502" y="20" fill="rgba(148, 163, 184,0.3)" font-size="8" font-family="monospace">0° MERIDIAN</text>
 
             <!-- Real Country Polygons Layer (168 Inhabited Countries) -->
             <g id="countries-poly-layer">
@@ -1248,7 +1249,7 @@ export function getServersPageHtml(config = {}) {
         <!-- Cyber Map Legend -->
         <div class="map-legend">
           <div class="map-legend-items">
-            <div class="map-legend-item"><div class="map-legend-dot" style="background:#00E5FF;box-shadow:0 0 8px #00E5FF;"></div>Standard POP</div>
+            <div class="map-legend-item"><div class="map-legend-dot" style="background:#94a3b8;box-shadow:none;"></div>Standard POP</div>
             <div class="map-legend-item"><div class="map-legend-dot" style="background:#C6FF00;box-shadow:0 0 8px #C6FF00;"></div>High-Density Tier 1 Hub (500+)</div>
             <div class="map-legend-item"><div class="map-legend-dot" style="background:#b388ff;box-shadow:0 0 8px #b388ff;"></div>Stealth Reality Anti-DPI</div>
           </div>
@@ -1300,7 +1301,7 @@ export function getServersPageHtml(config = {}) {
               <path d="${ZVPN_LOGO_PATH}" fill="url(#zvpn-grad-ft)" />
               <defs>
                 <linearGradient id="zvpn-grad-ft" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#C6FF00" /><stop offset="100%" stop-color="#00E5FF" />
+                  <stop offset="0%" stop-color="#C6FF00" /><stop offset="100%" stop-color="#94a3b8" />
                 </linearGradient>
               </defs>
             </svg>
@@ -2123,8 +2124,8 @@ export function getServersPageHtml(config = {}) {
 
     /* ── Map View ── */
     var PROTO_COLORS = {
-      openvpn: '#00E5FF', vless: '#9D4EDD', shadowsocks: '#00F5D4',
-      ss: '#00F5D4', vmess: '#3A86FF', trojan: '#FF006E', mixed: '#C6FF00'
+      openvpn: '#94a3b8', vless: '#c6ff00', shadowsocks: '#22c55e',
+      ss: '#22c55e', vmess: '#cbd5e1', trojan: '#f59e0b', mixed: '#C6FF00'
     };
 
             /* ── Inhabited Country Anchors (Natural Earth 168 Countries) ── */
@@ -2223,7 +2224,7 @@ export function getServersPageHtml(config = {}) {
 
     /* ── Choropleth + micro-state markers + toolbar + legend ── */
     var HEAT_STEPS = [1, 25, 100, 300, 1000];
-    var PROTO_HEAT = { all: '#00E5FF', openvpn: '#00E5FF', vless: '#B06CFF', shadowsocks: '#00F5D4', vmess: '#3A86FF', trojan: '#FF4D94' };
+    var PROTO_HEAT = { all: '#94a3b8', openvpn: '#94a3b8', vless: '#94a3b8', shadowsocks: '#94a3b8', vmess: '#94a3b8', trojan: '#94a3b8' };
     var MAP_PROTOS = [['all', null], ['openvpn', 'OpenVPN'], ['vless', 'VLESS'], ['shadowsocks', 'Shadowsocks'], ['vmess', 'VMess'], ['trojan', 'Trojan']];
     var MAP_REGIONS = [
       ['all', 'cont_global', { x: 0, y: 8, w: 1000 }],
@@ -2459,7 +2460,7 @@ export function getServersPageHtml(config = {}) {
       mapReticleAnchor = [x, y];
       rl.innerHTML = '<g id="reticle-g">' +
         '<circle class="tactical-reticle-outer" r="16" fill="none" stroke="#C6FF00" stroke-width="1.5" stroke-dasharray="6,4" />' +
-        '<circle class="tactical-reticle-inner" r="11" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-dasharray="4,3" />' +
+        '<circle class="tactical-reticle-inner" r="11" fill="none" stroke="#c6ff00" stroke-width="1.2" stroke-dasharray="4,3" />' +
         '<circle r="3" fill="#C6FF00" />' +
         '<text x="26" y="4" fill="#C6FF00" font-size="9" font-family="monospace" font-weight="900">LOCKED</text></g>';
 
@@ -2854,8 +2855,8 @@ export function getServersPageHtml(config = {}) {
             clearInterval(adTimerInterval); adTimerInterval = null;
             if (progressBar) progressBar.style.width = '100%';
             if (statusMsg) {
-              statusMsg.style.background = 'rgba(0, 229, 255, 0.15)';
-              statusMsg.style.color = '#00e5ff';
+              statusMsg.style.background = 'rgba(198, 255, 0, 0.12)';
+              statusMsg.style.color = '#c6ff00';
               statusMsg.innerHTML = '✓ <b>Ad verified!</b> Decrypting server configuration...';
             }
             await executeUnlockServer('ad');
