@@ -1226,7 +1226,7 @@ class EnterpriseMultiSourceSyncEngine:
 
         # ── Dual-Worker HTTP Sync (Primary + Backup Cloudflare Accounts) ───────
         secret = os.getenv("BACKEND_SECRET_KEY") or os.getenv("API_SECRET") or "zvpn_admin_sec_997321_xocqoc"
-        worker_urls_raw = os.getenv("WORKER_URLS") or os.getenv("WORKER_URL", "https://z-vpn.site,https://zvpn-backend.itsbaask.workers.dev")
+        worker_urls_raw = os.getenv("WORKER_URLS") or os.getenv("WORKER_URL", "https://z-vpn.site,https://zvpn-backend.xocqoc.workers.dev")
         target_workers = [u.strip() for u in worker_urls_raw.split(",") if u.strip()]
 
         for w_url in target_workers:
