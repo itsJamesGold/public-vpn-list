@@ -84,8 +84,7 @@ function getLocalizedCountry(code, name, lang) {
 // Real-time proxy routing, WebRTC anti-leak shield, points engine, multi-country server catalog
 
 const BACKENDS = [
-  'https://z-vpn.site',
-  'https://zvpn-backend.xocqoc.workers.dev'
+  'https://z-vpn.site'
 ];
 const CONNECT_ALARM = 'zvpn_session_tick';
 const STREAK_ALARM  = 'zvpn_daily_streak';
@@ -178,7 +177,7 @@ async function apiGet(path) {
   for (const base of BACKENDS) {
     try {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 6000);
+      const timer = setTimeout(() => controller.abort(), 15000);
       const r = await fetch(`${base}${path}`, {
         signal: controller.signal,
         headers: {
@@ -284,7 +283,7 @@ async function fetchSupportedServersFromBackend(forceRefresh = false) {
   }
 
   const results = await Promise.all(
-    SUPPORTED_PROTOCOLS.map(p => apiGet(`/api/v1/servers?protocol=${p}&per_page=150`))
+    SUPPORTED_PROTOCOLS.map(p => apiGet(`/api/v1/servers?protocol=${p}&light=true&limit=200`))
   );
 
   const seen = new Set();

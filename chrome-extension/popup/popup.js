@@ -176,7 +176,7 @@ async function applyLocale(lang) {
     const msg = t(key);
     if (msg) {
       if (el.tagName === 'INPUT' && el.getAttribute('placeholder')) {
-        el.placeholder = msg;
+        el.placeholder = msg.replace(/^🔍\s*/, '');
       } else {
         el.textContent = msg;
       }
