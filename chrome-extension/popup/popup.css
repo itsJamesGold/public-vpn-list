@@ -1,17 +1,17 @@
 /* ─── ZVPN Chrome Extension — Premium Native App Design ───────────────── */
 :root {
-  --bg:             #07080c;
-  --bg-card:        #0e1017;
-  --bg-elevated:    #151824;
-  --bg-hover:       #1c2030;
+  --bg:             #0b0e14;
+  --bg-card:        #12161f;
+  --bg-elevated:    #171c28;
+  --bg-hover:       #1e2434;
   --text:           #f3f4f8;
   --text-muted:     #8c90a2;
   --text-dim:       #5d6275;
-  --accent:         #c7f24e;
-  --accent-2:       #00e5ff;
-  --accent-glow:    rgba(199, 242, 78, 0.32);
-  --accent-glow-sm: rgba(199, 242, 78, 0.15);
-  --border:         #1a1e2c;
+  --accent:         #c6ff00;
+  --accent-2:       #94a3b8;
+  --accent-glow:    rgba(198, 255, 0, 0.16);
+  --accent-glow-sm: rgba(198, 255, 0, 0.08);
+  --border:         rgba(255, 255, 255, 0.08);
   --border-active:  #2f364e;
   --danger:         #ff4757;
   --danger-glow:    rgba(255, 71, 87, 0.25);
@@ -57,8 +57,7 @@ body {
 .brand-text-wrap { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-name {
   font-size: 16px; font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  color: #f8fafc;
   letter-spacing: -0.5px;
 }
 .brand-edition {
@@ -163,7 +162,7 @@ body {
   position: absolute; inset: -6px; border-radius: 50%;
   border: 3px solid transparent;
   border-top-color: var(--accent);
-  border-right-color: var(--accent-2);
+  border-right-color: var(--accent);
   animation: spin .8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -272,7 +271,7 @@ body {
   padding: 2px 6px; text-transform: uppercase;
 }
 .tier-free         { background: rgba(46,213,115,.15); color: var(--success); border: 1px solid rgba(46,213,115,.3); }
-.tier-premium      { background: rgba(0,229,255,.12); color: var(--accent-2); border: 1px solid rgba(0,229,255,.3); }
+.tier-premium      { background: rgba(198,255,0,.1); color: var(--accent); border: 1px solid rgba(198,255,0,.28); }
 .tier-premium_plus { background: rgba(199,242,78,.12); color: var(--accent); border: 1px solid rgba(199,242,78,.3); }
 .location-arrow { font-size: 18px; color: var(--text-dim); }
 
@@ -438,7 +437,7 @@ body {
 }
 .wallet-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 4px; }
 .wallet-multiplier {
-  font-size: 9px; font-weight: 700; color: var(--accent-2);
+  font-size: 9px; font-weight: 700; color: var(--accent);
   margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px;
 }
 
@@ -453,7 +452,7 @@ body {
 .earn-row-title { font-size: 12px; font-weight: 700; }
 .earn-row-sub { font-size: 10px; color: var(--text-muted); }
 .earn-action-btn {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   border: none; border-radius: 6px; padding: 6px 14px;
   font-size: 11px; font-weight: 800; color: #060608; cursor: pointer;
   transition: var(--transition);
@@ -474,7 +473,7 @@ body {
 .cta-title { font-size: 12px; font-weight: 800; }
 .cta-sub { font-size: 10px; color: var(--text-muted); }
 .cta-btn {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   border: none; border-radius: 6px; padding: 7px 16px;
   font-size: 11px; font-weight: 800; color: #060608; cursor: pointer;
 }
@@ -489,7 +488,7 @@ body {
 .profile-details { flex: 1; }
 .profile-label { font-size: 9.5px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
 .profile-id-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-.profile-id { font-size: 11px; font-weight: 700; font-family: monospace; color: var(--accent-2); }
+.profile-id { font-size: 11px; font-weight: 700; font-family: monospace; color: var(--text-muted); }
 .copy-icon-btn {
   background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 4px;
   padding: 2px 6px; font-size: 11px; cursor: pointer; color: var(--text-muted);
@@ -622,3 +621,43 @@ body {
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+
+/* ─── ZVPN Engine Banner & Protocol Filter Chips ──────────────────────────── */
+.engine-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; margin: 0 14px 10px; border-radius: 10px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  font-size: 11px;
+}
+.engine-banner.ready { border-color: rgba(34, 197, 94, 0.3); }
+.engine-banner.missing { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.07); }
+.engine-status-left { display: flex; align-items: center; gap: 7px; font-weight: 700; color: var(--text); }
+.engine-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+.engine-banner.missing .engine-dot { background: #f59e0b; }
+.engine-install-btn {
+  padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(198, 255, 0, 0.4);
+  background: rgba(198, 255, 0, 0.12); color: var(--accent); font-size: 10px; font-weight: 800;
+  cursor: pointer; white-space: nowrap;
+}
+.engine-install-btn:hover { background: var(--accent); color: #0b0e14; }
+
+.proto-chips {
+  display: flex; gap: 6px; overflow-x: auto; padding: 0 0 8px; margin-bottom: 8px;
+  scrollbar-width: none;
+}
+.proto-chips::-webkit-scrollbar { display: none; }
+.proto-chip {
+  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text-muted); font-size: 10.5px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: var(--transition);
+}
+.proto-chip:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
+.proto-chip.active {
+  background: rgba(198, 255, 0, 0.14); border-color: var(--accent); color: var(--accent);
+}
+.proto-badge {
+  display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 9px; font-weight: 800;
+  background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25);
+  text-transform: uppercase;
+}

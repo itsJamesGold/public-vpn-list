@@ -1,3 +1,12 @@
+import {
+  SUPPORTED_PROTOCOLS,
+  normalizeProtocol,
+  isSupportedServer,
+  checkEngineStatus,
+  startCoreForServer,
+  stopCore
+} from './engine.js';
+
 function getNotifStrings(lang) {
   const S = {
     ar: {
@@ -75,8 +84,7 @@ function getLocalizedCountry(code, name, lang) {
 
 const BACKENDS = [
   'https://z-vpn.site',
-  'https://zvpn-backend.xocqoc.workers.dev',
-  'https://zvpn-backend.itsbaask.workers.dev'
+  'https://zvpn-backend.xocqoc.workers.dev'
 ];
 const CONNECT_ALARM = 'zvpn_session_tick';
 const STREAK_ALARM  = 'zvpn_daily_streak';
@@ -241,31 +249,16 @@ async function syncPointsFromBackend() {
   return await getLocalPoints();
 }
 
-// ─── Proxy Management ────────────────────────────────────────────────────────
-async function applyProxy(server) {
+// ─── Proxy Management (Noctis Native Host + Chrome SOCKS5 Loopback) ──────────
+async function applyLocalSocksProxy(socksPort) {
   return new Promise((resolve) => {
-    const host = server?.host || server?.ip;
-    const port = parseInt(server?.port) || 1080;
-
-    if (!server || !host) {
-      chrome.proxy.settings.clear({ scope: 'regular' }, () => resolve(false));
-      return;
-    }
-
-    const protocol = (server.protocol || 'socks5').toLowerCase();
-    let scheme = 'socks5';
-    if (protocol.includes('https')) scheme = 'https';
-    else if (protocol.includes('http')) scheme = 'http';
-    else if (protocol.includes('socks4')) scheme = 'socks4';
-    else scheme = 'socks5';
-
     const config = {
       mode: 'fixed_servers',
       rules: {
         singleProxy: {
-          scheme: scheme,
-          host: host,
-          port: port
+          scheme: 'socks5',
+          host: '127.0.0.1',
+          port: parseInt(socksPort, 10)
         },
         bypassList: ['localhost', '127.0.0.1', '::1', '<local>']
       }
@@ -274,10 +267,47 @@ async function applyProxy(server) {
     chrome.proxy.settings.set({ value: config, scope: 'regular' }, () => {
       if (chrome.runtime.lastError) {
         console.warn('[ZVPN SW] Proxy set warning:', chrome.runtime.lastError.message);
+        resolve(false);
+        return;
       }
       resolve(true);
     });
   });
+}
+
+async function fetchSupportedServersFromBackend(forceRefresh = false) {
+  const cached = await getState('cached_servers', []);
+  const cachedAt = await getState('cached_servers_at', 0);
+  if (!forceRefresh && Array.isArray(cached) && cached.length > 0 && (Date.now() - cachedAt < 10 * 60 * 1000)) {
+    return cached;
+  }
+
+  const results = await Promise.all(
+    SUPPORTED_PROTOCOLS.map(p => apiGet(`/api/v1/servers?protocol=${p}&per_page=200`))
+  );
+
+  const seen = new Set();
+  const merged = [];
+  for (const res of results) {
+    const list = res?.servers || [];
+    for (const s of list) {
+      if (!isSupportedServer(s)) continue;
+      const key = s.id || `${normalizeProtocol(s.protocol)}:${s.host}:${s.port}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      merged.push({
+        ...s,
+        protocol: normalizeProtocol(s.protocol)
+      });
+    }
+  }
+
+  if (merged.length > 0) {
+    await setState('cached_servers', merged);
+    await setState('cached_servers_at', Date.now());
+    return merged;
+  }
+  return Array.isArray(cached) ? cached : [];
 }
 
 async function clearProxy() {
@@ -365,10 +395,23 @@ if (chrome.proxy && chrome.proxy.onProxyError) {
 
 async function connect(server) {
   await updateBadge('connecting');
-  const success = await applyProxy(server);
+  let socksPort = null;
+  try {
+    socksPort = await startCoreForServer(server);
+  } catch (err) {
+    await updateBadge('disconnected');
+    const msg = err?.message || String(err);
+    if (msg.includes('HELPER_MISSING') || msg.includes('Specified native messaging host not found')) {
+      return { ok: false, error: 'HELPER_MISSING', message: msg };
+    }
+    return { ok: false, error: 'ENGINE_FAILED', message: msg };
+  }
+
+  const success = await applyLocalSocksProxy(socksPort);
   if (!success) {
-    await handleServerConnectionFailure(server);
-    return false;
+    await stopCore();
+    await updateBadge('disconnected');
+    return { ok: false, error: 'PROXY_FAILED' };
   }
   await setWebRTCShield(true);
 
@@ -391,15 +434,16 @@ async function connect(server) {
       type: 'basic',
       iconUrl: 'icons/icon48.png',
       title: strings.connTitle,
-      message: strings.connMsg(cName, server.protocol || 'SOCKS5')
+      message: strings.connMsg(cName, (server.protocol || 'VLESS').toUpperCase())
     });
   } catch {}
 
-  return success;
+  return { ok: true, socksPort };
 }
 
 async function disconnect() {
   await clearProxy();
+  await stopCore();
   await setWebRTCShield(false);
 
   await setState('connected', false);
@@ -498,8 +542,7 @@ async function handleMessage(msg) {
     }
 
     case 'CONNECT': {
-      const ok = await connect(msg.server);
-      return { ok };
+      return await connect(msg.server);
     }
 
     case 'DISCONNECT': {
@@ -507,16 +550,25 @@ async function handleMessage(msg) {
       return { ok };
     }
 
+    case 'GET_ENGINE_STATUS': {
+      return await checkEngineStatus();
+    }
+
+    case 'SET_STATE': {
+      if (msg.key) await setState(msg.key, msg.value);
+      return { ok: true };
+    }
+
     case 'GET_SERVERS': {
-      const limit = msg.limit || 1000;
-      const data = await apiGet(`/api/v1/servers?light=true&limit=${limit}`);
-      return data || { servers: [] };
+      const servers = await fetchSupportedServersFromBackend(Boolean(msg.forceRefresh));
+      return { servers };
     }
 
     case 'GET_COUNTRY_SERVERS': {
-      const country = encodeURIComponent(msg.country || '');
-      const data = await apiGet(`/api/v1/servers?light=true&country=${country}&limit=100`);
-      return data || { servers: [] };
+      const servers = await fetchSupportedServersFromBackend(false);
+      const cc = (msg.country || '').toUpperCase();
+      const filtered = servers.filter(s => (s.country_code || '').toUpperCase() === cc);
+      return { servers: filtered };
     }
 
     case 'GET_POINTS': {
@@ -587,9 +639,13 @@ chrome.runtime.onStartup.addListener(async () => {
   const wasConnected = await getState('connected', false);
   const server = await getState('connected_server', null);
   if (wasConnected && server) {
-    await applyProxy(server);
-    await updateBadge('connected');
-    await setWebRTCShield(true);
+    const res = await connect(server);
+    if (!res?.ok) {
+      await clearProxy();
+      await setState('connected', false);
+      await updateBadge('disconnected');
+      await setWebRTCShield(false);
+    }
   } else {
     await updateBadge('disconnected');
     await setWebRTCShield(false);

@@ -61,6 +61,7 @@ let state = {
 
 let allCountries = [];
 let cachedServers = [];
+let activeProtoFilter = 'all';
 let selectedPlan = 'premium_plus_monthly';
 let selectedPlanLabel = 'Premium+ Monthly — $9.99';
 let timerInterval = null;
@@ -119,8 +120,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderCountryCatalog();
   });
 
-  // Load state from service worker
-  await refreshState();
+  // Load state & engine status from service worker
+  await Promise.all([refreshState(), refreshEngineStatus()]);
 
   // Setup interactive handlers
   setupTabs();
@@ -130,12 +131,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupAccount();
   setupPaymentModal();
 
-  // Load countries dataset & servers in parallel
-  await Promise.all([
-    loadCountryCatalog(),
-    loadServersDataset()
-  ]);
+  // Load live VLESS / Trojan / Shadowsocks / WireGuard servers
+  await loadServersDataset();
 });
+
+async function refreshEngineStatus() {
+  const banner = $('engineBanner');
+  const txt = $('engineStatusText');
+  const btn = $('engineInstallBtn');
+  if (!banner || !txt || !btn) return;
+
+  const res = await send({ type: 'GET_ENGINE_STATUS' });
+  if (res && res.installed) {
+    banner.className = 'engine-banner ready';
+    txt.textContent = `Engine Ready (v${res.version || '1.4.1'} · sing-box)`;
+    btn.style.display = 'none';
+  } else {
+    banner.className = 'engine-banner missing';
+    txt.textContent = t('helperMissing', 'Native Engine Helper Not Installed');
+    btn.style.display = 'inline-block';
+    btn.onclick = () => send({ type: 'OPEN_TAB', url: `${BACKEND}/#download` });
+  }
+}
 
 // ─── Apply Locale & RTL ───────────────────────────────────────────────────────
 async function applyLocale(lang) {
@@ -333,9 +350,16 @@ function setupHeroConnect() {
       statusPill.className = 'status-pill connecting';
       statusText.textContent = t('connecting', 'Connecting…');
 
-      await send({ type: 'CONNECT', server: state.server });
+      const res = await send({ type: 'CONNECT', server: state.server });
       await refreshState();
-      showToast(t('connectedTo', '✓ Connected to ') + (state.server.country || 'VPN'));
+      if (res && res.ok) {
+        showToast(t('connectedTo', '✓ Connected to ') + (state.server.country || 'VPN'));
+      } else if (res?.error === 'HELPER_MISSING') {
+        showToast('⚠ Install ZVPN Native Helper to run VLESS/Trojan/SS/WG');
+        refreshEngineStatus();
+      } else {
+        showToast('✕ ' + (res?.message || 'Connection failed'));
+      }
     }
   });
 
@@ -362,23 +386,45 @@ function setupHeroConnect() {
   });
 }
 
-// ─── 16,400+ Country Catalog Engine ──────────────────────────────────────────
-async function loadCountryCatalog() {
-  try {
-    const res = await fetch(chrome.runtime.getURL('data/countries.json'));
-    if (res.ok) {
-      allCountries = await res.json();
+// ─── Live VLESS / Trojan / Shadowsocks / WireGuard Catalog Engine ────────────
+function rebuildCountryCatalogFromServers() {
+  const byCountry = new Map();
+  const filteredByProto = activeProtoFilter === 'all'
+    ? cachedServers
+    : cachedServers.filter(s => (s.protocol || '').toLowerCase() === activeProtoFilter);
+
+  for (const s of filteredByProto) {
+    const code = (s.country_code || 'XX').toUpperCase();
+    const name = s.country || code;
+    if (!byCountry.has(code)) {
+      byCountry.set(code, {
+        code,
+        name,
+        flag: CC_FLAG(code),
+        continent: s.continent || 'Global',
+        count: 0,
+        minPing: s.latency_ms || 999
+      });
     }
-  } catch (e) {
-    console.warn('[ZVPN] Local countries.json failed, fallback:', e);
+    const entry = byCountry.get(code);
+    entry.count += 1;
+    if (s.latency_ms && s.latency_ms < entry.minPing) entry.minPing = s.latency_ms;
   }
+
+  allCountries = [...byCountry.values()].sort((a, b) => b.count - a.count);
+
+  const countEl = $('serversCount');
+  if (countEl) countEl.textContent = cachedServers.length.toLocaleString();
+  const titleEl = $('networkTitle');
+  if (titleEl) titleEl.textContent = `${filteredByProto.length.toLocaleString()} Servers · ${allCountries.length} Countries`;
 
   renderCountryCatalog();
 }
 
-async function loadServersDataset() {
-  const data = await send({ type: 'GET_SERVERS', limit: 1000 });
+async function loadServersDataset(forceRefresh = false) {
+  const data = await send({ type: 'GET_SERVERS', forceRefresh });
   cachedServers = data?.servers || [];
+  rebuildCountryCatalogFromServers();
 
   if (cachedServers.length && !state.server) {
     state.server = getBestServer() || cachedServers[0];
@@ -406,6 +452,17 @@ function getBestServer(countryCode = null) {
 function setupCatalogSearch() {
   $('serverSearch').addEventListener('input', renderCountryCatalog);
   $('tierFilter').addEventListener('change', renderCountryCatalog);
+  const chips = $('protoChips');
+  if (chips) {
+    chips.querySelectorAll('.proto-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.querySelectorAll('.proto-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeProtoFilter = chip.dataset.proto || 'all';
+        rebuildCountryCatalogFromServers();
+      });
+    });
+  }
 }
 
 function renderCountryCatalog() {
@@ -484,44 +541,35 @@ async function populateSubServers(card, code, name) {
   const container = card.querySelector('.country-servers-list');
   if (!container) return;
 
-  // Check cached servers first
+  // Filter cached servers by country + active protocol
   let list = cachedServers.filter(s =>
-    (s.country_code || '').toUpperCase() === code.toUpperCase() ||
-    (s.country || '').toLowerCase() === name.toLowerCase()
+    ((s.country_code || '').toUpperCase() === code.toUpperCase() ||
+     (s.country || '').toLowerCase() === name.toLowerCase()) &&
+    (activeProtoFilter === 'all' || (s.protocol || '').toLowerCase() === activeProtoFilter)
   );
 
-  // If not cached, fetch on-demand from backend
   if (!list.length) {
     const data = await send({ type: 'GET_COUNTRY_SERVERS', country: code });
-    list = data?.servers || [];
+    list = (data?.servers || []).filter(s =>
+      activeProtoFilter === 'all' || (s.protocol || '').toLowerCase() === activeProtoFilter
+    );
   }
 
   if (!list.length) {
-    // Generate intelligent default node for this country
-    list = [{
-      id: `zvpn_node_${code.toLowerCase()}_01`,
-      country: name,
-      country_code: code,
-      host: `${code.toLowerCase()}.node.zvpn.net`,
-      port: 1080,
-      protocol: 'socks5',
-      tier: 'premium_plus',
-      speed_mbps: 3200,
-      latency_ms: 28
-    }];
+    container.innerHTML = `<div class="loading-catalog" style="padding:10px 0"><span>${t('noServersFound', 'No servers available for this filter')}</span></div>`;
+    return;
   }
 
-  container.innerHTML = list.slice(0, 10).map((s, idx) => {
-    const proto = (s.protocol || 'SOCKS5').toUpperCase();
-    const tierCls = 'tier-' + (s.tier || 'free');
+  container.innerHTML = list.slice(0, 15).map((s, idx) => {
+    const proto = (s.protocol || 'VLESS').toUpperCase();
     const tierLbl = s.tier === 'premium_plus' ? 'Premium+' : s.tier === 'premium' ? 'Premium' : 'Free';
-    const ping = s.latency_ms ? `${s.latency_ms}ms` : '32ms';
+    const ping = s.latency_ms ? `${s.latency_ms}ms` : '45ms';
     const isAct = state.server && (state.server.id === s.id || state.server.host === s.host) ? 'active' : '';
 
     return `<div class="sub-server-item ${isAct}" data-id="${s.id || ''}" data-idx="${idx}">
       <div>
-        <div class="sub-server-name">${s.name || `${s.country} Node #${idx + 1}`}</div>
-        <div class="sub-server-meta">${proto} · ⚡ ${ping} · ${tierLbl}</div>
+        <div class="sub-server-name">${s.name || `${s.country || code} Node #${idx + 1}`}</div>
+        <div class="sub-server-meta"><span class="proto-badge">${proto}</span> · ⚡ ${ping} · ${tierLbl}</div>
       </div>
       <button class="sub-server-btn" data-action="connect">${t('connect', 'Connect')}</button>
     </div>`;
@@ -662,9 +710,9 @@ function setupAccount() {
 
     tabPts.addEventListener('click', () => {
       tabPts.classList.add('active');
-      tabPts.style.background = 'rgba(0,229,255,0.15)';
-      tabPts.style.borderColor = '#00E5FF';
-      tabPts.style.color = '#00E5FF';
+      tabPts.style.background = 'rgba(198,255,0,0.14)';
+      tabPts.style.borderColor = 'var(--accent)';
+      tabPts.style.color = 'var(--accent)';
 
       tabSubs.classList.remove('active');
       tabSubs.style.background = 'var(--bg-elevated)';

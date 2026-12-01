@@ -93,6 +93,15 @@
       <div class="protection-sub" id="connSubText" data-i18n="trafficUnprotected">Your traffic is exposed & unencrypted</div>
     </div>
 
+    <!-- Engine Status Banner -->
+    <div class="engine-banner" id="engineBanner">
+      <div class="engine-status-left">
+        <span class="engine-dot"></span>
+        <span id="engineStatusText">Checking proxy engine…</span>
+      </div>
+      <button class="engine-install-btn" id="engineInstallBtn" style="display:none">Install Helper</button>
+    </div>
+
     <!-- Active Location Tile -->
     <div class="location-card" id="selectedServerCard" title="Click to change location">
       <div class="location-flag" id="selFlag">🌐</div>
@@ -128,7 +137,7 @@
       </div>
       <div class="stat-box">
         <div class="stat-icon">🌐</div>
-        <div class="stat-number" id="serversCount">16.4K+</div>
+        <div class="stat-number" id="serversCount">—</div>
         <div class="stat-caption" data-i18n="totalServers">Servers</div>
       </div>
     </div>
@@ -138,9 +147,18 @@
   <main class="tab-content" id="tab-servers">
     <!-- Network Header Banner -->
     <div class="network-banner">
-      <div class="network-badge">GLOBAL NETWORK</div>
-      <div class="network-title">16,400+ Servers · 100+ Countries</div>
-      <div class="network-sub">Next-gen high-speed proxies & quantum-resistant tunnels</div>
+      <div class="network-badge">BROWSER ENGINE</div>
+      <div class="network-title" id="networkTitle">Loading live servers…</div>
+      <div class="network-sub">VLESS · Trojan · Shadowsocks · WireGuard</div>
+    </div>
+
+    <!-- Protocol Filter Chips -->
+    <div class="proto-chips" id="protoChips">
+      <button class="proto-chip active" data-proto="all">All</button>
+      <button class="proto-chip" data-proto="vless">VLESS</button>
+      <button class="proto-chip" data-proto="trojan">Trojan</button>
+      <button class="proto-chip" data-proto="shadowsocks">Shadowsocks</button>
+      <button class="proto-chip" data-proto="wireguard">WireGuard</button>
     </div>
 
     <!-- Search & Filter Controls -->

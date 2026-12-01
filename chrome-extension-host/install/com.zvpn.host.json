@@ -1,0 +1,9 @@
+{
+  "name": "com.zvpn.host",
+  "description": "ZVPN Browser Extension Native Proxy Engine (sing-box / xray-core / mihomo)",
+  "path": "zvpn-host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://*/"
+  ]
+}
