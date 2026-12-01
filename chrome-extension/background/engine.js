@@ -2,7 +2,9 @@
 // Supports: VLESS, Trojan, Shadowsocks, WireGuard
 
 export const NATIVE_HOST_NAME = 'com.zvpn.host';
-export const SUPPORTED_PROTOCOLS = ['vless', 'trojan', 'shadowsocks', 'wireguard'];
+export const DIRECT_BROWSER_PROTOCOLS = ['socks5', 'http', 'https', 'socks4'];
+export const NATIVE_ENGINE_PROTOCOLS = ['vless', 'trojan', 'shadowsocks', 'wireguard'];
+export const SUPPORTED_PROTOCOLS = [...DIRECT_BROWSER_PROTOCOLS, ...NATIVE_ENGINE_PROTOCOLS];
 
 export function normalizeProtocol(proto) {
   const p = String(proto || '').toLowerCase().trim();
@@ -11,10 +13,17 @@ export function normalizeProtocol(proto) {
   return p;
 }
 
+export function requiresNativeHelper(server) {
+  return NATIVE_ENGINE_PROTOCOLS.includes(normalizeProtocol(server?.protocol));
+}
+
 export function isSupportedServer(server) {
   if (!server) return false;
   const p = normalizeProtocol(server.protocol);
   if (!SUPPORTED_PROTOCOLS.includes(p)) return false;
+  if (DIRECT_BROWSER_PROTOCOLS.includes(p)) {
+    return Boolean((server.host || server.ip) && parseInt(server.port, 10) > 0);
+  }
   const uri = server.raw_uri || server.config_uri || '';
   return uri.includes('://') || (server.host && server.port);
 }

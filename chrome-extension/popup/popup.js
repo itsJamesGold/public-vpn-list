@@ -62,6 +62,8 @@ let state = {
 let allCountries = [];
 let cachedServers = [];
 let activeProtoFilter = 'all';
+let helperInstalled = false;
+const DIRECT_PROTOS = new Set(['socks5', 'http', 'https', 'socks4']);
 let selectedPlan = 'premium_plus_monthly';
 let selectedPlanLabel = 'Premium+ Monthly — $9.99';
 let timerInterval = null;
@@ -143,12 +145,15 @@ async function refreshEngineStatus() {
 
   const res = await send({ type: 'GET_ENGINE_STATUS' });
   if (res && res.installed) {
+    helperInstalled = true;
     banner.className = 'engine-banner ready';
-    txt.textContent = `Engine Ready (v${res.version || '1.4.1'} · sing-box)`;
+    txt.textContent = `Hybrid Engine Ready (Direct + v${res.version || '1.4.1'} sing-box)`;
     btn.style.display = 'none';
   } else {
-    banner.className = 'engine-banner missing';
-    txt.textContent = t('helperMissing', 'Native Engine Helper Not Installed');
+    helperInstalled = false;
+    banner.className = 'engine-banner ready';
+    txt.textContent = 'Direct Mode Ready (SOCKS5 / HTTP)';
+    btn.textContent = 'Add VLESS/WG';
     btn.style.display = 'inline-block';
     btn.onclick = () => send({ type: 'OPEN_TAB', url: `${BACKEND}/#download` });
   }
@@ -440,6 +445,10 @@ function getBestServer(countryCode = null) {
       (s.country || '').toLowerCase() === countryCode.toLowerCase()
     );
   }
+  if (!helperInstalled) {
+    const directOnly = list.filter(s => DIRECT_PROTOS.has((s.protocol || '').toLowerCase()));
+    if (directOnly.length) list = directOnly;
+  }
   if (!list.length) return null;
 
   return [...list].sort((a, b) => {
@@ -561,15 +570,16 @@ async function populateSubServers(card, code, name) {
   }
 
   container.innerHTML = list.slice(0, 15).map((s, idx) => {
-    const proto = (s.protocol || 'VLESS').toUpperCase();
-    const tierLbl = s.tier === 'premium_plus' ? 'Premium+' : s.tier === 'premium' ? 'Premium' : 'Free';
+    const pLower = (s.protocol || 'socks5').toLowerCase();
+    const proto = pLower.toUpperCase();
+    const modeTag = DIRECT_PROTOS.has(pLower) ? 'Direct' : 'Engine';
     const ping = s.latency_ms ? `${s.latency_ms}ms` : '45ms';
     const isAct = state.server && (state.server.id === s.id || state.server.host === s.host) ? 'active' : '';
 
     return `<div class="sub-server-item ${isAct}" data-id="${s.id || ''}" data-idx="${idx}">
       <div>
         <div class="sub-server-name">${s.name || `${s.country || code} Node #${idx + 1}`}</div>
-        <div class="sub-server-meta"><span class="proto-badge">${proto}</span> · ⚡ ${ping} · ${tierLbl}</div>
+        <div class="sub-server-meta"><span class="proto-badge">${proto}</span> · ${modeTag} · ⚡ ${ping}</div>
       </div>
       <button class="sub-server-btn" data-action="connect">${t('connect', 'Connect')}</button>
     </div>`;

@@ -1,6 +1,7 @@
 import {
   SUPPORTED_PROTOCOLS,
   normalizeProtocol,
+  requiresNativeHelper,
   isSupportedServer,
   checkEngineStatus,
   startCoreForServer,
@@ -249,16 +250,16 @@ async function syncPointsFromBackend() {
   return await getLocalPoints();
 }
 
-// ─── Proxy Management (Noctis Native Host + Chrome SOCKS5 Loopback) ──────────
-async function applyLocalSocksProxy(socksPort) {
+// ─── Proxy Management (Hybrid: Direct Browser Proxy + Noctis Native Host) ──
+async function applyProxyEndpoint(scheme, host, port) {
   return new Promise((resolve) => {
     const config = {
       mode: 'fixed_servers',
       rules: {
         singleProxy: {
-          scheme: 'socks5',
-          host: '127.0.0.1',
-          port: parseInt(socksPort, 10)
+          scheme,
+          host,
+          port: parseInt(port, 10)
         },
         bypassList: ['localhost', '127.0.0.1', '::1', '<local>']
       }
@@ -283,7 +284,7 @@ async function fetchSupportedServersFromBackend(forceRefresh = false) {
   }
 
   const results = await Promise.all(
-    SUPPORTED_PROTOCOLS.map(p => apiGet(`/api/v1/servers?protocol=${p}&per_page=200`))
+    SUPPORTED_PROTOCOLS.map(p => apiGet(`/api/v1/servers?protocol=${p}&per_page=150`))
   );
 
   const seen = new Set();
@@ -395,19 +396,31 @@ if (chrome.proxy && chrome.proxy.onProxyError) {
 
 async function connect(server) {
   await updateBadge('connecting');
+  let success = false;
   let socksPort = null;
-  try {
-    socksPort = await startCoreForServer(server);
-  } catch (err) {
-    await updateBadge('disconnected');
-    const msg = err?.message || String(err);
-    if (msg.includes('HELPER_MISSING') || msg.includes('Specified native messaging host not found')) {
-      return { ok: false, error: 'HELPER_MISSING', message: msg };
+
+  if (requiresNativeHelper(server)) {
+    try {
+      socksPort = await startCoreForServer(server);
+      success = await applyProxyEndpoint('socks5', '127.0.0.1', socksPort);
+    } catch (err) {
+      await updateBadge('disconnected');
+      const msg = err?.message || String(err);
+      if (msg.includes('HELPER_MISSING') || msg.includes('Specified native messaging host not found')) {
+        return { ok: false, error: 'HELPER_MISSING', message: msg };
+      }
+      return { ok: false, error: 'ENGINE_FAILED', message: msg };
     }
-    return { ok: false, error: 'ENGINE_FAILED', message: msg };
+  } else {
+    // Direct browser proxy (SOCKS5 / HTTP / HTTPS / SOCKS4) — zero external helper required
+    await stopCore();
+    const host = server?.host || server?.ip;
+    const port = parseInt(server?.port, 10) || 1080;
+    const p = normalizeProtocol(server?.protocol || 'socks5');
+    const scheme = p === 'https' ? 'https' : p === 'http' ? 'http' : p === 'socks4' ? 'socks4' : 'socks5';
+    success = await applyProxyEndpoint(scheme, host, port);
   }
 
-  const success = await applyLocalSocksProxy(socksPort);
   if (!success) {
     await stopCore();
     await updateBadge('disconnected');
