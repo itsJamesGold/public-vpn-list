@@ -187,8 +187,8 @@ async function applyLocale(lang) {
   if (typeof allCountries !== 'undefined' && allCountries.length > 0) {
     renderCountryCatalog();
   }
-  if (state.connected_server) {
-    updateActiveServerCard(state.connected_server);
+  if (state.server) {
+    renderSelectedLocationCard(state.server);
   }
 }
 
@@ -437,7 +437,7 @@ function normalizeProto(p) {
 }
 
 async function loadServersDataset(forceRefresh = false) {
-  // 1. Instant render from storage if available
+  // 1. Instant render from chrome.storage.local if available
   try {
     const st = await chrome.storage.local.get('cached_servers');
     if (Array.isArray(st?.cached_servers) && st.cached_servers.length > 0) {
@@ -446,40 +446,59 @@ async function loadServersDataset(forceRefresh = false) {
     }
   } catch {}
 
-  // 2. Fetch via Service Worker
-  try {
-    const data = await send({ type: 'GET_SERVERS', forceRefresh });
-    if (Array.isArray(data?.servers) && data.servers.length > 0) {
-      cachedServers = data.servers;
-    }
-  } catch {}
-
-  // 3. Direct backend fallback (same as website/apps) if Service Worker returned empty
+  // 2. Instant fallback from bundled snapshot if storage is empty (guarantees 0ms load even if ISP blocks/times out)
   if (!cachedServers.length) {
     try {
-      const res = await fetch(`${BACKEND}/api/v1/servers?light=true&limit=1500`, {
-        headers: { 'Accept': 'application/json' }
-      });
-      if (res.ok) {
-        const json = await res.json();
-        const raw = json?.servers || [];
-        cachedServers = raw
-          .filter(s => ALL_SUPPORTED_PROTOS.has(String(s?.protocol || '').toLowerCase().trim()))
-          .map(s => ({ ...s, protocol: normalizeProto(s.protocol) }));
-        if (cachedServers.length) {
-          await chrome.storage.local.set({ cached_servers: cachedServers, cached_servers_at: Date.now() });
+      const fbRes = await fetch(chrome.runtime.getURL('data/servers_fallback.json'));
+      if (fbRes.ok) {
+        const fbData = await fbRes.json();
+        if (Array.isArray(fbData) && fbData.length > 0) {
+          cachedServers = fbData;
+          rebuildCountryCatalogFromServers();
         }
       }
     } catch (e) {
-      console.warn('[ZVPN] Direct backend fetch error:', e);
+      console.warn('[ZVPN] Fallback snapshot load error:', e);
     }
   }
-
-  rebuildCountryCatalogFromServers();
 
   if (cachedServers.length && !state.server) {
     state.server = getBestServer() || cachedServers[0];
     renderSelectedLocationCard(state.server);
+  }
+
+  // 3. Background live refresh from z-vpn.site (non-blocking if ISP times out)
+  try {
+    const data = await send({ type: 'GET_SERVERS', forceRefresh });
+    if (Array.isArray(data?.servers) && data.servers.length > 0) {
+      cachedServers = data.servers;
+      rebuildCountryCatalogFromServers();
+      return;
+    }
+  } catch {}
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    const res = await fetch(`${BACKEND}/api/v1/servers?light=true&limit=1500`, {
+      signal: controller.signal,
+      headers: { 'Accept': 'application/json' }
+    });
+    clearTimeout(timer);
+    if (res.ok) {
+      const json = await res.json();
+      const raw = json?.servers || [];
+      const fresh = raw
+        .filter(s => ALL_SUPPORTED_PROTOS.has(String(s?.protocol || '').toLowerCase().trim()))
+        .map(s => ({ ...s, protocol: normalizeProto(s.protocol) }));
+      if (fresh.length) {
+        cachedServers = fresh;
+        await chrome.storage.local.set({ cached_servers: fresh, cached_servers_at: Date.now() });
+        rebuildCountryCatalogFromServers();
+      }
+    }
+  } catch (e) {
+    console.warn('[ZVPN] Direct backend fetch error:', e);
   }
 }
 
