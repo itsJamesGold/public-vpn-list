@@ -437,16 +437,19 @@ function normalizeProto(p) {
 }
 
 async function loadServersDataset(forceRefresh = false) {
-  // 1. Instant render from chrome.storage.local if available
+  const CACHE_VER = 2;
+  // 1. Instant render from chrome.storage.local if cache version matches
   try {
-    const st = await chrome.storage.local.get('cached_servers');
-    if (Array.isArray(st?.cached_servers) && st.cached_servers.length > 0) {
+    const st = await chrome.storage.local.get(['cached_servers', 'servers_cache_ver']);
+    if (st?.servers_cache_ver === CACHE_VER && Array.isArray(st?.cached_servers) && st.cached_servers.length > 0) {
       cachedServers = st.cached_servers;
       rebuildCountryCatalogFromServers();
+    } else if (st?.servers_cache_ver !== CACHE_VER) {
+      await chrome.storage.local.remove(['cached_servers', 'cached_servers_at']);
     }
   } catch {}
 
-  // 2. Instant fallback from bundled snapshot if storage is empty (guarantees 0ms load even if ISP blocks/times out)
+  // 2. Instant fallback from verified bundled snapshot
   if (!cachedServers.length) {
     try {
       const fbRes = await fetch(chrome.runtime.getURL('data/servers_fallback.json'));
@@ -454,6 +457,7 @@ async function loadServersDataset(forceRefresh = false) {
         const fbData = await fbRes.json();
         if (Array.isArray(fbData) && fbData.length > 0) {
           cachedServers = fbData;
+          await chrome.storage.local.set({ cached_servers: fbData, servers_cache_ver: CACHE_VER });
           rebuildCountryCatalogFromServers();
         }
       }
@@ -467,39 +471,16 @@ async function loadServersDataset(forceRefresh = false) {
     renderSelectedLocationCard(state.server);
   }
 
-  // 3. Background live refresh from z-vpn.site (non-blocking if ISP times out)
+  // 3. Background live refresh only when explicitly requested
+  if (!forceRefresh) return;
   try {
-    const data = await send({ type: 'GET_SERVERS', forceRefresh });
+    const data = await send({ type: 'GET_SERVERS', forceRefresh: true });
     if (Array.isArray(data?.servers) && data.servers.length > 0) {
       cachedServers = data.servers;
+      await chrome.storage.local.set({ cached_servers: data.servers, servers_cache_ver: CACHE_VER });
       rebuildCountryCatalogFromServers();
-      return;
     }
   } catch {}
-
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
-    const res = await fetch(`${BACKEND}/api/v1/servers?light=true&limit=1500`, {
-      signal: controller.signal,
-      headers: { 'Accept': 'application/json' }
-    });
-    clearTimeout(timer);
-    if (res.ok) {
-      const json = await res.json();
-      const raw = json?.servers || [];
-      const fresh = raw
-        .filter(s => ALL_SUPPORTED_PROTOS.has(String(s?.protocol || '').toLowerCase().trim()))
-        .map(s => ({ ...s, protocol: normalizeProto(s.protocol) }));
-      if (fresh.length) {
-        cachedServers = fresh;
-        await chrome.storage.local.set({ cached_servers: fresh, cached_servers_at: Date.now() });
-        rebuildCountryCatalogFromServers();
-      }
-    }
-  } catch (e) {
-    console.warn('[ZVPN] Direct backend fetch error:', e);
-  }
 }
 
 function getBestServer(countryCode = null) {

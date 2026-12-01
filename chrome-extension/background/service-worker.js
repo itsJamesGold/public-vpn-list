@@ -403,7 +403,23 @@ if (chrome.proxy && chrome.proxy.onProxyError) {
   });
 }
 
-async function connect(server) {
+async function probeActiveProxy(timeoutMs = 4500) {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const res = await fetch('https://cp.cloudflare.com/generate_204', {
+      method: 'GET',
+      cache: 'no-store',
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    return res.status === 204 || res.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function connect(server, allowFailover = true) {
   await updateBadge('connecting');
   let success = false;
   let socksPort = null;
@@ -428,9 +444,29 @@ async function connect(server) {
     const p = normalizeProtocol(server?.protocol || 'socks5');
     const scheme = p === 'https' ? 'https' : p === 'http' ? 'http' : p === 'socks4' ? 'socks4' : 'socks5';
     success = await applyProxyEndpoint(scheme, host, port);
+    if (success) {
+      const alive = await probeActiveProxy(4500);
+      if (!alive) {
+        await clearProxy();
+        // Drop dead server from local cache
+        const cached = (await getState('cached_servers', [])) || [];
+        const remaining = cached.filter(s => s.id !== server.id && !(s.host === host && s.port === port));
+        await setState('cached_servers', remaining);
+
+        if (allowFailover && remaining.length > 0) {
+          const fallback = remaining.find(s => !requiresNativeHelper(s));
+          if (fallback) {
+            return await connect(fallback, false);
+          }
+        }
+        await updateBadge('disconnected');
+        return { ok: false, error: 'PROXY_DEAD', message: 'Proxy server did not respond. Please pick another server.' };
+      }
+    }
   }
 
   if (!success) {
+    await clearProxy();
     await stopCore();
     await updateBadge('disconnected');
     return { ok: false, error: 'PROXY_FAILED' };
