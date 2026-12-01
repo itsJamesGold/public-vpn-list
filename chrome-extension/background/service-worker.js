@@ -282,24 +282,34 @@ async function fetchSupportedServersFromBackend(forceRefresh = false) {
     return cached;
   }
 
-  const results = await Promise.all(
-    SUPPORTED_PROTOCOLS.map(p => apiGet(`/api/v1/servers?protocol=${p}&light=true&limit=200`))
-  );
+  let list = [];
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    const r = await fetch('https://z-vpn.site/api/v1/servers?light=true&limit=1500', {
+      signal: controller.signal,
+      headers: { 'Accept': 'application/json' }
+    });
+    clearTimeout(timer);
+    if (r.ok) {
+      const data = await r.json();
+      list = data?.servers || [];
+    }
+  } catch (e) {
+    console.warn('[ZVPN SW] Direct server fetch error:', e?.message || e);
+  }
 
   const seen = new Set();
   const merged = [];
-  for (const res of results) {
-    const list = res?.servers || [];
-    for (const s of list) {
-      if (!isSupportedServer(s)) continue;
-      const key = s.id || `${normalizeProtocol(s.protocol)}:${s.host}:${s.port}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      merged.push({
-        ...s,
-        protocol: normalizeProtocol(s.protocol)
-      });
-    }
+  for (const s of list) {
+    if (!isSupportedServer(s)) continue;
+    const key = s.id || `${normalizeProtocol(s.protocol)}:${s.host}:${s.port}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push({
+      ...s,
+      protocol: normalizeProtocol(s.protocol)
+    });
   }
 
   if (merged.length > 0) {

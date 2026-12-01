@@ -122,8 +122,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderCountryCatalog();
   });
 
-  // Load state & engine status from service worker
-  await Promise.all([refreshState(), refreshEngineStatus()]);
+  // Load state & servers immediately (do not block on native host probe)
+  refreshEngineStatus();
+  await refreshState();
 
   // Setup interactive handlers
   setupTabs();
@@ -133,7 +134,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupAccount();
   setupPaymentModal();
 
-  // Load live VLESS / Trojan / Shadowsocks / WireGuard servers
+  // Load live servers (with instant local cache + direct backend fallback)
   await loadServersDataset();
 });
 
@@ -426,9 +427,54 @@ function rebuildCountryCatalogFromServers() {
   renderCountryCatalog();
 }
 
+const ALL_SUPPORTED_PROTOS = new Set(['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg']);
+
+function normalizeProto(p) {
+  const s = String(p || '').toLowerCase().trim();
+  if (s === 'ss') return 'shadowsocks';
+  if (s === 'wg') return 'wireguard';
+  return s;
+}
+
 async function loadServersDataset(forceRefresh = false) {
-  const data = await send({ type: 'GET_SERVERS', forceRefresh });
-  cachedServers = data?.servers || [];
+  // 1. Instant render from storage if available
+  try {
+    const st = await chrome.storage.local.get('cached_servers');
+    if (Array.isArray(st?.cached_servers) && st.cached_servers.length > 0) {
+      cachedServers = st.cached_servers;
+      rebuildCountryCatalogFromServers();
+    }
+  } catch {}
+
+  // 2. Fetch via Service Worker
+  try {
+    const data = await send({ type: 'GET_SERVERS', forceRefresh });
+    if (Array.isArray(data?.servers) && data.servers.length > 0) {
+      cachedServers = data.servers;
+    }
+  } catch {}
+
+  // 3. Direct backend fallback (same as website/apps) if Service Worker returned empty
+  if (!cachedServers.length) {
+    try {
+      const res = await fetch(`${BACKEND}/api/v1/servers?light=true&limit=1500`, {
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        const json = await res.json();
+        const raw = json?.servers || [];
+        cachedServers = raw
+          .filter(s => ALL_SUPPORTED_PROTOS.has(String(s?.protocol || '').toLowerCase().trim()))
+          .map(s => ({ ...s, protocol: normalizeProto(s.protocol) }));
+        if (cachedServers.length) {
+          await chrome.storage.local.set({ cached_servers: cachedServers, cached_servers_at: Date.now() });
+        }
+      }
+    } catch (e) {
+      console.warn('[ZVPN] Direct backend fetch error:', e);
+    }
+  }
+
   rebuildCountryCatalogFromServers();
 
   if (cachedServers.length && !state.server) {
