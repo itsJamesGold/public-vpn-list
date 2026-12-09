@@ -882,7 +882,29 @@ export const ZVPN_SEO_KEYWORDS = [
   '오큘러스 퀘스트 2 vpn',
   'vpn 360 choose city',
   'vpn 4g router',
-  'vpn 5 eyes jurisdiction'
+  'vpn 5 eyes jurisdiction',
+  'surfshark promo code',
+  'what is a vpn concentrator',
+  'what is vpn passthrough',
+  'what is a vpn kill switch',
+  'what is a vpn provider',
+  'nordvpn promo',
+  'nordvpn discount',
+  'what is a vpn tunnel',
+  'nord vnp',
+  'nord vpn discount code',
+  'surfshark vpn gratis',
+  'nord vpn preis',
+  'nordvpn coupon',
+  'nordvpn deal',
+  'webshare',
+  'nordvpm',
+  'what is a vpn router',
+  'happ vpn',
+  'nordvpn code',
+  'vpn technologies',
+  'what is a vpn',
+  'surfshark'
 ].join(', ');
 
 export function getSeoHeadTags({ page = 'home', totalServers = 16141, totalCountries = 140 } = {}) {
