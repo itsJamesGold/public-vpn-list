@@ -944,6 +944,40 @@ self.addEventListener('fetch', (e) => {
         return res;
       }
 
+      // 2b. SEO Endpoints: /robots.txt and /sitemap.xml
+      if (pathname === '/robots.txt') {
+        const robotsTxt = [
+          'User-agent: *',
+          'Allow: /',
+          'Disallow: /api/v1/admin/',
+          'Disallow: /upload',
+          'Sitemap: https://z-vpn.site/sitemap.xml'
+        ].join('\n');
+        return new Response(robotsTxt, {
+          status: 200,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' }
+        });
+      }
+
+      if (pathname === '/sitemap.xml') {
+        const nowIso = new Date().toISOString().split('T')[0];
+        const protos = ['vless', 'openvpn', 'shadowsocks', 'vmess', 'trojan', 'socks5', 'http', 'wireguard'];
+        const countries = ['US', 'DE', 'GB', 'JP', 'SG', 'NL', 'FR', 'CA', 'TR', 'AE', 'SA', 'EG', 'KR', 'RU', 'IN', 'BR', 'AU', 'CH', 'SE', 'IT', 'ES', 'PL'];
+        const urls = [
+          { loc: 'https://z-vpn.site/', priority: '1.0', freq: 'daily' },
+          { loc: 'https://z-vpn.site/servers', priority: '0.95', freq: 'hourly' },
+          ...protos.map(p => ({ loc: `https://z-vpn.site/servers?protocol=${p}`, priority: '0.85', freq: 'hourly' })),
+          ...countries.map(c => ({ loc: `https://z-vpn.site/servers?country=${c}`, priority: '0.80', freq: 'daily' }))
+        ];
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+          urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${nowIso}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.priority}</priority></url>`).join('\n') +
+          `\n</urlset>`;
+        return new Response(xml, {
+          status: 200,
+          headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }
+        });
+      }
+
       // 3. Web Landing Page & Dedicated Server Hub (Fast Edge-Cached HTML)
       const acceptHeader = request.headers.get('accept') || '';
       const userAgent = (request.headers.get('user-agent') || '').toLowerCase();

@@ -6,11 +6,12 @@
  */
 
 import { ZVPN_LOGO_PATH, ZVPN_FAVICON_DATA_URI } from './logo.js';
+import { getSeoHeadTags, getSeoDirectoryStripHtml } from './seo.js';
 
 export function getWebsiteHtml(config = {}) {
   const stripePublishableKey = config.stripePublishableKey || '';
-  const totalServers = config.totalServers || 12613;
-  const totalCountries = config.totalCountries || 82;
+  const totalServers = config.totalServers || 16141;
+  const totalCountries = config.totalCountries || 140;
   const serversFormatted = Number(totalServers).toLocaleString();
   
   return `<!doctype html>
@@ -18,8 +19,8 @@ export function getWebsiteHtml(config = {}) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Z VPN – Next-Gen Privacy, Tor, Gaming & Enterprise Encryption</title>
-<meta name="description" content="Z VPN provides unblockable censorship-resistant protocols (VLESS Reality, Hysteria 2, WireGuard, Tor Onion) with zero-logs policy, esports gaming mode, and instant crypto & card checkout.">
+<title>ZVPN – #1 Free Fast VPN (${serversFormatted}+ Servers, ${totalCountries} Countries) | VLESS Reality, OpenVPN, WireGuard, Gaming & Privacy</title>
+${getSeoHeadTags({ page: 'home', totalServers, totalCountries })}
 <link rel="icon" type="image/svg+xml" href="${ZVPN_FAVICON_DATA_URI}">
 <link rel="alternate icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="${ZVPN_FAVICON_DATA_URI}">
@@ -1937,7 +1938,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 
       <!-- Jump to Full Hub (${serversFormatted} Servers) -->
       <div style="text-align: center; margin-top: 2.5rem;">
-        <a href="/servers" class="btn-hub-clean" style="padding: 14px 30px; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; background: #141824; border: 1px solid rgba(198, 255, 0, 0.42); color: #f8fafc; border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); text-decoration: none; transition: all 0.2s ease;">
+        <a href="/servers" class="btn-hub-clean" title="Explore ${serversFormatted}+ Free VLESS, OpenVPN, Shadowsocks, Trojan & WireGuard VPN Servers across ${totalCountries} Countries" aria-label="Explore All ${serversFormatted} Free VPN Servers" style="padding: 14px 30px; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; background: #141824; border: 1px solid rgba(198, 255, 0, 0.42); color: #f8fafc; border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); text-decoration: none; transition: all 0.2s ease;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c6ff00" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span data-t="hub_open_all">Explore All ${serversFormatted} Servers in Server Hub →</span>
         </a>
@@ -2654,6 +2655,8 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
       </p>
     </div>
   </section>
+
+${getSeoDirectoryStripHtml({ totalServers, totalCountries })}
 
 <footer>
   <div class="container">

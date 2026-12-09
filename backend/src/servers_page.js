@@ -7,10 +7,11 @@
  */
 
 import { ZVPN_LOGO_PATH, ZVPN_FAVICON_DATA_URI } from './logo.js';
+import { getSeoHeadTags, getSeoDirectoryStripHtml } from './seo.js';
 
 export function getServersPageHtml(config = {}) {
-  const totalServers = config.totalServers || 27263;
-  const totalCountries = config.totalCountries || 151;
+  const totalServers = config.totalServers || 16141;
+  const totalCountries = config.totalCountries || 140;
   const formattedServers = Number(totalServers).toLocaleString();
 
   return `<!DOCTYPE html>
@@ -18,8 +19,8 @@ export function getServersPageHtml(config = {}) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>ZVPN Server Hub – ${formattedServers}+ Global Server Nodes | OpenVPN, VLESS, Shadowsocks, VMess, Trojan</title>
-  <meta name="description" content="Explore, test, and download standalone server profiles for OpenVPN, VLESS, Shadowsocks, VMess, and Trojan across ${totalCountries} countries. 100% free with sponsor unlock or reward points.">
+  <title>ZVPN Server Hub – ${formattedServers}+ Free VPN Servers in ${totalCountries} Countries | OpenVPN, VLESS, Shadowsocks, VMess, Trojan</title>
+  ${getSeoHeadTags({ page: 'servers', totalServers, totalCountries })}
   <link rel="icon" type="image/x-icon" href="${ZVPN_FAVICON_DATA_URI}">
 
   <!-- Fonts -->
@@ -1289,6 +1290,8 @@ export function getServersPageHtml(config = {}) {
 
     </div>
   </section>
+
+  ${getSeoDirectoryStripHtml({ totalServers, totalCountries })}
 
   <!-- Professional Footer -->
   <footer class="pro-footer">
