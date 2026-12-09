@@ -6,21 +6,26 @@
  */
 
 import { ZVPN_LOGO_PATH, ZVPN_FAVICON_DATA_URI } from './logo.js';
-import { getSeoHeadTags, getSeoDirectoryStripHtml } from './seo.js';
+import { getSeoHeadTags, getSeoDirectoryStripHtml, resolveProgrammaticSeo } from './seo.js';
 
 export function getWebsiteHtml(config = {}) {
   const stripePublishableKey = config.stripePublishableKey || '';
   const totalServers = config.totalServers || 16141;
   const totalCountries = config.totalCountries || 140;
   const serversFormatted = Number(totalServers).toLocaleString();
+  const seoSlug = config.seoSlug || '';
+  const progSeo = seoSlug ? resolveProgrammaticSeo(seoSlug, { totalServers, totalCountries }) : null;
+  const pageTitle = progSeo
+    ? progSeo.title
+    : `ZVPN – #1 Free Fast VPN (${serversFormatted}+ Servers, ${totalCountries} Countries) | VLESS Reality, OpenVPN, WireGuard, Gaming & Privacy`;
   
   return `<!doctype html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZVPN – #1 Free Fast VPN (${serversFormatted}+ Servers, ${totalCountries} Countries) | VLESS Reality, OpenVPN, WireGuard, Gaming & Privacy</title>
-${getSeoHeadTags({ page: 'home', totalServers, totalCountries })}
+<title>${pageTitle}</title>
+${getSeoHeadTags({ page: 'home', slug: seoSlug, totalServers, totalCountries })}
 <link rel="icon" type="image/svg+xml" href="${ZVPN_FAVICON_DATA_URI}">
 <link rel="alternate icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="${ZVPN_FAVICON_DATA_URI}">

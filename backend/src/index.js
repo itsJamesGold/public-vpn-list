@@ -131,6 +131,7 @@ async function getProcessedServers(env) {
 
 import { getWebsiteHtml } from './website.js';
 import { getServersPageHtml } from './servers_page.js';
+import { PROGRAMMATIC_SEO_SLUGS } from './seo.js';
 import { ARABIC_COUNTRIES } from './arabic_countries.js';
 import { md5, generateLicenseKey, toBase64, hmacSha512, hmacSha256, sortObject } from './crypto_utils.js';
 import { ZVPN_LOGO_SVG } from './logo.js';
@@ -753,6 +754,7 @@ self.addEventListener('fetch', (e) => {
     // ════════════════════════════════════════════════════════════════
     const isPublicEndpoint = pathname.startsWith('/api/v1/servers') ||
                              pathname.startsWith('/api/v1/hierarchy') ||
+                             pathname.startsWith('/vpn/') ||
                              pathname === '/servers' || pathname === '/';
     if (isPublicEndpoint && request.method === 'GET') {
       const reqIp = request.headers.get('cf-connecting-ip') || '127.0.0.1';
@@ -966,6 +968,7 @@ self.addEventListener('fetch', (e) => {
         const urls = [
           { loc: 'https://z-vpn.site/', priority: '1.0', freq: 'daily' },
           { loc: 'https://z-vpn.site/servers', priority: '0.95', freq: 'hourly' },
+          ...PROGRAMMATIC_SEO_SLUGS.map(s => ({ loc: `https://z-vpn.site/vpn/${s}`, priority: '0.90', freq: 'daily' })),
           ...protos.map(p => ({ loc: `https://z-vpn.site/servers?protocol=${p}`, priority: '0.85', freq: 'hourly' })),
           ...countries.map(c => ({ loc: `https://z-vpn.site/servers?country=${c}`, priority: '0.80', freq: 'daily' }))
         ];
@@ -984,6 +987,8 @@ self.addEventListener('fetch', (e) => {
       const isAppClient = userAgent.includes('sfa') || userAgent.includes('v2ray') || userAgent.includes('sing-box') || userAgent.includes('zvpn') || userAgent.includes('okhttp') || userAgent.includes('dart') || userAgent.includes('ktor');
       const wantsJson = url.searchParams.get('format') === 'json' || isAppClient || (acceptHeader.includes('application/json') && !acceptHeader.includes('text/html')) || !acceptHeader.includes('text/html');
       const isRootPage = pathname === '/' || pathname === '/index.html';
+      const isSeoLanding = pathname.startsWith('/vpn/') && pathname.length > 5;
+      const seoSlug = isSeoLanding ? pathname.slice(5).replace(/\/+$/, '') : '';
       const isServersPage = pathname === '/servers' || pathname === '/servers-hub' || pathname === '/configs' || pathname === '/nodes';
       const isHtmlRequest = !isAppClient && !wantsJson && acceptHeader.includes('text/html');
 
@@ -1019,7 +1024,7 @@ self.addEventListener('fetch', (e) => {
         return new Response(html, { headers: securityHeaders });
       }
 
-      if (isRootPage && !wantsJson) {
+      if ((isRootPage || isSeoLanding) && !wantsJson) {
         let totalServers = 14506;
         let totalCountries = 82;
         if (!MEMORY_SERVERS_CACHE) {
@@ -1046,7 +1051,8 @@ self.addEventListener('fetch', (e) => {
         const html = getWebsiteHtml({
           stripePublishableKey: getStripePublishableKey(env),
           totalServers,
-          totalCountries
+          totalCountries,
+          seoSlug
         });
         return new Response(html, { headers: securityHeaders });
       }

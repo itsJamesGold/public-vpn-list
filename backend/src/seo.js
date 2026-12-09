@@ -1152,16 +1152,65 @@ export const ZVPN_SEO_KEYWORDS = [
   'google pixel 9 vpn'
 ].join(', ');
 
-export function getSeoHeadTags({ page = 'home', totalServers = 16141, totalCountries = 140 } = {}) {
+export const PROGRAMMATIC_SEO_SLUGS = [
+  'best-free-vpn',
+  'best-vpn-for-android',
+  'best-vpn-for-iphone',
+  'best-vpn-for-pc',
+  'vpn-chrome-extension',
+  'free-vless-reality',
+  'free-openvpn-configs',
+  'gaming-vpn-low-ping',
+  'nordvpn-free-alternative',
+  'expressvpn-free-alternative',
+  'protonvpn-free-alternative',
+  'surfshark-free-alternative',
+  'best-vpn-for-china',
+  'best-vpn-for-russia',
+  'best-vpn-for-uae-dubai',
+  'best-vpn-for-egypt',
+  'best-vpn-for-capcut',
+  'best-vpn-for-pubg-mobile',
+  'best-vpn-for-netflix',
+  'best-vpn-for-tiktok',
+  'wireguard-free-vpn',
+  'shadowsocks-free-servers',
+  'trojan-anti-dpi-vpn',
+  'no-log-vpn-windows-11'
+];
+
+export function resolveProgrammaticSeo(slug, { totalServers = 16141, totalCountries = 140 } = {}) {
+  const cleanSlug = String(slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '');
+  if (!cleanSlug) return null;
+  const serversFormatted = Number(totalServers).toLocaleString();
+  const label = cleanSlug
+    .split('-')
+    .map(w => ({ vpn: 'VPN', pc: 'PC', ios: 'iOS', uae: 'UAE', dpi: 'DPI', pubg: 'PUBG', vless: 'VLESS', openvpn: 'OpenVPN', wireguard: 'WireGuard', nordvpn: 'NordVPN', expressvpn: 'ExpressVPN', protonvpn: 'ProtonVPN', surfshark: 'Surfshark', tiktok: 'TikTok', capcut: 'CapCut' }[w] || (w.charAt(0).toUpperCase() + w.slice(1))))
+    .join(' ');
+  return {
+    slug: cleanSlug,
+    label,
+    canonicalUrl: `https://z-vpn.site/vpn/${cleanSlug}`,
+    title: `${label} (2026) – Free Fast No-Log ZVPN (${serversFormatted}+ Servers, ${totalCountries} Countries)`,
+    description: `Looking for ${label}? ZVPN delivers ${serversFormatted}+ high-speed encrypted servers across ${totalCountries} countries with VLESS Reality, WireGuard, OpenVPN, Shadowsocks & Trojan. Free no-log apps for Windows, Android, iOS, macOS, Linux & Chrome.`
+  };
+}
+
+export function getSeoHeadTags({ page = 'home', slug = '', totalServers = 16141, totalCountries = 140 } = {}) {
   const serversFormatted = Number(totalServers).toLocaleString();
   const isServers = page === 'servers';
-  const canonicalUrl = isServers ? 'https://z-vpn.site/servers' : 'https://z-vpn.site/';
-  const title = isServers
-    ? `ZVPN Server Hub – ${serversFormatted}+ Free VPN Servers in ${totalCountries} Countries | OpenVPN, VLESS, Shadowsocks, VMess, Trojan`
-    : `ZVPN – #1 Free Fast VPN (${serversFormatted}+ Servers, ${totalCountries} Countries) | VLESS Reality, OpenVPN, WireGuard, Gaming & Privacy`;
-  const description = isServers
-    ? `Browse & download ${serversFormatted}+ verified free VPN & proxy configs across ${totalCountries} countries: VLESS Reality, OpenVPN (.ovpn), Shadowsocks, VMess, Trojan & SOCKS5 for v2rayNG, Hiddify, NekoBox & ZVPN. Best free alternative to NordVPN, ExpressVPN & ProtonVPN.`
-    : `ZVPN is the fastest free no-log VPN with ${serversFormatted}+ live servers in ${totalCountries} countries. Supports VLESS Reality, WireGuard, OpenVPN, Shadowsocks, Trojan & Tor with Anti-DPI, Esports low-ping gaming mode, and native apps for Windows, Android, Linux, macOS & Chrome.`;
+  const prog = slug ? resolveProgrammaticSeo(slug, { totalServers, totalCountries }) : null;
+  const canonicalUrl = prog ? prog.canonicalUrl : (isServers ? 'https://z-vpn.site/servers' : 'https://z-vpn.site/');
+  const title = prog
+    ? prog.title
+    : isServers
+      ? `ZVPN Server Hub – ${serversFormatted}+ Free VPN Servers in ${totalCountries} Countries | OpenVPN, VLESS, Shadowsocks, VMess, Trojan`
+      : `ZVPN – #1 Free Fast VPN (${serversFormatted}+ Servers, ${totalCountries} Countries) | VLESS Reality, OpenVPN, WireGuard, Gaming & Privacy`;
+  const description = prog
+    ? prog.description
+    : isServers
+      ? `Browse & download ${serversFormatted}+ verified free VPN & proxy configs across ${totalCountries} countries: VLESS Reality, OpenVPN (.ovpn), Shadowsocks, VMess, Trojan & SOCKS5 for v2rayNG, Hiddify, NekoBox & ZVPN. Best free alternative to NordVPN, ExpressVPN & ProtonVPN.`
+      : `ZVPN is the fastest free no-log VPN with ${serversFormatted}+ live servers in ${totalCountries} countries. Supports VLESS Reality, WireGuard, OpenVPN, Shadowsocks, Trojan & Tor with Anti-DPI, Esports low-ping gaming mode, and native apps for Windows, Android, Linux, macOS & Chrome.`;
 
   const langs = ['en', 'ar', 'es', 'fr', 'de', 'ru', 'zh', 'fa'];
   const hreflangs = langs.map(
@@ -1317,6 +1366,12 @@ export function getSeoDirectoryStripHtml({ totalServers = 16141, totalCountries 
     { label: 'Singapore VPN', href: '/servers?country=SG', title: 'Free Singapore Low-Ping Gaming VPN' },
     { label: 'UAE & Saudi VPN', href: '/servers?country=AE', title: 'Free Middle East Dubai & KSA VPN' },
     { label: 'Turkey VPN', href: '/servers?country=TR', title: 'Free Turkey Istanbul VPN Servers' },
+    { label: 'Best VPN for Android', href: '/vpn/best-vpn-for-android', title: 'Best Free VPN for Android APK (2026)' },
+    { label: 'Best VPN for PC', href: '/vpn/best-vpn-for-pc', title: 'Best Free VPN for Windows 11 & PC' },
+    { label: 'Best VPN for iPhone', href: '/vpn/best-vpn-for-iphone', title: 'Best Free VPN for iPhone & iOS' },
+    { label: 'Chrome VPN Extension', href: '/vpn/vpn-chrome-extension', title: 'Free VPN Extension for Chrome & Edge' },
+    { label: 'Gaming Low-Ping VPN', href: '/vpn/gaming-vpn-low-ping', title: 'Low Ping VPN for PUBG, Valorant & Warzone' },
+    { label: 'NordVPN Free Alternative', href: '/vpn/nordvpn-free-alternative', title: 'Best Free Alternative to NordVPN & ExpressVPN' },
     { label: 'Download Windows / Android / Chrome', href: '/#download', title: 'Download ZVPN Free Alternative to NordVPN, ExpressVPN, ProtonVPN, Surfshark & WARP' }
   ];
 
