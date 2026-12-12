@@ -1153,31 +1153,58 @@ export const ZVPN_SEO_KEYWORDS = [
 ].join(', ');
 
 export const PROGRAMMATIC_SEO_SLUGS = [
-  'best-free-vpn',
-  'best-vpn-for-android',
-  'best-vpn-for-iphone',
-  'best-vpn-for-pc',
-  'vpn-chrome-extension',
-  'free-vless-reality',
-  'free-openvpn-configs',
-  'gaming-vpn-low-ping',
-  'nordvpn-free-alternative',
-  'expressvpn-free-alternative',
-  'protonvpn-free-alternative',
-  'surfshark-free-alternative',
-  'best-vpn-for-china',
-  'best-vpn-for-russia',
-  'best-vpn-for-uae-dubai',
-  'best-vpn-for-egypt',
-  'best-vpn-for-capcut',
-  'best-vpn-for-pubg-mobile',
-  'best-vpn-for-netflix',
-  'best-vpn-for-tiktok',
-  'wireguard-free-vpn',
-  'shadowsocks-free-servers',
-  'trojan-anti-dpi-vpn',
-  'no-log-vpn-windows-11'
+  // Platforms & Extensions
+  'best-free-vpn', 'best-vpn-for-android', 'best-vpn-for-iphone', 'best-vpn-for-pc',
+  'best-vpn-for-windows-11', 'best-vpn-for-mac', 'best-vpn-for-linux', 'vpn-chrome-extension',
+  'vpn-edge-extension', 'best-vpn-for-firestick', 'best-vpn-for-chromebook', 'best-vpn-for-smart-tv',
+  'best-vpn-for-ps5', 'best-vpn-for-xbox', 'best-vpn-for-router', 'vpn-apk-download',
+  'browser-vpn-online-free', 'free-vpn-download-pc',
+  // VPN Alternatives (Competitor Comparisons)
+  'nordvpn-free-alternative', 'expressvpn-free-alternative', 'protonvpn-free-alternative',
+  'surfshark-free-alternative', 'cyberghost-free-alternative', 'mullvad-free-alternative',
+  'windscribe-free-alternative', 'pia-vpn-alternative', 'hotspot-shield-alternative',
+  'tunnelbear-alternative', 'psiphon-alternative', 'cloudflare-warp-alternative',
+  'urban-vpn-alternative', 'hola-vpn-alternative', 'turbo-vpn-alternative',
+  'super-vpn-alternative', 'adguard-vpn-alternative', 'kaspersky-vpn-alternative',
+  'opera-vpn-alternative', 'amnezia-vpn-alternative',
+  // Protocols & Compatible Clients
+  'free-vless-reality', 'free-openvpn-configs', 'wireguard-free-vpn', 'shadowsocks-free-servers',
+  'trojan-anti-dpi-vpn', 'vmess-v2ray-free-configs', 'socks5-proxy-free', 'hysteria2-vpn',
+  'v2rayng-free-configs', 'hiddify-free-configs', 'nekobox-free-configs', 'shadowrocket-free-configs',
+  'clash-free-configs', 'sing-box-configs', '3x-ui-vless-configs', 'ovpn-files-download',
+  // Countries & Bypass Censorship
+  'best-vpn-for-china', 'best-vpn-for-russia', 'best-vpn-for-iran', 'best-vpn-for-uae-dubai',
+  'best-vpn-for-saudi-arabia', 'best-vpn-for-egypt', 'best-vpn-for-turkey', 'best-vpn-for-india',
+  'best-vpn-for-pakistan', 'best-vpn-for-indonesia', 'best-vpn-for-vietnam', 'best-vpn-for-myanmar',
+  'usa-vpn-free', 'uk-vpn-free', 'germany-vpn-free', 'japan-vpn-free', 'singapore-vpn-free',
+  'canada-vpn-free', 'france-vpn-free', 'netherlands-vpn-free', 'korea-vpn-free',
+  'brazil-vpn-free', 'mexico-vpn-free', 'qatar-vpn-free', 'jordan-vpn-free',
+  // Gaming, Streaming, Privacy & Arabic Intents
+  'gaming-vpn-low-ping', 'best-vpn-for-pubg-mobile', 'best-vpn-for-valorant',
+  'best-vpn-for-fortnite', 'best-vpn-for-warzone', 'best-vpn-for-free-fire',
+  'best-vpn-for-roblox', 'best-vpn-for-efootball', 'best-vpn-for-gta',
+  'best-vpn-for-capcut', 'best-vpn-for-tiktok', 'best-vpn-for-netflix',
+  'best-vpn-for-youtube-tv', 'best-vpn-for-discord', 'best-vpn-for-telegram',
+  'best-vpn-for-torrenting', 'no-log-vpn-free', 'anti-dpi-vpn', 'dns-leak-protection-vpn',
+  'vpn-for-public-wifi', 'vpn-for-school-chromebook', 'best-free-vpn-arabic',
+  'vpn-download-pc-arabic', 'pubg-low-ping-vpn-arabic'
 ];
+
+const SLUG_WORD_MAP = {
+  vpn: 'VPN', pc: 'PC', ios: 'iOS', uae: 'UAE', dpi: 'DPI', pubg: 'PUBG',
+  vless: 'VLESS', openvpn: 'OpenVPN', wireguard: 'WireGuard', shadowsocks: 'Shadowsocks',
+  vmess: 'VMess', socks5: 'SOCKS5', hysteria2: 'Hysteria2', v2ray: 'V2Ray', v2rayng: 'v2rayNG',
+  ovpn: '.OVPN', nordvpn: 'NordVPN', expressvpn: 'ExpressVPN', protonvpn: 'ProtonVPN',
+  surfshark: 'Surfshark', cyberghost: 'CyberGhost', cloudflare: 'Cloudflare', warp: 'WARP',
+  adguard: 'AdGuard', tiktok: 'TikTok', capcut: 'CapCut', youtube: 'YouTube', tv: 'TV',
+  usa: 'USA', uk: 'UK', ps5: 'PS5', gta: 'GTA', dns: 'DNS', wifi: 'Wi-Fi', apk: 'APK'
+};
+
+const COUNTRY_SLUG_CODES = {
+  usa: 'US', uk: 'GB', germany: 'DE', japan: 'JP', singapore: 'SG', canada: 'CA',
+  france: 'FR', netherlands: 'NL', korea: 'KR', brazil: 'BR', mexico: 'MX', qatar: 'QA',
+  jordan: 'JO', turkey: 'TR', egypt: 'EG', india: 'IN', russia: 'RU', uae: 'AE', saudi: 'SA'
+};
 
 export function resolveProgrammaticSeo(slug, { totalServers = 16141, totalCountries = 140 } = {}) {
   const cleanSlug = String(slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '');
@@ -1185,15 +1212,83 @@ export function resolveProgrammaticSeo(slug, { totalServers = 16141, totalCountr
   const serversFormatted = Number(totalServers).toLocaleString();
   const label = cleanSlug
     .split('-')
-    .map(w => ({ vpn: 'VPN', pc: 'PC', ios: 'iOS', uae: 'UAE', dpi: 'DPI', pubg: 'PUBG', vless: 'VLESS', openvpn: 'OpenVPN', wireguard: 'WireGuard', nordvpn: 'NordVPN', expressvpn: 'ExpressVPN', protonvpn: 'ProtonVPN', surfshark: 'Surfshark', tiktok: 'TikTok', capcut: 'CapCut' }[w] || (w.charAt(0).toUpperCase() + w.slice(1))))
+    .map(w => SLUG_WORD_MAP[w] || (w.charAt(0).toUpperCase() + w.slice(1)))
     .join(' ');
+
+  // Context-aware intent detection for unique H1, copy, CTA, and FAQ
+  let category = 'general';
+  let ctaLabel = `Explore ${serversFormatted}+ Live Servers`;
+  let ctaHref = '/servers';
+  let subtitle = `ZVPN delivers ${serversFormatted}+ high-speed encrypted servers across ${totalCountries} countries with VLESS Reality, WireGuard, OpenVPN, Shadowsocks & Trojan.`;
+
+  if (cleanSlug.includes('alternative')) {
+    category = 'alternative';
+    ctaLabel = 'Try ZVPN Free (No Credit Card)';
+    ctaHref = '/#download';
+    subtitle = `Compare ${label}: get ${serversFormatted}+ live servers across ${totalCountries} countries, Anti-DPI VLESS Reality, WireGuard & OpenVPN with free access and optional VIP upgrades.`;
+  } else if (/(vless|openvpn|ovpn|wireguard|shadowsocks|trojan|vmess|socks5|hysteria2|v2ray|hiddify|nekobox|shadowrocket|clash|sing-box|3x-ui)/.test(cleanSlug)) {
+    category = 'protocol';
+    const protoMatch = ['vless', 'openvpn', 'shadowsocks', 'vmess', 'trojan', 'socks5', 'wireguard'].find(p => cleanSlug.includes(p));
+    ctaLabel = protoMatch ? `Browse Live ${protoMatch.toUpperCase()} Configs` : 'Browse All Protocol Configs';
+    ctaHref = protoMatch ? `/servers?protocol=${protoMatch}` : '/servers';
+    subtitle = `Download verified ${label} directly from our ${serversFormatted}+ node network. Ready to import into ZVPN, v2rayNG, Hiddify, NekoBox, Shadowrocket, Clash & OpenVPN Connect.`;
+  } else if (/(android|iphone|ios|pc|windows|mac|linux|chrome|edge|firestick|chromebook|smart-tv|ps5|xbox|router|apk)/.test(cleanSlug)) {
+    category = 'platform';
+    ctaLabel = `Download ZVPN for ${label.replace(/Best |Free |VPN |For /gi, '').trim() || 'Your Device'}`;
+    ctaHref = '/#download';
+    subtitle = `Native, lightweight & zero-log ${label}. Instant 1-click connection across ${serversFormatted}+ servers in ${totalCountries} countries with WebRTC & DNS leak protection.`;
+  } else if (/(pubg|valorant|fortnite|warzone|free-fire|roblox|efootball|gta|gaming|ping)/.test(cleanSlug)) {
+    category = 'gaming';
+    ctaLabel = 'Connect Low-Ping Gaming Nodes';
+    ctaHref = '/servers';
+    subtitle = `Reduce ping, prevent packet loss, and bypass ISP throttling with ${label}. Powered by low-latency VLESS Reality, Shadowsocks & WireGuard routes across ${totalCountries} countries.`;
+  } else {
+    for (const [cKey, cc] of Object.entries(COUNTRY_SLUG_CODES)) {
+      if (cleanSlug.includes(cKey)) {
+        category = 'country';
+        ctaLabel = `View Live ${cc} & Global Servers`;
+        ctaHref = `/servers?country=${cc}`;
+        subtitle = `Get fast, unblockable ${label} IPs and Anti-DPI tunnels. Connect to ${serversFormatted}+ live servers in ${totalCountries} countries with zero logs.`;
+        break;
+      }
+    }
+  }
+
   return {
     slug: cleanSlug,
+    category,
     label,
     canonicalUrl: `https://z-vpn.site/vpn/${cleanSlug}`,
     title: `${label} (2026) – Free Fast No-Log ZVPN (${serversFormatted}+ Servers, ${totalCountries} Countries)`,
-    description: `Looking for ${label}? ZVPN delivers ${serversFormatted}+ high-speed encrypted servers across ${totalCountries} countries with VLESS Reality, WireGuard, OpenVPN, Shadowsocks & Trojan. Free no-log apps for Windows, Android, iOS, macOS, Linux & Chrome.`
+    description: `${subtitle} Available free for Windows, Android, iOS, macOS, Linux & Chrome.`,
+    h1: `${label} — ZVPN (${serversFormatted}+ Free Servers)`,
+    subtitle,
+    ctaLabel,
+    ctaHref,
+    faqQuestion: `Why is ZVPN the best choice for ${label} in 2026?`,
+    faqAnswer: `${subtitle} Every server is continuously updated across ${totalCountries} countries with zero-log RAM-only routing.`
   };
+}
+
+export function getSeoSpotlightBannerHtml(progSeo, { totalServers = 16141, totalCountries = 140 } = {}) {
+  if (!progSeo) return '';
+  const serversFormatted = Number(totalServers).toLocaleString();
+  return `
+<section aria-label="${progSeo.label}" style="padding:5.5rem 1.5rem 1.25rem;background:#0b0e14;border-bottom:1px solid rgba(255,255,255,0.06);">
+  <div style="max-width:1120px;margin:0 auto;background:#12161f;border:1px solid rgba(198,255,0,0.28);border-radius:16px;padding:1.5rem 1.75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;">
+    <div style="flex:1 1 560px;">
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(198,255,0,0.1);border:1px solid rgba(198,255,0,0.3);color:#c6ff00;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.65rem;">
+        ${progSeo.category} · ${serversFormatted}+ Live Nodes · ${totalCountries} Countries
+      </div>
+      <h1 style="font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:800;color:#f8fafc;margin-bottom:0.45rem;line-height:1.25;">${progSeo.h1}</h1>
+      <p style="font-size:0.92rem;color:#94a3b8;line-height:1.55;">${progSeo.subtitle}</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+      <a href="${progSeo.ctaHref}" title="${progSeo.ctaLabel}" style="padding:11px 20px;border-radius:10px;background:#c6ff00;color:#0b0e14;font-weight:800;font-size:0.88rem;text-decoration:none;white-space:nowrap;">${progSeo.ctaLabel} →</a>
+      <a href="/servers" title="Browse all ${serversFormatted}+ VPN servers" style="padding:11px 16px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;font-weight:700;font-size:0.86rem;text-decoration:none;white-space:nowrap;">All ${totalCountries} Countries</a>
+    </div>
+  </div>
+</section>`;
 }
 
 export function getSeoHeadTags({ page = 'home', slug = '', totalServers = 16141, totalCountries = 140 } = {}) {
@@ -1221,6 +1316,46 @@ export function getSeoHeadTags({ page = 'home', slug = '', totalServers = 16141,
     .map(loc => `<meta property="og:locale:alternate" content="${loc}">`)
     .join('\n');
 
+  const faqItems = [
+    ...(prog ? [{
+      '@type': 'Question',
+      name: prog.faqQuestion,
+      acceptedAnswer: { '@type': 'Answer', text: prog.faqAnswer }
+    }] : []),
+    {
+      '@type': 'Question',
+      name: 'Is ZVPN really free and a good alternative to NordVPN, ExpressVPN, or ProtonVPN?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Yes. ZVPN offers ${serversFormatted}+ live VPN and proxy nodes across ${totalCountries} countries with zero mandatory credit card, combining free access, reward points, and optional VIP upgrades—making it a fast, censorship-resistant alternative to NordVPN, ExpressVPN, Surfshark, ProtonVPN, Mullvad, and Windscribe.`
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Which VPN protocols and third-party apps does ZVPN support?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'ZVPN supports VLESS (XTLS/Reality), OpenVPN (.ovpn), Shadowsocks, VMess, Trojan, WireGuard, SOCKS5, and HTTP proxies. Standalone links and configs work directly in ZVPN apps as well as v2rayNG, Hiddify, NekoBox, Shadowrocket, Clash, sing-box, xray-core, and OpenVPN Connect.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Can ZVPN lower gaming ping in PUBG, Valorant, and Warzone or bypass DPI blocks?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. ZVPN routes traffic through low-latency VLESS Reality, Shadowsocks, and WireGuard nodes with Anti-DPI obfuscation to bypass strict firewalls and optimize gaming routes.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Which platforms can run ZVPN?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'ZVPN provides native installers for Windows, Linux (.deb & AppImage), macOS (.dmg), Android (.apk), and a Chrome/Edge Browser Extension.'
+      }
+    }
+  ];
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -1247,11 +1382,11 @@ export function getSeoHeadTags({ page = 'home', slug = '', totalServers = 16141,
       },
       {
         '@type': 'SoftwareApplication',
-        name: 'ZVPN',
+        name: prog ? `ZVPN – ${prog.label}` : 'ZVPN',
         applicationCategory: 'SecurityApplication',
         applicationSubCategory: 'VPN & Proxy Client',
         operatingSystem: 'Windows, macOS, Linux, Android, ChromeOS',
-        url: 'https://z-vpn.site/',
+        url: canonicalUrl,
         downloadUrl: 'https://z-vpn.site/#download',
         softwareVersion: '1.0.4',
         keywords: ZVPN_SEO_KEYWORDS,
@@ -1278,40 +1413,7 @@ export function getSeoHeadTags({ page = 'home', slug = '', totalServers = 16141,
       },
       {
         '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Is ZVPN really free and a good alternative to NordVPN, ExpressVPN, or ProtonVPN?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes. ZVPN offers ${serversFormatted}+ live VPN and proxy nodes across ${totalCountries} countries with zero mandatory credit card, combining free access, reward points, and optional VIP upgrades—making it a fast, censorship-resistant alternative to NordVPN, ExpressVPN, Surfshark, ProtonVPN, Mullvad, and Windscribe.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Which VPN protocols and third-party apps does ZVPN support?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'ZVPN supports VLESS (XTLS/Reality), OpenVPN (.ovpn), Shadowsocks, VMess, Trojan, WireGuard, SOCKS5, and HTTP proxies. Standalone links and configs work directly in ZVPN apps as well as v2rayNG, Hiddify, NekoBox, Shadowrocket, Clash, sing-box, xray-core, and OpenVPN Connect.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can ZVPN lower gaming ping in PUBG, Valorant, and Warzone or bypass DPI blocks?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. ZVPN routes traffic through low-latency VLESS Reality, Shadowsocks, and WireGuard nodes with Anti-DPI obfuscation to bypass strict firewalls and optimize gaming routes.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Which platforms can run ZVPN?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'ZVPN provides native installers for Windows, Linux (.deb & AppImage), macOS (.dmg), Android (.apk), and a Chrome/Edge Browser Extension.'
-            }
-          }
-        ]
+        mainEntity: faqItems
       }
     ]
   };
@@ -1322,6 +1424,14 @@ export function getSeoHeadTags({ page = 'home', slug = '', totalServers = 16141,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'ZVPN Home', item: 'https://z-vpn.site/' },
         { '@type': 'ListItem', position: 2, name: 'Server Hub', item: 'https://z-vpn.site/servers' }
+      ]
+    });
+  } else if (prog) {
+    jsonLd['@graph'].push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'ZVPN Home', item: 'https://z-vpn.site/' },
+        { '@type': 'ListItem', position: 2, name: prog.label, item: prog.canonicalUrl }
       ]
     });
   }
@@ -1353,26 +1463,32 @@ ${ogLocaleAlternates}
 export function getSeoDirectoryStripHtml({ totalServers = 16141, totalCountries = 140 } = {}) {
   const serversFormatted = Number(totalServers).toLocaleString();
   const links = [
-    { label: 'Free VLESS Reality', href: '/servers?protocol=vless', title: 'Free VLESS XTLS Reality VPN Servers for v2rayNG & Hiddify' },
-    { label: 'OpenVPN (.ovpn)', href: '/servers?protocol=openvpn', title: 'Download Free OpenVPN .ovpn Config Files' },
-    { label: 'Shadowsocks', href: '/servers?protocol=shadowsocks', title: 'Free Shadowsocks SS Servers' },
-    { label: 'Trojan TLS', href: '/servers?protocol=trojan', title: 'Free Trojan Anti-DPI VPN Servers' },
-    { label: 'VMess', href: '/servers?protocol=vmess', title: 'Free V2Ray VMess Configs' },
-    { label: 'SOCKS5 Proxies', href: '/servers?protocol=socks5', title: 'Fast Free SOCKS5 Browser Proxies' },
-    { label: 'USA VPN', href: '/servers?country=US', title: 'Free United States VPN Servers' },
-    { label: 'Germany VPN', href: '/servers?country=DE', title: 'Free Germany Frankfurt VPN Servers' },
-    { label: 'UK VPN', href: '/servers?country=GB', title: 'Free United Kingdom London VPN Servers' },
-    { label: 'Japan VPN', href: '/servers?country=JP', title: 'Free Japan Tokyo VPN Servers' },
-    { label: 'Singapore VPN', href: '/servers?country=SG', title: 'Free Singapore Low-Ping Gaming VPN' },
-    { label: 'UAE & Saudi VPN', href: '/servers?country=AE', title: 'Free Middle East Dubai & KSA VPN' },
-    { label: 'Turkey VPN', href: '/servers?country=TR', title: 'Free Turkey Istanbul VPN Servers' },
+    { label: 'Free VLESS Reality', href: '/vpn/free-vless-reality', title: 'Free VLESS XTLS Reality VPN Servers for v2rayNG & Hiddify' },
+    { label: 'OpenVPN (.ovpn)', href: '/vpn/free-openvpn-configs', title: 'Download Free OpenVPN .ovpn Config Files' },
+    { label: 'Shadowsocks', href: '/vpn/shadowsocks-free-servers', title: 'Free Shadowsocks SS Servers' },
+    { label: 'Trojan Anti-DPI', href: '/vpn/trojan-anti-dpi-vpn', title: 'Free Trojan Anti-DPI VPN Servers' },
+    { label: 'WireGuard Free VPN', href: '/vpn/wireguard-free-vpn', title: 'Free WireGuard VPN Configs' },
+    { label: 'SOCKS5 Proxies', href: '/vpn/socks5-proxy-free', title: 'Fast Free SOCKS5 Browser Proxies' },
     { label: 'Best VPN for Android', href: '/vpn/best-vpn-for-android', title: 'Best Free VPN for Android APK (2026)' },
-    { label: 'Best VPN for PC', href: '/vpn/best-vpn-for-pc', title: 'Best Free VPN for Windows 11 & PC' },
+    { label: 'Best VPN for PC & Win 11', href: '/vpn/best-vpn-for-pc', title: 'Best Free VPN for Windows 11 & PC' },
     { label: 'Best VPN for iPhone', href: '/vpn/best-vpn-for-iphone', title: 'Best Free VPN for iPhone & iOS' },
     { label: 'Chrome VPN Extension', href: '/vpn/vpn-chrome-extension', title: 'Free VPN Extension for Chrome & Edge' },
+    { label: 'NordVPN Alternative', href: '/vpn/nordvpn-free-alternative', title: 'Best Free Alternative to NordVPN' },
+    { label: 'ExpressVPN Alternative', href: '/vpn/expressvpn-free-alternative', title: 'Best Free Alternative to ExpressVPN' },
+    { label: 'ProtonVPN Alternative', href: '/vpn/protonvpn-free-alternative', title: 'Best Free Alternative to ProtonVPN' },
+    { label: 'Surfshark Alternative', href: '/vpn/surfshark-free-alternative', title: 'Best Free Alternative to Surfshark' },
+    { label: 'Cloudflare WARP Alternative', href: '/vpn/cloudflare-warp-alternative', title: 'Best Free Alternative to Cloudflare WARP 1.1.1.1' },
     { label: 'Gaming Low-Ping VPN', href: '/vpn/gaming-vpn-low-ping', title: 'Low Ping VPN for PUBG, Valorant & Warzone' },
-    { label: 'NordVPN Free Alternative', href: '/vpn/nordvpn-free-alternative', title: 'Best Free Alternative to NordVPN & ExpressVPN' },
-    { label: 'Download Windows / Android / Chrome', href: '/#download', title: 'Download ZVPN Free Alternative to NordVPN, ExpressVPN, ProtonVPN, Surfshark & WARP' }
+    { label: 'PUBG Mobile VPN', href: '/vpn/best-vpn-for-pubg-mobile', title: 'Best Low-Ping VPN for PUBG Mobile' },
+    { label: 'CapCut & TikTok VPN', href: '/vpn/best-vpn-for-capcut', title: 'Best Free VPN for CapCut & TikTok' },
+    { label: 'USA VPN', href: '/vpn/usa-vpn-free', title: 'Free United States VPN Servers' },
+    { label: 'Germany VPN', href: '/vpn/germany-vpn-free', title: 'Free Germany Frankfurt VPN Servers' },
+    { label: 'UK VPN', href: '/vpn/uk-vpn-free', title: 'Free United Kingdom London VPN Servers' },
+    { label: 'Japan VPN', href: '/vpn/japan-vpn-free', title: 'Free Japan Tokyo VPN Servers' },
+    { label: 'UAE & Dubai VPN', href: '/vpn/best-vpn-for-uae-dubai', title: 'Best VPN for UAE & Dubai' },
+    { label: 'Egypt VPN', href: '/vpn/best-vpn-for-egypt', title: 'Best Free VPN for Egypt' },
+    { label: 'China Bypass VPN', href: '/vpn/best-vpn-for-china', title: 'Best Anti-DPI VPN for China' },
+    { label: 'Russia VPN', href: '/vpn/best-vpn-for-russia', title: 'Best Free VPN for Russia 2026' }
   ];
 
   const pills = links.map(

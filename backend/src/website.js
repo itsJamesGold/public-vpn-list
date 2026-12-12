@@ -6,7 +6,7 @@
  */
 
 import { ZVPN_LOGO_PATH, ZVPN_FAVICON_DATA_URI } from './logo.js';
-import { getSeoHeadTags, getSeoDirectoryStripHtml, resolveProgrammaticSeo } from './seo.js';
+import { getSeoHeadTags, getSeoDirectoryStripHtml, resolveProgrammaticSeo, getSeoSpotlightBannerHtml } from './seo.js';
 
 export function getWebsiteHtml(config = {}) {
   const stripePublishableKey = config.stripePublishableKey || '';
@@ -1257,6 +1257,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
 </header>
 
 <main id="top">
+${getSeoSpotlightBannerHtml(progSeo, { totalServers, totalCountries })}
   <!-- Hero -->
   <section class="hero">
     <div class="hero-glow"></div>
