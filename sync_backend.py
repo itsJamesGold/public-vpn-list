@@ -1187,21 +1187,35 @@ class EnterpriseMultiSourceSyncEngine:
             "continents": continents_tree
         }
 
+        browser_protos = {"socks5", "http", "https", "socks4", "vless", "trojan", "shadowsocks", "ss", "wireguard", "wg"}
+        browser_servers = [
+            {k: v for k, v in s.items() if k != "config_data"}
+            for s in all_catalog
+            if (s.get("protocol") or "").lower() in browser_protos
+        ]
+        browser_payload = {
+            "schema_version": 2,
+            "version": flat_payload.get("version"),
+            "total_servers": len(browser_servers),
+            "servers": browser_servers
+        }
+
         # Staging and Production local paths
         paths_to_write = [
             ("output/servers_staging.json", flat_payload),
             ("output/servers.json", flat_payload),
             ("output/servers_structured_staging.json", structured_payload),
             ("output/servers_structured.json", structured_payload),
+            ("output/servers_browser.json", browser_payload),
         ]
 
         for p, payload in paths_to_write:
             with open(p, "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
-            logger.info(f"Saved {p} ({len(all_catalog)} servers).")
+            logger.info(f"Saved {p} ({len(payload.get('servers', all_catalog))} items).")
 
         # Deploy to Cloudflare R2 / Worker
-        self._deploy_to_cloudflare(["output/servers.json", "output/servers_structured.json"])
+        self._deploy_to_cloudflare(["output/servers.json", "output/servers_structured.json", "output/servers_browser.json"])
 
     def _get_remote_checksum(self):
         """Fetch current server version from Worker /api/v1/meta to skip upload if unchanged."""

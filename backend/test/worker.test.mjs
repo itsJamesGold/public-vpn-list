@@ -119,6 +119,11 @@ async function runTests() {
   assert.equal(pagedJson.total_pages, 2);
   assert.equal(pagedJson.servers.length, 1);
 
+  const browserRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers/browser'), env, mockCtx);
+  assert.equal(browserRes.status, 200);
+  const browserJson = await browserRes.json();
+  assert.ok(browserJson.servers.every(s => s.protocol !== 'openvpn'), 'Browser endpoint must exclude OpenVPN');
+
   // 6b. Dead server report validation
   const badDeadRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers/report-dead', {
     method: 'POST',

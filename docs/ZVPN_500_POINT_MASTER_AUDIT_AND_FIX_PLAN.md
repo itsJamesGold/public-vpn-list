@@ -245,7 +245,7 @@
 - [ ] **211.** معالجة صلاحيات `/etc/resolv.conf` عندما يكون رابطاً رمزياً مداراً بواسطة `NetworkManager` أو `systemd-resolved`.
 - [ ] **212.** التحقق من استعادة جدول التوجيه (`ip rule` و`ip route`) بالكامل عند انقطاع كابل الشبكة أو فصل Wi-Fi فجأة.
 - [ ] **213.** إضافة فحص وجود `libayatana-appindicator3` أو توفير نافذة تحكم بديلة إذا لم تدعم البيئة أيقونة الشريط.
-- [ ] **214.** اختبار `BundledBinary.kt` على أنظمة ملفات مثبتة بخيار `noexec` في `/tmp` باستخدام `~/.local/share/zvpn/bin` بدلاً منه.
+- [x] **214.** اختبار `BundledBinary.kt` على أنظمة ملفات مثبتة بخيار `noexec` في `/tmp` باستخدام `~/.local/share/zvpn/bin` بدلاً منه.
 - [ ] **215.** ضبط `StartupWMClass` في ملف `.desktop` الخاص بحزمة `.deb` و`AppImage` لتتجمع الأيقونة بشكل صحيح في شريط المهام.
 - [ ] **216.** التحقق من دعم أنوية `xray` و`sing-box` على لينكس للبروتوكولات `VLESS`, `VMess`, `Trojan`, `Shadowsocks`, `WireGuard`, `Hysteria2`.
 - [ ] **217.** إضافة خيار تشغيل التطبيق مصغراً في الشريط (`--minimized`) عند الإقلاع التلقائي عبر `~/.config/autostart/zvpn.desktop`.
@@ -493,7 +493,7 @@
 - [ ] **447.** إضافة تنظيف دوري أو حد أقصى للبيانات المخزنة في `CORRECTIONS_KV` لتفادي تجاوز حدود الحصة المجانية في Cloudflare KV.
 - [x] **448.** إضافة فلترة ذكية حسب المنصة (`?platform=android|windows|linux|macos|chrome|firefox`) في `/api/v1/servers` داخل `backend/src/index.js` لتطبيق مصفوفة البروتوكولات المعتمدة لكل تطبيق تلقائياً.
 - [x] **449.** إضافة خيار `?verified=true` واحترام `?limit=` / `?per_page=` بدقة مع `?protocol=...` في `/api/v1/servers`.
-- [ ] **450.** دعم إرجاع ملفات `servers_browser.json` من R2 لإضافات المتصفح تحتوي فقط على السيرفرات المفحوصة العاملة (`SOCKS5`/`HTTP`/`VLESS`/`Trojan`/`SS`/`WG`).
+- [x] **450.** دعم إرجاع ملفات `servers_browser.json` من R2 لإضافات المتصفح تحتوي فقط على السيرفرات المفحوصة العاملة (`SOCKS5`/`HTTP`/`VLESS`/`Trojan`/`SS`/`WG`).
 - [x] **451.** إصلاح `/api/v1/meta` لإرجاع عدد السيرفرات والدول وتوزيع البروتوكولات (`counts_by_protocol`) بدقة لتقرأه التطبيقات والموقع في طلب واحد.
 - [x] **452.** مراجعة إعادة توجيه 301 في `backend/src/index.js:100` (السماح بـ `/api/v1/*` على `zvpn-backend.itsbaask.workers.dev` ليعمل كمرآة طوارئ حقيقية للتطبيقات عند فشل النطاق الرئيسي).
 - [x] **453.** تحديث نقطة `/api/v1/partner/servers` للتحقق الصارم من صلاحية مفتاح الشريك وتطبيق Rate Limit مخصص لكل شريك.
@@ -503,7 +503,7 @@
 - [x] **457.** ترقية `_run_health_verification()` في `sync_backend.py` إلى **فحص فعلي متعدد الخيوط**: فحص TCP + مصافحة `CONNECT cp.cloudflare.com:443` لبروكسيات `HTTP` و`SOCKS5`/`SOCKS4` لاستبعاد الـ 93% الميتة قبل الرفع.
 - [ ] **458.** فحص TCP Handshake لسيرفرات `VLESS` و`Trojan` و`Shadowsocks` و`OpenVPN` في `sync_backend.py` وقياس `latency_ms` الحقيقي بدلاً من القيمة الافتراضية `85`.
 - [x] **459.** استخراج `host` و`port` الفعليين بدقة في `sync_backend.py` وتنقية أسماء السيرفرات من أي وسوم HTML خطرة قبل حفظها في `servers.json`.
-- [ ] **460.** التأكد من حفظ وتجهيز ملف `output/servers_browser.json` ورفعه مع المزامنة لإضافات Chrome وFirefox.
+- [x] **460.** التأكد من حفظ وتجهيز ملف `output/servers_browser.json` ورفعه مع المزامنة لإضافات Chrome وFirefox.
 - [x] **461.** إزالة `PERMANENT_KEY` المكشوف من `sync_backend.py:27` وقراءته من متغير البيئة `PUBLICVPNLIST_ACCESS_KEY`.
 - [x] **462.** تقليص تحذيرات `Connection pool is full` في `sync_backend.py` برفع `HTTPAdapter(pool_connections=64, pool_maxsize=64)` على `self.session`.
 - [x] **463.** تحديث عنوان الرفع الاحتياطي في `sync_backend.py` ليدعم نشر R2 وWorker `/upload` للأساسي (`xocqoc`) والاحتياطي (`itsbaask`) معاً باستخدام أسرار متطابقة.

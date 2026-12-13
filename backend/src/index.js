@@ -1208,7 +1208,31 @@ self.addEventListener('fetch', (e) => {
         return res;
       }
 
-                  // ── 4.0 Enterprise Multi-Protocol Server Catalog (/api/v1/servers/catalog) ──
+                  // ── 4.0b Dedicated Browser Extensions Dataset (/api/v1/servers/browser) ──
+      if ((pathname === '/api/v1/servers/browser' || pathname === '/servers_browser.json') && request.method === 'GET') {
+        const r2Obj = await env.SERVERS_BUCKET.get('servers_browser.json');
+        if (r2Obj) {
+          const data = await r2Obj.json();
+          const res = jsonResponse(data, 200, corsHeaders);
+          res.headers.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
+          return res;
+        }
+        const processed = await getProcessedServers(env);
+        const browserAllowed = new Set(['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg']);
+        const list = (processed?.data?.servers || [])
+          .filter(s => browserAllowed.has((s.protocol || '').toLowerCase()))
+          .map(({ config_data, ...rest }) => rest);
+        const res = jsonResponse({
+          schema_version: 2,
+          version: processed?.data?.version || null,
+          total_servers: list.length,
+          servers: list
+        }, 200, corsHeaders);
+        res.headers.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
+        return res;
+      }
+
+      // ── 4.0 Enterprise Multi-Protocol Server Catalog (/api/v1/servers/catalog) ──
       if (pathname === '/api/v1/servers/catalog' && request.method === 'GET') {
         const processed = await getProcessedServers(env);
         if (!processed || !processed.data || !processed.data.servers) {
@@ -2365,7 +2389,7 @@ self.addEventListener('fetch', (e) => {
         }
 
         const fileName = request.headers.get('X-File-Name') || 'servers.json';
-        const allowedFiles = new Set(['servers.json', 'servers_structured.json']);
+        const allowedFiles = new Set(['servers.json', 'servers_structured.json', 'servers_browser.json']);
         if (!allowedFiles.has(fileName)) {
           return jsonResponse({ error: 'Forbidden: Unauthorized file target.' }, 403, corsHeaders);
         }
@@ -2380,8 +2404,8 @@ self.addEventListener('fetch', (e) => {
         } catch (_) {
           return jsonResponse({ error: 'Invalid JSON payload.' }, 400, corsHeaders);
         }
-        if (fileName === 'servers.json' && (!parsedUpload || !Array.isArray(parsedUpload.servers) || parsedUpload.servers.length === 0)) {
-          return jsonResponse({ error: 'Invalid servers.json: non-empty servers array required.' }, 400, corsHeaders);
+        if ((fileName === 'servers.json' || fileName === 'servers_browser.json') && (!parsedUpload || !Array.isArray(parsedUpload.servers) || parsedUpload.servers.length === 0)) {
+          return jsonResponse({ error: `Invalid ${fileName}: non-empty servers array required.` }, 400, corsHeaders);
         }
         if (fileName === 'servers_structured.json' && (!parsedUpload || typeof parsedUpload !== 'object' || (!parsedUpload.continents && !parsedUpload.countries))) {
           return jsonResponse({ error: 'Invalid servers_structured.json structure.' }, 400, corsHeaders);
