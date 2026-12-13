@@ -34,7 +34,7 @@
 - [x] **006.** معالجة هروب علامات التنصيص في `app/src/main/java/dev/amirzr/flutter_v2ray_client/v2ray/core/HevTunCore.kt:95` عند كتابة `socksPass` داخل YAML (`password: '...'`) لتفادي كسر ملف الإعدادات.
 - [ ] **007.** عزل `CapturingTrustManager` في `app/src/main/java/io/github/mr1ve3r/combined/core/trust/ServerChainFetcher.kt:34` والتأكد من عدم استخدامه في اتصالات الإنتاج الفعلية بدون التحقق عبر `PathBuildingTrustManager`.
 - [ ] **008.** مراجعة `HostnameVerification.kt` و`CertificateValidator.kt` لضمان عدم قبول شهادات منتهية أو غير مطابقة للاسم المضيف إلا في وضع الاستيراد اليدوي الصريح.
-- [ ] **009.** التحقق من تشفير ملفات `.zvx` في `ZvxCrypto` (استخدام AES-GCM + اشتقاق مفتاح قوي ومسح المفاتيح من الذاكرة بعد الفتح).
+- [x] **009.** التحقق من تشفير ملفات `.zvx` في `ZvxCrypto` (استخدام AES-GCM + اشتقاق مفتاح قوي ومسح المفاتيح من الذاكرة بعد الفتح).
 - [ ] **010.** تأمين `AndroidKeyValueStore.kt` باستخدام `EncryptedSharedPreferences` / Android Keystore لحفظ التوكنات ومفاتيح الاشتراك و`account_id` بدلاً من التخزين النصي.
 - [ ] **011.** تفعيل `FLAG_SECURE` على شاشات المفاتيح الخاصة وعبارات الاسترداد ونافذة عرض الإعدادات الحساسة لمنع التقاط الشاشة.
 - [x] **012.** التحقق من `FileProvider` في `AndroidManifest.xml:98-106` و`res/xml/file_paths.xml` لحصر المشاركة في مجلد `cache/share` فقط.
@@ -43,7 +43,7 @@
 - [ ] **015.** فحص `AndroidSecurityGuard.kt` للتأكد من عدم تعطيله للوصول المشروع مع تفعيل فحص سلامة التوقيع ومنع التلاعب في الإنتاج.
 - [ ] **016.** مراجعة قواعد `ProGuard` / `R8` في `app/proguard-rules.pro` للحفاظ على كلاسات JNI (`vpn_jni.c`) و`kotlinx.serialization` ومنع تسريب أسماء الدوال.
 - [x] **017.** التأكد من عدم تسجيل مفاتيح التشفير أو كلمات مرور SSH/OpenVPN/SOCKS في `AppLog.kt` أو `LogcatTail.kt`.
-- [ ] **018.** إضافة فحص حد أقصى للحجم (Max Payload Size) عند قراءة ملفات `.ovpn` و`.zvx` لمنع استهلاك الذاكرة `OutOfMemoryError`.
+- [x] **018.** إضافة فحص حد أقصى للحجم (Max Payload Size) عند قراءة ملفات `.ovpn` و`.zvx` لمنع استهلاك الذاكرة `OutOfMemoryError`.
 - [x] **019.** التحقق من عدم بقاء ملف `pending-config.json` في `AndroidVpn.kt:22` بصلاحيات عامة ومسحه فور قراءته من `ZVpnService`.
 - [ ] **020.** مراجعة `FirebaseAuthManager.kt` و`BillingManager.kt` للتحقق الخادمي (`server-side verification`) لإيصالات الشراء وعدم الاعتماد على العميل فقط.
 - [x] **021.** تفعيل `allowBackup="false"` والتحقق من `data_extraction_rules.xml` و`backup_rules.xml` لمنع تسريب الجلسات عبر النسخ الاحتياطي السحابي.

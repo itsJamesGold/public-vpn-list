@@ -27,6 +27,7 @@ actual object ZvxCrypto {
     private const val ARGON_PARALLELISM = 1
 
     private const val CFG_AAD = "zsx-cfg-v1"
+    private const val MAX_ZVX_PAYLOAD_BYTES = 10 * 1024 * 1024
 
     private val openKey: ByteArray =
         MessageDigest.getInstance("SHA-256").digest("ZedSecure .zvx v2".toByteArray(Charsets.US_ASCII))
@@ -50,7 +51,11 @@ actual object ZvxCrypto {
             kdf = ZvxKdf(Base64.encode(salt), ARGON_MEM_KIB, ARGON_ITERATIONS, ARGON_PARALLELISM)
         }
 
-        val cfgCipher = aesGcmEncrypt(configKey, cfgNonce, CFG_AAD.toByteArray(), request.configPayload.toByteArray())
+        val cfgCipher = try {
+            aesGcmEncrypt(configKey, cfgNonce, CFG_AAD.toByteArray(), request.configPayload.toByteArray())
+        } finally {
+            if (mode == 1) configKey.fill(0)
+        }
 
         val inner = ZvxInner(
             mode = mode,
@@ -105,6 +110,8 @@ actual object ZvxCrypto {
             String(plain, Charsets.UTF_8)
         } catch (e: AEADBadTagException) {
             if (inner.mode == 1) throw ZvxWrongPasswordException() else throw ZvxTamperException()
+        } finally {
+            if (inner.mode == 1) configKey.fill(0)
         }
     }
 
@@ -126,7 +133,7 @@ actual object ZvxCrypto {
     }
 
     private fun readInner(bytes: ByteArray): ZvxInner {
-        if (bytes.size < MAGIC.size + 1) throw ZvxTamperException()
+        if (bytes.size < MAGIC.size + 1 || bytes.size > MAX_ZVX_PAYLOAD_BYTES) throw ZvxTamperException()
         if (!bytes.copyOfRange(0, MAGIC.size).contentEquals(MAGIC)) throw ZvxTamperException()
         when (bytes[MAGIC.size]) {
             VERSION -> Unit
