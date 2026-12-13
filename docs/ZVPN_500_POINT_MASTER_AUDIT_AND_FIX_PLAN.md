@@ -291,9 +291,9 @@
 ## القسم 4: إضافة جوجل كروم Chrome Extension & Native Host (`chrome-extension/` + `chrome-extension-host/`) [256–325]
 
 - [x] **256.** إزالة ثغرة **DOM XSS** في `chrome-extension/popup/popup.js:543,618` بتطبيق دالة `escapeHtml()` على جميع الحقول القادمة من السيرفرات (`s.name`, `s.country`, `c.continent`, `locName`) أو بناء العناصر عبر `textContent`.
-- [ ] **257.** التحقق من عدم وجود أي `innerHTML` غير محمي في `chrome-extension/options/options.js`.
+- [x] **257.** التحقق من عدم وجود أي `innerHTML` غير محمي في `chrome-extension/options/options.js`.
 - [x] **258.** تشديد `content_security_policy` في `chrome-extension/manifest.json:50-52` بإضافة `connect-src 'self' https://z-vpn.site https://zvpn-backend.xocqoc.workers.dev;`.
-- [ ] **259.** مراجعة الأذونات في `chrome-extension/manifest.json:32-43` وإزالة أي إذن غير مستخدم فعلياً (`activeTab`, `scripting`, `webRequest`, `identity`) لتسهيل مراجعة Chrome Web Store.
+- [x] **259.** مراجعة الأذونات في `chrome-extension/manifest.json:32-43` وإزالة أي إذن غير مستخدم فعلياً (`activeTab`, `scripting`, `webRequest`, `identity`) لتسهيل مراجعة Chrome Web Store.
 - [ ] **260.** التحقق من `host_permissions` في `manifest.json` وقصرها على المطلوب فقط.
 - [ ] **261.** إضافة تحقق من صحة بنية `sing-box` JSON المولّدة في `chrome-extension/background/engine.js` (منع القيم الشاذة في المنافذ أو العناوين).
 - [ ] **262.** تأمين `chrome-extension-host/main.go` و`core_singbox.go` عند معالجة `startArgs` ومنع أي مسار ملفات غير آمن (`Path Traversal`).
@@ -420,7 +420,7 @@
 - [ ] **377.** تطبيق `escapeHtml(str)` في `backend/src/website.js` على أي بيانات ديناميكية تُعرض في الجداول أو البطاقات أو النوافذ المنبثقة.
 - [ ] **378.** تشديد سياسة `Content-Security-Policy` في `backend/src/index.js:1012,1048` وتقليل الاعتماد على `'unsafe-inline'` قدر الإمكان.
 - [x] **379.** إزالة بقايا اللون السياني `%2300E5FF` من مؤشر الفأرة المخصص (SVG Cursor) في `website.js:80` و`servers_page.js:84` وتوحيده باللون `#C6FF00`.
-- [ ] **380.** إزالة الـ 4 بقايا للون السياني `#00e5ff` داخل رسمة الكرة الأرضية Canvas في `website.js` وتبديلها بدرجات الرمادي الصخري و`#c6ff00`.
+- [x] **380.** إزالة الـ 4 بقايا للون السياني `#00e5ff` داخل رسمة الكرة الأرضية Canvas في `website.js` وتبديلها بدرجات الرمادي الصخري و`#c6ff00`.
 - [ ] **381.** التحقق من صحة تعامل `website.js` مع معلمات URL (`?ref=`, `?payment-success`, `?lang=`) لمنع أي DOM XSS أو Open Redirect.
 - [ ] **382.** حماية نموذج الدفع وPartner API في `website.js` بإضافة التحقق الصارم من صحة المدخلات (البريد الإلكتروني، رقم الهاتف، الكود الترويجي) قبل الإرسال.
 - [ ] **383.** ضمان عدم عرض مفاتيح Stripe العامة أو بيانات حساسة إلا عند التهيئة الصحيحة عبر متغيرات البيئة.
@@ -484,7 +484,7 @@
 - [ ] **438.** التحقق من توقيع Webhook لبوابة **PayPal** (التحقق عبر PayPal Verify Webhook Signature API) وعدم الوثوق بأي payload غير موثق.
 - [x] **439.** التحقق من توقيع IPN لبوابة **NOWPayments** (`x-nowpayments-sig` HMAC-SHA512 بمفاتيح مرتبة أبجدياً) باستخدام مقارنة زمنية ثابتة (`timingSafeEqual`).
 - [ ] **440.** التحقق من توقيع/مصادقة بوابة **Sha7nawy** في `index.js` والتحقق من حالة الفاتورة مباشرة عبر API البوابة قبل تفعيل الاشتراك.
-- [ ] **441.** تشديد الحماية على `/api/v1/user/ad-reward` لمنع تكرار استخدام `nonce` (حفظ `nonce` المستخدم مؤقتاً في KV + ربطه بـ `device_id` وIP Rate Limit).
+- [x] **441.** تشديد الحماية على `/api/v1/user/ad-reward` لمنع تكرار استخدام `nonce` (حفظ `nonce` المستخدم مؤقتاً في KV + ربطه بـ `device_id` وIP Rate Limit).
 - [x] **442.** إضافة Rate Limiting (حد محاولات) على `/api/v1/license/activate` لمنع تخمين مفاتيح التفعيل (`Brute-force`).
 - [x] **443.** مراجعة جميع مسارات `/api/v1/admin/*` للتأكد من استخدام `timingSafeEqual` عند مقارنة `ADMIN_TOKEN` و`API_SECRET`.
 - [x] **444.** إضافة `X-Platform` إلى `corsHeaders['Access-Control-Allow-Headers']` في `backend/src/index.js` حتى لا تفشل طلبات CORS Preflight لأي عميل.
@@ -504,11 +504,11 @@
 - [ ] **458.** فحص TCP Handshake لسيرفرات `VLESS` و`Trojan` و`Shadowsocks` و`OpenVPN` في `sync_backend.py` وقياس `latency_ms` الحقيقي بدلاً من القيمة الافتراضية `85`.
 - [x] **459.** استخراج `host` و`port` الفعليين بدقة في `sync_backend.py` وتنقية أسماء السيرفرات من أي وسوم HTML خطرة قبل حفظها في `servers.json`.
 - [ ] **460.** التأكد من حفظ وتجهيز ملف `output/servers_browser.json` ورفعه مع المزامنة لإضافات Chrome وFirefox.
-- [ ] **461.** إزالة `PERMANENT_KEY` المكشوف من `sync_backend.py:27` وقراءته من متغير البيئة `PUBLICVPNLIST_ACCESS_KEY`.
+- [x] **461.** إزالة `PERMANENT_KEY` المكشوف من `sync_backend.py:27` وقراءته من متغير البيئة `PUBLICVPNLIST_ACCESS_KEY`.
 - [x] **462.** تقليص تحذيرات `Connection pool is full` في `sync_backend.py` برفع `HTTPAdapter(pool_connections=64, pool_maxsize=64)` على `self.session`.
 - [x] **463.** تحديث عنوان الرفع الاحتياطي في `sync_backend.py` ليدعم نشر R2 وWorker `/upload` للأساسي (`xocqoc`) والاحتياطي (`itsbaask`) معاً باستخدام أسرار متطابقة.
 - [ ] **464.** إصلاح مقارنة Checksum في `.github/workflows/sync.yml` و`sync_backend.py` لتتطابق الحقول (`version` مقابل `checksum`) وتعمل بشكل حتمي.
-- [ ] **465.** حل تعارض حصة `GitLab CI` (`ci_quota_exceeded`) بإيقاف الجدولة في `.gitlab-ci.yml` والاعتماد على GitHub Actions كل 6 ساعات (أو ربط Runner خاص).
+- [x] **465.** حل تعارض حصة `GitLab CI` (`ci_quota_exceeded`) بإيقاف الجدولة في `.gitlab-ci.yml` والاعتماد على GitHub Actions كل 6 ساعات (أو ربط Runner خاص).
 - [x] **466.** إضافة اختبارات وحدة وتكامل للـ Worker (`backend/test/`) تغطي `/api/v1/servers`, `/api/v1/meta`, `/api/v1/user/points`, `/api/v1/license/activate`, `/sitemap.xml`, `/robots.txt`.
 - [x] **467.** فحص توافق `backend/wrangler.toml` بين البيئة الأساسية (`42326c36b367947b8ff21f4f1bad14af`) والبيئة الاحتياطية (`c1d646feb93ce90e1086c4332fad68b3`) والتأكد من مزامنة الأسرار (Secrets) في كليهما.
 - [ ] **468.** رفع جميع أسرار Cloudflare (`API_SECRET`, `BACKEND_SECRET_KEY`, `ADMIN_TOKEN`, `EXE_IO_API_TOKEN`, مفاتيح الدفع) على الحساب الاحتياطي `itsbaask` أيضاً.

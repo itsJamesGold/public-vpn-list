@@ -43,10 +43,6 @@
     "alarms",
     "notifications",
     "tabs",
-    "activeTab",
-    "scripting",
-    "webRequest",
-    "identity",
     "privacy"
   ],
 

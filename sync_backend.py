@@ -25,7 +25,6 @@ except ImportError:
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("SyncEngine")
 
-PERMANENT_KEY = "pvlk_eb8cc33936641d9492cf0a2740c8511bb737e1a611fa1035cb7c5c3006513bcc"
 MMDB_PATH = "GeoLite2-Country.mmdb"
 
 # All 249 ISO Alpha-2 Country Codes mapped to English Names
@@ -455,7 +454,7 @@ def parse_server_endpoint(uri: str, proto: str) -> tuple:
 
 class EnterpriseMultiSourceSyncEngine:
     def __init__(self, access_key=None):
-        self.access_key = access_key or os.getenv("PUBLICVPNLIST_ACCESS_KEY") or PERMANENT_KEY
+        self.access_key = access_key or os.getenv("PUBLICVPNLIST_ACCESS_KEY", "")
         self.session = requests.Session()
         adapter = HTTPAdapter(pool_connections=64, pool_maxsize=64)
         self.session.mount("https://", adapter)

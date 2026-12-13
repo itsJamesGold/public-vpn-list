@@ -1298,7 +1298,7 @@ ${getSeoSpotlightBannerHtml(progSeo, { totalServers, totalCountries })}
         var pn = Math.random() * Math.PI * 2;
         nds.push({
           p: [Math.cos(pn) * rn, yn, Math.sin(pn) * rn],
-          col: (k % 3 === 0) ? '#00e5ff' : '#c6ff00',
+          col: (k % 3 === 0) ? '#94a3b8' : '#c6ff00',
           phase: Math.random() * Math.PI * 2
         });
       }
@@ -1370,7 +1370,7 @@ ${getSeoSpotlightBannerHtml(progSeo, { totalServers, totalCountries })}
         // A. Subtle Atmospheric Planet Glow on Canvas
         var atmGrad = ctx.createRadialGradient(cx2, cy2, rad * 0.85, cx2, cy2, rad * 1.35);
         atmGrad.addColorStop(0, 'rgba(198, 255, 0, 0.09)');
-        atmGrad.addColorStop(0.7, 'rgba(0, 229, 255, 0.04)');
+        atmGrad.addColorStop(0.7, 'rgba(148, 163, 184, 0.04)');
         atmGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = atmGrad;
         ctx.fillRect(0, 0, W, H);
@@ -1380,7 +1380,7 @@ ${getSeoSpotlightBannerHtml(progSeo, { totalServers, totalCountries })}
           var rp = rot(ringPts[r], ry, rx);
           var isFront = rp[2] > -0.15;
           ctx.globalAlpha = isFront ? 0.45 : 0.12;
-          ctx.fillStyle = ringPts[r][3] ? '#00e5ff' : 'rgba(198, 255, 0, 0.6)';
+          ctx.fillStyle = ringPts[r][3] ? '#94a3b8' : 'rgba(198, 255, 0, 0.6)';
           var rsz = ringPts[r][3] ? DEV * 2.8 : DEV * 1.2;
           ctx.fillRect(cx2 + rp[0] * rad, cy2 - rp[1] * rad, rsz, rsz);
         }
@@ -1427,7 +1427,7 @@ ${getSeoSpotlightBannerHtml(progSeo, { totalServers, totalCountries })}
             ctx.beginPath();
             ctx.moveTo(xA, yA);
             ctx.quadraticCurveTo(xM, yM, xB, yB);
-            ctx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
             ctx.lineWidth = DEV * 1.1;
             ctx.stroke();
 

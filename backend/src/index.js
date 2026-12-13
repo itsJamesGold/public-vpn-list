@@ -2121,9 +2121,16 @@ self.addEventListener('fetch', (e) => {
           return jsonResponse({ error: 'Request timestamp expired (anti-replay check failed).' }, 403, corsHeaders);
         }
 
-        // Security: Anti-Replay nonce registry (In-Memory Ultra-Low Resource, 24h TTL, 0 KV Writes)
+        // Security: Anti-Replay nonce registry (In-Memory + KV when available, 24h TTL)
         if (IN_MEMORY_NONCES.has(nonce)) {
           return jsonResponse({ error: 'Nonce already used (replay attack detected).' }, 409, corsHeaders);
+        }
+        if (env.CORRECTIONS_KV) {
+          const kvNonce = await env.CORRECTIONS_KV.get(`ad_nonce_${nonce}`).catch(() => null);
+          if (kvNonce) {
+            return jsonResponse({ error: 'Nonce already used (replay attack detected).' }, 409, corsHeaders);
+          }
+          await env.CORRECTIONS_KV.put(`ad_nonce_${nonce}`, String(now), { expirationTtl: 86400 }).catch(() => {});
         }
         IN_MEMORY_NONCES.set(nonce, now);
         if (IN_MEMORY_NONCES.size > 10000) {
