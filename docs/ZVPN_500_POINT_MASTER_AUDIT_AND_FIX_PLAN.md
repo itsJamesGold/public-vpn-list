@@ -274,7 +274,7 @@
 - [ ] **240.** التأكد من نظافة إغلاق خيوط الشبكة عند الضغط على `Quit` من قائمة `TrayMenu`.
 - [ ] **241.** إجراء اختبار استقرار لمدة ساعة متواصلة تحت ضغط تحميل وتصفح على Ubuntu Desktop.
 - [ ] **242.** التحقق من أن `AppImage` يعمل بدون الحاجة لتبعيات خارجية إضافية قدر الإمكان.
-- [ ] **243.** مراجعة جميع ملفات `.kt` المشتركة مع ويندوز للتأكد من عدم وجود مسارات `\` صلبة تكسر لينكس.
+- [x] **243.** مراجعة جميع ملفات `.kt` المشتركة مع ويندوز للتأكد من عدم وجود مسارات `\` صلبة تكسر لينكس.
 - [ ] **244.** إضافة وسم إصدار واضح في نافذة `AboutSheet.kt` يطابق الإصدار الفعلي للـ `.deb`/`AppImage`.
 - [ ] **245.** التحقق من عمل `AutoSelect` واختيار أسرع خادم على لينكس بسلاسة.
 - [ ] **246.** توثيق قائمة البروتوكولات المعتمدة للينكس ومطابقتها مع استجابة الباك إند.
@@ -297,9 +297,9 @@
 - [ ] **260.** التحقق من `host_permissions` في `manifest.json` وقصرها على المطلوب فقط.
 - [x] **261.** إضافة تحقق من صحة بنية `sing-box` JSON المولّدة في `chrome-extension/background/engine.js` (منع القيم الشاذة في المنافذ أو العناوين).
 - [x] **262.** تأمين `chrome-extension-host/main.go` و`core_singbox.go` عند معالجة `startArgs` ومنع أي مسار ملفات غير آمن (`Path Traversal`).
-- [ ] **263.** حذف الملفات الثابتة المهملة مثل `chrome-extension/data/countries.json` لتقليل حجم الإضافة.
+- [x] **263.** حذف الملفات الثابتة المهملة مثل `chrome-extension/data/countries.json` لتقليل حجم الإضافة.
 - [ ] **264.** تنظيف `chrome-extension/options/options.html` و`options.js` ومطابقتهما مع بنية الوضع الهجين الجديد (`Direct SOCKS5/HTTP` + `Native Host`).
-- [ ] **265.** التحقق من عدم تسريب أي مفاتيح أو أسرار داخل `chrome-extension/background/service-worker.js` أو `popup.js`.
+- [x] **265.** التحقق من عدم تسريب أي مفاتيح أو أسرار داخل `chrome-extension/background/service-worker.js` أو `popup.js`.
 - [ ] **266.** إنشاء GitHub Actions Workflow لبناء `zvpn-host.exe` (Windows) و`zvpn-host` (Linux/macOS) من `chrome-extension-host/` وربطه مع `sing-box` تلقائياً.
 - [ ] **267.** تحديث موقع `z-vpn.site` لإتاحة تحميل مثبّت `ZVPN Browser Helper` بنقرة واحدة.
 - [ ] **268.** تحديث `chrome-extension-host/install/com.zvpn.host.json` لإدراج معرّف الإضافة الثابت (`chrome-extension://<EXTENSION_ID>/`) بدلاً من `chrome-extension://*/` لأن Chrome يرفض `*` في `allowed_origins`!
