@@ -3178,12 +3178,28 @@ fi
 
       // 14. Stripe S2S Webhook (/api/v1/checkout/webhook/stripe)
       if (pathname === '/api/v1/checkout/webhook/stripe' && request.method === 'POST') {
-        const event = await request.json().catch(() => ({}));
+        const rawBody = await request.text();
+        const webhookSecret = cleanVar(env && env.STRIPE_WEBHOOK_SECRET);
+        if (webhookSecret) {
+          const sigHeader = request.headers.get('Stripe-Signature') || '';
+          const parts = Object.fromEntries(sigHeader.split(',').map(p => p.trim().split('=')));
+          const ts = parseInt(parts.t || '0', 10);
+          const v1 = parts.v1 || '';
+          if (!ts || !v1 || Math.abs(Math.floor(Date.now() / 1000) - ts) > 300) {
+            return jsonResponse({ error: 'Invalid or expired Stripe-Signature.' }, 401, corsHeaders);
+          }
+          const expectedSig = await hmacSha256(webhookSecret, `${ts}.${rawBody}`);
+          if (!timingSafeEqualStr(v1.toLowerCase(), expectedSig.toLowerCase())) {
+            return jsonResponse({ error: 'Stripe-Signature HMAC mismatch.' }, 401, corsHeaders);
+          }
+        }
+        const event = (() => { try { return JSON.parse(rawBody || '{}'); } catch (_) { return {}; } })();
         if (event.type === 'checkout.session.completed') {
           const session = event.data?.object;
-          if (session && session.id && getStripeSecretKey(env)) {
+          const sid = String(session?.id || '').trim();
+          if (sid && /^cs_[a-zA-Z0-9_]+$/.test(sid) && getStripeSecretKey(env)) {
             // Anti-Fraud: Always verify directly with Stripe API before provisioning
-            const stripeRes = await fetch(`https://api.stripe.com/v1/checkout/sessions/${session.id}`, {
+            const stripeRes = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sid)}`, {
               headers: { 'Authorization': `Bearer ${getStripeSecretKey(env)}` }
             });
             const verifiedSession = await stripeRes.json();

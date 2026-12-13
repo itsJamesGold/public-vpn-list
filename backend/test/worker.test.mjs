@@ -163,6 +163,15 @@ async function runTests() {
   assert.equal(partnerRes.status, 401);
   assert.equal(partnerRes.headers.get('Cache-Control'), 'private, no-store, max-age=0');
 
+  // 9. Stripe webhook rejects missing/invalid Stripe-Signature when STRIPE_WEBHOOK_SECRET is configured
+  const stripeEnv = { ...env, STRIPE_WEBHOOK_SECRET: 'whsec_test_secret_123' };
+  const stripeBadRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/checkout/webhook/stripe', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Stripe-Signature': 't=100,v1=deadbeef' },
+    body: JSON.stringify({ type: 'checkout.session.completed' })
+  }), stripeEnv, mockCtx);
+  assert.equal(stripeBadRes.status, 401);
+
   console.log('ALL_WORKER_TESTS_PASSED');
 }
 
