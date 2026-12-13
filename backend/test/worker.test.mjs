@@ -10,7 +10,7 @@ globalThis.caches = {
 import worker from '../src/index.js';
 import { getWebsiteHtml } from '../src/website.js';
 import { getServersPageHtml } from '../src/servers_page.js';
-import { PROGRAMMATIC_SEO_SLUGS, resolveProgrammaticSeo } from '../src/seo.js';
+import { PROGRAMMATIC_SEO_SLUGS, resolveProgrammaticSeo, getSeoHeadTags } from '../src/seo.js';
 
 function createMockEnv() {
   const sampleServers = {
@@ -75,10 +75,17 @@ async function runTests() {
   const enServersHtml = getServersPageHtml({ totalServers: 16141, totalCountries: 140, lang: 'en' });
   assert.ok(enServersHtml.includes('<html lang="en" dir="ltr"'), 'Servers page SSR should set lang="en" dir="ltr"');
 
-  // 2. Programmatic SEO slugs
+  // 2. Programmatic SEO slugs & JSON-LD validation
   assert.ok(PROGRAMMATIC_SEO_SLUGS.length >= 100, 'Expected at least 100 SEO slugs');
   const resolved = resolveProgrammaticSeo(PROGRAMMATIC_SEO_SLUGS[0], { totalServers: 16141, totalCountries: 140 });
   assert.ok(resolved && resolved.title.includes('ZVPN'), 'Resolved SEO slug should include ZVPN title');
+  const headTags = getSeoHeadTags({ page: 'home', totalServers: 16141, totalCountries: 140 });
+  const ldMatches = [...headTags.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(ldMatches.length >= 1, 'Expected JSON-LD block in SEO head tags');
+  for (const m of ldMatches) {
+    const parsed = JSON.parse(m[1]);
+    assert.equal(parsed['@context'], 'https://schema.org');
+  }
 
   const env = createMockEnv();
 

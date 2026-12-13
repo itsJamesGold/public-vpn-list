@@ -84,7 +84,8 @@ function getLocalizedCountry(code, name, lang) {
 // Real-time proxy routing, WebRTC anti-leak shield, points engine, multi-country server catalog
 
 const BACKENDS = [
-  'https://z-vpn.site'
+  'https://z-vpn.site',
+  'https://zvpn-backend.itsbaask.workers.dev'
 ];
 const CONNECT_ALARM = 'zvpn_session_tick';
 const STREAK_ALARM  = 'zvpn_daily_streak';
@@ -283,20 +284,25 @@ async function fetchSupportedServersFromBackend(forceRefresh = false) {
   }
 
   let list = [];
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
-    const r = await fetch('https://z-vpn.site/api/v1/servers?platform=chrome&light=true&limit=1500', {
-      signal: controller.signal,
-      headers: { 'Accept': 'application/json' }
-    });
-    clearTimeout(timer);
-    if (r.ok) {
-      const data = await r.json();
-      list = data?.servers || [];
+  for (const base of BACKENDS) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      const r = await fetch(`${base}/api/v1/servers?platform=chrome&light=true&limit=1500`, {
+        signal: controller.signal,
+        headers: { 'Accept': 'application/json' }
+      });
+      clearTimeout(timer);
+      if (r.ok) {
+        const data = await r.json();
+        if (Array.isArray(data?.servers) && data.servers.length > 0) {
+          list = data.servers;
+          break;
+        }
+      }
+    } catch (e) {
+      console.warn(`[ZVPN SW] Direct server fetch error on ${base}:`, e?.message || e);
     }
-  } catch (e) {
-    console.warn('[ZVPN SW] Direct server fetch error:', e?.message || e);
   }
 
   const seen = new Set();

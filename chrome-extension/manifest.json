@@ -42,11 +42,11 @@
   "host_permissions": [
     "<all_urls>",
     "https://z-vpn.site/*",
-    "https://zvpn-backend.xocqoc.workers.dev/*"
+    "https://zvpn-backend.itsbaask.workers.dev/*"
   ],
 
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://z-vpn.site https://zvpn-backend.xocqoc.workers.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;"
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://z-vpn.site https://zvpn-backend.itsbaask.workers.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;"
   },
 
   "default_locale": "en",

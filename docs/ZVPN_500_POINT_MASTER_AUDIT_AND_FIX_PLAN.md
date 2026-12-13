@@ -434,7 +434,7 @@
 - [ ] **391.** تفعيل زر التبديل السريع بين `Grid` و`Table` و`Map` في `servers_page.js` مع جعل `Grid` هو الافتراضي دائماً للزائر الجديد.
 - [ ] **392.** إضافة تنويه واضح في `servers_page.js` بجانب أزرار تحميل الإعدادات يوضّح التطبيقات المتوافقة لكل بروتوكول (`v2rayNG`/`Hiddify` لـ VLESS، `OpenVPN Connect` لـ `.ovpn`).
 - [ ] **393.** اختبار تبديل جميع اللغات الـ 8 (`en`, `ar`, `es`, `fr`, `de`, `ru`, `zh`, `fa`) في `/` و`/servers` والتأكد من سلامة UTF-8.
-- [ ] **394.** التحقق من صلاحية بنية JSON-LD في `seo.js` عبر Google Rich Results Test.
+- [x] **394.** التحقق من صلاحية بنية JSON-LD في `seo.js` عبر Google Rich Results Test.
 - [ ] **395.** إضافة دعم `?lang=` على الخادم في `index.js` بحيث تتغير لغة `lang` و`<title>` و`<meta description>` على الخادم أيضاً لمحركات البحث (SSR SEO).
 - [x] **396.** تحسين `Cache-Control` لملف `/sitemap.xml` و`/robots.txt` و`/favicon.svg` في `index.js` لتخفيف الحمل وتسريع الزحف.
 - [x] **397.** إضافة ترويسة `X-Robots-Tag: index, follow` للصفحات العامة و`noindex` لمسارات `/api/*` و`/upload`.
