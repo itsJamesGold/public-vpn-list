@@ -104,11 +104,28 @@ async function runTests() {
   const failoverRes = await worker.fetch(new Request('https://zvpn-backend.itsbaask.workers.dev/api/v1/meta'), env, mockCtx);
   assert.equal(failoverRes.status, 200);
 
-  // 6. Platform filtering (?platform=chrome excludes openvpn)
+  // 6. Platform filtering (?platform=chrome excludes openvpn) & pagination
   const chromeRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers?platform=chrome'), env, mockCtx);
   assert.equal(chromeRes.status, 200);
   const chromeJson = await chromeRes.json();
   assert.ok(chromeJson.servers.every(s => s.protocol !== 'openvpn'), 'Chrome platform must exclude OpenVPN');
+
+  const pagedRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers?page=1&per_page=1'), env, mockCtx);
+  assert.equal(pagedRes.status, 200);
+  const pagedJson = await pagedRes.json();
+  assert.equal(pagedJson.total_filtered, 2);
+  assert.equal(pagedJson.page, 1);
+  assert.equal(pagedJson.per_page, 1);
+  assert.equal(pagedJson.total_pages, 2);
+  assert.equal(pagedJson.servers.length, 1);
+
+  // 6b. Dead server report validation
+  const badDeadRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers/report-dead', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ server_id: 'bad id with spaces!' })
+  }), env, mockCtx);
+  assert.equal(badDeadRes.status, 400);
 
   // 7. /upload auth & JSON validation
   const badAuthRes = await worker.fetch(new Request('https://z-vpn.site/upload', { method: 'POST', body: '{}' }), env, mockCtx);

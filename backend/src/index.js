@@ -1162,10 +1162,16 @@ self.addEventListener('fetch', (e) => {
           servers = servers.filter(s => (s.tier || '').toLowerCase() === tier.toLowerCase());
         }
 
+        const totalFiltered = servers.length;
+        const pageParam = parseInt(url.searchParams.get('page') || '1');
+        const page = (!isNaN(pageParam) && pageParam > 0) ? pageParam : 1;
+        let perPage = totalFiltered;
         if (limitStr && !isNaN(parseInt(limitStr))) {
-          const limit = parseInt(limitStr);
-          servers = servers.slice(0, limit);
+          perPage = Math.min(50000, Math.max(1, parseInt(limitStr)));
+          const offset = (page - 1) * perPage;
+          servers = servers.slice(offset, offset + perPage);
         }
+        const totalPages = perPage > 0 ? Math.max(1, Math.ceil(totalFiltered / perPage)) : 1;
 
         const isLight = url.searchParams.get('light') === 'true' || reqPlatform === 'chrome-extension' || reqPlatform === 'firefox-extension';
         const finalServers = isLight
@@ -1179,6 +1185,10 @@ self.addEventListener('fetch', (e) => {
           schema_version: serverData.schema_version,
           version: serverData.version,
           total_servers: finalServers.length,
+          total_filtered: totalFiltered,
+          page,
+          per_page: perPage,
+          total_pages: totalPages,
           servers: finalServers
         };
 
@@ -1475,12 +1485,15 @@ self.addEventListener('fetch', (e) => {
       // ── 4.1b Zero-Cost Crowd Dead-Server Report & Instant Same-Country Gift Fallback ──
       // Handles millions of users with ZERO KV writes (pure in-memory edge consensus).
       if (pathname === '/api/v1/servers/report-dead' && request.method === 'POST') {
+        if (isRateLimitedInMemory('dead_' + clientIP, 10)) {
+          return jsonResponse({ error: 'Too many dead-server reports. Please slow down.' }, 429, corsHeaders);
+        }
         const body = await request.json().catch(() => ({}));
         const serverId = String(body.server_id || '').trim();
-        const countryCode = String(body.country_code || '').trim().toUpperCase();
+        const countryCode = String(body.country_code || '').trim().toUpperCase().slice(0, 4);
 
-        if (!serverId) {
-          return jsonResponse({ error: 'Missing server_id.' }, 400, corsHeaders);
+        if (!serverId || serverId.length < 4 || serverId.length > 128 || /[^a-zA-Z0-9._:-]/.test(serverId)) {
+          return jsonResponse({ error: 'Invalid or missing server_id.' }, 400, corsHeaders);
         }
 
         let reporters = DEAD_SERVER_REPORTS.get(serverId);

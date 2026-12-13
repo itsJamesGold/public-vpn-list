@@ -300,6 +300,12 @@ export function buildSingBoxConfig(server) {
   }
 
   if (!outbound) return null;
+  const host = String(outbound.server || '').trim();
+  const port = Number(outbound.server_port);
+  if (!host || /[\s"'<>\\]/.test(host) || !Number.isInteger(port) || port < 1 || port > 65535) {
+    console.warn('[ZVPN Engine] Rejected invalid sing-box outbound host/port:', host, port);
+    return null;
+  }
 
   return {
     log: { level: 'warn' },

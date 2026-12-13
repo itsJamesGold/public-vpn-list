@@ -295,7 +295,7 @@
 - [x] **258.** تشديد `content_security_policy` في `chrome-extension/manifest.json:50-52` بإضافة `connect-src 'self' https://z-vpn.site https://zvpn-backend.xocqoc.workers.dev;`.
 - [x] **259.** مراجعة الأذونات في `chrome-extension/manifest.json:32-43` وإزالة أي إذن غير مستخدم فعلياً (`activeTab`, `scripting`, `webRequest`, `identity`) لتسهيل مراجعة Chrome Web Store.
 - [ ] **260.** التحقق من `host_permissions` في `manifest.json` وقصرها على المطلوب فقط.
-- [ ] **261.** إضافة تحقق من صحة بنية `sing-box` JSON المولّدة في `chrome-extension/background/engine.js` (منع القيم الشاذة في المنافذ أو العناوين).
+- [x] **261.** إضافة تحقق من صحة بنية `sing-box` JSON المولّدة في `chrome-extension/background/engine.js` (منع القيم الشاذة في المنافذ أو العناوين).
 - [ ] **262.** تأمين `chrome-extension-host/main.go` و`core_singbox.go` عند معالجة `startArgs` ومنع أي مسار ملفات غير آمن (`Path Traversal`).
 - [ ] **263.** حذف الملفات الثابتة المهملة مثل `chrome-extension/data/countries.json` لتقليل حجم الإضافة.
 - [ ] **264.** تنظيف `chrome-extension/options/options.html` و`options.js` ومطابقتهما مع بنية الوضع الهجين الجديد (`Direct SOCKS5/HTTP` + `Native Host`).
@@ -489,7 +489,7 @@
 - [x] **443.** مراجعة جميع مسارات `/api/v1/admin/*` للتأكد من استخدام `timingSafeEqual` عند مقارنة `ADMIN_TOKEN` و`API_SECRET`.
 - [x] **444.** إضافة `X-Platform` إلى `corsHeaders['Access-Control-Allow-Headers']` في `backend/src/index.js` حتى لا تفشل طلبات CORS Preflight لأي عميل.
 - [ ] **445.** تقييد `Access-Control-Allow-Origin` أو عزل ترويسات الكاش للمسارات الحساسة الخاصة بالمستخدمين (`/api/v1/user/*`, `/api/v1/partner/*`).
-- [ ] **446.** تحقق صارم من صحة المدخلات في `/api/v1/servers/report-dead` لمنع إغراق الإبلاغات وإسقاط سيرفرات حية عمداً.
+- [x] **446.** تحقق صارم من صحة المدخلات في `/api/v1/servers/report-dead` لمنع إغراق الإبلاغات وإسقاط سيرفرات حية عمداً.
 - [ ] **447.** إضافة تنظيف دوري أو حد أقصى للبيانات المخزنة في `CORRECTIONS_KV` لتفادي تجاوز حدود الحصة المجانية في Cloudflare KV.
 - [x] **448.** إضافة فلترة ذكية حسب المنصة (`?platform=android|windows|linux|macos|chrome|firefox`) في `/api/v1/servers` داخل `backend/src/index.js` لتطبيق مصفوفة البروتوكولات المعتمدة لكل تطبيق تلقائياً.
 - [x] **449.** إضافة خيار `?verified=true` واحترام `?limit=` / `?per_page=` بدقة مع `?protocol=...` في `/api/v1/servers`.
@@ -497,7 +497,7 @@
 - [x] **451.** إصلاح `/api/v1/meta` لإرجاع عدد السيرفرات والدول وتوزيع البروتوكولات (`counts_by_protocol`) بدقة لتقرأه التطبيقات والموقع في طلب واحد.
 - [x] **452.** مراجعة إعادة توجيه 301 في `backend/src/index.js:100` (السماح بـ `/api/v1/*` على `zvpn-backend.itsbaask.workers.dev` ليعمل كمرآة طوارئ حقيقية للتطبيقات عند فشل النطاق الرئيسي).
 - [ ] **453.** تحديث نقطة `/api/v1/partner/servers` للتحقق الصارم من صلاحية مفتاح الشريك وتطبيق Rate Limit مخصص لكل شريك.
-- [ ] **454.** إضافة Pagination قياسي (`page`, `per_page`, `total_pages`, `total_filtered`) متسق في جميع استجابات `/api/v1/servers`.
+- [x] **454.** إضافة Pagination قياسي (`page`, `per_page`, `total_pages`, `total_filtered`) متسق في جميع استجابات `/api/v1/servers`.
 - [ ] **455.** تحسين تخزين `MEMORY_SERVERS_CACHE` في Worker وإضافة `ETag` حقيقي لتقليل قراءات R2 Class B.
 - [x] **456.** تأمين `/upload` بالتحقق من `Content-Type` وصحة بنية JSON (`servers` array) قبل الكتابة في `SERVERS_BUCKET` حتى لا يفسد أي رفع ناقص بيانات الموقع.
 - [x] **457.** ترقية `_run_health_verification()` في `sync_backend.py` إلى **فحص فعلي متعدد الخيوط**: فحص TCP + مصافحة `CONNECT cp.cloudflare.com:443` لبروكسيات `HTTP` و`SOCKS5`/`SOCKS4` لاستبعاد الـ 93% الميتة قبل الرفع.
