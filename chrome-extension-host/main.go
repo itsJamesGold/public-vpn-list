@@ -402,6 +402,9 @@ func dispatch(msg *incomingMsg, sup *supervisor, logger *log.Logger) ack {
 		if err := json.Unmarshal(msg.Raw, &args); err != nil {
 			return errAck(msg.ID, fmt.Errorf("decode reload: %w", err))
 		}
+		if len(args.Config) == 0 {
+			return errAck(msg.ID, fmt.Errorf("reload: missing config"))
+		}
 		core, err := coreByID(args.Core)
 		if err != nil {
 			return errAck(msg.ID, err)

@@ -37,7 +37,7 @@
 - [ ] **009.** التحقق من تشفير ملفات `.zvx` في `ZvxCrypto` (استخدام AES-GCM + اشتقاق مفتاح قوي ومسح المفاتيح من الذاكرة بعد الفتح).
 - [ ] **010.** تأمين `AndroidKeyValueStore.kt` باستخدام `EncryptedSharedPreferences` / Android Keystore لحفظ التوكنات ومفاتيح الاشتراك و`account_id` بدلاً من التخزين النصي.
 - [ ] **011.** تفعيل `FLAG_SECURE` على شاشات المفاتيح الخاصة وعبارات الاسترداد ونافذة عرض الإعدادات الحساسة لمنع التقاط الشاشة.
-- [ ] **012.** التحقق من `FileProvider` في `AndroidManifest.xml:98-106` و`res/xml/file_paths.xml` لحصر المشاركة في مجلد `cache/share` فقط.
+- [x] **012.** التحقق من `FileProvider` في `AndroidManifest.xml:98-106` و`res/xml/file_paths.xml` لحصر المشاركة في مجلد `cache/share` فقط.
 - [ ] **013.** مراجعة `DeepLinkImportHost.kt` و`MainActivity.kt` للتحقق الصارم من صحة الروابط المستقبلة عبر `vless://`, `vmess://`, `trojan://`, `ss://`, `wireguard://`, `zvpn://` قبل إضافتها للمخزن.
 - [ ] **014.** إلغاء أي تفعيل لـ `setJavaScriptEnabled(true)` غير ضروري في `PlatformWebView.android.kt` وحصر تحميل الروابط على `https://z-vpn.site` وبوابات الدفع المعتمدة.
 - [ ] **015.** فحص `AndroidSecurityGuard.kt` للتأكد من عدم تعطيله للوصول المشروع مع تفعيل فحص سلامة التوقيع ومنع التلاعب في الإنتاج.
@@ -296,7 +296,7 @@
 - [x] **259.** مراجعة الأذونات في `chrome-extension/manifest.json:32-43` وإزالة أي إذن غير مستخدم فعلياً (`activeTab`, `scripting`, `webRequest`, `identity`) لتسهيل مراجعة Chrome Web Store.
 - [ ] **260.** التحقق من `host_permissions` في `manifest.json` وقصرها على المطلوب فقط.
 - [x] **261.** إضافة تحقق من صحة بنية `sing-box` JSON المولّدة في `chrome-extension/background/engine.js` (منع القيم الشاذة في المنافذ أو العناوين).
-- [ ] **262.** تأمين `chrome-extension-host/main.go` و`core_singbox.go` عند معالجة `startArgs` ومنع أي مسار ملفات غير آمن (`Path Traversal`).
+- [x] **262.** تأمين `chrome-extension-host/main.go` و`core_singbox.go` عند معالجة `startArgs` ومنع أي مسار ملفات غير آمن (`Path Traversal`).
 - [ ] **263.** حذف الملفات الثابتة المهملة مثل `chrome-extension/data/countries.json` لتقليل حجم الإضافة.
 - [ ] **264.** تنظيف `chrome-extension/options/options.html` و`options.js` ومطابقتهما مع بنية الوضع الهجين الجديد (`Direct SOCKS5/HTTP` + `Native Host`).
 - [ ] **265.** التحقق من عدم تسريب أي مفاتيح أو أسرار داخل `chrome-extension/background/service-worker.js` أو `popup.js`.
@@ -421,7 +421,7 @@
 - [ ] **378.** تشديد سياسة `Content-Security-Policy` في `backend/src/index.js:1012,1048` وتقليل الاعتماد على `'unsafe-inline'` قدر الإمكان.
 - [x] **379.** إزالة بقايا اللون السياني `%2300E5FF` من مؤشر الفأرة المخصص (SVG Cursor) في `website.js:80` و`servers_page.js:84` وتوحيده باللون `#C6FF00`.
 - [x] **380.** إزالة الـ 4 بقايا للون السياني `#00e5ff` داخل رسمة الكرة الأرضية Canvas في `website.js` وتبديلها بدرجات الرمادي الصخري و`#c6ff00`.
-- [ ] **381.** التحقق من صحة تعامل `website.js` مع معلمات URL (`?ref=`, `?payment-success`, `?lang=`) لمنع أي DOM XSS أو Open Redirect.
+- [x] **381.** التحقق من صحة تعامل `website.js` مع معلمات URL (`?ref=`, `?payment-success`, `?lang=`) لمنع أي DOM XSS أو Open Redirect.
 - [ ] **382.** حماية نموذج الدفع وPartner API في `website.js` بإضافة التحقق الصارم من صحة المدخلات (البريد الإلكتروني، رقم الهاتف، الكود الترويجي) قبل الإرسال.
 - [ ] **383.** ضمان عدم عرض مفاتيح Stripe العامة أو بيانات حساسة إلا عند التهيئة الصحيحة عبر متغيرات البيئة.
 - [x] **384.** تحديث نصوص `hub_open_all` للغة الفرنسية (`313916`) والفارسية (`379680`) في `website.js` لاستبدال `16 000` / `۱۶٬۰۰۰+` بالمتغير الحي `${serversFormatted}`.

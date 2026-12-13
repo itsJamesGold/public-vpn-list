@@ -6326,9 +6326,9 @@ function copyLicenseKey() {
 
     try {
       let query = '';
-      if (sessionId) query = 'session_id=' + sessionId;
-      else if (paypalOrderId) query = 'paypal_order_id=' + paypalOrderId;
-      else if (orderId) query = 'order_id=' + orderId;
+      if (sessionId) query = 'session_id=' + encodeURIComponent(sessionId);
+      else if (paypalOrderId) query = 'paypal_order_id=' + encodeURIComponent(paypalOrderId);
+      else if (orderId) query = 'order_id=' + encodeURIComponent(orderId);
 
       const verifyUrl = '/api/v1/checkout/verify-session?' + query;
       const res = await fetch(verifyUrl);
