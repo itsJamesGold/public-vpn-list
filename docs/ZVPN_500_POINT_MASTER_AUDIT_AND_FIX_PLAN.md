@@ -422,7 +422,7 @@
 - [x] **379.** إزالة بقايا اللون السياني `%2300E5FF` من مؤشر الفأرة المخصص (SVG Cursor) في `website.js:80` و`servers_page.js:84` وتوحيده باللون `#C6FF00`.
 - [x] **380.** إزالة الـ 4 بقايا للون السياني `#00e5ff` داخل رسمة الكرة الأرضية Canvas في `website.js` وتبديلها بدرجات الرمادي الصخري و`#c6ff00`.
 - [x] **381.** التحقق من صحة تعامل `website.js` مع معلمات URL (`?ref=`, `?payment-success`, `?lang=`) لمنع أي DOM XSS أو Open Redirect.
-- [ ] **382.** حماية نموذج الدفع وPartner API في `website.js` بإضافة التحقق الصارم من صحة المدخلات (البريد الإلكتروني، رقم الهاتف، الكود الترويجي) قبل الإرسال.
+- [x] **382.** حماية نموذج الدفع وPartner API في `website.js` بإضافة التحقق الصارم من صحة المدخلات (البريد الإلكتروني، رقم الهاتف، الكود الترويجي) قبل الإرسال.
 - [ ] **383.** ضمان عدم عرض مفاتيح Stripe العامة أو بيانات حساسة إلا عند التهيئة الصحيحة عبر متغيرات البيئة.
 - [x] **384.** تحديث نصوص `hub_open_all` للغة الفرنسية (`313916`) والفارسية (`379680`) في `website.js` لاستبدال `16 000` / `۱۶٬۰۰۰+` بالمتغير الحي `${serversFormatted}`.
 - [ ] **385.** ترجمة النصوص الثابتة المتبقية في `servers_page.js` (مثل `GLOBAL SERVER NETWORK // LIVE INFRASTRUCTURE` و`Nodes per country`) إلى جميع اللغات الـ 8.
@@ -488,7 +488,7 @@
 - [x] **442.** إضافة Rate Limiting (حد محاولات) على `/api/v1/license/activate` لمنع تخمين مفاتيح التفعيل (`Brute-force`).
 - [x] **443.** مراجعة جميع مسارات `/api/v1/admin/*` للتأكد من استخدام `timingSafeEqual` عند مقارنة `ADMIN_TOKEN` و`API_SECRET`.
 - [x] **444.** إضافة `X-Platform` إلى `corsHeaders['Access-Control-Allow-Headers']` في `backend/src/index.js` حتى لا تفشل طلبات CORS Preflight لأي عميل.
-- [ ] **445.** تقييد `Access-Control-Allow-Origin` أو عزل ترويسات الكاش للمسارات الحساسة الخاصة بالمستخدمين (`/api/v1/user/*`, `/api/v1/partner/*`).
+- [x] **445.** تقييد `Access-Control-Allow-Origin` أو عزل ترويسات الكاش للمسارات الحساسة الخاصة بالمستخدمين (`/api/v1/user/*`, `/api/v1/partner/*`).
 - [x] **446.** تحقق صارم من صحة المدخلات في `/api/v1/servers/report-dead` لمنع إغراق الإبلاغات وإسقاط سيرفرات حية عمداً.
 - [ ] **447.** إضافة تنظيف دوري أو حد أقصى للبيانات المخزنة في `CORRECTIONS_KV` لتفادي تجاوز حدود الحصة المجانية في Cloudflare KV.
 - [x] **448.** إضافة فلترة ذكية حسب المنصة (`?platform=android|windows|linux|macos|chrome|firefox`) في `/api/v1/servers` داخل `backend/src/index.js` لتطبيق مصفوفة البروتوكولات المعتمدة لكل تطبيق تلقائياً.
@@ -496,7 +496,7 @@
 - [ ] **450.** دعم إرجاع ملفات `servers_browser.json` من R2 لإضافات المتصفح تحتوي فقط على السيرفرات المفحوصة العاملة (`SOCKS5`/`HTTP`/`VLESS`/`Trojan`/`SS`/`WG`).
 - [x] **451.** إصلاح `/api/v1/meta` لإرجاع عدد السيرفرات والدول وتوزيع البروتوكولات (`counts_by_protocol`) بدقة لتقرأه التطبيقات والموقع في طلب واحد.
 - [x] **452.** مراجعة إعادة توجيه 301 في `backend/src/index.js:100` (السماح بـ `/api/v1/*` على `zvpn-backend.itsbaask.workers.dev` ليعمل كمرآة طوارئ حقيقية للتطبيقات عند فشل النطاق الرئيسي).
-- [ ] **453.** تحديث نقطة `/api/v1/partner/servers` للتحقق الصارم من صلاحية مفتاح الشريك وتطبيق Rate Limit مخصص لكل شريك.
+- [x] **453.** تحديث نقطة `/api/v1/partner/servers` للتحقق الصارم من صلاحية مفتاح الشريك وتطبيق Rate Limit مخصص لكل شريك.
 - [x] **454.** إضافة Pagination قياسي (`page`, `per_page`, `total_pages`, `total_filtered`) متسق في جميع استجابات `/api/v1/servers`.
 - [ ] **455.** تحسين تخزين `MEMORY_SERVERS_CACHE` في Worker وإضافة `ETag` حقيقي لتقليل قراءات R2 Class B.
 - [x] **456.** تأمين `/upload` بالتحقق من `Content-Type` وصحة بنية JSON (`servers` array) قبل الكتابة في `SERVERS_BUCKET` حتى لا يفسد أي رفع ناقص بيانات الموقع.

@@ -138,13 +138,18 @@ async function runTests() {
   }), env, mockCtx);
   assert.equal(badBodyRes.status, 400);
 
-  // 8. /api/v1/license/activate validation
+  // 8. /api/v1/license/activate validation + /api/v1/partner/servers isolation
   const licRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/license/activate', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({})
   }), env, mockCtx);
   assert.equal(licRes.status, 400);
+  assert.equal(licRes.headers.get('Cache-Control'), 'private, no-store, max-age=0');
+
+  const partnerRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/partner/servers'), env, mockCtx);
+  assert.equal(partnerRes.status, 401);
+  assert.equal(partnerRes.headers.get('Cache-Control'), 'private, no-store, max-age=0');
 
   console.log('ALL_WORKER_TESTS_PASSED');
 }

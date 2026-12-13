@@ -675,7 +675,7 @@ export default {
     const corsHeaders = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-API-Secret, X-File-Name, X-Device-ID, X-Device-MAC, X-Network-ID, X-Device-Signature, X-Platform',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-API-Secret, X-Partner-API-Key, X-File-Name, X-Device-ID, X-Device-MAC, X-Network-ID, X-Device-Signature, X-Platform',
     };
 
     if (request.method === 'OPTIONS') {
@@ -743,12 +743,18 @@ self.addEventListener('fetch', (e) => {
     // High-Scale Edge CDN Caching for millions of users:
     // Dynamic endpoints (auth, user points, checkout, rates, HTML pages) bypass cache;
     // Server lists, hierarchy, health, and static files are served directly from Edge CDN cache.
-    const isDynamic = pathname.startsWith('/api/v1/user') ||
+    const isSensitiveRoute = pathname.startsWith('/api/v1/user') ||
+                      pathname.startsWith('/api/v1/partner') ||
+                      pathname.startsWith('/api/v1/admin') ||
                       pathname.startsWith('/api/v1/auth') ||
                       pathname.startsWith('/api/v1/checkout') ||
+                      pathname.startsWith('/api/v1/license');
+    const isDynamic = isSensitiveRoute ||
                       pathname.startsWith('/api/v1/rates') ||
-                      pathname.startsWith('/api/v1/license') ||
                       isHtmlReq;
+    if (isSensitiveRoute) {
+      corsHeaders['Cache-Control'] = 'private, no-store, max-age=0';
+    }
 
     if (request.method === 'GET' && !isDynamic) {
       const cachedResponse = await cache.match(cacheKey);
@@ -1450,8 +1456,11 @@ self.addEventListener('fetch', (e) => {
           url.searchParams.get('api_key') || ''
         ).trim();
 
-        if (!apiKey || !apiKey.startsWith('zvpn_api_')) {
+        if (!apiKey || !apiKey.startsWith('zvpn_api_') || apiKey.length < 16) {
           return jsonResponse({ error: 'Valid paid Partner API key required ($50/month plan).' }, 401, corsHeaders);
+        }
+        if (isRateLimitedInMemory('partner_' + apiKey.slice(0, 24), 30)) {
+          return jsonResponse({ error: 'Partner API rate limit exceeded (max 30 requests/minute).' }, 429, corsHeaders);
         }
 
         const keyData = await getStorage(env, `partner_api_${apiKey}`, null);

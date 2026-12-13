@@ -6182,18 +6182,18 @@ async function processCheckout() {
   const walletPhone = (document.getElementById('checkout-wallet-phone')?.value || '').trim();
   const submitBtn = document.getElementById('checkout-submit-btn');
 
-  if (!email || !email.includes('@')) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     alert(getI18nMsg('msg_invalid_email', 'Please enter a valid email address.'));
     return;
   }
 
   const isWallet = (currentPaymentMethod === 'vfcash' || currentPaymentMethod === 'orcash' || currentPaymentMethod === 'sha7nawy');
-  if (isWallet && walletPhone) {
-    if (currentPaymentMethod === 'vfcash' && !walletPhone.startsWith('010')) {
+  if (isWallet) {
+    if (currentPaymentMethod === 'vfcash' && !/^010\d{8}$/.test(walletPhone)) {
       alert(getI18nMsg('msg_vf_invalid', 'Vodafone Cash number must start with 010 and be 11 digits.'));
       return;
     }
-    if (currentPaymentMethod === 'orcash' && !walletPhone.startsWith('012')) {
+    if (currentPaymentMethod === 'orcash' && !/^012\d{8}$/.test(walletPhone)) {
       alert(getI18nMsg('msg_or_invalid', 'Orange Cash number must start with 012 and be 11 digits.'));
       return;
     }
