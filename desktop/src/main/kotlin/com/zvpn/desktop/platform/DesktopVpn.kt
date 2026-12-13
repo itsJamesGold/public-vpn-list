@@ -30,7 +30,19 @@ object DesktopVpn {
     private const val SSH_PORT = LocalPorts.SSH
     private const val DNS_PORT = LocalPorts.DNS_TUNNEL
 
-    private val work = File(System.getProperty("java.io.tmpdir"), "zvpn").apply { mkdirs() }
+    private val work: File = run {
+        val base = when (Os.current) {
+            Os.WINDOWS -> System.getenv("LOCALAPPDATA")?.let { File(it, "ZVPN") }
+            Os.MACOS -> File(System.getProperty("user.home"), "Library/Application Support/ZVPN")
+            else -> System.getenv("XDG_DATA_HOME")?.let { File(it, "zvpn") }
+                ?: File(System.getProperty("user.home"), ".local/share/zvpn")
+        } ?: File(System.getProperty("java.io.tmpdir"), "zvpn")
+        File(base, "work").apply { mkdirs() }
+    }
+
+    init {
+        Runtime.getRuntime().addShutdownHook(Thread { runCatching { stop() } })
+    }
     private var xray: XrayCore? = null
     private var tun: TunMode? = null
     private var stats: DesktopStats? = null

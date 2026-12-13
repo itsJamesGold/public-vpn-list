@@ -286,7 +286,7 @@ async function fetchSupportedServersFromBackend(forceRefresh = false) {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
-    const r = await fetch('https://z-vpn.site/api/v1/servers?light=true&limit=1500', {
+    const r = await fetch('https://z-vpn.site/api/v1/servers?platform=chrome&light=true&limit=1500', {
       signal: controller.signal,
       headers: { 'Accept': 'application/json' }
     });

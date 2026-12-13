@@ -83,7 +83,7 @@ img, svg {
 }
 
 a, button, input, select, textarea, [role="button"], .btn, .lang-opt, .cli-tab-btn, .dl-card, .plan-card, .faq-item, .method-opt, .qr-close, .logo {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 3 L3 22 L8 17 L12 24 L15 22 L11 15 L18 15 Z' fill='%2300E5FF' stroke='%23050508' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='6.5' cy='7.5' r='1.5' fill='%23C6FF00'/%3E%3C/svg%3E") 3 3, pointer !important;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 3 L3 22 L8 17 L12 24 L15 22 L11 15 L18 15 Z' fill='%23C6FF00' stroke='%23050508' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='6.5' cy='7.5' r='1.5' fill='%23C6FF00'/%3E%3C/svg%3E") 3 3, pointer !important;
 }
 
 #zvpn-cursor-trail {
@@ -4063,7 +4063,7 @@ const I18N = {
     "hub_badge": "⚡ PROFILS DE CONFIGURATION DIRECTS (.OVPN / WIREGUARD)",
     "hub_title": "Télécharger les Configurations de Serveurs Haute Vitesse",
     "hub_sub": "Téléchargez des profils autonomes pour OpenVPN, WireGuard et VLESS. Débloquez instantanément avec des points ou une courte annonce.",
-    "hub_open_all": "Explorer plus de 16 000 serveurs dans le Hub Dédié →",
+    "hub_open_all": "Explorer les ${serversFormatted} serveurs dans le Hub Dédié →",
     "nav_configs": "Serveurs",
     "modal_cfg_desc": "Choisissez comment débloquer ce fichier de configuration chiffré :",
     "watch_ad_pts_txt": "Voir Pub (+10 Pts)",
@@ -5219,7 +5219,7 @@ const I18N = {
     "hub_badge": "⚡ فایل‌های کانفیگ مستقیم (.OVPN / WIREGUARD)",
     "hub_title": "دانلود کانفیگ‌های پرسرعت سرور",
     "hub_sub": "دانلود پروفایل‌های مستقل برای کلاینت‌های OpenVPN، WireGuard و VLESS. بازگشایی فوری با امتیاز یا تماشای تبلیغ.",
-    "hub_open_all": "مشاهده تمام ۱۶٬۰۰۰+ سرور در هاب اختصاصی سرورها ←",
+    "hub_open_all": "مشاهده تمام ${serversFormatted} سرور در هاب اختصاصی سرورها ←",
     "nav_configs": "هاب سرورها",
     "modal_cfg_desc": "نحوه بازگشایی و دانلود این فایل کانفیگ رمزگذاری‌شده را انتخاب کنید:",
     "watch_ad_pts_txt": "تماشای تبلیغ (+۱۰ امتیاز)",

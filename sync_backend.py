@@ -831,12 +831,16 @@ class EnterpriseMultiSourceSyncEngine:
 
     def _run_health_verification(self):
         """
-        Source-Trusted Fast Verification:
-        Trusts live upstream sources (if the source lists it as online, we accept it)
-        while validating only basic endpoint structure (valid host, valid port, valid URI/OVPN).
+        Active Security & Tunnel Verification:
+        1. Rejects private/loopback/reserved SSRF IPs.
+        2. Validates URI/OVPN completeness.
+        3. Runs real multi-threaded HTTPS CONNECT probes on HTTP/SOCKS5 proxies.
         """
+        import ipaddress
+        import struct
+
         total = len(self.raw_candidates)
-        verified_online = []
+        structural_ok = []
         seen_keys = set()
 
         for cand in self.raw_candidates:
@@ -849,6 +853,14 @@ class EnterpriseMultiSourceSyncEngine:
 
             if not h or p <= 0 or p > 65535:
                 continue
+            if h.lower() in ("localhost", "ip6-localhost"):
+                continue
+            try:
+                ip_obj = ipaddress.ip_address(h.strip("[]"))
+                if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_multicast or ip_obj.is_reserved:
+                    continue
+            except ValueError:
+                pass
 
             if proto != "openvpn" and cand.get("raw_uri"):
                 uri_ok, _ = validate_uri_completeness(cand.get("raw_uri"), proto)
@@ -863,12 +875,53 @@ class EnterpriseMultiSourceSyncEngine:
             if dedup_key in seen_keys:
                 continue
             seen_keys.add(dedup_key)
-
             cand["verified_latency_ms"] = cand.get("latency_ms") or 85
-            verified_online.append(cand)
+            structural_ok.append(cand)
 
-        self.verified_servers = verified_online
-        logger.info(f"Source-Trusted Verification Completed: {len(self.verified_servers)} / {total} unique valid servers accepted.")
+        # Actively probe HTTP & SOCKS5 proxies for real HTTPS CONNECT tunneling
+        def probe_proxy(cand):
+            proto = str(cand.get("protocol") or "").lower().strip()
+            if proto not in ("http", "socks5"):
+                return cand
+            h = str(cand.get("server") or "").strip()
+            p = int(cand.get("port") or 0)
+            t0 = time.time()
+            try:
+                with socket.create_connection((h, p), timeout=2.5) as sock:
+                    sock.settimeout(2.5)
+                    if proto == "http":
+                        sock.sendall(b"CONNECT cp.cloudflare.com:443 HTTP/1.1\r\nHost: cp.cloudflare.com:443\r\n\r\n")
+                        if b"200" in sock.recv(128):
+                            cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
+                            return cand
+                    else:
+                        sock.sendall(b"\x05\x01\x00")
+                        if sock.recv(2) == b"\x05\x00":
+                            hb = b"cp.cloudflare.com"
+                            sock.sendall(b"\x05\x01\x00\x03" + bytes([len(hb)]) + hb + struct.pack(">H", 443))
+                            r2 = sock.recv(10)
+                            if len(r2) >= 2 and r2[1] == 0:
+                                cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
+                                return cand
+            except Exception:
+                return None
+            return None
+
+        non_proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() not in ("http", "socks5")]
+        proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() in ("http", "socks5")][:2500]
+
+        verified_proxies = []
+        if proxies:
+            with ThreadPoolExecutor(max_workers=100) as ex:
+                for res in ex.map(probe_proxy, proxies):
+                    if res is not None:
+                        verified_proxies.append(res)
+
+        self.verified_servers = non_proxies + verified_proxies
+        logger.info(
+            f"Verification Completed: {len(self.verified_servers)} / {total} accepted "
+            f"(non-proxy={len(non_proxies)}, live-CONNECT proxies={len(verified_proxies)}/{len(proxies)})."
+        )
 
     def _finalize_and_enrich_online_servers(self):
         """

@@ -39,6 +39,7 @@ object AndroidVpn {
     private const val INLINE_CONFIG_LIMIT = 48 * 1024
 
     fun stop(context: Context) {
+        runCatching { java.io.File(context.filesDir, "pending-config.json").delete() }
         if (!VpnManager.onStopping()) return
         val intent = Intent(context, ZVpnService::class.java).apply {
             putExtra(VpnManager.EXTRA_COMMAND, VpnManager.CMD_STOP)

@@ -1,0 +1,194 @@
+{
+  "appName": {
+    "message": "ZVPN — Бесплатный, быстрый и безопасный VPN"
+  },
+  "appDesc": {
+    "message": "Профессиональный VPN с системой баллов, бонусами и серверами по всему миру."
+  },
+  "home": {
+    "message": "Главная"
+  },
+  "servers": {
+    "message": "Серверы"
+  },
+  "earn": {
+    "message": "Награды"
+  },
+  "account": {
+    "message": "Аккаунт"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "connect": {
+    "message": "Подключить"
+  },
+  "disconnect": {
+    "message": "Отключить"
+  },
+  "connecting": {
+    "message": "Подключение…"
+  },
+  "disconnecting": {
+    "message": "Отключение…"
+  },
+  "connected": {
+    "message": "Подключено и защищено"
+  },
+  "notConnected": {
+    "message": "Не подключено"
+  },
+  "protected": {
+    "message": "ЗАЩИЩЕНО"
+  },
+  "unprotected": {
+    "message": "НЕ ЗАЩИЩЕНО"
+  },
+  "trafficProtected": {
+    "message": "Ваш трафик полностью зашифрован"
+  },
+  "trafficUnprotected": {
+    "message": "Ваш трафик не защищен"
+  },
+  "selectServer": {
+    "message": "Выбрать сервер"
+  },
+  "fastestLocation": {
+    "message": "⚡ Самый быстрый сервер"
+  },
+  "fastestLocationSub": {
+    "message": "Автоматический выбор наименьшего пинга"
+  },
+  "allTiers": {
+    "message": "Все тарифы"
+  },
+  "allLocations": {
+    "message": "Все страны"
+  },
+  "free": {
+    "message": "Бесплатный"
+  },
+  "premium": {
+    "message": "Премиум"
+  },
+  "premiumPlus": {
+    "message": "Премиум+"
+  },
+  "searchPlaceholder": {
+    "message": "🔍 Поиск страны или города…"
+  },
+  "noServersFound": {
+    "message": "Серверы не найдены"
+  },
+  "dayStreak": {
+    "message": "Дней подряд"
+  },
+  "points": {
+    "message": "Баллы"
+  },
+  "totalServers": {
+    "message": "Серверов"
+  },
+  "totalCountries": {
+    "message": "Стран"
+  },
+  "duration": {
+    "message": "Время сессии"
+  },
+  "balance": {
+    "message": "Баланс баллов"
+  },
+  "balanceSub": {
+    "message": "Получайте баллы за подключение и бонусы"
+  },
+  "watchAd": {
+    "message": "Смотреть рекламу"
+  },
+  "watchAdSub": {
+    "message": "+20 баллов за видео"
+  },
+  "watch": {
+    "message": "Смотреть"
+  },
+  "dailyStreak": {
+    "message": "Ежедневный вход"
+  },
+  "dailyStreakSub": {
+    "message": "+5–50 баллов в день"
+  },
+  "inviteFriends": {
+    "message": "Пригласить друзей"
+  },
+  "inviteFriendsSub": {
+    "message": "+100 баллов за друга"
+  },
+  "copyLink": {
+    "message": "Копировать ссылку"
+  },
+  "useVpn": {
+    "message": "Подключайся и зарабатывай"
+  },
+  "useVpnSub": {
+    "message": "1–10 баллов/мин подключения"
+  },
+  "goPremium": {
+    "message": "🚀 Перейти на Премиум"
+  },
+  "goPremiumSub": {
+    "message": "10x скорость баллов и серверы 10 Гбит/с"
+  },
+  "upgrade": {
+    "message": "Улучшить"
+  },
+  "deviceAccount": {
+    "message": "ID устройства / аккаунта"
+  },
+  "copyAccountId": {
+    "message": "Копировать ID"
+  },
+  "licenseKey": {
+    "message": "🔑 Ключ лицензии или купон"
+  },
+  "licensePlaceholder": {
+    "message": "ZVPN-XXXX-XXXX-XXXX"
+  },
+  "activate": {
+    "message": "Активировать"
+  },
+  "upgradePlan": {
+    "message": "💳 Тарифные планы"
+  },
+  "getApps": {
+    "message": "📱 ZVPN для других платформ"
+  },
+  "android": {
+    "message": "Android APK"
+  },
+  "windows": {
+    "message": "Windows MSI"
+  },
+  "linux": {
+    "message": "Linux DEB"
+  },
+  "website": {
+    "message": "Официальный сайт"
+  },
+  "copied": {
+    "message": "✓ Скопировано в буфер обмена!"
+  },
+  "connectedTo": {
+    "message": "✓ Подключено к "
+  },
+  "switchedTo": {
+    "message": "⚡ Переключено на "
+  },
+  "adRewardEarned": {
+    "message": "🎉 +20 баллов начислено!"
+  },
+  "adCooldown": {
+    "message": "⏳ Следующая реклама через "
+  },
+  "saveSettings": {
+    "message": "Сохранить настройки"
+  }
+}

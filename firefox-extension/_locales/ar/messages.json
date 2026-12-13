@@ -1,0 +1,194 @@
+{
+  "appName": {
+    "message": "ZVPN — شبكة VPN مجانية وآمنة وسريعة"
+  },
+  "appDesc": {
+    "message": "تطبيق VPN فائق السرعة مع نظام نقاط ومكافآت وخوادم عالمية مشفرة."
+  },
+  "home": {
+    "message": "الرئيسية"
+  },
+  "servers": {
+    "message": "الخوادم"
+  },
+  "earn": {
+    "message": "المكافآت"
+  },
+  "account": {
+    "message": "الحساب"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "connect": {
+    "message": "اتصال"
+  },
+  "disconnect": {
+    "message": "قطع الاتصال"
+  },
+  "connecting": {
+    "message": "جارٍ الاتصال…"
+  },
+  "disconnecting": {
+    "message": "جارٍ قطع الاتصال…"
+  },
+  "connected": {
+    "message": "متصل ومحمي"
+  },
+  "notConnected": {
+    "message": "غير متصل"
+  },
+  "protected": {
+    "message": "محمي"
+  },
+  "unprotected": {
+    "message": "غير محمي"
+  },
+  "trafficProtected": {
+    "message": "اتصالك مشفر بالكامل وآمن"
+  },
+  "trafficUnprotected": {
+    "message": "بياناتك غير محمية حالياً"
+  },
+  "selectServer": {
+    "message": "اختر موقع الخادم"
+  },
+  "fastestLocation": {
+    "message": "⚡ أسرع خادم تلقائياً"
+  },
+  "fastestLocationSub": {
+    "message": "يختار أقل زمن استجابة وأعلى سرعة"
+  },
+  "allTiers": {
+    "message": "كل الفئات"
+  },
+  "allLocations": {
+    "message": "كل الدول والمواقع"
+  },
+  "free": {
+    "message": "مجاني"
+  },
+  "premium": {
+    "message": "مميز"
+  },
+  "premiumPlus": {
+    "message": "بلس فائق"
+  },
+  "searchPlaceholder": {
+    "message": "🔍 ابحث عن دولة أو مدينة…"
+  },
+  "noServersFound": {
+    "message": "لم يتم العثور على نتائج"
+  },
+  "dayStreak": {
+    "message": "السلسلة اليومية"
+  },
+  "points": {
+    "message": "النقاط"
+  },
+  "totalServers": {
+    "message": "خادم"
+  },
+  "totalCountries": {
+    "message": "دولة"
+  },
+  "duration": {
+    "message": "مدة الاتصال"
+  },
+  "balance": {
+    "message": "رصيد النقاط"
+  },
+  "balanceSub": {
+    "message": "اكسب نقاطاً عبر الاتصال أو السلسلة اليومية أو الإعلانات"
+  },
+  "watchAd": {
+    "message": "مشاهدة إعلان"
+  },
+  "watchAdSub": {
+    "message": "+20 نقطة لكل إعلان"
+  },
+  "watch": {
+    "message": "مشاهدة"
+  },
+  "dailyStreak": {
+    "message": "مكافأة الدخول"
+  },
+  "dailyStreakSub": {
+    "message": "+5 إلى 50 نقطة يومياً"
+  },
+  "inviteFriends": {
+    "message": "دعوة الأصدقاء"
+  },
+  "inviteFriendsSub": {
+    "message": "+100 نقطة لكل صديق يسجل"
+  },
+  "copyLink": {
+    "message": "نسخ الرابط"
+  },
+  "useVpn": {
+    "message": "اتصل واكسب"
+  },
+  "useVpnSub": {
+    "message": "اربح 1–10 نقاط لكل دقيقة اتصال"
+  },
+  "goPremium": {
+    "message": "🚀 الترقية إلى بريميوم"
+  },
+  "goPremiumSub": {
+    "message": "مضاعفة سرعة النقاط 10x وخوادم سريعة جداً"
+  },
+  "upgrade": {
+    "message": "ترقية"
+  },
+  "deviceAccount": {
+    "message": "معرّف الجهاز / الحساب"
+  },
+  "copyAccountId": {
+    "message": "نسخ معرّف الحساب"
+  },
+  "licenseKey": {
+    "message": "🔑 تفعيل كود ترخيص أو قسيمة"
+  },
+  "licensePlaceholder": {
+    "message": "ZVPN-XXXX-XXXX-XXXX"
+  },
+  "activate": {
+    "message": "تفعيل"
+  },
+  "upgradePlan": {
+    "message": "💳 باقات الاشتراك المميزة"
+  },
+  "getApps": {
+    "message": "📱 تطبيقات ZVPN على باقي المنصات"
+  },
+  "android": {
+    "message": "أندرويد APK"
+  },
+  "windows": {
+    "message": "ويندوز MSI"
+  },
+  "linux": {
+    "message": "لينكس DEB"
+  },
+  "website": {
+    "message": "الموقع الرسمي"
+  },
+  "copied": {
+    "message": "✓ تم النسخ إلى الحافظة!"
+  },
+  "connectedTo": {
+    "message": "✓ تم الاتصال بـ "
+  },
+  "switchedTo": {
+    "message": "⚡ تم التبديل إلى "
+  },
+  "adRewardEarned": {
+    "message": "🎉 +20 نقطة! تمت إضافة المكافأة"
+  },
+  "adCooldown": {
+    "message": "⏳ الإعلان القادم بعد "
+  },
+  "saveSettings": {
+    "message": "حفظ الإعدادات"
+  }
+}

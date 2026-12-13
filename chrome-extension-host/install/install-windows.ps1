@@ -44,4 +44,18 @@ foreach ($rp in $RegPaths) {
   Set-ItemProperty -Path $rp -Name "(Default)" -Value $ManifestPath
 }
 
+$FxManifestPath = Join-Path $InstallDir "com.zvpn.host.firefox.json"
+$FxManifest = @{
+  name = "com.zvpn.host"
+  description = "ZVPN Browser Extension Native Proxy Engine for Firefox"
+  path = (Join-Path $InstallDir "zvpn-host.exe")
+  type = "stdio"
+  allowed_extensions = @("zvpn@z-vpn.site")
+} | ConvertTo-Json -Depth 4
+Set-Content -Path $FxManifestPath -Value $FxManifest -Encoding UTF8
+
+$FxRegPath = "HKCU:\Software\Mozilla\NativeMessagingHosts\com.zvpn.host"
+New-Item -Path $FxRegPath -Force | Out-Null
+Set-ItemProperty -Path $FxRegPath -Name "(Default)" -Value $FxManifestPath
+
 Write-Host "ZVPN Native Host installed successfully at $InstallDir"

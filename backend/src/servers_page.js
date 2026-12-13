@@ -82,7 +82,7 @@ export function getServersPageHtml(config = {}) {
 
     /* Custom Cursor */
     html, body, button, a {
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 3 L3 22 L8 17 L12 24 L15 22 L11 15 L18 15 Z' fill='%23C6FF00' stroke='%23050508' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='6.5' cy='7.5' r='1.5' fill='%2300E5FF'/%3E%3C/svg%3E") 3 3, auto !important;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 3 L3 22 L8 17 L12 24 L15 22 L11 15 L18 15 Z' fill='%23C6FF00' stroke='%23050508' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='6.5' cy='7.5' r='1.5' fill='%23ffffff'/%3E%3C/svg%3E") 3 3, auto !important;
     }
     #zvpn-cursor-trail {
       position: fixed; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%;
@@ -2053,6 +2053,10 @@ export function getServersPageHtml(config = {}) {
       renderMapView(servers);
     }
 
+    function escHtml(v) {
+      return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     function renderGridView(servers) {
       var grid = document.getElementById('servers-grid-container');
       if (!grid) return;
@@ -2071,7 +2075,11 @@ export function getServersPageHtml(config = {}) {
         var actionBtnLabel = protoClass === 'openvpn' ? T('download_btn') : T('connect_btn');
         var actionBtnClass = protoClass === 'vless' ? 'action-btn purple' : 'action-btn';
         var loadHeavy = s.load_percent > 70 ? 'heavy' : '';
-        var cName = getLocalizedCountryName(s.country_code, s.country, s.ar_country);
+        var cName = escHtml(getLocalizedCountryName(s.country_code, s.country, s.ar_country));
+        var sName = escHtml(s.name || s.id);
+        var sId = escHtml(s.id);
+        var sCipher = escHtml(s.cipher || 'AES-256');
+        var sPort = escHtml(s.port);
 
         return '<div class="server-card">' +
           '<div>' +
@@ -2079,9 +2087,9 @@ export function getServersPageHtml(config = {}) {
               '<div class="country-identity">' +
                 '<span class="country-flag">' + renderCyberFlag(s.country_code) + '</span>' +
                 '<div><div class="country-name">' + cName + '</div>' +
-                '<div class="server-id-sub" title="' + s.name + '">' + (s.name || s.id) + '</div></div>' +
+                '<div class="server-id-sub" title="' + sName + '">' + sName + '</div></div>' +
               '</div>' +
-              '<span class="badge-proto ' + protoClass + '">' + proto.toUpperCase() + '</span>' +
+              '<span class="badge-proto ' + protoClass + '">' + escHtml(proto.toUpperCase()) + '</span>' +
             '</div>' +
             '<div class="load-box">' +
               '<div class="load-header"><span>' + T('server_load') + '</span><span style="font-family:var(--font-mono);">' + s.load_percent + '%</span></div>' +
@@ -2093,9 +2101,9 @@ export function getServersPageHtml(config = {}) {
               '<div class="metric-col" style="margin-left:auto;"><span class="metric-label">' + T('server_uplink') + '</span>' +
                 '<span class="metric-val">' + s.speed_mbps + ' Mbps</span></div>' +
             '</div>' +
-            '<div class="feature-tags"><span class="ftag lime">' + s.cipher + '</span><span class="ftag cyan">:' + s.port + '</span><span class="ftag">P2P</span></div>' +
+            '<div class="feature-tags"><span class="ftag lime">' + sCipher + '</span><span class="ftag cyan">:' + sPort + '</span><span class="ftag">P2P</span></div>' +
           '</div>' +
-          '<button class="' + actionBtnClass + '" data-id="' + s.id + '" onclick="openServerUnlockModalById(this.dataset.id)">' + actionBtnLabel + '</button>' +
+          '<button class="' + actionBtnClass + '" data-id="' + sId + '" onclick="openServerUnlockModalById(this.dataset.id)">' + actionBtnLabel + '</button>' +
         '</div>';
       }).join('');
     }
@@ -2967,9 +2975,19 @@ export function getServersPageHtml(config = {}) {
         if (savedLang && translations[savedLang]) setLanguage(savedLang);
       } catch (_) {}
 
-      /* Default view is map */
-      setViewMode('map');
-            detectAdBlocker();
+      /* Default view is grid */
+      setViewMode('grid');
+      try {
+        var qp = new URLSearchParams(window.location.search);
+        if (qp.get('protocol')) currentProtocol = qp.get('protocol').toLowerCase();
+        if (qp.get('country')) currentCountry = qp.get('country').toUpperCase();
+        if (qp.get('q')) {
+          currentSearch = qp.get('q');
+          var si = document.getElementById('server-search-input');
+          if (si) si.value = currentSearch;
+        }
+      } catch (_) {}
+      detectAdBlocker();
       fetchServerCatalog();
     }
 

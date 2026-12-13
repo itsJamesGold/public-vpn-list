@@ -17,6 +17,15 @@ const BACKEND = 'https://z-vpn.site';
 // ─── Utilities ───────────────────────────────────────────────────────────────
 function $(id) { return document.getElementById(id); }
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function send(msg) {
   return new Promise(res => SW.sendMessage(msg, res));
 }
@@ -541,16 +550,18 @@ function renderCountryCatalog() {
   }
 
   catalog.innerHTML = filtered.map(c => {
-    const flag = c.flag || CC_FLAG(c.code);
-    const countFormatted = c.count.toLocaleString();
-    const locName = getLocalizedCountryName(c.code, c.name);
+    const flag = escapeHtml(c.flag || CC_FLAG(c.code));
+    const countFormatted = escapeHtml(c.count.toLocaleString());
+    const locName = escapeHtml(getLocalizedCountryName(c.code, c.name));
+    const codeEsc = escapeHtml(c.code);
+    const contEsc = escapeHtml(c.continent || 'Global');
 
-    return `<div class="country-card" data-code="${c.code}" data-name="${locName}">
+    return `<div class="country-card" data-code="${codeEsc}" data-name="${locName}">
       <div class="country-header">
         <div class="country-flag">${flag}</div>
         <div class="country-details">
           <div class="country-name">${locName}</div>
-          <div class="country-sub">${c.continent || 'Global'} · ${countFormatted} nodes</div>
+          <div class="country-sub">${contEsc} · ${countFormatted} nodes</div>
         </div>
         <div class="country-badges">
           <span class="server-count-pill">${countFormatted}</span>
@@ -617,17 +628,19 @@ async function populateSubServers(card, code, name) {
 
   container.innerHTML = list.slice(0, 15).map((s, idx) => {
     const pLower = (s.protocol || 'socks5').toLowerCase();
-    const proto = pLower.toUpperCase();
+    const proto = escapeHtml(pLower.toUpperCase());
     const modeTag = DIRECT_PROTOS.has(pLower) ? 'Direct' : 'Engine';
-    const ping = s.latency_ms ? `${s.latency_ms}ms` : '45ms';
+    const ping = escapeHtml(s.latency_ms ? `${s.latency_ms}ms` : '45ms');
     const isAct = state.server && (state.server.id === s.id || state.server.host === s.host) ? 'active' : '';
+    const srvName = escapeHtml(s.name || `${s.country || code} Node #${idx + 1}`);
+    const srvId = escapeHtml(s.id || '');
 
-    return `<div class="sub-server-item ${isAct}" data-id="${s.id || ''}" data-idx="${idx}">
+    return `<div class="sub-server-item ${isAct}" data-id="${srvId}" data-idx="${idx}">
       <div>
-        <div class="sub-server-name">${s.name || `${s.country || code} Node #${idx + 1}`}</div>
+        <div class="sub-server-name">${srvName}</div>
         <div class="sub-server-meta"><span class="proto-badge">${proto}</span> · ${modeTag} · ⚡ ${ping}</div>
       </div>
-      <button class="sub-server-btn" data-action="connect">${t('connect', 'Connect')}</button>
+      <button class="sub-server-btn" data-action="connect">${escapeHtml(t('connect', 'Connect'))}</button>
     </div>`;
   }).join('');
 

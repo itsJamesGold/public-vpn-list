@@ -275,28 +275,29 @@ function calculateDynamicPlanAmountEgp(usdAmount, rate) {
 }
 
 // ── Exe.io URL Shortener API Integration ──
-const DEFAULT_EXE_IO_API_TOKEN = "e65cfd571e0b540514895aaa6a9be437d670803e";
 const EXE_IO_CACHE = new Map();
 
 async function shortenWithExeIo(env, destinationUrl, alias = '') {
-  const token = cleanVar(env && env.EXE_IO_API_TOKEN) || DEFAULT_EXE_IO_API_TOKEN;
+  const token = cleanVar(env && env.EXE_IO_API_TOKEN);
   const cacheKey = `${destinationUrl}_${alias}`;
   if (EXE_IO_CACHE.has(cacheKey)) {
     return EXE_IO_CACHE.get(cacheKey);
   }
-  try {
-    let apiUrl = `https://exe.io/api?api=${encodeURIComponent(token)}&url=${encodeURIComponent(destinationUrl)}`;
-    if (alias) apiUrl += `&alias=${encodeURIComponent(alias)}`;
-    const res = await fetch(apiUrl);
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.status === 'success' && data.shortenedUrl) {
-        EXE_IO_CACHE.set(cacheKey, data.shortenedUrl);
-        return data.shortenedUrl;
+  if (token) {
+    try {
+      let apiUrl = `https://exe.io/api?api=${encodeURIComponent(token)}&url=${encodeURIComponent(destinationUrl)}`;
+      if (alias) apiUrl += `&alias=${encodeURIComponent(alias)}`;
+      const res = await fetch(apiUrl);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.status === 'success' && data.shortenedUrl) {
+          EXE_IO_CACHE.set(cacheKey, data.shortenedUrl);
+          return data.shortenedUrl;
+        }
       }
+    } catch (err) {
+      console.error('exe.io API error:', err);
     }
-  } catch (err) {
-    console.error('exe.io API error:', err);
   }
   // High-reliability pre-shortened fallback links
   if (destinationUrl.includes('/servers')) return 'https://exe.io/Ft7gILD';
@@ -662,7 +663,7 @@ export default {
     const corsHeaders = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-API-Secret, X-File-Name, X-Device-ID, X-Device-MAC, X-Network-ID, X-Device-Signature',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-API-Secret, X-File-Name, X-Device-ID, X-Device-MAC, X-Network-ID, X-Device-Signature, X-Platform',
     };
 
     if (request.method === 'OPTIONS') {
@@ -1089,7 +1090,25 @@ self.addEventListener('fetch', (e) => {
         const country = url.searchParams.get('country');
         const protocol = url.searchParams.get('protocol');
         const tier = url.searchParams.get('tier');
-        const limitStr = url.searchParams.get('limit');
+        const limitStr = url.searchParams.get('limit') || url.searchParams.get('per_page');
+        const reqPlatform = (url.searchParams.get('platform') || request.headers.get('X-Platform') || '').toLowerCase().trim();
+
+        const PLATFORM_PROTOCOLS = {
+          android: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'openvpn', 'ikev2', 'l2tp', 'sstp', 'openconnect', 'ssh', 'psiphon', 'tor', 'dnstunnel', 'socks5'],
+          windows: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'],
+          macos: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'],
+          linux: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'],
+          desktop: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'],
+          chrome: ['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg'],
+          'chrome-extension': ['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg'],
+          firefox: ['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg'],
+          'firefox-extension': ['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg']
+        };
+
+        if (reqPlatform && PLATFORM_PROTOCOLS[reqPlatform]) {
+          const allowedSet = PLATFORM_PROTOCOLS[reqPlatform];
+          servers = servers.filter(s => allowedSet.includes((s.protocol || '').toLowerCase()));
+        }
 
         if (continent) {
           servers = servers.filter(s => (s.continent || '').toLowerCase() === continent.toLowerCase());
@@ -1115,7 +1134,7 @@ self.addEventListener('fetch', (e) => {
           servers = servers.slice(0, limit);
         }
 
-        const isLight = url.searchParams.get('light') === 'true' || request.headers.get('X-Platform') === 'chrome-extension';
+        const isLight = url.searchParams.get('light') === 'true' || reqPlatform === 'chrome-extension' || reqPlatform === 'firefox-extension';
         const finalServers = isLight
           ? servers.map(s => {
               const { config_data, ...rest } = s;

@@ -1,0 +1,9 @@
+{
+  "name": "com.zvpn.host",
+  "description": "ZVPN Browser Extension Native Proxy Engine for Firefox (sing-box / xray-core / mihomo)",
+  "path": "zvpn-host.exe",
+  "type": "stdio",
+  "allowed_extensions": [
+    "zvpn@z-vpn.site"
+  ]
+}

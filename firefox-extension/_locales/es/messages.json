@@ -1,0 +1,194 @@
+{
+  "appName": {
+    "message": "ZVPN — VPN Rápida, Gratuita y Segura"
+  },
+  "appDesc": {
+    "message": "VPN de alta velocidad con sistema de puntos, recompensas y servidores globales."
+  },
+  "home": {
+    "message": "Inicio"
+  },
+  "servers": {
+    "message": "Servidores"
+  },
+  "earn": {
+    "message": "Puntos"
+  },
+  "account": {
+    "message": "Cuenta"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "connect": {
+    "message": "Conectar"
+  },
+  "disconnect": {
+    "message": "Desconectar"
+  },
+  "connecting": {
+    "message": "Conectando…"
+  },
+  "disconnecting": {
+    "message": "Desconectando…"
+  },
+  "connected": {
+    "message": "Conectado y Protegido"
+  },
+  "notConnected": {
+    "message": "No conectado"
+  },
+  "protected": {
+    "message": "PROTEGIDO"
+  },
+  "unprotected": {
+    "message": "DESPROTEGIDO"
+  },
+  "trafficProtected": {
+    "message": "Tu tráfico está completamente cifrado"
+  },
+  "trafficUnprotected": {
+    "message": "Tu tráfico está desprotegido"
+  },
+  "selectServer": {
+    "message": "Seleccionar servidor"
+  },
+  "fastestLocation": {
+    "message": "⚡ Ubicación más rápida"
+  },
+  "fastestLocationSub": {
+    "message": "Selecciona el ping más bajo automáticamente"
+  },
+  "allTiers": {
+    "message": "Todos los niveles"
+  },
+  "allLocations": {
+    "message": "Todos los países"
+  },
+  "free": {
+    "message": "Gratis"
+  },
+  "premium": {
+    "message": "Premium"
+  },
+  "premiumPlus": {
+    "message": "Premium+"
+  },
+  "searchPlaceholder": {
+    "message": "🔍 Buscar país o ciudad…"
+  },
+  "noServersFound": {
+    "message": "No se encontraron servidores"
+  },
+  "dayStreak": {
+    "message": "Racha diaria"
+  },
+  "points": {
+    "message": "Puntos"
+  },
+  "totalServers": {
+    "message": "Servidores"
+  },
+  "totalCountries": {
+    "message": "Países"
+  },
+  "duration": {
+    "message": "Duración"
+  },
+  "balance": {
+    "message": "Saldo de puntos"
+  },
+  "balanceSub": {
+    "message": "Gana puntos conectándote o viendo anuncios"
+  },
+  "watchAd": {
+    "message": "Ver anuncio"
+  },
+  "watchAdSub": {
+    "message": "+20 PTS por anuncio"
+  },
+  "watch": {
+    "message": "Ver"
+  },
+  "dailyStreak": {
+    "message": "Racha diaria"
+  },
+  "dailyStreakSub": {
+    "message": "+5–50 PTS al día"
+  },
+  "inviteFriends": {
+    "message": "Invitar amigos"
+  },
+  "inviteFriendsSub": {
+    "message": "+100 PTS por invitado"
+  },
+  "copyLink": {
+    "message": "Copiar enlace"
+  },
+  "useVpn": {
+    "message": "Conéctate y gana"
+  },
+  "useVpnSub": {
+    "message": "Gana 1–10 PTS/min conectado"
+  },
+  "goPremium": {
+    "message": "🚀 Mejorar a Premium"
+  },
+  "goPremiumSub": {
+    "message": "Velocidad 10x y servidores ultrarrápidos"
+  },
+  "upgrade": {
+    "message": "Mejorar"
+  },
+  "deviceAccount": {
+    "message": "ID de cuenta del dispositivo"
+  },
+  "copyAccountId": {
+    "message": "Copiar ID"
+  },
+  "licenseKey": {
+    "message": "🔑 Clave de licencia / cupón"
+  },
+  "licensePlaceholder": {
+    "message": "ZVPN-XXXX-XXXX-XXXX"
+  },
+  "activate": {
+    "message": "Activar"
+  },
+  "upgradePlan": {
+    "message": "💳 Planes de suscripción"
+  },
+  "getApps": {
+    "message": "📱 ZVPN en otros dispositivos"
+  },
+  "android": {
+    "message": "Android APK"
+  },
+  "windows": {
+    "message": "Windows MSI"
+  },
+  "linux": {
+    "message": "Linux DEB"
+  },
+  "website": {
+    "message": "Sitio oficial"
+  },
+  "copied": {
+    "message": "✓ ¡Copiado al portapapeles!"
+  },
+  "connectedTo": {
+    "message": "✓ Conectado a "
+  },
+  "switchedTo": {
+    "message": "⚡ Cambiado a "
+  },
+  "adRewardEarned": {
+    "message": "🎉 +20 PTS ganados"
+  },
+  "adCooldown": {
+    "message": "⏳ Próximo anuncio en "
+  },
+  "saveSettings": {
+    "message": "Guardar ajustes"
+  }
+}

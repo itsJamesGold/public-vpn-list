@@ -91,8 +91,10 @@ object HevTunCore {
         appendLine("  address: 127.0.0.1")
         appendLine("  udp: '${if (udpOverTcp) "tcp" else "udp"}'")
         if (!socksUser.isNullOrEmpty()) {
-            appendLine("  username: '$socksUser'")
-            appendLine("  password: '${socksPass.orEmpty()}'")
+            val safeUser = socksUser.replace("\r", "").replace("\n", "").replace("'", "''")
+            val safePass = socksPass.orEmpty().replace("\r", "").replace("\n", "").replace("'", "''")
+            appendLine("  username: '$safeUser'")
+            appendLine("  password: '$safePass'")
         }
         if (pipeline) appendLine("  pipeline: true")
         appendLine("misc:")

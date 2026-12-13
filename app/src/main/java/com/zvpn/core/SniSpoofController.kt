@@ -26,6 +26,10 @@ class SniSpoofController(
     val isRunning: Boolean get() = active.get()
 
     fun start(): Boolean {
+        if (!SAFE_ARG_REGEX.matches(connectTarget) || !SAFE_ARG_REGEX.matches(fakeSni) || !SAFE_ARG_REGEX.matches(utls)) {
+            Log.e(TAG, "rejected unsafe sni-spoof arguments")
+            return false
+        }
         if (!rootAvailable()) {
             Log.e(TAG, "root not available")
             return false
@@ -163,6 +167,8 @@ class SniSpoofController(
         private const val MAX_LOGGED_LINES = 50
 
         @Volatile private var cachedRoot = false
+
+        private val SAFE_ARG_REGEX = Regex("^[a-zA-Z0-9._:\\[\\]-]{1,256}$")
 
         fun rootAvailable(): Boolean {
             if (cachedRoot) return true
