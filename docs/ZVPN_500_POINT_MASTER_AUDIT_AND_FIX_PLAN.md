@@ -1,0 +1,546 @@
+# ZVPN — الخطة الهندسية الشاملة لإصلاح الثغرات والمشاكل (500 نقطة تنفيذية)
+
+> **المرجع الوحيد للتنفيذ النهائي** — تم إعداد هذا الملف بناءً على فحص فعلي مباشر لجميع ملفات المستودع في `c:\VPN`.
+> **الترتيب الإلزامي للتنفيذ:**
+> 1. تطبيق الهاتف Android (`001` – `100`)
+> 2. تطبيق الكمبيوتر Windows / macOS (`101` – `185`)
+> 3. تطبيق لينكس Linux Desktop (`186` – `255`)
+> 4. إضافة جوجل كروم Chrome Extension & Native Host (`256` – `325`)
+> 5. إنشاء وتكييف إضافة فايرفوكس Firefox Extension (`326` – `375`)
+> 6. الموقع الإلكتروني Website & Server Hub & SEO (`376` – `435`)
+> 7. الباك إند ومزامنة السيرفرات وتوزيع البروتوكولات لكل منصة (`436` – `500`)
+
+---
+
+## مصفوفة البروتوكولات المعتمدة لكل نسخة (Protocol Matrix)
+
+| المنصة / العميل | البروتوكولات المدعومة فعلياً | آلية التشغيل | البروتوكولات الممنوع إرسالها لها |
+| :--- | :--- | :--- | :--- |
+| **Android (`app/` + `shared/`)** | `vless`, `vmess`, `trojan`, `shadowsocks`, `wireguard`, `hysteria2`, `tuic`, `openvpn`, `ikev2`, `l2tp`, `sstp`, `openconnect`, `ssh`, `psiphon`, `tor`, `dnstunnel`, `socks5` | Xray + Sing-Box + C/JNI + StrongSwan + OpenConnect + Tor | `http` (بروكسي غير مشفّر غير مناسب لـ TUN عام) |
+| **Windows / macOS (`desktop/`)** | `vless`, `vmess`, `trojan`, `shadowsocks`, `wireguard`, `hysteria2`, `tuic`, `ssh`, `dnstunnel`, `socks5`, `http` | `xray` + `sing-box` + `hev-socks5-tunnel` + `SystemProxy` | `ikev2`, `l2tp`, `sstp`, `openconnect` (ما لم يُربط مشغّلها في `DesktopVpn.toggle`) |
+| **Linux (`desktop/` Linux)** | `vless`, `vmess`, `trojan`, `shadowsocks`, `wireguard`, `hysteria2`, `tuic`, `ssh`, `dnstunnel`, `socks5`, `http` | `xray` + `sing-box` + `tun0` (`pkexec`/`sudo`) + `hev-socks5-tunnel` | `ikev2`, `l2tp`, `sstp` |
+| **Chrome Extension (`chrome-extension/`)** | **مباشر:** `socks5`, `http`, `https`, `socks4` · **عبر Native Host:** `vless`, `trojan`, `shadowsocks`, `wireguard` | `chrome.proxy.settings` + `com.zvpn.host` (`sing-box`) | `openvpn`, `ikev2`, `l2tp`, `sstp`, `psiphon`, `tor` |
+| **Firefox Extension (`firefox-extension/`)** | **مباشر:** `socks5`, `http`, `https`, `socks4` · **عبر Native Host:** `vless`, `trojan`, `shadowsocks`, `wireguard` | `browser.proxy.onRequest` + `com.zvpn.host` (`sing-box`) | `openvpn`, `ikev2`, `l2tp`, `sstp`, `psiphon`, `tor` |
+
+---
+
+## القسم 1: تطبيق الهاتف Android (`app/` + `shared/src/androidMain/` + `shared/src/commonMain/`) [001–100]
+
+- [ ] **001.** تقييد `Ikev2EventReceiver` في `app/src/main/AndroidManifest.xml:130-140` بإزالة `android:exported="true"` أو اشتراط صلاحية نظامية لمنع التطبيقات الخارجية من حقن أحداث `VPN_MANAGER_EVENT` وهمية.
+- [ ] **002.** تأمين `BootReceiver` في `app/src/main/AndroidManifest.xml:142-148` والتحقق من `Intent.ACTION_BOOT_COMPLETED` فقط مع التحقق من الصلاحية قبل إعادة تشغيل خدمة VPN.
+- [ ] **003.** مراجعة إذن `QUERY_ALL_PACKAGES` في `app/src/main/AndroidManifest.xml:14` وتجهيز مبرر Google Play أو استبداله بـ `<queries>` محدودة لتفادي رفض المتجر.
+- [ ] **004.** فحص استخدام `android:usesCleartextTraffic` في `AndroidManifest.xml` وملف `network_security_config.xml` لمنع أي اتصال `http://` غير مشفّر في بيئة الإنتاج.
+- [ ] **005.** منع حقن أوامر Root في `app/src/main/java/com/zvpn/core/SniSpoofController.kt:64,91,170` عبر تعقيم مدخلات النطاق/المنفذ (Whitelist `[a-zA-Z0-9.-]`) قبل تمريرها إلى `su -c`.
+- [ ] **006.** معالجة هروب علامات التنصيص في `app/src/main/java/dev/amirzr/flutter_v2ray_client/v2ray/core/HevTunCore.kt:95` عند كتابة `socksPass` داخل YAML (`password: '...'`) لتفادي كسر ملف الإعدادات.
+- [ ] **007.** عزل `CapturingTrustManager` في `app/src/main/java/io/github/mr1ve3r/combined/core/trust/ServerChainFetcher.kt:34` والتأكد من عدم استخدامه في اتصالات الإنتاج الفعلية بدون التحقق عبر `PathBuildingTrustManager`.
+- [ ] **008.** مراجعة `HostnameVerification.kt` و`CertificateValidator.kt` لضمان عدم قبول شهادات منتهية أو غير مطابقة للاسم المضيف إلا في وضع الاستيراد اليدوي الصريح.
+- [ ] **009.** التحقق من تشفير ملفات `.zvx` في `ZvxCrypto` (استخدام AES-GCM + اشتقاق مفتاح قوي ومسح المفاتيح من الذاكرة بعد الفتح).
+- [ ] **010.** تأمين `AndroidKeyValueStore.kt` باستخدام `EncryptedSharedPreferences` / Android Keystore لحفظ التوكنات ومفاتيح الاشتراك و`account_id` بدلاً من التخزين النصي.
+- [ ] **011.** تفعيل `FLAG_SECURE` على شاشات المفاتيح الخاصة وعبارات الاسترداد ونافذة عرض الإعدادات الحساسة لمنع التقاط الشاشة.
+- [ ] **012.** التحقق من `FileProvider` في `AndroidManifest.xml:98-106` و`res/xml/file_paths.xml` لحصر المشاركة في مجلد `cache/share` فقط.
+- [ ] **013.** مراجعة `DeepLinkImportHost.kt` و`MainActivity.kt` للتحقق الصارم من صحة الروابط المستقبلة عبر `vless://`, `vmess://`, `trojan://`, `ss://`, `wireguard://`, `zvpn://` قبل إضافتها للمخزن.
+- [ ] **014.** إلغاء أي تفعيل لـ `setJavaScriptEnabled(true)` غير ضروري في `PlatformWebView.android.kt` وحصر تحميل الروابط على `https://z-vpn.site` وبوابات الدفع المعتمدة.
+- [ ] **015.** فحص `AndroidSecurityGuard.kt` للتأكد من عدم تعطيله للوصول المشروع مع تفعيل فحص سلامة التوقيع ومنع التلاعب في الإنتاج.
+- [ ] **016.** مراجعة قواعد `ProGuard` / `R8` في `app/proguard-rules.pro` للحفاظ على كلاسات JNI (`vpn_jni.c`) و`kotlinx.serialization` ومنع تسريب أسماء الدوال.
+- [ ] **017.** التأكد من عدم تسجيل مفاتيح التشفير أو كلمات مرور SSH/OpenVPN/SOCKS في `AppLog.kt` أو `LogcatTail.kt`.
+- [ ] **018.** إضافة فحص حد أقصى للحجم (Max Payload Size) عند قراءة ملفات `.ovpn` و`.zvx` لمنع استهلاك الذاكرة `OutOfMemoryError`.
+- [ ] **019.** التحقق من عدم بقاء ملف `pending-config.json` في `AndroidVpn.kt:22` بصلاحيات عامة ومسحه فور قراءته من `ZVpnService`.
+- [ ] **020.** مراجعة `FirebaseAuthManager.kt` و`BillingManager.kt` للتحقق الخادمي (`server-side verification`) لإيصالات الشراء وعدم الاعتماد على العميل فقط.
+- [ ] **021.** تفعيل `allowBackup="false"` والتحقق من `data_extraction_rules.xml` و`backup_rules.xml` لمنع تسريب الجلسات عبر النسخ الاحتياطي السحابي.
+- [ ] **022.** إضافة Certificate Pinning أو التحقق الصارم من شهادة `z-vpn.site` في طلبات التحديث والمدفوعات.
+- [ ] **023.** مراجعة `QrImageDecoder.kt` و`QrScanActivity.kt` لمنع تعطل الكاميرا أو حقن روابط ضارة عبر رموز QR.
+- [ ] **024.** التحقق من أمان طبقة C/JNI (`app/src/main/cpp/*.c`): فحص حدود المصفوفات (`bounds checking`) في `ikev1.c` و`l2tp.c` و`ppp.c` و`ipv4_dataplane.c`.
+- [ ] **025.** تنظيف الذاكرة المحجوزة (`free`) وإغلاق واصفات الملفات (`close(fd)`) في `tunnel_loop.c` و`vpn_jni.c` عند إيقاف النفق لمنع تسريب الذاكرة.
+- [ ] **026.** توحيد طبقة التوجيه في `ZVpnService.kt` و`StartPlanner.kt` بحيث يختار تلقائياً المحرك الصحيح (`Xray` / `SingBox` / `Ikev2` / `L2tp` / `Sstp` / `OpenConnect` / `Psiphon` / `Tor`) دون تعارض.
+- [ ] **027.** فلترة السيرفرات في `PublicServersTab.kt` لاستبعاد بروتوكول `http` غير المشفّر أو أي بروتوكول غير مدعوم على نفق `VpnService` في أندرويد.
+- [ ] **028.** إصلاح دعم بروتوكول `OpenVPN` على أندرويد في `OvpnConfig.toSingBoxFragment` لضمان عمل ملفات `.ovpn` المستوردة من `VPNGate` و`PublicVPNList`.
+- [ ] **029.** التحقق من عمل `VLESS XTLS Reality` (`flow=xtls-rprx-vision`, `pbk`, `sid`, `fp`) في `SingBoxEngine.kt` و`XrayController.kt` على أندرويد.
+- [ ] **030.** التحقق من عمل `VMess` (TCP / WS / gRPC / TLS / `alterId=0`) وتصحيح ترميز Base64 للروابط غير القياسية.
+- [ ] **031.** التحقق من عمل `Trojan` (TLS / WS / gRPC / SNI / `allowInsecure`) مع تمرير `alpn` الصحيح.
+- [ ] **032.** التحقق من عمل `Shadowsocks` (SIP002 + Legacy + `2022-blake3-*` + `plugin=obfs-local`/`v2ray-plugin`).
+- [ ] **033.** التحقق من عمل `WireGuard` في `SingBoxEngine.kt` (دعم `endpoints` الحديث في sing-box 1.13+ بجانب `outbounds` القديم و`reserved` و`mtu`).
+- [ ] **034.** التحقق من عمل `Hysteria2` و`TUIC` وتمرير `obfs` و`up_mbps`/`down_mbps` بشكل سليم.
+- [ ] **035.** اختبار `Ikev2Controller.kt` و`Ikev2Proposals.kt` على Android 12–15 ومعالجة خطأ `EVENT_IKE_ERROR` وإظهار سبب واضح في `FailureReason.kt`.
+- [ ] **036.** اختبار `L2tpController.kt` وطبقة `app/src/main/cpp/l2tp.c` + `ikev1.c` على الشبكات الخلوية (`NAT-T` keepalive في `nat_t_keepalive.c`).
+- [ ] **037.** اختبار `SstpController.kt` والتحقق من مصافحة TLS ومنع تعليق الخيط الرئيسي عند فشل الاتصال.
+- [ ] **038.** اختبار `OpenConnectController.kt` و`OpenConnectAuthDialog.kt` و`OpenConnectSsoDialog.kt` على بوابات AnyConnect/ocserv.
+- [ ] **039.** اختبار `PsiphonController.kt` وربط `PsiphonCountryField.kt` بدول حقيقية مدعومة.
+- [ ] **040.** اختبار `TorController.kt` و`TorForegroundService.kt` مع دعم الجسور (`TorBridgesScreen.kt` / obfs4) وإغلاق خدمة Tor فور فصل VPN.
+- [ ] **041.** اختبار `DnsTunnelController.kt` و`MasterDnsController.kt` والتأكد من أن DNS التمهيدي لا يتسرب خارج النفق.
+- [ ] **042.** إضافة فحص جاهزية المحرك (`TunnelReadiness.kt`) للتأكد الفعلي من مرور البيانات (`204` probe) قبل إعلان حالة `CONNECTED`.
+- [ ] **043.** منع تسريب IPv6 في `ZVpnService.kt`: إضافة مسار `::/0` داخل `VpnService.Builder` أو حظر IPv6 صراحةً عند استخدام خادم IPv4 فقط.
+- [ ] **044.** منع تسريب DNS في `ZVpnService.kt`: ضبط `addDnsServer` داخل النفق دائماً وعدم ترك DNS مزوّد الخدمة نشطاً.
+- [ ] **045.** إضافة `addDisallowedApplication(packageName)` في `ZVpnService.kt` لتفادي حلقة التوجيه (`routing loop`) مع التطبيق نفسه ودمجها مع `PerAppProxyScreen.kt`.
+- [ ] **046.** تطبيق `Kill Switch` حقيقي على أندرويد (عبر `setBlocking` أو إرشاد المستخدم لتفعيل Always-On VPN + Block connections without VPN).
+- [ ] **047.** إصلاح ضبط `MTU` التلقائي في `AndroidMtuProbe.kt` و`MtuOptimizeRow.kt` بحيث يختار قيمة آمنة (`1280`–`1420`) على الشبكات الخلوية 4G/5G.
+- [ ] **048.** حل مشكلة سباقات الحالة (`Race Conditions`) في `VpnManager.kt` عند الضغط المتكرر السريع على زر الاتصال/الفصل.
+- [ ] **049.** إعادة تعيين `activeServerId` في `VpnManager.kt` و`ServerHealthTracker` عند الانقطاع المفاجئ أو خطأ الشبكة.
+- [ ] **050.** تحديث `AndroidManifest.xml:110-128` لضمان التوافق الكامل مع Android 14/15 `FOREGROUND_SERVICE_SPECIAL_USE` وعدم حدوث `ForegroundServiceStartNotAllowedException`.
+- [ ] **051.** إصلاح تحديث الإشعارات الحية (`NotificationUpdater.kt`, `VpnNotifications.kt`, `VpnNotificationState.kt`) لعرض السرعة الحية والوقت دون استنزاف البطارية.
+- [ ] **052.** إصلاح `ZTileService.kt` (Quick Settings Tile) و`ZWidgetProvider.kt` لكي يعكسا حالة الاتصال الفعلية بعد إعادة تشغيل الجهاز.
+- [ ] **053.** التحقق من `SubscriptionUpdateJobService.kt` لإعادة جدولة تحديث الاشتراكات في الخلفية دون استهلاك مفرط للبطارية.
+- [ ] **054.** إصلاح تحديث قواعد التوجيه (`RouteSplit.kt`, `GeoAssetsRepository.kt`) والتأكد من عدم تعطل النفق إذا كانت ملفات `geoip.db`/`geosite.db` قيد التحديث.
+- [ ] **055.** تحسين `HevTunCore.kt` و`TProxyService.kt` و`ZepTunCore.kt` لمنع تعليق النفق عند تبديل الشبكة من Wi-Fi إلى 4G/5G (`NetworkCallback`).
+- [ ] **056.** معالجة `INLINE_CONFIG_LIMIT` (48KB) في `AndroidVpn.kt:19-30` بتنظيف الملف المؤقت عند `CMD_STOP` أو فشل البدء.
+- [ ] **057.** التحقق من دعم جميع معماريات أندرويد (`arm64-v8a`, `armeabi-v7a`, `x86_64`) للمكتبات الأصلية `.so` وتفعيل `16KB page size alignment` لـ Android 15.
+- [ ] **058.** تفعيل اختبارات `app/src/test` في CI والتأكد من نجاح `ConfigParserTest`, `OvpnSingBoxRulesTest`, `ShadowsocksAuditTest`, `SingBoxBuildTest`.
+- [ ] **059.** تحسين فحص البنج (`PingProbe.kt`) لعدم حجب واجهة المستخدم وتشغيله عبر `Dispatchers.IO` مع حد أقصى للتوازي (`Semaphore`).
+- [ ] **060.** ربط زر الإبلاغ عن السيرفر المعطّل في `PublicServerCard.kt` مع `ServerHealthTracker` لخصم السيرفرات الميتة تلقائياً ومنح السيرفر البديل.
+- [ ] **061.** تطبيق ثيم ZVPN الموحد (خلفية `#0b0e14` / `#12161f` ولمسة `#c6ff00`) في `Theme.android.kt` و`Color.kt` وإزالة أي ألوان سيان نيون متبقية.
+- [ ] **062.** توحيد دعم اللغات الـ 8 (العربية، الإنجليزية، الإسبانية، الفرنسية، الألمانية، الروسية، الصينية، الفارسية) في `LocaleManager.kt` مع ضبط اتجاه RTL للعربية والفارسية.
+- [ ] **063.** إصلاح البحث العربي في `ArabicSearchNormalizer.kt` لتطبيع الهمزات والتاء المربوطة والألف المقصورة عند البحث عن الدول.
+- [ ] **064.** إصلاح تمرير القوائم الطويلة في `PublicServersTab.kt` و`ServersScreen.kt` باستخدام `LazyColumn` مع مفاتيح ثابتة (`key = { it.id }`) لمنع التقطيع.
+- [ ] **065.** إصلاح `AdRewardHost.kt` و`UnityAdsManager.kt` و`AdRewardSheet.kt` لمنع تكرار طلب المكافأة أو فشل التحقق من `nonce` عند ضعف الشبكة.
+- [ ] **066.** عرض رسالة خطأ واضحة ومترجمة للمستخدم في الواجهة الرئيسية عند فشل تحميل الإعلانات أو انتهاء رصيد النقاط.
+- [ ] **067.** تحسين `PaywallScreen.kt` و`PointsWalletScreen.kt` لعرض الأسعار والعملات (USD / EGP) ومزامنة النقاط فوراً بعد الشراء أو التفعيل.
+- [ ] **068.** إصلاح `Onboarding.kt` و`Tour.kt` لكي لا يظهر للمستخدمين العائدين بعد إكماله مرة واحدة.
+- [ ] **069.** تحسين شاشة `SpeedTestScreen.kt` لقياس سرعة التنزيل والرفع والبنج الحقيقي عبر النفق النشط فقط.
+- [ ] **070.** إصلاح شاشة `LiveMonitorPage.kt` لعرض السجلات الحية بدون تسريب ذاكرة عبر تقييد عدد الأسطر (`RingBuffer` بحد 500 سطر).
+- [ ] **071.** تحسين `ManualConfigSheet.kt` و`SubscriptionsSheet.kt` لإظهار معاينة الإعدادات المستوردة قبل الحفظ.
+- [ ] **072.** إصلاح `CrossChainSheet.kt` و`ProxyChainSheet.kt` للتحقق من عدم وجود حلقة دائرية في سلسلة البروكسيات.
+- [ ] **073.** التحقق من استجابة شاشات `GamingScreen.kt` و`RoutingScreen.kt` و`PrivacyPage.kt` على الشاشات الصغيرة والأجهزة اللوحية.
+- [ ] **074.** إزالة الاعتماد على أعداد السيرفرات الثابتة في واجهة أندرويد وقراءتها ديناميكياً من استجابة `/api/v1/meta`.
+- [ ] **075.** إضافة مؤشر مرئي واضح يفرّق بين السيرفر المجاني وسيرفر النقاط وسيرفر Premium+ داخل `PublicServerCard.kt`.
+- [ ] **076.** تحسين `AndroidAiBridge.kt` و`AiAssistantPage.kt` لتقليص استهلاك الذاكرة ومعالجة انقطاع الإنترنت.
+- [ ] **077.** إضافة حفظ واستعادة قائمة المفضلة (`Favorites`) محلياً عبر `SettingsRepository.kt`.
+- [ ] **078.** إصلاح تدوير الشاشة (`Configuration Changes`) في `MainActivity.kt` دون إعادة تشغيل النفق أو فقدان حالة الحوارات المفتوحة.
+- [ ] **079.** تحسين وقت بدء التشغيل (`Cold Start`) بتأجيل تهيئة الإعلانات وخرائط GeoIP للخلفية بعد رسم الشاشة الأولى.
+- [ ] **080.** فحص وإزالة أي مكتبات أو ملفات غير مستخدمة في `app/build.gradle.kts` لتقليل حجم ملف `.apk` النهائي.
+- [ ] **081.** تفعيل `ShrinkResources = true` و`MinifyEnabled = true` لإصدار Release على أندرويد.
+- [ ] **082.** التأكد من عدم وجود `StrictMode` violations (عمليات شبكة أو قرص على Main Thread) في المسار الحرج للاتصال.
+- [ ] **083.** إضافة حماية `Auto-Reconnect` عند عودة الشبكة إذا كان وضع الاتصال التلقائي مفعلاً.
+- [ ] **084.** إصلاح `BackHandler.android.kt` لضمان عدم خروج المستخدم من التطبيق بضغطة رجوع واحدة إذا كان هناك حوار مفتوح.
+- [ ] **085.** مراجعة `CoreCrashLog.kt` وإتاحة زر نسخ/مشاركة تقرير التشخيص من `SupportPage.kt` بعد تنقيحه من الأسرار.
+- [ ] **086.** التحقق من عمل الدفع عبر Google Play Billing وتوافقه مع رصيد الحساب في الخادم (`account_id`).
+- [ ] **087.** إضافة دعم استيراد الروابط من الحافظة (`Clipboard`) بضغطة زر مع إخفاء البيانات الحساسة في السجلات.
+- [ ] **088.** فحص توافق `SshSheet.kt` و`OpenConnectSheet.kt` و`Ikev2Sheet.kt` مع التحقق من صحة المدخلات (Port 1-65535، Host غير فارغ).
+- [ ] **089.** إصلاح ترجمة أسماء الدول في أندرويد باستخدام `Locale` النظام أو جدول موحد مطابق للموقع.
+- [ ] **090.** إجراء اختبار تكامل شامل على جهاز حقيقي/محاكي Android 14 لاتصال `VLESS` و`Shadowsocks` و`OpenVPN` و`WireGuard`.
+- [ ] **091.** فحص استهلاك الذاكرة في `GeoAssetsRepository.kt` عند تحميل قواعد `GeoSite` الكبيرة على أجهزة أندرويد ذات ذاكرة محدودة.
+- [ ] **092.** منع تشغيل خدمتي `TorForegroundService` و`ZVpnService` متعارضتين على المنفذ المحلي نفسه.
+- [ ] **093.** إضافة اختبار وحدة (Unit Test) لتحليل روابط `wireguard://` المحتوية على مفاتيح `+` و`/` و`=` غير مهربة.
+- [ ] **094.** التحقق من عمل `ZTileService` على أندرويد عندما يكون الجهاز مقفلاً (`isLocked`) لحماية المستخدم من فصل VPN دون فتح القفل.
+- [ ] **095.** إصلاح عرض قائمة التطبيقات في `PerAppProxyScreen.kt` باستخدام أيقونات محملة غير متزامنة لمنع تباطؤ الواجهة.
+- [ ] **096.** التأكد من عدم بقاء إشعار متوقف إذا رفض المستخدم إذن `VpnService.prepare()` في النظام.
+- [ ] **097.** إضافة مهلة زمنية (`timeout`) صارمة لفحص البنج في `DnsProbe.kt` لعدم تعليق الواجهة عند غياب الإنترنت.
+- [ ] **098.** مراجعة `VaultScreen.kt` و`VaultImportHost.kt` لتنظيف الملفات المؤقتة بعد استيراد خزنة `.zvx`.
+- [ ] **099.** التحقق من دعم الوضع الداكن والفاتح في شاشات أندرويد دون فقدان تباين النصوص.
+- [ ] **100.** إصلاح ترجمة رسائل الخطأ الصادرة من `FailureReason.kt` لتظهر بلغة المستخدم الحالية.
+
+## القسم 2: تطبيق الكمبيوتر Windows / macOS (`desktop/` + `shared/src/desktopMain/`) [101–185]
+
+- [ ] **101.** توسيع `DesktopVpn.toggle()` في `desktop/src/main/kotlin/com/zvpn/desktop/platform/DesktopVpn.kt:67-72` ليشمل دعم استيراد وتشغيل ملفات `OpenVPN` (.ovpn) عبر `OvpnConfig.toSingBoxFragment` أو محرك مدمج.
+- [ ] **102.** تحديث فلتر السيرفرات في واجهة سطح المكتب لاستبعاد البروتوكولات غير المدعومة بعد (`IKEv2`, `L2TP`, `SSTP`, `OpenConnect`) بدلاً من إظهار خطأ `'This config type isn't supported on desktop yet'` عند `DesktopVpn.kt:155`.
+- [ ] **103.** توحيد معمارية `BundledBinary.kt` و`HevBinary.kt` للتحقق من بصمة `SHA-256` للأنوية المدمجة (`xray.exe`, `sing-box.exe`, `hev-socks5-tunnel.exe`, `wintun.dll`) قبل تشغيلها.
+- [ ] **104.** معالجة حالة غياب `wintun.dll` على ويندوز بتضمينها رسمياً مع المثبّت `.msi` والتحقق منها عند بدء `TunMode.kt` مع رسالة إرشادية واضحة.
+- [ ] **105.** إزالة القيمة الصلبة `dnsHost = "8.8.8.8"` في `DesktopVpn.kt:101,221` واستبدالها بـ DNS القابل للتخصيص من إعدادات المستخدم.
+- [ ] **106.** منع تسريب DNS على ويندوز في `TunMode.kt` عبر ضبط DNS الواجهة الوهمية (`netsh interface ip set dns`) وإعادته تلقائياً إلى DHCP عند الإغلاق.
+- [ ] **107.** منع تسريب IPv6 على ويندوز وماك في `TunMode.kt` عند الاتصال بخادم IPv4 فقط (إضافة مسار IPv6 أو تعطيل IPv6 على المحول أثناء الاتصال).
+- [ ] **108.** إضافة `Runtime.getRuntime().addShutdownHook` لإيقاف `XrayCore` و`TunMode` ومسح `SystemProxy.clear()` تلقائياً حتى لو أُغلق التطبيق قسراً.
+- [ ] **109.** تحسين `SystemProxy.kt` على ويندوز لتعديل سجل المستخدم ثم استدعاء `InternetSetOption` (`INTERNET_OPTION_SETTINGS_CHANGED`) ليطبَّق البروكسي فوراً دون إعادة فتح المتصفح.
+- [ ] **110.** تنظيف البروكسي المتبقي من جلسة منهارة (`crash recovery`) عند بدء تشغيل `Main.kt` إذا لم يكن النفق نشطاً.
+- [ ] **111.** تأمين صلاحيات المجلد المؤقت `work` وملفات الإعدادات JSON المكتوبة لـ `xray`/`sing-box` على ويندوز (`icacls` للمستخدم الحالي فقط) ومسحها فور البدء أو الإغلاق.
+- [ ] **112.** مراجعة جميع خيوط `thread(...)` في `DesktopVpn.kt` واستبدالها بـ `CoroutineScope` منضبطة مع إلغاء سليم عند الضغط السريع على زر الاتصال.
+- [ ] **113.** تأمين `XrayCore.kt` ضد بقاء عمليات يتيمة (`zombie xray.exe` / `sing-box.exe`) عبر ربط PID ومراقبته وتنظيفه في `XrayCoreStopTest.kt`.
+- [ ] **114.** التحقق من عمل `LocalPortPicker.kt` لتفادي تعارض المنافذ (`10808`, `METRICS_PORT`, `SHIM_PORT`) مع تطبيقات أخرى مثل v2rayN أو Clash.
+- [ ] **115.** توحيد دعم `WireGuard` في `DesktopVpn.kt` باستخدام `SingBoxConfigs.prepareForDesktop` بالبنية الحديثة `endpoints` لنسخ `sing-box >= 1.13`.
+- [ ] **116.** إصلاح دعم `Hysteria2` و`TUIC` على ويندوز وماك والتأكد من مرور حركة UDP في `TunMode` (`udpOverTcp` و`hev-socks5-tunnel`).
+- [ ] **117.** تحسين `DesktopStats.kt` و`DesktopSingBoxStats.kt` لقراءة إحصائيات التحميل والرفع اللحظية بدقة بدون تسريب مقابس HTTP.
+- [ ] **118.** إصلاح `DesktopProbe.kt` لفحص صلاحية النفق الفعلي (`204` عبر المنفذ المحلي) وليس فقط فتح المنفذ.
+- [ ] **119.** إصلاح `DesktopVpnDetector.kt` لاكتشاف تعارض وجود برنامج VPN آخر نشط (مثل WARP أو NordVPN) وتنبيه المستخدم.
+- [ ] **120.** تحسين `DesktopDnsTunnel.kt` للتحقق من منافذ 53 وعدم تعطله عند وجود خدمة DNS محلية.
+- [ ] **121.** معالجة `AutoSelect` في `DesktopVpn.kt:140-147` لضمان عدم تعليق التطبيق إذا كانت كل السيرفرات المجمعة بطيئة.
+- [ ] **122.** إصلاح `ProxyChain` على سطح المكتب (`DesktopVpn.kt:148-150`) وإظهار سبب الفشل بوضوح إذا كان أحد القفزات غير صالح.
+- [ ] **123.** تفعيل `Kill Switch` حقيقي لسطح المكتب عبر حظر المسار الافتراضي أو قواعد Firewall مؤقتة قابلة للاسترجاع النظيف.
+- [ ] **124.** ضمان حفظ `geoip.dat` و`geosite.dat` في مجلد بيانات المستخدم الدائم (`%LOCALAPPDATA%\ZVPN`) بدلاً من مجلد التثبيت المحمي على ويندوز.
+- [ ] **125.** تحسين `SshController` على ويندوز لدعم مفاتيح `ed25519` و`ecdsa` بالإضافة إلى كلمة المرور.
+- [ ] **126.** التحقق من توافق `macOS` (`Os.MACOS`): توقيع التطبيق (`codesign`), وعمل `utun123`, وصلاحيات `osascript` في `TunMode.kt:268`.
+- [ ] **127.** إصلاح `SystemProxy.kt` على macOS لاستعادة حالة البروكسي السابقة لجميع واجهات الشبكة (`Wi-Fi`, `Ethernet`, `USB LAN`) وليس `Wi-Fi` فقط.
+- [ ] **128.** تأمين تمرير كلمة مرور المسؤول على macOS/Linux في `AdminPassword.kt` و`AdminPasswordDialog.kt` (مسح `CharArray` بـ `fill(' ')` فور الاستخدام).
+- [ ] **129.** إصلاح ميزة `TrayMenu.kt` (أيقونة شريط المهام) لتحديث الحالة وفتح النافذة بسلاسة على Windows 11 وmacOS.
+- [ ] **130.** إضافة `Single Instance Lock` عبر مقبس محلي أو Lock File في `Main.kt` لمنع فتح نسختين من التطبيق في وقت واحد.
+- [ ] **131.** تحسين أداة `tools/fetch-cores.sh` لتحميل أحدث إصدارات `xray-core` و`sing-box` و`hev-socks5-tunnel` مع التحقق الإلزامي من `SHA256SUMS`.
+- [ ] **132.** فحص `desktop/build.gradle.kts` لضمان تضمين جميع موارد Compose وأيقونات `.ico`/`.icns` بشكل صحيح في `.msi` و`.dmg`.
+- [ ] **133.** إضافة فحص التحديث التلقائي (`Auto-Updater`) في سطح المكتب بالتحقق من `https://z-vpn.site/api/v1/updates` مع التحقق من التوقيع.
+- [ ] **134.** التأكد من نجاح جميع اختبارات `desktop/src/test` (`BundledEnginesTest`, `EnginesLaunchTest`, `ProtocolSupportTest`, `TunModeTest`) في CI.
+- [ ] **135.** توحيد استهلاك ذاكرة JVM في `desktop/build.gradle.kts` (`-Xmx512m` في التشغيل العادي) لتقليل بصمة الرام على الأجهزة الضعيفة.
+- [ ] **136.** تطبيق ثيم ZVPN الداكن الأنيق (`#0b0e14` + `#c6ff00`) في `Theme.desktop.kt` وإزالة أي بقايا نيون سيان.
+- [ ] **137.** إصلاح `PlatformWebView.desktop.kt` لاستخدام متصفح النظام الافتراضي بأمان في عمليات الدفع وتسجيل الدخول بـ Google دون أخطاء JCEF.
+- [ ] **138.** إصلاح دعم السحب بالتمرير (`MouseDragScroll.desktop.kt`) و`Scrollbar.desktop.kt` على ويندوز وماك لتكون سلاسة القوائم احترافية.
+- [ ] **139.** دعم التبديل الفوري بين اللغات الـ 8 واتجاه RTL للعربية والفارسية في واجهة Compose Desktop.
+- [ ] **140.** ربط واجهة سطح المكتب مباشرة بفلتر `/api/v1/servers?platform=windows` (أو `macos`) عند جلب السيرفرات العامة.
+- [ ] **141.** إظهار نوع التشغيل (`TUN Mode` مقابل `System Proxy Mode`) بوضوح في الشاشة الرئيسية لسطح المكتب.
+- [ ] **142.** إضافة زر `Test All` لفحص زمن الاستجابة الفعلي للسيرفرات على سطح المكتب بمهام متوازية محدودة.
+- [ ] **143.** إصلاح مزامنة النقاط والمكافآت في سطح المكتب مع `https://z-vpn.site/api/v1/user/points` عبر `account_id` الثابت في `DesktopKeyValueStore.kt`.
+- [ ] **144.** حماية `DesktopKeyValueStore.kt` على ويندوز بتشفير البيانات الحساسة (DPAPI) أو صلاحيات ملف مقيدة للمستخدم.
+- [ ] **145.** إصلاح استيراد الروابط والملفات (`.zvx`, `.json`, `.txt`, `vless://`) بالسحب والإفلات (`Drag & Drop`) داخل نافذة سطح المكتب.
+- [ ] **146.** إضافة عرض رسوم بيانية حية لاستهلاك البيانات والسرعة دون استهلاك مفرط للـ CPU في `Compose`.
+- [ ] **147.** التحقق من ملف تثبيت `.msi` على ويندوز 10 و11 النظيف (بدون JDK مثبت مسبقاً عبر `jpackage` المدمج).
+- [ ] **148.** التحقق من ملف `.dmg` على macOS (Apple Silicon `arm64` و`x86_64`) وتحديث مسار التحميل في الموقع.
+- [ ] **149.** إضافة خيار `Start on System Boot` وإعادة الاتصال التلقائي على ويندوز وماك.
+- [ ] **150.** معالجة انقطاع الإنترنت أو وضع السكون (`Sleep/Wake`) لإعادة تشغيل النفق تلقائياً عند استيقاظ الحاسوب.
+- [ ] **151.** توثيق وتشغيل اختبارات التكامل لـ `DesktopSettingsModeTest` و`DesktopXrayTest` ضمن `.github/workflows/desktop-release.yml`.
+- [ ] **152.** إضافة شاشة تشخيص بنقرة واحدة تفحص: وجود الأنوية، صلاحيات TUN، حالة DNS، والوصول للباك إند.
+- [ ] **153.** التأكد من عدم تضمين مفاتيح الاختبارات في `desktop/src/test/resources/protocols/all-protocols.json` داخل حزمة الإنتاج.
+- [ ] **154.** تحسين `AdminPasswordDialog.kt` ليظهر برسالة عربية/مترجمة واضحة تشرح سبب طلب صلاحية المسؤول لتفعيل وضع TUN.
+- [ ] **155.** التحقق من أن `ZVPN-Setup.msi` و`ZVPN.dmg` المرفوعين في GitLab/GitHub Releases يطابقان آخر إصدار `latest`.
+- [ ] **156.** إضافة فحص تلقائي لصحة اتصال الإنترنت قبل إعلان فشل السيرفر في `DesktopVpn.kt` لتفريق انقطاع الشبكة المحلية عن تعطل الخادم.
+- [ ] **157.** تحسين `AdminPasswordDialog.kt` على ويندوز لتوضيح الفرق بين وضع System Proxy (بدون صلاحيات) ووضع TUN (يتطلب مسؤول).
+- [ ] **158.** حفظ آخر سيرفر متصل في `DesktopSettings.kt` وتوفير خيار إعادة الاتصال التلقائي عند تشغيل التطبيق.
+- [ ] **159.** إصلاح تحجيم النافذة الدنيا (`Minimum Window Size`) في `Gui.kt` لعدم قص عناصر واجهة الإعدادات على شاشات 1366x768.
+- [ ] **160.** التحقق من إزالة ملفات السجلات القديمة في مجلد `logs/` بتدوير تلقائي (`Log Rotation` بحد 5MB).
+- [ ] **161.** إصلاح دعم الاختصارات ولوحة المفاتيح (`Ctrl+C`, `Ctrl+V`, `Esc`) داخل نوافذ استيراد الروابط في Compose Desktop.
+- [ ] **162.** اختبار `XrayCore.kt` مع بروتوكول `VLESS Reality` و`gRPC` تحت ضغط اتصالات متزامنة عالية على ويندوز.
+- [ ] **163.** التحقق من عدم حجب برنامج Windows Defender أو Gatekeeper للأنوية المدمجة عبر التوقيع الرقمي الموثوق.
+- [ ] **164.** إضافة زر فتح مجلد الإعدادات/السجلات مباشرة من `TrayMenu.kt` لتسهيل الدعم الفني.
+- [ ] **165.** مزامنة رقم الإصدار في `desktop/build.gradle.kts` مع نقطة `/api/v1/updates` لمنع إشعارات التحديث الكاذبة.
+- [ ] **166.** التحقق من عمل التطبيق مع الشاشات عالية الكثافة (`HiDPI` 150%/200%) على Windows 11 وmacOS Retina.
+- [ ] **167.** إضافة دعم استيراد روابط `zvpn://` عبر تسجيل Custom URL Protocol في مثبّت `.msi` و`.dmg`.
+- [ ] **168.** التحقق من إغلاق `DesktopMonitor.kt` لجميع المستمعين عند إغلاق التطبيق من `TrayMenu`.
+- [ ] **169.** فحص توافق `DesktopPlatform.kt` عند وجود أسماء مستخدمين تحتوي مسافات أو أحرفاً عربية في مسار `user.home`.
+- [ ] **170.** توثيق خطوات البناء الكامل لنسخة ويندوز وماك في `docs/` مع متطلبات `jpackage` و`fetch-cores.sh`.
+- [ ] **171.** التحقق من عرض سرعة الرفع والتنزيل في `TrayMenu` أو تلميح الأيقونة بشكل خفيف.
+- [ ] **172.** منع حفظ كلمات مرور الـ `sudo` أو البروكسي في ملفات نصية داخل `DesktopSettings.kt`.
+- [ ] **173.** إصلاح تعارض المنافذ إذا كان المستخدم يشغل نسخة متصفح بـ `zvpn-host` بالتزامن مع تطبيق سطح المكتب.
+- [ ] **174.** التأكد من تنظيف قواعد التوجيه المؤقتة على ويندوز (`route delete`) عند تبديل الشبكة.
+- [ ] **175.** إضافة اختبار تحقق تلقائي من وجود `sing-box` و`xray` و`hev-socks5-tunnel` في حزمة `.msi` النهائية.
+- [ ] **176.** تحسين رسائل الخطأ عند فشل تشغيل `TunMode` لتقديم حل فوري بنقرة واحدة (التبديل التلقائي إلى System Proxy).
+- [ ] **177.** التحقق من عدم استهلاك CPU في الخلفية عند بقاء النافذة مصغّرة في شريط المهام.
+- [ ] **178.** إضافة خيار تصدير واستيراد جميع السيرفرات والإعدادات من شاشة الإعدادات بملف JSON مشفّر.
+- [ ] **179.** التحقق من عمل الدفع عبر الموقع واستلام رمز التفعيل وإدخاله بسلاسة في سطح المكتب.
+- [ ] **180.** إضافة مؤشر مرئي لحالة `WebRTC / DNS Leak Protection` في لوحة التحكم الرئيسية.
+- [ ] **181.** فحص توافق التطبيق مع جدران الحماية الشائعة على ويندوز وإنشاء قاعدة سماح في مثبّت `.msi`.
+- [ ] **182.** توحيد تنسيق التوقيت وعداد مدة الاتصال (`HH:MM:SS`) مع نسخة الهاتف.
+- [ ] **183.** إصلاح أي تباطؤ عند استيراد اشتراك يحتوي على أكثر من 1,000 سيرفر دفعة واحدة.
+- [ ] **184.** تفعيل البحث العربي المطبّع في قائمة السيرفرات على سطح المكتب أسوة بالهاتف.
+- [ ] **185.** إجراء اختبار تحميل وتشغيل كامل على Windows 10 وWindows 11 وmacOS قبل اعتماد الإصدار.
+
+## القسم 3: تطبيق لينكس Linux Desktop (`desktop/` Linux + `TunMode.kt` + Packaging + CI) [186–255]
+
+- [ ] **186.** إصلاح آلية رفع الصلاحيات في `TunMode.kt:65-86` على لينكس لدعم `pkexec` (مع ملف `.policy` مخصص في `/usr/share/polkit-1/actions/com.zvpn.tun.policy`) لتفادي طلب كلمة المرور المتكرر.
+- [ ] **187.** استبدال تنفيذ سكربت `/bin/sh` المؤقت في `TunMode.kt:66,85` باستدعاء مباشر بمسار ثابت مملوك لـ `root` أو `setcap cap_net_admin,cap_net_bind_service+eip` على `hev-socks5-tunnel`.
+- [ ] **188.** حل مشكلة غياب `DISPLAY`/`WAYLAND_DISPLAY` عند استدعاء `pkexec` من تطبيقات Compose Desktop على Wayland (GNOME / KDE).
+- [ ] **189.** تأمين `SystemProxy.kt` على لينكس لدعم بيئات سطح المكتب المتعددة: GNOME (`gsettings`), KDE (`kwriteconfig5`/`kwriteconfig6`), ومتغيرات البيئة.
+- [ ] **190.** حل مشكلة تسريب DNS على لينكس (`systemd-resolved` / `resolvectl` مقابل `/etc/resolv.conf`) وإعادة DNS الأصلي فور الفصل.
+- [ ] **191.** إصلاح `TunMode.kt` لحذف واجهة `tun0` ومسارات التوجيه (`ip route del`) بالكامل إذا انهار `hev-socks5-tunnel` أو أُغلق التطبيق بـ `SIGTERM`/`SIGINT`.
+- [ ] **192.** تأمين تمرير كلمة مرور `sudo -S` في `TunMode.kt:85` عبر إغلاق مجرى الإدخال فوراً ومسح مصفوفة الأحرف، ومنع ظهورها في سجلات الأخطاء.
+- [ ] **193.** التحقق من عمل `hev-socks5-tunnel` و`xray` و`sing-box` على معمارية لينكس `x86_64` (و`aarch64`) مع ضبط أذونات التنفيذ (`chmod +x`) في `BundledBinary.kt`.
+- [ ] **194.** إصلاح حزمة `.deb` (`packageDeb` في `desktop/build.gradle.kts`) لإدراج الاعتماديات النظامية المطلوبة (`iproute2`, `libfuse2`, `policykit-1`) وملف `.desktop` والأيقونة.
+- [ ] **195.** إصلاح حزمة `AppImage` (`createDistributable` + `appimagetool`) على لينكس الحديث (Ubuntu 24.04+ حيث `libfuse2t64` غير مثبت افتراضياً) بتوفير Type-2 runtime متوافق.
+- [ ] **196.** إصلاح `TrayMenu.kt` على لينكس (`AppIndicator` / `libayatana-appindicator3`) لأن `java.awt.SystemTray` لا يعمل افتراضياً على GNOME Wayland الحديث.
+- [ ] **197.** معالجة `PlatformWebView.desktop.kt` على لينكس لتفادي أعطال JCEF أو ضعف تسريع العتاد (`--disable-gpu` fallback) وفتح الروابط الخارجية عبر `xdg-open` بأمان.
+- [ ] **198.** معالجة تعارض `nftables` مقابل `iptables` عند تطبيق `Kill Switch` على توزيعات لينكس الحديثة (Ubuntu 24.04, Debian 12, Fedora, Arch).
+- [ ] **199.** إضافة فحص وجود `/dev/net/tun` على لينكس (وإرشاد أو `modprobe tun`) قبل محاولة تشغيل `TunMode`.
+- [ ] **200.** إصلاح دعم بروتوكول `OpenVPN` على لينكس إما عبر `sing-box` أو ربط `openvpn` CLI المحلي بطريقة آمنة دون حقن أوامر.
+- [ ] **201.** التحقق من عمل `IPv6` على لينكس في وضع TUN (`ip -6 route` / تعطيل IPv6 على الواجهة عند عدم دعم الخادم لـ IPv6).
+- [ ] **202.** إضافة خدمة `systemd` اختيارية أو مستمع `DBus` لاستئناف الاتصال بسلاسة بعد Sleep/Hibernate على لينكس.
+- [ ] **203.** إصلاح مسارات التخزين على لينكس لتتبع معيار XDG (`~/.config/zvpn`, `~/.local/share/zvpn`, `~/.cache/zvpn`).
+- [ ] **204.** تنظيف `.gitlab-ci.yml` و`.github/workflows/desktop-release.yml` لبناء `.deb` و`AppImage` تلقائياً ورفعهما بوسم `latest`.
+- [ ] **205.** حل مشكلة حصة دقائق GitLab (`ci_quota_exceeded`) أو نقل مهام بناء لينكس بالكامل إلى GitHub Actions لضمان إصدارات مستمرة.
+- [ ] **206.** اختبار تثبيت `zvpn_amd64.deb` عبر `apt install ./zvpn_amd64.deb` وتشغيل `ZVPN.AppImage` على Ubuntu 22.04 و24.04 وFedora.
+- [ ] **207.** التحقق من عمل `xdg-desktop-portal` عند فتح روابط المتصفح أو استيراد الملفات داخل AppImage.
+- [ ] **208.** دعم خيار تشغيل `hev-socks5-tunnel` عبر خدمة `systemd` محلية (`zvpn-helper.service`) لعدم طلب كلمة مرور في كل اتصال.
+- [ ] **209.** فحص توافق التطبيق مع توزيعات Debian 12 وUbuntu 24.04 وFedora 40 وArch Linux.
+- [ ] **210.** إصلاح خطوط العربية (`IBM Plex Sans Arabic` / `Noto Sans Arabic`) في حزمة لينكس لضمان عدم ظهور مربعات في `Compose Desktop`.
+- [ ] **211.** معالجة صلاحيات `/etc/resolv.conf` عندما يكون رابطاً رمزياً مداراً بواسطة `NetworkManager` أو `systemd-resolved`.
+- [ ] **212.** التحقق من استعادة جدول التوجيه (`ip rule` و`ip route`) بالكامل عند انقطاع كابل الشبكة أو فصل Wi-Fi فجأة.
+- [ ] **213.** إضافة فحص وجود `libayatana-appindicator3` أو توفير نافذة تحكم بديلة إذا لم تدعم البيئة أيقونة الشريط.
+- [ ] **214.** اختبار `BundledBinary.kt` على أنظمة ملفات مثبتة بخيار `noexec` في `/tmp` باستخدام `~/.local/share/zvpn/bin` بدلاً منه.
+- [ ] **215.** ضبط `StartupWMClass` في ملف `.desktop` الخاص بحزمة `.deb` و`AppImage` لتتجمع الأيقونة بشكل صحيح في شريط المهام.
+- [ ] **216.** التحقق من دعم أنوية `xray` و`sing-box` على لينكس للبروتوكولات `VLESS`, `VMess`, `Trojan`, `Shadowsocks`, `WireGuard`, `Hysteria2`.
+- [ ] **217.** إضافة خيار تشغيل التطبيق مصغراً في الشريط (`--minimized`) عند الإقلاع التلقائي عبر `~/.config/autostart/zvpn.desktop`.
+- [ ] **218.** فحص توافق الواجهة الرسومية مع Wayland الأصلي وXWayland لمنع وميض النوافذ المنبثقة.
+- [ ] **219.** إضافة اختبار آلي في GitHub Actions يبني `.deb` ويفحص محتواه بـ `dpkg-deb -c` ويتأكد من عدم نقصان أي مكتبة.
+- [ ] **220.** التحقق من عمل استيراد الروابط عبر `zvpn://` من المتصفح في لينكس عبر `MimeType=x-scheme-handler/zvpn;`.
+- [ ] **221.** منع بقاء ملفات القفل (`lock`) بعد انقطاع الكهرباء أو قتل العملية بـ `kill -9` على لينكس.
+- [ ] **222.** التحقق من دعم بروتوكول `SSH Tunnel` و`DNS Tunnel` على لينكس مع فحص صلاحيات المنافذ غير الجذرية (`> 1024`).
+- [ ] **223.** إصلاح عرض الحوارات المنبثقة على شاشات متعددة (Multi-Monitor) في بيئات X11 وWayland.
+- [ ] **224.** توفير سكربت إلغاء تثبيت نظيف يزيل ملفات الخدمة وPolicyKit عند حذف الحزمة.
+- [ ] **225.** إضافة دعم تعدد اللغات الكامل في حزم لينكس والتأكد من قراءة متغير `LANG`.
+- [ ] **226.** التحقق من توافق حجم الذاكرة وحدود `ulimit -n` (File Descriptors) عند فتح اتصالات متزامنة كثيرة.
+- [ ] **227.** إضافة فحص تشخيصي في الواجهة يكشف سبب فشل TUN على لينكس (مثل غياب `pkexec` أو `ip` أو `tun` kernel module).
+- [ ] **228.** اختبار تمرير حركة IPv4 وDNS عبر `tun0` باستخدام `curl` و`dig` والتحقق من عدم تسرب IP الحقيقي.
+- [ ] **229.** ضبط تباين الألوان وحجم الخط الافتراضي على توزيعات لينكس المختلفة.
+- [ ] **230.** التحقق من صحة روابط تحميل `.deb` و`AppImage` في الصفحة الرئيسية للموقع.
+- [ ] **231.** اختبار التحديث من إصدار قديم إلى الإصدار الجديد عبر `dpkg -i` دون فقدان إعدادات المستخدم.
+- [ ] **232.** مراجعة أذونات جميع الملفات داخل `.deb` لضمان ملكيتها لـ `root:root` وصلاحيات `0755`/`0644` الصحيحة.
+- [ ] **233.** التأكد من خلو مخرجات الطرفية من أي معلومات حساسة عند تشغيل التطبيق من سطر الأوامر.
+- [ ] **234.** دعم خيار إيقاف IPv6 مؤقتاً عبر `sysctl` داخل الجلسة وإعادته تلقائياً عند الفصل (مع حفظ القيمة الأصلية).
+- [ ] **235.** إضافة دعم اختبار البنج الحقيقي بالوضع غير الجذري (TCP Connect) بدلاً من ICMP الخام الذي قد يتطلب `CAP_NET_RAW`.
+- [ ] **236.** تضمين ملاحظات التثبيت والتشغيل السريع على لينكس في ملف `README` والموقع.
+- [ ] **237.** التحقق من عدم تعارض `hev-socks5-tunnel` مع حاويات Docker أو واجهات `virbr0`/`wg0` على أجهزة المطورين.
+- [ ] **238.** إضافة دعم `Proxy Mode` كبديل فوري آمن إذا رفض المستخدم إدخال كلمة مرور `sudo`/`pkexec`.
+- [ ] **239.** فحص وتحديث سكربت `tools/fetch-cores.sh` ليدعم معماريتي `linux-amd64` و`linux-arm64`.
+- [ ] **240.** التأكد من نظافة إغلاق خيوط الشبكة عند الضغط على `Quit` من قائمة `TrayMenu`.
+- [ ] **241.** إجراء اختبار استقرار لمدة ساعة متواصلة تحت ضغط تحميل وتصفح على Ubuntu Desktop.
+- [ ] **242.** التحقق من أن `AppImage` يعمل بدون الحاجة لتبعيات خارجية إضافية قدر الإمكان.
+- [ ] **243.** مراجعة جميع ملفات `.kt` المشتركة مع ويندوز للتأكد من عدم وجود مسارات `\` صلبة تكسر لينكس.
+- [ ] **244.** إضافة وسم إصدار واضح في نافذة `AboutSheet.kt` يطابق الإصدار الفعلي للـ `.deb`/`AppImage`.
+- [ ] **245.** التحقق من عمل `AutoSelect` واختيار أسرع خادم على لينكس بسلاسة.
+- [ ] **246.** توثيق قائمة البروتوكولات المعتمدة للينكس ومطابقتها مع استجابة الباك إند.
+- [ ] **247.** التأكد من استجابة الموقع في تحميل حزمة لينكس بسرعة عالية عبر GitHub/GitLab Releases.
+- [ ] **248.** مراجعة سياسة الخصوصية وتوضيح صلاحيات `TUN` للمستخدم في نافذة الموافقة الأولى.
+- [ ] **249.** إغلاق كافة التنبيهات غير المترجمة وتحويلها لنظام `strings` الموحد.
+- [ ] **250.** إعادة التحقق النهائي من اختبارات `desktop:test` بعد تطبيق جميع إصلاحات لينكس.
+- [ ] **251.** توثيق حزمة التثبيت والتشغيل لـ ZVPN Linux في دليل واحد مختصر.
+- [ ] **252.** التأكد من عمل الإشعارات النظامية (`notify-send` / Desktop Notifications) على لينكس عند الاتصال والفصل.
+- [ ] **253.** اختبار التبديل السريع بين الخوادم (`Switch Server`) دون الحاجة لإعادة إدخال كلمة مرور `sudo` في كل مرة.
+- [ ] **254.** التحقق من عمل `Split Tunneling` (استثناء النطاقات المحلية) على `tun0` في لينكس.
+- [ ] **255.** مراجعة أمان `DesktopSettings.kt` عند حفظ تفضيل `TUN` مقابل `Proxy` على لينكس.
+
+## القسم 4: إضافة جوجل كروم Chrome Extension & Native Host (`chrome-extension/` + `chrome-extension-host/`) [256–325]
+
+- [ ] **256.** إزالة ثغرة **DOM XSS** في `chrome-extension/popup/popup.js:543,618` بتطبيق دالة `escapeHtml()` على جميع الحقول القادمة من السيرفرات (`s.name`, `s.country`, `c.continent`, `locName`) أو بناء العناصر عبر `textContent`.
+- [ ] **257.** التحقق من عدم وجود أي `innerHTML` غير محمي في `chrome-extension/options/options.js`.
+- [ ] **258.** تشديد `content_security_policy` في `chrome-extension/manifest.json:50-52` بإضافة `connect-src 'self' https://z-vpn.site https://zvpn-backend.xocqoc.workers.dev;`.
+- [ ] **259.** مراجعة الأذونات في `chrome-extension/manifest.json:32-43` وإزالة أي إذن غير مستخدم فعلياً (`activeTab`, `scripting`, `webRequest`, `identity`) لتسهيل مراجعة Chrome Web Store.
+- [ ] **260.** التحقق من `host_permissions` في `manifest.json` وقصرها على المطلوب فقط.
+- [ ] **261.** إضافة تحقق من صحة بنية `sing-box` JSON المولّدة في `chrome-extension/background/engine.js` (منع القيم الشاذة في المنافذ أو العناوين).
+- [ ] **262.** تأمين `chrome-extension-host/main.go` و`core_singbox.go` عند معالجة `startArgs` ومنع أي مسار ملفات غير آمن (`Path Traversal`).
+- [ ] **263.** حذف الملفات الثابتة المهملة مثل `chrome-extension/data/countries.json` لتقليل حجم الإضافة.
+- [ ] **264.** تنظيف `chrome-extension/options/options.html` و`options.js` ومطابقتهما مع بنية الوضع الهجين الجديد (`Direct SOCKS5/HTTP` + `Native Host`).
+- [ ] **265.** التحقق من عدم تسريب أي مفاتيح أو أسرار داخل `chrome-extension/background/service-worker.js` أو `popup.js`.
+- [ ] **266.** إنشاء GitHub Actions Workflow لبناء `zvpn-host.exe` (Windows) و`zvpn-host` (Linux/macOS) من `chrome-extension-host/` وربطه مع `sing-box` تلقائياً.
+- [ ] **267.** تحديث موقع `z-vpn.site` لإتاحة تحميل مثبّت `ZVPN Browser Helper` بنقرة واحدة.
+- [ ] **268.** تحديث `chrome-extension-host/install/com.zvpn.host.json` لإدراج معرّف الإضافة الثابت (`chrome-extension://<EXTENSION_ID>/`) بدلاً من `chrome-extension://*/` لأن Chrome يرفض `*` في `allowed_origins`!
+- [ ] **269.** تحديث `chrome-extension-host/install/install-windows.ps1` لقبول أو اكتشاف `ExtensionId` الفعلي وتوليد `allowed_origins` صالح 100%.
+- [ ] **270.** إضافة دعم بروتوكول `VMess` و`Hysteria2` في `chrome-extension/background/engine.js` عند استخدام `sing-box` Native Host.
+- [ ] **271.** تطوير آلية `probeActiveProxy()` في `service-worker.js` لاختبار السيرفرات دورياً وتحديث `servers_fallback.json` في الخلفية.
+- [ ] **272.** إضافة زر **تحديث السيرفرات (↻ Refresh)** في واجهة `popup.html` تبويب السيرفرات لجلب أحدث قائمة مفحوصة يدوياً.
+- [ ] **273.** توفير Endpoint مخصص لإضافة المتصفح (`/api/v1/servers?platform=chrome&verified=true`) يرد في أقل من 300ms.
+- [ ] **274.** تحسين `engine.js`: دعم روابط `vless://` مع `network=xhttp`/`splithttp` عبر اختيار `xray` core في `zvpn-host` تلقائياً.
+- [ ] **275.** التأكد من أن `service-worker.js` يغلق `stopCore()` ويمسح `clearProxy()` عند تعطل المنفذ المحلي أو إزالة الإضافة.
+- [ ] **276.** إضافة مؤشر مرئي للوقت المتبقي لاختبار النفق (`Connecting & Verifying tunnel…`) حتى لا يظن المستخدم أن الزر لا يستجيب.
+- [ ] **277.** تفعيل خيار `Bypass List` (الاستثناءات مثل المواقع المحلية) في صفحة `options.html` وتطبيقه في `applyProxyEndpoint`.
+- [ ] **278.** تفعيل خيار تبديل `WebRTC Anti-Leak Shield` من صفحة الإعدادات `options.html` مع إظهار حالته الحقيقية.
+- [ ] **279.** التحقق من ترجمة جميع النصوص الجديدة (`Direct Mode Ready`, `Add VLESS/WG`, `All`, `SOCKS5`, `HTTP`, `VLESS`, `Trojan`, `Shadowsocks`, `WireGuard`) في `_locales/*/messages.json` الـ 8.
+- [ ] **280.** إضافة لغة الفارسية (`fa`) إلى قائمة `<select id="langSwitcher">` في `popup.html` لتتطابق مع `_locales/fa/messages.json`.
+- [ ] **281.** توحيد معالجة أخطاء الدفع والترخيص داخل `popup.js` وعرض رسائل مترجمة بالكامل.
+- [ ] **282.** إصلاح عرض أزرار البروتوكولات (`proto-chips`) لتظهر بأزرار تمرير أنيقة بدون قص كلمة `Shadowsocks` على الحافة.
+- [ ] **283.** التأكد من تحديث `zvpn-chrome-extension.zip` ونسخة `Downloads` تلقائياً في كل إصدار جديد.
+- [ ] **284.** اختبار تحميل الإضافة في Chrome وMicrosoft Edge وBrave والتأكد من عمل `SOCKS5` و`HTTP` مباشرة وعمل `VLESS` مع `zvpn-host.exe`.
+- [ ] **285.** تحسين `service-worker.js` لحفظ حالة الاتصال واستعادتها بسلاسة بعد استيقاظ Service Worker من السكون في MV3.
+- [ ] **286.** إضافة مؤشر واضح يظهر البروتوكول النشط ومنفذ الاستماع المحلي (أو عنوان البروكسي) في بطاقة الموقع المختار.
+- [ ] **287.** إضافة زر نسخ معرف الحساب (`account_id`) وسرعة التصفح في الصفحة الرئيسية للإضافة.
+- [ ] **288.** التحقق من عمل الإشعارات (`chrome.notifications`) في Windows وmacOS وLinux عند الاتصال والفصل والمكافآت.
+- [ ] **289.** إصلاح حالة `connected_server` عند فتح النافذة بعد انقطاع الإنترنت وإظهار زر إعادة المحاولة.
+- [ ] **290.** إضافة خيار التبديل التلقائي إلى أسرع سيرفر شغّال بنقرة واحدة (`One-Click Smart Connect`).
+- [ ] **291.** تحسين `popup.css` لدعم النصوص الطويلة في اللغات الروسية والألمانية دون كسر أزرار التبويبات.
+- [ ] **292.** فحص توافق الإضافة مع `manifest.json` وتحديث رقم الإصدار (`1.0.5` / `1.1.0`) عند الإطلاق.
+- [ ] **293.** إضافة اختبار آلي (`node` unit test) يتحقق من `buildSingBoxConfig` في `engine.js` لجميع البروتوكولات الأربعة (`vless`, `trojan`, `shadowsocks`, `wireguard`).
+- [ ] **294.** دعم روابط `vless://` بدون معاملات اختيارية (مثل غياب `fp` أو `type`) بقيم افتراضية آمنة في `engine.js`.
+- [ ] **295.** دعم روابط `ss://` ذات الأحرف الخاصة أو Base64 URL-safe في `parseShadowsocks()` داخل `engine.js`.
+- [ ] **296.** دعم معامل `reserved` و`mtu` وIPv6 الاختياري في `parseWireGuard()` داخل `engine.js`.
+- [ ] **297.** التأكد من إغلاق `port.disconnect()` بأمان عند إيقاف الاتصال يدوياً من المستخدم.
+- [ ] **298.** إضافة مهلة استجابة مرنة لـ `checkEngineStatus()` (1.5 ثانية بدلاً من 4 ثوانٍ) لتسريع التحديث البصري.
+- [ ] **299.** تنظيف الكود المكرر في `popup.js` بين نقر صف السيرفر وزر الاتصال الرئيسي.
+- [ ] **300.** إضافة فلترة البحث لتشمل رمز الدولة (`US`, `DE`) واسمها العربي والإنجليزي والبروتوكول معاً.
+- [ ] **301.** حماية `chrome.storage.local` من الامتلاء بتحديد حد أقصى لحجم `cached_servers` (مثلاً 500 سيرفر مفحوص).
+- [ ] **302.** إضافة زر فحص زمن الاستجابة للسيرفرات المعروضة داخل تبويب السيرفرات.
+- [ ] **303.** تضمين دليل تثبيت `zvpn-host` خطوة بخطوة داخل `options/options.html` لمن يريد تشغيل `VLESS/Trojan/SS/WG`.
+- [ ] **304.** التحقق من عمل الإضافة على وضع التصفح المتخفي (`Incognito`) مع تنبيه المستخدم إذا لزم تفعيل الإذن.
+- [ ] **305.** إضافة تحذير عند وجود إضافة VPN أخرى تتحكم في `chrome.proxy.settings` (`levelOfControl === 'controlled_by_other_extensions'`).
+- [ ] **306.** إصلاح منطق مكافآت الإعلانات في `popup.js` بالاعتماد على توقيت `chrome.storage.local` بدلاً من `localStorage` المنفصل.
+- [ ] **307.** التحقق من عمل أزرار الدفع (Stripe / PayPal / Crypto) وفتح رابط الخروج من الموقع بشكل سليم.
+- [ ] **308.** اختبار تفعيل مفتاح الترخيص (`ACTIVATE_LICENSE`) داخل تبويب الحساب وتحديث حالة VIP فوراً.
+- [ ] **309.** مراجعة الأيقونات (`icon16`–`icon128` و`logo_connected`/`disconnected`) للتأكد من وضوحها على الخلفيات الداكنة والفاتحة.
+- [ ] **310.** إزالة أي استيرادات أو خطوط خارجية غير ضرورية قد تتعطل عند انقطاع الشبكة.
+- [ ] **311.** إضافة دعم اختصارات لوحة المفاتيح (`Ctrl+Shift+Z`) لفتح نافذة الإضافة بسرعة.
+- [ ] **312.** توفير رابط مباشر لسياسة الخصوصية في صفحة المتجر وتبويب الحساب.
+- [ ] **313.** التحقق من خلو الإضافة تماماً من أي تحذيرات في `chrome://extensions` (`Errors` tab).
+- [ ] **314.** تحديث حزمة `zvpn-chrome-extension.zip` ورفعها إلى المستودع وقسم التحميل في الموقع.
+- [ ] **315.** التأكد من تطابق أرقام السيرفرات في الإضافة مع السيرفرات المفحوصة العاملة فقط.
+- [ ] **316.** إضافة زر الإبلاغ السريع عن سيرفر معطّل داخل صف السيرفر في `popup.js` ليرسل إلى `/api/v1/servers/report-dead`.
+- [ ] **317.** تحسين عرض شريط التقدم عند البحث عن أسرع خادم عامل عبر `Auto-Failover`.
+- [ ] **318.** اختبار `chrome.alarms` لتوزيع نقاط الاتصال المستمر وحفظ سلسلة الأيام (`Daily Streak`) بدقة.
+- [ ] **319.** التأكد من عدم وجود تسريب للطلبات المباشرة أثناء تبديل السيرفرات (`Switch Server`) عبر تحديث البروكسي ذرياً.
+- [ ] **320.** إضافة دعم فحص `IP` الحالي للمستخدم عبر النفق لعرض الموقع الجغرافي الجديد بعد الاتصال.
+- [ ] **321.** مراجعة `chrome-extension-host/install/install-macos.sh` وتحديث مساراته إلى `com.zvpn.host`.
+- [ ] **322.** إضافة سكربت تثبيت `chrome-extension-host/install/install-linux.sh` لـ Chrome/Chromium/Brave على لينكس.
+- [ ] **323.** التأكد من عدم تعارض `zvpn-host.exe` مع منافذ التطبيقات الأخرى عبر اختيار منفذ عشوائي حر في `core_start.go`.
+- [ ] **324.** تجهيز حزمة النشر لـ Chrome Web Store (الأيقونة 128px، صور العرض 1280x800، مبررات الأذونات).
+- [ ] **325.** إجراء اختبار تكامل كامل للإضافة على Chrome 130+ بعد تطبيق جميع الإصلاحات.
+
+## القسم 5: إنشاء وتكييف إضافة فايرفوكس Firefox Extension (`firefox-extension/`) [326–375]
+
+- [ ] **326.** نسخ هيكل `chrome-extension/` إلى مجلد جديد `c:\VPN\firefox-extension\` مع الحفاظ على تصميم ZVPN الموحد (`#0b0e14` + `#c6ff00`).
+- [ ] **327.** إضافة قسم `browser_specific_settings.gecko` في `firefox-extension/manifest.json` (`"id": "zvpn@z-vpn.site"`, `"strict_min_version": "109.0"`).
+- [ ] **328.** تعديل `background` في `firefox-extension/manifest.json` لدعم Firefox (`"scripts": ["background/service-worker.js"]` مع `"type": "module"`).
+- [ ] **329.** استبدال `chrome.proxy.settings` غير المتوافق في فايرفوكس بنظام **`browser.proxy.onRequest.addListener`** لإرجاع `{ type: 'socks', host, port, proxyDNS: true }` أو `{ type: 'http', host, port }`.
+- [ ] **330.** تفعيل `proxyDNS: true` في كائن `ProxyInfo` داخل `browser.proxy.onRequest` لمنع تسريب استعلامات DNS في فايرفوكس تماماً.
+- [ ] **331.** دعم قائمة الاستثناءات (`localhost`, `127.0.0.1`, `::1`, النطاقات المحلية) داخل دالة `proxy.onRequest` لإرجاع `{ type: 'direct' }`.
+- [ ] **332.** تحديث كود `WebRTC Anti-Leak` في فايرفوكس لاستخدام `browser.privacy.network.webRTCIPHandlingPolicy.set({ value: 'disable_non_proxied_udp' })`.
+- [ ] **333.** معالجة `browser.proxy.onError` في فايرفوكس لتفعيل نفس آلية `Auto-Failover` والتنظيف الفوري عند تعطل البروكسي.
+- [ ] **334.** إنشاء طبقة تجريد `browserApi.js` موحدة تستخدم `globalThis.browser ?? globalThis.chrome` لعمل جميع دوال `storage`, `runtime`, `alarms`, `notifications`, `tabs` بسلاسة.
+- [ ] **335.** تعديل `firefox-extension/manifest.json` لاستخدام `action` (MV3) أو `browser_action` (MV2) حسب الإصدار المعتمد وإزالة المفاتيح الخاصة بـ Chrome فقط.
+- [ ] **336.** تحديث CSP في `firefox-extension/manifest.json` لقبول الخطوط والاتصال بـ `https://z-vpn.site` بدون تحذيرات Firefox AMO Validator.
+- [ ] **337.** إعداد ملف Native Messaging Manifest الخاص بفايرفوكس `chrome-extension-host/install/com.zvpn.host.firefox.json` مع `"allowed_extensions": ["zvpn@z-vpn.site"]`.
+- [ ] **338.** تحديث `install-windows.ps1` و`install-macos.sh` و`install-linux.sh` لتسجيل مسار Native Messaging لفايرفوكس في `HKCU\Software\Mozilla\NativeMessagingHosts\com.zvpn.host` و`~/.mozilla/native-messaging-hosts/com.zvpn.host.json`.
+- [ ] **339.** تعديل `service-worker.js` و`popup.js` في `firefox-extension/` لإرسال `?platform=firefox` عند السحب من الباك إند.
+- [ ] **340.** التحقق من عرض الـ Popup في فايرفوكس (ضبط العرض `380px` ومنع شريط التمرير الأفقي في `popup.css`).
+- [ ] **341.** اختبار `Intl.DisplayNames` وقائمة الـ 8 لغات مع RTL في فايرفوكس للتأكد من عدم وجود فروق في الخطوط أو التنسيق.
+- [ ] **342.** تطبيق `escapeHtml()` على جميع العناصر المولّدة في `popup.js` لأن مراجعة **Mozilla AMO** ترفض أي `innerHTML` غير معقّم تلقائياً.
+- [ ] **343.** تجنب استخدام أي `eval` أو `new Function` أو سكربتات مضمنة (`inline scripts`) للامتثال التام لمتطلبات مراجعة إضافات فايرفوكس.
+- [ ] **344.** اختبار الإضافة عبر `about:debugging` → `Load Temporary Add-on` على فايرفوكس والتحقق من عمل `SOCKS5` و`HTTP` مباشرة و`VLESS/Trojan/SS/WG` عبر `com.zvpn.host`.
+- [ ] **345.** بناء حزمة `.xpi` / `.zip` نظيفة (`zvpn-firefox-extension.zip`) وتوفير رابط تحميلها الرسمي داخل الموقع وفي GitLab/GitHub Releases.
+- [ ] **346.** إضافة ملف بناء/تغليف آلي `scripts/build-firefox.ps1` لتحديث `firefox-extension/` وتوليد الحزمة المضغوطة.
+- [ ] **347.** تكييف `popup.js` في فايرفوكس للتعامل مع فتح الروابط في التبويب الجديد (`browser.tabs.create`) وإغلاق الـ Popup تلقائياً بسلاسة.
+- [ ] **348.** معالجة `browser.storage.session` في فايرفوكس (توفير بديل عبر `storage.local` أو متغير ذاكرة للإصدارات الأقدم).
+- [ ] **349.** التحقق من أن `browser.action.setBadgeText` و`setBadgeBackgroundColor` يعملان في فايرفوكس بدون أخطاء.
+- [ ] **350.** إضافة فحص `browser.extension.isAllowedIncognitoAccess()` في فايرفوكس وتنبيه المستخدم عند الحاجة.
+- [ ] **351.** تعديل `options.js` في فايرفوكس لإدارة استثناءات المواقع وتمريرها مباشرة إلى `proxy.onRequest`.
+- [ ] **352.** اختبار `browser.proxy.onRequest` في فايرفوكس مع روابط `http://` و`https://` و`ws://` و`wss://`.
+- [ ] **353.** تأمين تعامل `proxy.onRequest` مع طلبات `localhost` و`127.0.0.1` و`z-vpn.site`.
+- [ ] **354.** تعديل نصوص واجهة فايرفوكس لإزالة أي إشارة إلى `Chrome` واستبدالها بـ `Firefox`.
+- [ ] **355.** اختبار التوافق الكامل لإضافة فايرفوكس على Windows وLinux وmacOS.
+- [ ] **356.** إضافة حزمة `zvpn-firefox-extension` إلى جدول التحميلات في `website.js` و`index.js`.
+- [ ] **357.** التحقق من نجاح فحص `web-ext lint` على مجلد `firefox-extension/` بدون أي أخطاء أو تحذيرات حرجة.
+- [ ] **358.** إعداد حساب المطور على `addons.mozilla.org` وتجهيز لقطات الشاشة والوصف لرفع الإضافة رسمياً.
+- [ ] **359.** إضافة فحص تعارض إضافات البروكسي الأخرى في فايرفوكس وعرض تنبيه واضح للمستخدم.
+- [ ] **360.** التحقق من عمل `notifications` في فايرفوكس على ويندوز ولينكس دون الحاجة لأذونات إضافية.
+- [ ] **361.** دعم التبديل التلقائي (`Auto-Failover`) عند استلام خطأ بروكسي في `browser.proxy.onError`.
+- [ ] **362.** ضمان بقاء الـ Proxy نظيفاً (`direct`) فور الضغط على `Disconnect` أو إغلاق المتصفح.
+- [ ] **363.** تحديث جدول الـ 8 لغات في `firefox-extension/_locales/` لتشمل مسمى Firefox Add-on.
+- [ ] **364.** إضافة أداة فحص التوصيل الحية (`generate_204`) داخل `firefox-extension` لضمان عدم تعليق التصفح على بروكسي ميت.
+- [ ] **365.** التحقق من عمل النسخة الاحتياطية `servers_fallback.json` داخل فايرفوكس بسرعة 0ms.
+- [ ] **366.** توثيق خطوات تثبيت إضافة فايرفوكس ومساعد `com.zvpn.host` في قسم الدعم بالموقع.
+- [ ] **367.** تضمين أيقونات SVG/PNG عالية الدقة مناسبة لشريط أدوات فايرفوكس.
+- [ ] **368.** التأكد من أن استخدام `browser.i18n` يعمل بنفس الدقة في فايرفوكس.
+- [ ] **369.** فحص سلوك الإضافة عند تفعيل `HTTPS-Only Mode` في فايرفوكس مع بروكسيات HTTP/SOCKS5.
+- [ ] **370.** إضافة `firefox-extension/` لفرع `rebrand/zvpn` ودمج اختبار `web-ext lint` في CI.
+- [ ] **371.** مراجعة سياسة الصلاحيات في `firefox-extension/manifest.json` وحذف أي إذن غير مستخدم.
+- [ ] **372.** إجراء اختبار تحميل حقيقي على Firefox Developer Edition وFirefox Stable.
+- [ ] **373.** التحقق من عمل الـ Native Messaging مع `zvpn-host` على فايرفوكس لتشغيل `VLESS`, `Trojan`, `Shadowsocks`, `WireGuard`.
+- [ ] **374.** تحسين تجربة المستخدم في فايرفوكس بإظهار حالة المحرك الهجين بوضوح في أعلى الـ Popup.
+- [ ] **375.** توليد وتوقيع حزمة فايرفوكس النهائية وتجهيزها للنشر.
+
+## القسم 6: تحليل الموقع الإلكتروني Website & Server Hub & SEO (`website.js` + `servers_page.js` + `seo.js`) [376–435]
+
+- [ ] **376.** إضافة دالة `escapeHtml(str)` في `backend/src/servers_page.js` وتطبيقها على جميع حقول السيرفر (`s.name`, `s.country`, `s.city`, `s.host`, `s.protocol`) قبل إدخالها في `innerHTML` عند السطر `2063` و`2106` لمنع أي ثغرة **DOM XSS**.
+- [ ] **377.** تطبيق `escapeHtml(str)` في `backend/src/website.js` على أي بيانات ديناميكية تُعرض في الجداول أو البطاقات أو النوافذ المنبثقة.
+- [ ] **378.** تشديد سياسة `Content-Security-Policy` في `backend/src/index.js:1012,1048` وتقليل الاعتماد على `'unsafe-inline'` قدر الإمكان.
+- [ ] **379.** إزالة بقايا اللون السياني `%2300E5FF` من مؤشر الفأرة المخصص (SVG Cursor) في `website.js:80` و`servers_page.js:84` وتوحيده باللون `#C6FF00`.
+- [ ] **380.** إزالة الـ 4 بقايا للون السياني `#00e5ff` داخل رسمة الكرة الأرضية Canvas في `website.js` وتبديلها بدرجات الرمادي الصخري و`#c6ff00`.
+- [ ] **381.** التحقق من صحة تعامل `website.js` مع معلمات URL (`?ref=`, `?payment-success`, `?lang=`) لمنع أي DOM XSS أو Open Redirect.
+- [ ] **382.** حماية نموذج الدفع وPartner API في `website.js` بإضافة التحقق الصارم من صحة المدخلات (البريد الإلكتروني، رقم الهاتف، الكود الترويجي) قبل الإرسال.
+- [ ] **383.** ضمان عدم عرض مفاتيح Stripe العامة أو بيانات حساسة إلا عند التهيئة الصحيحة عبر متغيرات البيئة.
+- [ ] **384.** تحديث نصوص `hub_open_all` للغة الفرنسية (`313916`) والفارسية (`379680`) في `website.js` لاستبدال `16 000` / `۱۶٬۰۰۰+` بالمتغير الحي `${serversFormatted}`.
+- [ ] **385.** ترجمة النصوص الثابتة المتبقية في `servers_page.js` (مثل `GLOBAL SERVER NETWORK // LIVE INFRASTRUCTURE` و`Nodes per country`) إلى جميع اللغات الـ 8.
+- [ ] **386.** تفعيل قراءة معاملات الرابط (`?protocol=`, `?country=`, `?q=`) تلقائياً عند فتح `/servers` في `servers_page.js` لتطبيق الفلتر فورياً (مهم جداً لروابط الـ SEO في `sitemap.xml`).
+- [ ] **387.** إضافة قسم تحميل مخصص لإضافات المتصفح (Chrome Extension + Firefox Extension + Native Helper) في قسم `#download` داخل `website.js` مع ترجمته للغات الـ 8.
+- [ ] **388.** تحديث روابط التحميل في `website.js` و`index.js` لكي تشير لروابط صالحة فعلياً (GitHub Releases أو GitLab Package Registry) دون روابط 404.
+- [ ] **389.** التحقق من توافق قسم Partner API ($50/mo) في `website.js` مع بوابات الدفع الفعلية وتوضيح خطوات تسليم مفتاح API بعد الدفع.
+- [ ] **390.** إصلاح أي تداخل نصي في `servers_page.js` على الشاشات الصغيرة (Mobile Viewport 375px) وإغلاق قائمة اللغات عند النقر خارجها.
+- [ ] **391.** تفعيل زر التبديل السريع بين `Grid` و`Table` و`Map` في `servers_page.js` مع جعل `Grid` هو الافتراضي دائماً للزائر الجديد.
+- [ ] **392.** إضافة تنويه واضح في `servers_page.js` بجانب أزرار تحميل الإعدادات يوضّح التطبيقات المتوافقة لكل بروتوكول (`v2rayNG`/`Hiddify` لـ VLESS، `OpenVPN Connect` لـ `.ovpn`).
+- [ ] **393.** اختبار تبديل جميع اللغات الـ 8 (`en`, `ar`, `es`, `fr`, `de`, `ru`, `zh`, `fa`) في `/` و`/servers` والتأكد من سلامة UTF-8.
+- [ ] **394.** التحقق من صلاحية بنية JSON-LD في `seo.js` عبر Google Rich Results Test.
+- [ ] **395.** إضافة دعم `?lang=` على الخادم في `index.js` بحيث تتغير لغة `lang` و`<title>` و`<meta description>` على الخادم أيضاً لمحركات البحث (SSR SEO).
+- [ ] **396.** تحسين `Cache-Control` لملف `/sitemap.xml` و`/robots.txt` و`/favicon.svg` في `index.js` لتخفيف الحمل وتسريع الزحف.
+- [ ] **397.** إضافة ترويسة `X-Robots-Tag: index, follow` للصفحات العامة و`noindex` لمسارات `/api/*` و`/upload`.
+- [ ] **398.** قياس أداء الصفحة الرئيسية (`/`) وصفحة السيرفرات (`/servers`) عبر Lighthouse لتحقيق +90 في Performance وSEO وAccessibility.
+- [ ] **399.** التحقق من استجابة جميع الروابط المضمنة في القائمة العلوية والفوتر في `website.js` و`servers_page.js` (0 روابط مكسورة 404).
+- [ ] **400.** توحيد روابط أيقونات الدول (من `flagcdn.com` أو رموز Emoji/SVG موثوقة) في `servers_page.js` لتجنب فشل التحميل في بعض الشبكات.
+- [ ] **401.** التحقق من عرض نافذة الاختبار/التحميل (`download-config`) في `servers_page.js` بدون تداخل مع الشريط العلوي الثابت.
+- [ ] **402.** تأمين `adModal` وعداد الإعلان في `website.js` و`servers_page.js` لمنع تجاوز المؤقت عبر تعديل DOM.
+- [ ] **403.** إضافة مؤشر تحميل واضح عند الضغط على `Download Config` أو `Copy Link` في `/servers`.
+- [ ] **404.** تحديث أرقام التسعير والخطط في `website.js` للتأكد من تطابقها الكامل مع القيم الفعلية في `index.js`.
+- [ ] **405.** إصلاح تنسيق بطاقات المميزات في `website.js` على الشاشات العريضة 4K والهواتف.
+- [ ] **406.** إضافة رابط مباشر لصفحة الشروط والأحكام وسياسة الخصوصية في أسفل الموقع وصفحة السيرفرات.
+- [ ] **407.** التحقق من عمل البحث والفلترة في `/servers` مع الكلمات العربية والإنجليزية والمختصرة.
+- [ ] **408.** ضمان عدم وجود أخطاء في Console المتصفح (`ReferenceError`, `TypeError`) في `/` و`/servers` و`/vpn/*`.
+- [ ] **409.** تحسين سرعة رسم الكرة الأرضية ثلاثية الأبعاد (Canvas Globe) في `website.js` بتقليل معدل الإطارات عند عدم ظهورها في Viewport (`IntersectionObserver`).
+- [ ] **410.** إضافة سمات `loading="lazy"` و`decoding="async"` للصور الخارجية في الموقع.
+- [ ] **411.** التحقق من ظهور شعار ZVPN بشكل واضح وحاد (`SVG`) في التبويب ونتائج البحث.
+- [ ] **412.** إضافة مؤشر حي لحالة الخادم (`/health`) مرتبط بالفوتر.
+- [ ] **413.** التأكد من أن جميع الأزرار في `website.js` و`servers_page.js` تحتوي على `type="button"` أو `href` واضح.
+- [ ] **414.** تحديث `seo.js` لدعم صفحات هبوط عربية متخصصة مثل `/vpn/best-vpn-arabic` بعنوان ووصف عربي كامل.
+- [ ] **415.** توجيه أزرار التحميل الذكية في الصفحة الرئيسية تلقائياً حسب نظام تشغيل الزائر (`navigator.userAgentData` / `userAgent`).
+- [ ] **416.** اختبار التوافق الكامل للموقع في Chrome وFirefox وSafari وEdge وAndroid Browser.
+- [ ] **417.** إضافة بطاقة تنبيه لطيفة إذا كان المستخدم يتصفح من شبكة تمنع الخرائط الخارجية أو الخطوط مع Fallback محلي فوري.
+- [ ] **418.** التحقق من عمل نافذة تسجيل الدخول بـ Google (`accounts.google.com/gsi/client`) ومزامنة النقاط في الموقع.
+- [ ] **419.** توحيد صيغة عرض الأرقام والفواصل الآلافية في كلا الصفحتين حسب لغة الواجهة.
+- [ ] **420.** إضافة دعم تحميل ملفات الاشتراكات المجمعة (`Subscription URL`) بنقرة واحدة للمحترفين من `/servers`.
+- [ ] **421.** تفعيل مشاركة رابط الإحالة (`?ref=`) من الموقع مباشرة مع إشعار نسخ واضح.
+- [ ] **422.** التحقق من عدم وجود تسريب لأي أسماء مستودعات أو معرفات داخلية قديمة (`publicvpnlist`, `itsbaask`) في النصوص الظاهرة للمستخدم.
+- [ ] **423.** مراجعة التباين اللوني (Contrast Ratio >= 4.5:1) لجميع النصوص الثانوية على الخلفيات الداكنة في الموقع.
+- [ ] **424.** إضافة زر العودة للأعلى (Back to Top) في صفحة `/servers` الطويلة.
+- [ ] **425.** اختبار جميع مسارات `/vpn/*` العشوائية للتأكد من عدم حدوث أخطاء SSR أو حقن HTML في `resolveProgrammaticSeo`.
+- [ ] **426.** التأكد من إغلاق النوافذ المنبثقة بالضغط على زر `Escape` أو النقر خارج النافذة في كلا الصفحتين.
+- [ ] **427.** مراجعة ملف `logo.js` للتأكد من خفة حجم الـ Data URI وسرعة التحميل.
+- [ ] **428.** تحسين ترويسات الكاش لصفحات `/vpn/*` بحيث تُحدّث عند تغير عدد السيرفرات دون إبطاء زحف Googlebot.
+- [ ] **429.** التأكد من عمل إعادة التوجيه الآمنة من `http://` إلى `https://` ومن `www.z-vpn.site` إلى `z-vpn.site` بدون حلقات.
+- [ ] **430.** إجراء فحص كامل لـ `/sitemap.xml` في Google Search Console والتأكد من قبول جميع الـ 135+ رابط دون أخطاء.
+- [ ] **431.** إضافة رابط RSS/Feed أو جدول تحديثات السيرفرات في صفحة `/servers` لتسريع إعادة الأرشفة.
+- [ ] **432.** التحقق من عدم حجب `robots.txt` لأي ملف CSS/JS/SVG تحتاجه Googlebot لرسم الصفحة.
+- [ ] **433.** تحسين نصوص الـ Alt والـ Aria-label على جميع الأيقونات والرسوم البيانية في الصفحة الرئيسية.
+- [ ] **434.** اختبار عرض شريط الدليل السريع (`getSeoDirectoryStripHtml`) على الهواتف دون التسبب في تمرير أفقي.
+- [ ] **435.** إجراء مراجعة بصرية شاملة لجميع الصفحات بعد النشر النهائي على `z-vpn.site`.
+
+## القسم 7: الباك إند ومزامنة السيرفرات وتوزيع البروتوكولات لكل منصة (`backend/src/index.js` + `sync_backend.py`) [436–500]
+
+- [ ] **436.** إزالة `DEFAULT_EXE_IO_API_TOKEN = "e65cfd571e0b540514895aaa6a9be437d670803e"` من `backend/src/index.js:278` ونقله بالكامل إلى سر Cloudflare (`npx wrangler secret put EXE_IO_API_TOKEN`).
+- [ ] **437.** التحقق من توقيع Webhook لبوابة **Stripe** (`Stripe-Signature` HMAC-SHA256 + نافذة زمنية `timestamp`) في `index.js` ومنع معالجة الأحداث المكررة (Idempotency).
+- [ ] **438.** التحقق من توقيع Webhook لبوابة **PayPal** (التحقق عبر PayPal Verify Webhook Signature API) وعدم الوثوق بأي payload غير موثق.
+- [ ] **439.** التحقق من توقيع IPN لبوابة **NOWPayments** (`x-nowpayments-sig` HMAC-SHA512 بمفاتيح مرتبة أبجدياً) باستخدام مقارنة زمنية ثابتة (`timingSafeEqual`).
+- [ ] **440.** التحقق من توقيع/مصادقة بوابة **Sha7nawy** في `index.js` والتحقق من حالة الفاتورة مباشرة عبر API البوابة قبل تفعيل الاشتراك.
+- [ ] **441.** تشديد الحماية على `/api/v1/user/ad-reward` لمنع تكرار استخدام `nonce` (حفظ `nonce` المستخدم مؤقتاً في KV + ربطه بـ `device_id` وIP Rate Limit).
+- [ ] **442.** إضافة Rate Limiting (حد محاولات) على `/api/v1/license/activate` لمنع تخمين مفاتيح التفعيل (`Brute-force`).
+- [ ] **443.** مراجعة جميع مسارات `/api/v1/admin/*` للتأكد من استخدام `timingSafeEqual` عند مقارنة `ADMIN_TOKEN` و`API_SECRET`.
+- [ ] **444.** إضافة `X-Platform` إلى `corsHeaders['Access-Control-Allow-Headers']` في `backend/src/index.js` حتى لا تفشل طلبات CORS Preflight لأي عميل.
+- [ ] **445.** تقييد `Access-Control-Allow-Origin` أو عزل ترويسات الكاش للمسارات الحساسة الخاصة بالمستخدمين (`/api/v1/user/*`, `/api/v1/partner/*`).
+- [ ] **446.** تحقق صارم من صحة المدخلات في `/api/v1/servers/report-dead` لمنع إغراق الإبلاغات وإسقاط سيرفرات حية عمداً.
+- [ ] **447.** إضافة تنظيف دوري أو حد أقصى للبيانات المخزنة في `CORRECTIONS_KV` لتفادي تجاوز حدود الحصة المجانية في Cloudflare KV.
+- [ ] **448.** إضافة فلترة ذكية حسب المنصة (`?platform=android|windows|linux|macos|chrome|firefox`) في `/api/v1/servers` داخل `backend/src/index.js` لتطبيق مصفوفة البروتوكولات المعتمدة لكل تطبيق تلقائياً.
+- [ ] **449.** إضافة خيار `?verified=true` واحترام `?limit=` / `?per_page=` بدقة مع `?protocol=...` في `/api/v1/servers`.
+- [ ] **450.** دعم إرجاع ملفات `servers_browser.json` من R2 لإضافات المتصفح تحتوي فقط على السيرفرات المفحوصة العاملة (`SOCKS5`/`HTTP`/`VLESS`/`Trojan`/`SS`/`WG`).
+- [ ] **451.** إصلاح `/api/v1/meta` لإرجاع عدد السيرفرات والدول وتوزيع البروتوكولات (`counts_by_protocol`) بدقة لتقرأه التطبيقات والموقع في طلب واحد.
+- [ ] **452.** مراجعة إعادة توجيه 301 في `backend/src/index.js:100` (السماح بـ `/api/v1/*` على `zvpn-backend.itsbaask.workers.dev` ليعمل كمرآة طوارئ حقيقية للتطبيقات عند فشل النطاق الرئيسي).
+- [ ] **453.** تحديث نقطة `/api/v1/partner/servers` للتحقق الصارم من صلاحية مفتاح الشريك وتطبيق Rate Limit مخصص لكل شريك.
+- [ ] **454.** إضافة Pagination قياسي (`page`, `per_page`, `total_pages`, `total_filtered`) متسق في جميع استجابات `/api/v1/servers`.
+- [ ] **455.** تحسين تخزين `MEMORY_SERVERS_CACHE` في Worker وإضافة `ETag` حقيقي لتقليل قراءات R2 Class B.
+- [ ] **456.** تأمين `/upload` بالتحقق من `Content-Type` وصحة بنية JSON (`servers` array) قبل الكتابة في `SERVERS_BUCKET` حتى لا يفسد أي رفع ناقص بيانات الموقع.
+- [ ] **457.** ترقية `_run_health_verification()` في `sync_backend.py` إلى **فحص فعلي متعدد الخيوط**: فحص TCP + مصافحة `CONNECT cp.cloudflare.com:443` لبروكسيات `HTTP` و`SOCKS5`/`SOCKS4` لاستبعاد الـ 93% الميتة قبل الرفع.
+- [ ] **458.** فحص TCP Handshake لسيرفرات `VLESS` و`Trojan` و`Shadowsocks` و`OpenVPN` في `sync_backend.py` وقياس `latency_ms` الحقيقي بدلاً من القيمة الافتراضية `85`.
+- [ ] **459.** استخراج `host` و`port` الفعليين بدقة في `sync_backend.py` وتنقية أسماء السيرفرات من أي وسوم HTML خطرة قبل حفظها في `servers.json`.
+- [ ] **460.** التأكد من حفظ وتجهيز ملف `output/servers_browser.json` ورفعه مع المزامنة لإضافات Chrome وFirefox.
+- [ ] **461.** إزالة `PERMANENT_KEY` المكشوف من `sync_backend.py:27` وقراءته من متغير البيئة `PUBLICVPNLIST_ACCESS_KEY`.
+- [ ] **462.** تقليص تحذيرات `Connection pool is full` في `sync_backend.py` برفع `HTTPAdapter(pool_connections=64, pool_maxsize=64)` على `self.session`.
+- [ ] **463.** تحديث عنوان الرفع الاحتياطي في `sync_backend.py` ليدعم نشر R2 وWorker `/upload` للأساسي (`xocqoc`) والاحتياطي (`itsbaask`) معاً باستخدام أسرار متطابقة.
+- [ ] **464.** إصلاح مقارنة Checksum في `.github/workflows/sync.yml` و`sync_backend.py` لتتطابق الحقول (`version` مقابل `checksum`) وتعمل بشكل حتمي.
+- [ ] **465.** حل تعارض حصة `GitLab CI` (`ci_quota_exceeded`) بإيقاف الجدولة في `.gitlab-ci.yml` والاعتماد على GitHub Actions كل 6 ساعات (أو ربط Runner خاص).
+- [ ] **466.** إضافة اختبارات وحدة وتكامل للـ Worker (`backend/test/`) تغطي `/api/v1/servers`, `/api/v1/meta`, `/api/v1/user/points`, `/api/v1/license/activate`, `/sitemap.xml`, `/robots.txt`.
+- [ ] **467.** فحص توافق `backend/wrangler.toml` بين البيئة الأساسية (`42326c36b367947b8ff21f4f1bad14af`) والبيئة الاحتياطية (`c1d646feb93ce90e1086c4332fad68b3`) والتأكد من مزامنة الأسرار (Secrets) في كليهما.
+- [ ] **468.** رفع جميع أسرار Cloudflare (`API_SECRET`, `BACKEND_SECRET_KEY`, `ADMIN_TOKEN`, `EXE_IO_API_TOKEN`, مفاتيح الدفع) على الحساب الاحتياطي `itsbaask` أيضاً.
+- [ ] **469.** ضمان مزامنة ملفات R2 (`servers.json`, `servers_structured.json`, `servers_browser.json`) إلى الحساب الاحتياطي أيضاً عند كل تشغيل لـ `sync_backend.py`.
+- [ ] **470.** التحقق من تنظيف أي بيانات مستخدمين قديمة أو غير نشطة في KV لتجنب ارتفاع استهلاك القراءة/الكتابة.
+- [ ] **471.** إضافة ترويسة `X-ZVPN-Version` و`X-Servers-Count` في استجابات الـ API لتسهيل المراقبة.
+- [ ] **472.** تحسين معالجة الأخطاء في `index.js` لإرجاع رسائل JSON منظمة (`{ error, code }`) بدون تسريب `stack trace` أبداً في الإنتاج.
+- [ ] **473.** تفعيل التحقق من صحة IP/Port في `sync_backend.py` لمنع إدراج عناوين داخلية (`10.0.0.0/8`, `192.168.0.0/16`, `127.0.0.1`, `169.254.0.0/16`) في قائمة السيرفرات العامة (**SSRF Protection**).
+- [ ] **474.** إضافة فحص عدم تكرار السيرفرات عبر بروتوكولات مختلفة إذا كان العنوان والمنفذ متطابقين.
+- [ ] **475.** التحقق من دقة ربط `country_code` مع `GeoLite2-Country.mmdb` في `sync_backend.py` وتصحيح أي دولة `XX`.
+- [ ] **476.** إضافة ملخص إحصائي بعد كل تشغيل لـ `sync_backend.py` يوضح عدد السيرفرات الحية لكل بروتوكول ولكل منصة.
+- [ ] **477.** مراجعة `.github/workflows/sync.yml` للتأكد من عدم وجود أي توكنات احتياطية نصية في ملف الـ YAML.
+- [ ] **478.** إضافة فحص آلي في نهاية `.github/workflows/sync.yml` يختبر استجابة `https://z-vpn.site/api/v1/meta` و`/api/v1/servers?platform=chrome` بعد الرفع.
+- [ ] **479.** إعداد تنبيه تلقائي عند فشل المزامنة أو هبوط عدد السيرفرات عن حد أدنى معين (مثلاً `< 500` سيرفر).
+- [ ] **480.** التحقق من دعم نقطة `/api/v1/updates` لإرجاع أحدث إصدار ورابط تحميل صالح لكل من `android`, `windows`, `macos`, `linux`, `chrome`, `firefox`.
+- [ ] **481.** إضافة حماية ضد استغلال `/api/v1/user/claim-streak` عبر التحقق من مرور 20 ساعة على الأقل من آخر مطالبة مخزنة في KV.
+- [ ] **482.** إضافة تحقق من صحة `referral_code` وعدم السماح بإحالة الجهاز لنفسه أو من نفس الـ IP في `/api/v1/referral`.
+- [ ] **483.** التأكد من توافق تخزين النقاط في KV مع جميع المنصات (الهاتف، الكمبيوتر، المتصفح، الموقع) تحت `account_id` واحد أو ربط البريد الإلكتروني.
+- [ ] **484.** فحص حدود حجم استجابة `/api/v1/servers` في Cloudflare Workers (ذاكرة 128MB) وتطبيق بث/تقطيع JSON نظيف عند تجاوز 20,000 سيرفر.
+- [ ] **485.** تفعيل ضغط `gzip`/`br` التلقائي لاستجابات JSON الكبيرة عبر ترويسات استجابة مناسبة.
+- [ ] **486.** تأمين نقطة `/api/v1/servers/download-config` لمنع تنزيل الإعدادات بكميات آلية عبر إضافة حد طلبات يومي لكل IP.
+- [ ] **487.** التحقق من أن `sync_backend.py` يحفظ أسماء الدول بالإنجليزية القياسية (ISO 3166-1) لتترجمها كل التطبيقات عبر `Intl.DisplayNames` بسلاسة.
+- [ ] **488.** تحديث قاعدة `GeoLite2-Country.mmdb` دورياً في `.github/workflows/sync.yml`.
+- [ ] **489.** إضافة خيار تصفية السيرفرات عالية السرعة (`min_speed`) وأقل زمن استجابة (`max_latency`) في `/api/v1/servers`.
+- [ ] **490.** التأكد من حذف أي ملفات مؤقتة أو ملفات اختبار غير مستخدمة من `backend/` قبل النشر.
+- [ ] **491.** توثيق جميع نقاط النهاية (API Endpoints) ومعاملاتها في `docs/API_SPEC.md`.
+- [ ] **492.** إعداد نشر مزدوج موحّد (`deploy-both.ps1`) ينشر على الحساب الأساسي (`xocqoc`) والاحتياطي (`itsbaask`) بأمر واحد.
+- [ ] **493.** التحقق من عمل الـ Rate Limiter في الذاكرة دون تعطيل زحف Googlebot لصفحات `/`, `/servers`, `/vpn/*`, `/sitemap.xml`.
+- [ ] **494.** فحص سجلات Wrangler (`npx wrangler tail`) للتأكد من خلو الإنتاج من أخطاء `500` أو استثناءات غير معالجة.
+- [ ] **495.** التحقق من أن جميع النقاط في `backend/src/index.js` تتعامل بأمان مع `JSON.parse` داخل `try/catch` وإرجاع `400 Bad Request` عند تعطل البنية.
+- [ ] **496.** توحيد صيغة التواريخ (`ISO 8601 UTC`) في جميع استجابات الباك إند.
+- [ ] **497.** إضافة فحص صحة ربط R2 وKV في نقطة `/health` وإرجاع حالة مفصلة للمراقبة.
+- [ ] **498.** التأكد من تطابق أسرار التشفير والتوقيع بين بيئة الإنتاج في Cloudflare وملفات CI.
+- [ ] **499.** تنفيذ تجربة محاكاة شاملة لفشل النطاق الأساسي والتحقق من تحوّل التطبيقات بسلاسة إلى المرآة الاحتياطية.
+- [ ] **500.** إتمام مراجعة شاملة ونهائية لجميع النقاط من `001` إلى `500` وإغلاقها مع تقرير تحقق فعلي لكل منصة.
