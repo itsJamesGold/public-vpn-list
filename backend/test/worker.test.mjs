@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+
+globalThis.caches = {
+  default: {
+    async match() { return null; },
+    async put() {}
+  }
+};
+
+import worker from '../src/index.js';
+import { getWebsiteHtml } from '../src/website.js';
+import { getServersPageHtml } from '../src/servers_page.js';
+import { PROGRAMMATIC_SEO_SLUGS, resolveProgrammaticSeo } from '../src/seo.js';
+
+function createMockEnv() {
+  const sampleServers = {
+    schema_version: 2,
+    version: '2026-12-13T00:00:00Z',
+    total_servers: 2,
+    servers: [
+      {
+        id: 'test_vless_1',
+        source_name: 'publicvpnlist',
+        protocol: 'vless',
+        country_code: 'DE',
+        country: 'Germany',
+        host: '1.2.3.4',
+        port: 443,
+        latency_ms: 45,
+        speed_mbps: 120,
+        raw_uri: 'vless://11111111-1111-1111-1111-111111111111@1.2.3.4:443?security=reality#DE'
+      },
+      {
+        id: 'test_ovpn_1',
+        source_name: 'vpngate',
+        protocol: 'openvpn',
+        country_code: 'JP',
+        country: 'Japan',
+        host: '5.6.7.8',
+        port: 1194,
+        latency_ms: 90,
+        speed_mbps: 80,
+        config_data: 'client\ndev tun\nremote 5.6.7.8 1194\n<ca>\n-----BEGIN CERTIFICATE-----\nMII\n-----END CERTIFICATE-----\n</ca>'
+      }
+    ]
+  };
+  return {
+    API_SECRET: 'test-secret-123',
+    ADMIN_TOKEN: 'admin-secret-123',
+    SERVERS_BUCKET: {
+      async get(key) {
+        if (key !== 'servers.json') return null;
+        return {
+          async json() {
+            return sampleServers;
+          }
+        };
+      },
+      async put() {}
+    },
+    CORRECTIONS_KV: {
+      async get() { return null; },
+      async put() {}
+    }
+  };
+}
+
+const mockCtx = { waitUntil() {} };
+
+async function runTests() {
+  // 1. SSR HTML & RTL tests
+  const arHtml = getWebsiteHtml({ totalServers: 16141, totalCountries: 140, lang: 'ar' });
+  assert.ok(arHtml.startsWith('<!doctype html>\n<html lang="ar" dir="rtl">'), 'Arabic SSR should set lang="ar" dir="rtl"');
+
+  const enServersHtml = getServersPageHtml({ totalServers: 16141, totalCountries: 140, lang: 'en' });
+  assert.ok(enServersHtml.includes('<html lang="en" dir="ltr"'), 'Servers page SSR should set lang="en" dir="ltr"');
+
+  // 2. Programmatic SEO slugs
+  assert.ok(PROGRAMMATIC_SEO_SLUGS.length >= 100, 'Expected at least 100 SEO slugs');
+  const resolved = resolveProgrammaticSeo(PROGRAMMATIC_SEO_SLUGS[0], { totalServers: 16141, totalCountries: 140 });
+  assert.ok(resolved && resolved.title.includes('ZVPN'), 'Resolved SEO slug should include ZVPN title');
+
+  const env = createMockEnv();
+
+  // 3. /robots.txt & /sitemap.xml
+  const robotsRes = await worker.fetch(new Request('https://z-vpn.site/robots.txt'), env, mockCtx);
+  assert.equal(robotsRes.status, 200);
+  assert.ok((await robotsRes.text()).includes('Sitemap: https://z-vpn.site/sitemap.xml'));
+
+  const sitemapRes = await worker.fetch(new Request('https://z-vpn.site/sitemap.xml'), env, mockCtx);
+  assert.equal(sitemapRes.status, 200);
+  assert.ok((await sitemapRes.text()).includes('<urlset'));
+
+  // 4. /api/v1/meta headers & noindex
+  const metaRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/meta'), env, mockCtx);
+  assert.equal(metaRes.status, 200);
+  assert.equal(metaRes.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  assert.ok(metaRes.headers.get('X-ZVPN-Version'));
+  assert.ok(metaRes.headers.get('X-Servers-Count'));
+  const metaJson = await metaRes.json();
+  assert.equal(metaJson.total_servers, 2);
+
+  // 5. Backup workers.dev API failover should NOT 301-redirect
+  const failoverRes = await worker.fetch(new Request('https://zvpn-backend.itsbaask.workers.dev/api/v1/meta'), env, mockCtx);
+  assert.equal(failoverRes.status, 200);
+
+  // 6. Platform filtering (?platform=chrome excludes openvpn)
+  const chromeRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers?platform=chrome'), env, mockCtx);
+  assert.equal(chromeRes.status, 200);
+  const chromeJson = await chromeRes.json();
+  assert.ok(chromeJson.servers.every(s => s.protocol !== 'openvpn'), 'Chrome platform must exclude OpenVPN');
+
+  // 7. /upload auth & JSON validation
+  const badAuthRes = await worker.fetch(new Request('https://z-vpn.site/upload', { method: 'POST', body: '{}' }), env, mockCtx);
+  assert.equal(badAuthRes.status, 401);
+
+  const badBodyRes = await worker.fetch(new Request('https://z-vpn.site/upload', {
+    method: 'POST',
+    headers: { 'X-API-Secret': 'test-secret-123', 'X-File-Name': 'servers.json' },
+    body: JSON.stringify({ servers: [] })
+  }), env, mockCtx);
+  assert.equal(badBodyRes.status, 400);
+
+  // 8. /api/v1/license/activate validation
+  const licRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/license/activate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({})
+  }), env, mockCtx);
+  assert.equal(licRes.status, 400);
+
+  console.log('ALL_WORKER_TESTS_PASSED');
+}
+
+runTests().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

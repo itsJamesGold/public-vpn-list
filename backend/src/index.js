@@ -909,6 +909,7 @@ self.addEventListener('fetch', (e) => {
         const res = jsonResponse(meta, 200, corsHeaders);
         res.headers.set('Cache-Control', 'public, max-age=60, s-maxage=120');
         if (meta.version) res.headers.set('X-ZVPN-Version', String(meta.version));
+        if (meta.total_servers != null) res.headers.set('X-Servers-Count', String(meta.total_servers));
         return res;
       }
 
@@ -984,7 +985,7 @@ self.addEventListener('fetch', (e) => {
         ].join('\n');
         return new Response(robotsTxt, {
           status: 200,
-          headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' }
+          headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600, s-maxage=86400' }
         });
       }
 
@@ -1004,7 +1005,7 @@ self.addEventListener('fetch', (e) => {
           `\n</urlset>`;
         return new Response(xml, {
           status: 200,
-          headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }
+          headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600, s-maxage=14400' }
         });
       }
 
@@ -1037,6 +1038,7 @@ self.addEventListener('fetch', (e) => {
         const securityHeaders = {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'X-Robots-Tag': 'index, follow',
           'X-Frame-Options': 'DENY',
           'X-Content-Type-Options': 'nosniff',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -1070,6 +1072,7 @@ self.addEventListener('fetch', (e) => {
         const securityHeaders = {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'X-Robots-Tag': 'index, follow',
           'X-Frame-Options': 'DENY',
           'X-Content-Type-Options': 'nosniff',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -2342,6 +2345,18 @@ self.addEventListener('fetch', (e) => {
         if (!bodyText || bodyText.length < 10) {
           return jsonResponse({ error: 'Payload body is empty or invalid.' }, 400, corsHeaders);
         }
+        let parsedUpload;
+        try {
+          parsedUpload = JSON.parse(bodyText);
+        } catch (_) {
+          return jsonResponse({ error: 'Invalid JSON payload.' }, 400, corsHeaders);
+        }
+        if (fileName === 'servers.json' && (!parsedUpload || !Array.isArray(parsedUpload.servers) || parsedUpload.servers.length === 0)) {
+          return jsonResponse({ error: 'Invalid servers.json: non-empty servers array required.' }, 400, corsHeaders);
+        }
+        if (fileName === 'servers_structured.json' && (!parsedUpload || typeof parsedUpload !== 'object' || (!parsedUpload.continents && !parsedUpload.countries))) {
+          return jsonResponse({ error: 'Invalid servers_structured.json structure.' }, 400, corsHeaders);
+        }
 
         await env.SERVERS_BUCKET.put(fileName, bodyText, {
           httpMetadata: {
@@ -3151,14 +3166,18 @@ fi
         const data = JSON.parse(rawBody || '{}');
 
         // HMAC-SHA512 verification per NOWPayments documentation
-        if (incomingSig && ipnSecret) {
-          const sorted = sortObject(data);
-          const sortedStr = JSON.stringify(sorted);
-          const expectedSig = await hmacSha512(ipnSecret, sortedStr);
-          if (incomingSig !== expectedSig) {
-            console.warn('NOWPayments IPN signature mismatch:', incomingSig, 'expected:', expectedSig);
-            return jsonResponse({ error: 'Invalid IPN HMAC signature.' }, 401, corsHeaders);
-          }
+        if (!ipnSecret) {
+          return jsonResponse({ error: 'IPN secret not configured.' }, 503, corsHeaders);
+        }
+        if (!incomingSig) {
+          return jsonResponse({ error: 'Missing x-nowpayments-sig header.' }, 401, corsHeaders);
+        }
+        const sorted = sortObject(data);
+        const sortedStr = JSON.stringify(sorted);
+        const expectedSig = await hmacSha512(ipnSecret, sortedStr);
+        if (!timingSafeEqualStr(incomingSig.toLowerCase(), expectedSig.toLowerCase())) {
+          console.warn('NOWPayments IPN signature mismatch');
+          return jsonResponse({ error: 'Invalid IPN HMAC signature.' }, 401, corsHeaders);
         }
 
         const orderId = data.order_id;

@@ -436,8 +436,8 @@
 - [ ] **393.** اختبار تبديل جميع اللغات الـ 8 (`en`, `ar`, `es`, `fr`, `de`, `ru`, `zh`, `fa`) في `/` و`/servers` والتأكد من سلامة UTF-8.
 - [ ] **394.** التحقق من صلاحية بنية JSON-LD في `seo.js` عبر Google Rich Results Test.
 - [ ] **395.** إضافة دعم `?lang=` على الخادم في `index.js` بحيث تتغير لغة `lang` و`<title>` و`<meta description>` على الخادم أيضاً لمحركات البحث (SSR SEO).
-- [ ] **396.** تحسين `Cache-Control` لملف `/sitemap.xml` و`/robots.txt` و`/favicon.svg` في `index.js` لتخفيف الحمل وتسريع الزحف.
-- [ ] **397.** إضافة ترويسة `X-Robots-Tag: index, follow` للصفحات العامة و`noindex` لمسارات `/api/*` و`/upload`.
+- [x] **396.** تحسين `Cache-Control` لملف `/sitemap.xml` و`/robots.txt` و`/favicon.svg` في `index.js` لتخفيف الحمل وتسريع الزحف.
+- [x] **397.** إضافة ترويسة `X-Robots-Tag: index, follow` للصفحات العامة و`noindex` لمسارات `/api/*` و`/upload`.
 - [ ] **398.** قياس أداء الصفحة الرئيسية (`/`) وصفحة السيرفرات (`/servers`) عبر Lighthouse لتحقيق +90 في Performance وSEO وAccessibility.
 - [ ] **399.** التحقق من استجابة جميع الروابط المضمنة في القائمة العلوية والفوتر في `website.js` و`servers_page.js` (0 روابط مكسورة 404).
 - [ ] **400.** توحيد روابط أيقونات الدول (من `flagcdn.com` أو رموز Emoji/SVG موثوقة) في `servers_page.js` لتجنب فشل التحميل في بعض الشبكات.
@@ -482,10 +482,10 @@
 - [x] **436.** إزالة `DEFAULT_EXE_IO_API_TOKEN = "e65cfd571e0b540514895aaa6a9be437d670803e"` من `backend/src/index.js:278` ونقله بالكامل إلى سر Cloudflare (`npx wrangler secret put EXE_IO_API_TOKEN`).
 - [ ] **437.** التحقق من توقيع Webhook لبوابة **Stripe** (`Stripe-Signature` HMAC-SHA256 + نافذة زمنية `timestamp`) في `index.js` ومنع معالجة الأحداث المكررة (Idempotency).
 - [ ] **438.** التحقق من توقيع Webhook لبوابة **PayPal** (التحقق عبر PayPal Verify Webhook Signature API) وعدم الوثوق بأي payload غير موثق.
-- [ ] **439.** التحقق من توقيع IPN لبوابة **NOWPayments** (`x-nowpayments-sig` HMAC-SHA512 بمفاتيح مرتبة أبجدياً) باستخدام مقارنة زمنية ثابتة (`timingSafeEqual`).
+- [x] **439.** التحقق من توقيع IPN لبوابة **NOWPayments** (`x-nowpayments-sig` HMAC-SHA512 بمفاتيح مرتبة أبجدياً) باستخدام مقارنة زمنية ثابتة (`timingSafeEqual`).
 - [ ] **440.** التحقق من توقيع/مصادقة بوابة **Sha7nawy** في `index.js` والتحقق من حالة الفاتورة مباشرة عبر API البوابة قبل تفعيل الاشتراك.
 - [ ] **441.** تشديد الحماية على `/api/v1/user/ad-reward` لمنع تكرار استخدام `nonce` (حفظ `nonce` المستخدم مؤقتاً في KV + ربطه بـ `device_id` وIP Rate Limit).
-- [ ] **442.** إضافة Rate Limiting (حد محاولات) على `/api/v1/license/activate` لمنع تخمين مفاتيح التفعيل (`Brute-force`).
+- [x] **442.** إضافة Rate Limiting (حد محاولات) على `/api/v1/license/activate` لمنع تخمين مفاتيح التفعيل (`Brute-force`).
 - [x] **443.** مراجعة جميع مسارات `/api/v1/admin/*` للتأكد من استخدام `timingSafeEqual` عند مقارنة `ADMIN_TOKEN` و`API_SECRET`.
 - [x] **444.** إضافة `X-Platform` إلى `corsHeaders['Access-Control-Allow-Headers']` في `backend/src/index.js` حتى لا تفشل طلبات CORS Preflight لأي عميل.
 - [ ] **445.** تقييد `Access-Control-Allow-Origin` أو عزل ترويسات الكاش للمسارات الحساسة الخاصة بالمستخدمين (`/api/v1/user/*`, `/api/v1/partner/*`).
@@ -499,22 +499,22 @@
 - [ ] **453.** تحديث نقطة `/api/v1/partner/servers` للتحقق الصارم من صلاحية مفتاح الشريك وتطبيق Rate Limit مخصص لكل شريك.
 - [ ] **454.** إضافة Pagination قياسي (`page`, `per_page`, `total_pages`, `total_filtered`) متسق في جميع استجابات `/api/v1/servers`.
 - [ ] **455.** تحسين تخزين `MEMORY_SERVERS_CACHE` في Worker وإضافة `ETag` حقيقي لتقليل قراءات R2 Class B.
-- [ ] **456.** تأمين `/upload` بالتحقق من `Content-Type` وصحة بنية JSON (`servers` array) قبل الكتابة في `SERVERS_BUCKET` حتى لا يفسد أي رفع ناقص بيانات الموقع.
+- [x] **456.** تأمين `/upload` بالتحقق من `Content-Type` وصحة بنية JSON (`servers` array) قبل الكتابة في `SERVERS_BUCKET` حتى لا يفسد أي رفع ناقص بيانات الموقع.
 - [x] **457.** ترقية `_run_health_verification()` في `sync_backend.py` إلى **فحص فعلي متعدد الخيوط**: فحص TCP + مصافحة `CONNECT cp.cloudflare.com:443` لبروكسيات `HTTP` و`SOCKS5`/`SOCKS4` لاستبعاد الـ 93% الميتة قبل الرفع.
 - [ ] **458.** فحص TCP Handshake لسيرفرات `VLESS` و`Trojan` و`Shadowsocks` و`OpenVPN` في `sync_backend.py` وقياس `latency_ms` الحقيقي بدلاً من القيمة الافتراضية `85`.
 - [x] **459.** استخراج `host` و`port` الفعليين بدقة في `sync_backend.py` وتنقية أسماء السيرفرات من أي وسوم HTML خطرة قبل حفظها في `servers.json`.
 - [ ] **460.** التأكد من حفظ وتجهيز ملف `output/servers_browser.json` ورفعه مع المزامنة لإضافات Chrome وFirefox.
 - [ ] **461.** إزالة `PERMANENT_KEY` المكشوف من `sync_backend.py:27` وقراءته من متغير البيئة `PUBLICVPNLIST_ACCESS_KEY`.
-- [ ] **462.** تقليص تحذيرات `Connection pool is full` في `sync_backend.py` برفع `HTTPAdapter(pool_connections=64, pool_maxsize=64)` على `self.session`.
+- [x] **462.** تقليص تحذيرات `Connection pool is full` في `sync_backend.py` برفع `HTTPAdapter(pool_connections=64, pool_maxsize=64)` على `self.session`.
 - [x] **463.** تحديث عنوان الرفع الاحتياطي في `sync_backend.py` ليدعم نشر R2 وWorker `/upload` للأساسي (`xocqoc`) والاحتياطي (`itsbaask`) معاً باستخدام أسرار متطابقة.
 - [ ] **464.** إصلاح مقارنة Checksum في `.github/workflows/sync.yml` و`sync_backend.py` لتتطابق الحقول (`version` مقابل `checksum`) وتعمل بشكل حتمي.
 - [ ] **465.** حل تعارض حصة `GitLab CI` (`ci_quota_exceeded`) بإيقاف الجدولة في `.gitlab-ci.yml` والاعتماد على GitHub Actions كل 6 ساعات (أو ربط Runner خاص).
-- [ ] **466.** إضافة اختبارات وحدة وتكامل للـ Worker (`backend/test/`) تغطي `/api/v1/servers`, `/api/v1/meta`, `/api/v1/user/points`, `/api/v1/license/activate`, `/sitemap.xml`, `/robots.txt`.
+- [x] **466.** إضافة اختبارات وحدة وتكامل للـ Worker (`backend/test/`) تغطي `/api/v1/servers`, `/api/v1/meta`, `/api/v1/user/points`, `/api/v1/license/activate`, `/sitemap.xml`, `/robots.txt`.
 - [x] **467.** فحص توافق `backend/wrangler.toml` بين البيئة الأساسية (`42326c36b367947b8ff21f4f1bad14af`) والبيئة الاحتياطية (`c1d646feb93ce90e1086c4332fad68b3`) والتأكد من مزامنة الأسرار (Secrets) في كليهما.
 - [ ] **468.** رفع جميع أسرار Cloudflare (`API_SECRET`, `BACKEND_SECRET_KEY`, `ADMIN_TOKEN`, `EXE_IO_API_TOKEN`, مفاتيح الدفع) على الحساب الاحتياطي `itsbaask` أيضاً.
 - [ ] **469.** ضمان مزامنة ملفات R2 (`servers.json`, `servers_structured.json`, `servers_browser.json`) إلى الحساب الاحتياطي أيضاً عند كل تشغيل لـ `sync_backend.py`.
 - [ ] **470.** التحقق من تنظيف أي بيانات مستخدمين قديمة أو غير نشطة في KV لتجنب ارتفاع استهلاك القراءة/الكتابة.
-- [ ] **471.** إضافة ترويسة `X-ZVPN-Version` و`X-Servers-Count` في استجابات الـ API لتسهيل المراقبة.
+- [x] **471.** إضافة ترويسة `X-ZVPN-Version` و`X-Servers-Count` في استجابات الـ API لتسهيل المراقبة.
 - [ ] **472.** تحسين معالجة الأخطاء في `index.js` لإرجاع رسائل JSON منظمة (`{ error, code }`) بدون تسريب `stack trace` أبداً في الإنتاج.
 - [ ] **473.** تفعيل التحقق من صحة IP/Port في `sync_backend.py` لمنع إدراج عناوين داخلية (`10.0.0.0/8`, `192.168.0.0/16`, `127.0.0.1`, `169.254.0.0/16`) في قائمة السيرفرات العامة (**SSRF Protection**).
 - [ ] **474.** إضافة فحص عدم تكرار السيرفرات عبر بروتوكولات مختلفة إذا كان العنوان والمنفذ متطابقين.

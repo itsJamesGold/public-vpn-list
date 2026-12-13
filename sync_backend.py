@@ -12,6 +12,7 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urljoin, unquote
 import requests
+from requests.adapters import HTTPAdapter
 from bs4 import BeautifulSoup
 
 try:
@@ -456,6 +457,9 @@ class EnterpriseMultiSourceSyncEngine:
     def __init__(self, access_key=None):
         self.access_key = access_key or os.getenv("PUBLICVPNLIST_ACCESS_KEY") or PERMANENT_KEY
         self.session = requests.Session()
+        adapter = HTTPAdapter(pool_connections=64, pool_maxsize=64)
+        self.session.mount("https://", adapter)
+        self.session.mount("http://", adapter)
         self.session.headers.update({
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             "Accept": "application/json, text/plain, text/html, */*",
