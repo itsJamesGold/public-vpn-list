@@ -172,6 +172,21 @@ async function runTests() {
   }), stripeEnv, mockCtx);
   assert.equal(stripeBadRes.status, 401);
 
+  // 10. Sha7nawy webhook rejects missing/invalid signature
+  const shaMissingRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/checkout/webhook/sha7nawy', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event: 'transaction.completed', data: { order_id: 'ord_1', status: 'paid' } })
+  }), env, mockCtx);
+  assert.equal(shaMissingRes.status, 401);
+
+  const shaBadRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/checkout/webhook/sha7nawy', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-sha7nawy-signature-256': 'deadbeef' },
+    body: JSON.stringify({ event: 'transaction.completed', data: { order_id: 'ord_1', status: 'paid' } })
+  }), env, mockCtx);
+  assert.equal(shaBadRes.status, 401);
+
   console.log('ALL_WORKER_TESTS_PASSED');
 }
 

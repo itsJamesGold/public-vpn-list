@@ -3284,14 +3284,17 @@ fi
           data = JSON.parse(rawBody || '{}');
         } catch (_) {}
 
-        // Verify HMAC-SHA256 signature if provided
-        if (incomingSig && secKey) {
-          try {
-            const expectedSig = await hmacSha256(secKey, rawBody);
-            if (incomingSig !== expectedSig) {
-              console.warn('Sha7nawy Webhook signature mismatch:', incomingSig, 'expected:', expectedSig);
-            }
-          } catch (_) {}
+        // Verify HMAC-SHA256 signature strictly
+        if (!secKey) {
+          return jsonResponse({ error: 'Sha7nawy secret not configured.' }, 503, corsHeaders);
+        }
+        if (!incomingSig) {
+          return jsonResponse({ error: 'Missing x-sha7nawy-signature-256 header.' }, 401, corsHeaders);
+        }
+        const expectedSig = await hmacSha256(secKey, rawBody);
+        if (!timingSafeEqualStr(incomingSig.toLowerCase(), expectedSig.toLowerCase())) {
+          console.warn('Sha7nawy Webhook signature mismatch');
+          return jsonResponse({ error: 'Invalid Sha7nawy HMAC signature.' }, 401, corsHeaders);
         }
 
         const event = data.event;
