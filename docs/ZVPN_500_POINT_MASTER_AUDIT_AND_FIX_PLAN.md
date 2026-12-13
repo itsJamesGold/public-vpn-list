@@ -26,10 +26,10 @@
 
 ## القسم 1: تطبيق الهاتف Android (`app/` + `shared/src/androidMain/` + `shared/src/commonMain/`) [001–100]
 
-- [ ] **001.** تقييد `Ikev2EventReceiver` في `app/src/main/AndroidManifest.xml:130-140` بإزالة `android:exported="true"` أو اشتراط صلاحية نظامية لمنع التطبيقات الخارجية من حقن أحداث `VPN_MANAGER_EVENT` وهمية.
-- [ ] **002.** تأمين `BootReceiver` في `app/src/main/AndroidManifest.xml:142-148` والتحقق من `Intent.ACTION_BOOT_COMPLETED` فقط مع التحقق من الصلاحية قبل إعادة تشغيل خدمة VPN.
+- [x] **001.** تقييد `Ikev2EventReceiver` في `app/src/main/AndroidManifest.xml:130-140` بإزالة `android:exported="true"` أو اشتراط صلاحية نظامية لمنع التطبيقات الخارجية من حقن أحداث `VPN_MANAGER_EVENT` وهمية.
+- [x] **002.** تأمين `BootReceiver` في `app/src/main/AndroidManifest.xml:142-148` والتحقق من `Intent.ACTION_BOOT_COMPLETED` فقط مع التحقق من الصلاحية قبل إعادة تشغيل خدمة VPN.
 - [ ] **003.** مراجعة إذن `QUERY_ALL_PACKAGES` في `app/src/main/AndroidManifest.xml:14` وتجهيز مبرر Google Play أو استبداله بـ `<queries>` محدودة لتفادي رفض المتجر.
-- [ ] **004.** فحص استخدام `android:usesCleartextTraffic` في `AndroidManifest.xml` وملف `network_security_config.xml` لمنع أي اتصال `http://` غير مشفّر في بيئة الإنتاج.
+- [x] **004.** فحص استخدام `android:usesCleartextTraffic` في `AndroidManifest.xml` وملف `network_security_config.xml` لمنع أي اتصال `http://` غير مشفّر في بيئة الإنتاج.
 - [x] **005.** منع حقن أوامر Root في `app/src/main/java/com/zvpn/core/SniSpoofController.kt:64,91,170` عبر تعقيم مدخلات النطاق/المنفذ (Whitelist `[a-zA-Z0-9.-]`) قبل تمريرها إلى `su -c`.
 - [x] **006.** معالجة هروب علامات التنصيص في `app/src/main/java/dev/amirzr/flutter_v2ray_client/v2ray/core/HevTunCore.kt:95` عند كتابة `socksPass` داخل YAML (`password: '...'`) لتفادي كسر ملف الإعدادات.
 - [ ] **007.** عزل `CapturingTrustManager` في `app/src/main/java/io/github/mr1ve3r/combined/core/trust/ServerChainFetcher.kt:34` والتأكد من عدم استخدامه في اتصالات الإنتاج الفعلية بدون التحقق عبر `PathBuildingTrustManager`.
@@ -46,7 +46,7 @@
 - [ ] **018.** إضافة فحص حد أقصى للحجم (Max Payload Size) عند قراءة ملفات `.ovpn` و`.zvx` لمنع استهلاك الذاكرة `OutOfMemoryError`.
 - [x] **019.** التحقق من عدم بقاء ملف `pending-config.json` في `AndroidVpn.kt:22` بصلاحيات عامة ومسحه فور قراءته من `ZVpnService`.
 - [ ] **020.** مراجعة `FirebaseAuthManager.kt` و`BillingManager.kt` للتحقق الخادمي (`server-side verification`) لإيصالات الشراء وعدم الاعتماد على العميل فقط.
-- [ ] **021.** تفعيل `allowBackup="false"` والتحقق من `data_extraction_rules.xml` و`backup_rules.xml` لمنع تسريب الجلسات عبر النسخ الاحتياطي السحابي.
+- [x] **021.** تفعيل `allowBackup="false"` والتحقق من `data_extraction_rules.xml` و`backup_rules.xml` لمنع تسريب الجلسات عبر النسخ الاحتياطي السحابي.
 - [ ] **022.** إضافة Certificate Pinning أو التحقق الصارم من شهادة `z-vpn.site` في طلبات التحديث والمدفوعات.
 - [ ] **023.** مراجعة `QrImageDecoder.kt` و`QrScanActivity.kt` لمنع تعطل الكاميرا أو حقن روابط ضارة عبر رموز QR.
 - [ ] **024.** التحقق من أمان طبقة C/JNI (`app/src/main/cpp/*.c`): فحص حدود المصفوفات (`bounds checking`) في `ikev1.c` و`l2tp.c` و`ppp.c` و`ipv4_dataplane.c`.
@@ -512,7 +512,7 @@
 - [x] **466.** إضافة اختبارات وحدة وتكامل للـ Worker (`backend/test/`) تغطي `/api/v1/servers`, `/api/v1/meta`, `/api/v1/user/points`, `/api/v1/license/activate`, `/sitemap.xml`, `/robots.txt`.
 - [x] **467.** فحص توافق `backend/wrangler.toml` بين البيئة الأساسية (`42326c36b367947b8ff21f4f1bad14af`) والبيئة الاحتياطية (`c1d646feb93ce90e1086c4332fad68b3`) والتأكد من مزامنة الأسرار (Secrets) في كليهما.
 - [ ] **468.** رفع جميع أسرار Cloudflare (`API_SECRET`, `BACKEND_SECRET_KEY`, `ADMIN_TOKEN`, `EXE_IO_API_TOKEN`, مفاتيح الدفع) على الحساب الاحتياطي `itsbaask` أيضاً.
-- [ ] **469.** ضمان مزامنة ملفات R2 (`servers.json`, `servers_structured.json`, `servers_browser.json`) إلى الحساب الاحتياطي أيضاً عند كل تشغيل لـ `sync_backend.py`.
+- [x] **469.** ضمان مزامنة ملفات R2 (`servers.json`, `servers_structured.json`, `servers_browser.json`) إلى الحساب الاحتياطي أيضاً عند كل تشغيل لـ `sync_backend.py`.
 - [ ] **470.** التحقق من تنظيف أي بيانات مستخدمين قديمة أو غير نشطة في KV لتجنب ارتفاع استهلاك القراءة/الكتابة.
 - [x] **471.** إضافة ترويسة `X-ZVPN-Version` و`X-Servers-Count` في استجابات الـ API لتسهيل المراقبة.
 - [ ] **472.** تحسين معالجة الأخطاء في `index.js` لإرجاع رسائل JSON منظمة (`{ error, code }`) بدون تسريب `stack trace` أبداً في الإنتاج.

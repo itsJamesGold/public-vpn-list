@@ -24,6 +24,7 @@
     <application
         android:name=".ZVpnApp"
         android:allowBackup="false"
+        android:usesCleartextTraffic="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -129,7 +130,8 @@
 
         <receiver
             android:name=".core.Ikev2EventReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:permission="android.permission.BIND_VPN_SERVICE">
             <intent-filter>
                 <action android:name="android.net.action.VPN_MANAGER_EVENT" />
                 <category android:name="android.net.category.EVENT_IKE_ERROR" />
@@ -141,7 +143,8 @@
 
         <receiver
             android:name=".core.BootReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
