@@ -13,9 +13,12 @@ export function getServersPageHtml(config = {}) {
   const totalServers = config.totalServers || 16141;
   const totalCountries = config.totalCountries || 140;
   const formattedServers = Number(totalServers).toLocaleString();
+  const allowedLangs = new Set(['en', 'ar', 'fa', 'ru', 'zh', 'es', 'fr', 'de', 'tr', 'pt', 'ja', 'ko']);
+  const ssrLang = allowedLangs.has((config.lang || '').toLowerCase()) ? config.lang.toLowerCase() : 'en';
+  const ssrDir = (ssrLang === 'ar' || ssrLang === 'fa') ? 'rtl' : 'ltr';
 
   return `<!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="${ssrLang}" dir="${ssrDir}" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
@@ -1500,6 +1503,11 @@ export function getServersPageHtml(config = {}) {
     /* ── Copy Protection JS ── */
     document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; }, { capture: true });
     document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (typeof closeServerUnlockModal === 'function') try { closeServerUnlockModal(); } catch (_) {}
+        if (typeof closeAdBlockWarning === 'function') try { closeAdBlockWarning(); } catch (_) {}
+        return;
+      }
       if (e.keyCode === 123 || e.key === 'F12') { e.preventDefault(); return false; }
       if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) { e.preventDefault(); return false; }
       if (e.ctrlKey && (e.keyCode === 85 || e.key === 'u' || e.key === 'U')) { e.preventDefault(); return false; }

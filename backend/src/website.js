@@ -14,13 +14,16 @@ export function getWebsiteHtml(config = {}) {
   const totalCountries = config.totalCountries || 140;
   const serversFormatted = Number(totalServers).toLocaleString();
   const seoSlug = config.seoSlug || '';
+  const allowedLangs = new Set(['en', 'ar', 'fa', 'ru', 'zh', 'es', 'fr', 'de', 'tr', 'pt', 'ja', 'ko']);
+  const ssrLang = allowedLangs.has((config.lang || '').toLowerCase()) ? config.lang.toLowerCase() : 'en';
+  const ssrDir = (ssrLang === 'ar' || ssrLang === 'fa') ? 'rtl' : 'ltr';
   const progSeo = seoSlug ? resolveProgrammaticSeo(seoSlug, { totalServers, totalCountries }) : null;
   const pageTitle = progSeo
     ? progSeo.title
     : `ZVPN – #1 Free Fast VPN (${serversFormatted}+ Servers, ${totalCountries} Countries) | VLESS Reality, OpenVPN, WireGuard, Gaming & Privacy`;
   
   return `<!doctype html>
-<html lang="en" dir="ltr">
+<html lang="${ssrLang}" dir="${ssrDir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2884,8 +2887,17 @@ var currentUser = null;
     return false;
   }, { capture: true });
 
-  // 2. Disable Key Combinations (F12, Ctrl+U, Ctrl+S, Ctrl+Shift+I/J/C)
+  // 2. Disable Key Combinations (F12, Ctrl+U, Ctrl+S, Ctrl+Shift+I/J/C) + Escape closes modals
   document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      if (typeof closeLangDropdown === 'function') try { closeLangDropdown(); } catch (_) {}
+      if (typeof closeLoginModal === 'function') try { closeLoginModal(); } catch (_) {}
+      if (typeof closeAccountModal === 'function') try { closeAccountModal(); } catch (_) {}
+      if (typeof closeCheckout === 'function') try { closeCheckout(); } catch (_) {}
+      if (typeof closeQrModal === 'function') try { closeQrModal(); } catch (_) {}
+      if (typeof closeConfigUnlockModal === 'function') try { closeConfigUnlockModal(); } catch (_) {}
+      return;
+    }
     // F12
     if (e.keyCode === 123 || e.key === 'F12') {
       e.preventDefault();

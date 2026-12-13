@@ -166,6 +166,18 @@ const IN_MEMORY_NONCES = new Map(); // nonce -> timestamp
 const IN_MEMORY_AD_COOLDOWNS = new Map(); // account -> timestamp
 const IN_MEMORY_DAILY_ADS = new Map(); // account_day -> count
 
+function timingSafeEqualStr(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || !a || !b) return false;
+  const maxLen = Math.max(a.length, b.length);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < maxLen; i++) {
+    const ca = i < a.length ? a.charCodeAt(i) : 0;
+    const cb = i < b.length ? b.charCodeAt(i) : 0;
+    diff |= ca ^ cb;
+  }
+  return diff === 0;
+}
+
 function isRateLimitedInMemory(ip, maxPerMinute = 60) {
   const now = Date.now();
   const minuteBucket = Math.floor(now / 60000);
@@ -635,8 +647,8 @@ export default {
     const hostname = url.hostname.toLowerCase();
 
     // ── Enforce Official Canonical Domain (https://z-vpn.site) ──
-    // Any request to *.workers.dev is permanently 301-redirected to z-vpn.site (except /upload and /health)
-    if (hostname.includes('workers.dev') && pathname !== '/upload' && pathname !== '/health') {
+    // Any HTML/page request to *.workers.dev is 301-redirected to z-vpn.site; API/upload/health remain active as failover mirror
+    if (hostname.includes('workers.dev') && !pathname.startsWith('/api/') && pathname !== '/upload' && pathname !== '/health') {
       return Response.redirect(`https://z-vpn.site${url.pathname}${url.search}`, 301);
     }
 
@@ -896,6 +908,7 @@ self.addEventListener('fetch', (e) => {
         }
         const res = jsonResponse(meta, 200, corsHeaders);
         res.headers.set('Cache-Control', 'public, max-age=60, s-maxage=120');
+        if (meta.version) res.headers.set('X-ZVPN-Version', String(meta.version));
         return res;
       }
 
@@ -1031,9 +1044,11 @@ self.addEventListener('fetch', (e) => {
           'Content-Security-Policy': "default-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'none';",
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
         };
+        const langParam = (url.searchParams.get('lang') || 'en').toLowerCase().slice(0, 5);
         const html = getServersPageHtml({
           totalServers,
-          totalCountries
+          totalCountries,
+          lang: langParam
         });
         return new Response(html, { headers: securityHeaders });
       }
@@ -1062,11 +1077,13 @@ self.addEventListener('fetch', (e) => {
           'Content-Security-Policy': "default-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'none';",
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
         };
+        const langParam = (url.searchParams.get('lang') || 'en').toLowerCase().slice(0, 5);
         const html = getWebsiteHtml({
           stripePublishableKey: getStripePublishableKey(env),
           totalServers,
           totalCountries,
-          seoSlug
+          seoSlug,
+          lang: langParam
         });
         return new Response(html, { headers: securityHeaders });
       }
@@ -2311,7 +2328,7 @@ self.addEventListener('fetch', (e) => {
         const token = authHeader.replace('Bearer ', '').trim() || secretHeader;
 
         const expectedSecret = env.API_SECRET || env.BACKEND_SECRET_KEY;
-        if (!expectedSecret || !token || token !== expectedSecret) {
+        if (!expectedSecret || !token || !timingSafeEqualStr(token, expectedSecret)) {
           return jsonResponse({ error: 'Unauthorized: Invalid access secret.' }, 401, corsHeaders);
         }
 
@@ -2511,7 +2528,7 @@ fi
       if (pathname === '/api/v1/releases/publish' && request.method === 'POST') {
         const adminToken = request.headers.get('X-Admin-Token') || '';
         const expectedToken = env.ADMIN_TOKEN || '';
-        if (!expectedToken || adminToken !== expectedToken) {
+        if (!expectedToken || !timingSafeEqualStr(adminToken, expectedToken)) {
           return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
         }
         const body = await request.json().catch(() => ({}));
@@ -3439,7 +3456,7 @@ fi
         const authHeader = request.headers.get('Authorization') || '';
         const secret = authHeader.replace('Bearer ', '').trim() || request.headers.get('X-API-Secret') || url.searchParams.get('secret') || '';
         const expectedSecret = env.API_SECRET || env.BACKEND_SECRET_KEY;
-        if (!expectedSecret || secret !== expectedSecret) {
+        if (!expectedSecret || !timingSafeEqualStr(secret, expectedSecret)) {
           return jsonResponse({ error: 'Admin access required.' }, 401, corsHeaders);
         }
 
@@ -3539,6 +3556,7 @@ function jsonResponse(data, status = 200, headers = {}) {
     status: status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
+      'X-Robots-Tag': 'noindex, nofollow',
       'X-ZVPN-Failover': 'https://zvpn-backend.itsbaask.workers.dev',
       ...headers
     }
