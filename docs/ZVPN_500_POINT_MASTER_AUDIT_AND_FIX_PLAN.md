@@ -498,7 +498,7 @@
 - [x] **452.** مراجعة إعادة توجيه 301 في `backend/src/index.js:100` (السماح بـ `/api/v1/*` على `zvpn-backend.itsbaask.workers.dev` ليعمل كمرآة طوارئ حقيقية للتطبيقات عند فشل النطاق الرئيسي).
 - [x] **453.** تحديث نقطة `/api/v1/partner/servers` للتحقق الصارم من صلاحية مفتاح الشريك وتطبيق Rate Limit مخصص لكل شريك.
 - [x] **454.** إضافة Pagination قياسي (`page`, `per_page`, `total_pages`, `total_filtered`) متسق في جميع استجابات `/api/v1/servers`.
-- [ ] **455.** تحسين تخزين `MEMORY_SERVERS_CACHE` في Worker وإضافة `ETag` حقيقي لتقليل قراءات R2 Class B.
+- [x] **455.** تحسين تخزين `MEMORY_SERVERS_CACHE` في Worker وإضافة `ETag` حقيقي لتقليل قراءات R2 Class B.
 - [x] **456.** تأمين `/upload` بالتحقق من `Content-Type` وصحة بنية JSON (`servers` array) قبل الكتابة في `SERVERS_BUCKET` حتى لا يفسد أي رفع ناقص بيانات الموقع.
 - [x] **457.** ترقية `_run_health_verification()` في `sync_backend.py` إلى **فحص فعلي متعدد الخيوط**: فحص TCP + مصافحة `CONNECT cp.cloudflare.com:443` لبروكسيات `HTTP` و`SOCKS5`/`SOCKS4` لاستبعاد الـ 93% الميتة قبل الرفع.
 - [x] **458.** فحص TCP Handshake لسيرفرات `VLESS` و`Trojan` و`Shadowsocks` و`OpenVPN` في `sync_backend.py` وقياس `latency_ms` الحقيقي بدلاً من القيمة الافتراضية `85`.

@@ -187,6 +187,16 @@ async function runTests() {
   }), env, mockCtx);
   assert.equal(shaBadRes.status, 401);
 
+  // 11. /api/v1/servers returns ETag and supports 304 Not Modified
+  const fullSrvRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers'), env, mockCtx);
+  assert.equal(fullSrvRes.status, 200);
+  const etag = fullSrvRes.headers.get('ETag');
+  assert.ok(etag && etag.startsWith('W/"zvpn-srv-'), 'Expected ETag header on /api/v1/servers');
+  const notModRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers', {
+    headers: { 'If-None-Match': etag }
+  }), env, mockCtx);
+  assert.equal(notModRes.status, 304);
+
   console.log('ALL_WORKER_TESTS_PASSED');
 }
 
