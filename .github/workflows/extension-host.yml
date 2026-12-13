@@ -1,0 +1,47 @@
+name: Build Extension Native Host
+
+on:
+  push:
+    branches: [ main, rebrand/zvpn ]
+    paths:
+      - 'chrome-extension-host/**'
+      - '.github/workflows/extension-host.yml'
+  workflow_dispatch:
+
+jobs:
+  build-host:
+    strategy:
+      matrix:
+        include:
+          - goos: windows
+            goarch: amd64
+            ext: .exe
+            artifact: zvpn-host-windows-amd64
+          - goos: linux
+            goarch: amd64
+            ext: ""
+            artifact: zvpn-host-linux-amd64
+          - goos: darwin
+            goarch: arm64
+            ext: ""
+            artifact: zvpn-host-macos-arm64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - name: Run Go unit tests
+        working-directory: chrome-extension-host
+        run: go test ./...
+      - name: Build zvpn-host binary
+        working-directory: chrome-extension-host
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+          CGO_ENABLED: '0'
+        run: go build -trimpath -ldflags="-s -w" -o "dist/zvpn-host${{ matrix.ext }}" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: chrome-extension-host/dist/zvpn-host${{ matrix.ext }}

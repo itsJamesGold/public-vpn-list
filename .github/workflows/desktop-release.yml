@@ -69,6 +69,7 @@ jobs:
           V='${{ steps.v.outputs.name }}'
           mkdir -p dist
           cp desktop/build/compose/binaries/main/deb/*.deb "dist/ZedSecure-$V-amd64.deb"
+          dpkg-deb -c "dist/ZedSecure-$V-amd64.deb" | head -n 40
           cp desktop/build/compose/binaries/main/rpm/*.rpm "dist/ZedSecure-$V-x86_64.rpm"
 
           APP=$(ls -d desktop/build/compose/binaries/main/app/*/ | head -1)

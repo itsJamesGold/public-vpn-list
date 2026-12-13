@@ -250,7 +250,7 @@
 - [ ] **216.** التحقق من دعم أنوية `xray` و`sing-box` على لينكس للبروتوكولات `VLESS`, `VMess`, `Trojan`, `Shadowsocks`, `WireGuard`, `Hysteria2`.
 - [ ] **217.** إضافة خيار تشغيل التطبيق مصغراً في الشريط (`--minimized`) عند الإقلاع التلقائي عبر `~/.config/autostart/zvpn.desktop`.
 - [ ] **218.** فحص توافق الواجهة الرسومية مع Wayland الأصلي وXWayland لمنع وميض النوافذ المنبثقة.
-- [ ] **219.** إضافة اختبار آلي في GitHub Actions يبني `.deb` ويفحص محتواه بـ `dpkg-deb -c` ويتأكد من عدم نقصان أي مكتبة.
+- [x] **219.** إضافة اختبار آلي في GitHub Actions يبني `.deb` ويفحص محتواه بـ `dpkg-deb -c` ويتأكد من عدم نقصان أي مكتبة.
 - [ ] **220.** التحقق من عمل استيراد الروابط عبر `zvpn://` من المتصفح في لينكس عبر `MimeType=x-scheme-handler/zvpn;`.
 - [x] **221.** منع بقاء ملفات القفل (`lock`) بعد انقطاع الكهرباء أو قتل العملية بـ `kill -9` على لينكس.
 - [ ] **222.** التحقق من دعم بروتوكول `SSH Tunnel` و`DNS Tunnel` على لينكس مع فحص صلاحيات المنافذ غير الجذرية (`> 1024`).
@@ -300,7 +300,7 @@
 - [x] **263.** حذف الملفات الثابتة المهملة مثل `chrome-extension/data/countries.json` لتقليل حجم الإضافة.
 - [ ] **264.** تنظيف `chrome-extension/options/options.html` و`options.js` ومطابقتهما مع بنية الوضع الهجين الجديد (`Direct SOCKS5/HTTP` + `Native Host`).
 - [x] **265.** التحقق من عدم تسريب أي مفاتيح أو أسرار داخل `chrome-extension/background/service-worker.js` أو `popup.js`.
-- [ ] **266.** إنشاء GitHub Actions Workflow لبناء `zvpn-host.exe` (Windows) و`zvpn-host` (Linux/macOS) من `chrome-extension-host/` وربطه مع `sing-box` تلقائياً.
+- [x] **266.** إنشاء GitHub Actions Workflow لبناء `zvpn-host.exe` (Windows) و`zvpn-host` (Linux/macOS) من `chrome-extension-host/` وربطه مع `sing-box` تلقائياً.
 - [ ] **267.** تحديث موقع `z-vpn.site` لإتاحة تحميل مثبّت `ZVPN Browser Helper` بنقرة واحدة.
 - [ ] **268.** تحديث `chrome-extension-host/install/com.zvpn.host.json` لإدراج معرّف الإضافة الثابت (`chrome-extension://<EXTENSION_ID>/`) بدلاً من `chrome-extension://*/` لأن Chrome يرفض `*` في `allowed_origins`!
 - [ ] **269.** تحديث `chrome-extension-host/install/install-windows.ps1` لقبول أو اكتشاف `ExtensionId` الفعلي وتوليد `allowed_origins` صالح 100%.
@@ -507,7 +507,7 @@
 - [x] **461.** إزالة `PERMANENT_KEY` المكشوف من `sync_backend.py:27` وقراءته من متغير البيئة `PUBLICVPNLIST_ACCESS_KEY`.
 - [x] **462.** تقليص تحذيرات `Connection pool is full` في `sync_backend.py` برفع `HTTPAdapter(pool_connections=64, pool_maxsize=64)` على `self.session`.
 - [x] **463.** تحديث عنوان الرفع الاحتياطي في `sync_backend.py` ليدعم نشر R2 وWorker `/upload` للأساسي (`xocqoc`) والاحتياطي (`itsbaask`) معاً باستخدام أسرار متطابقة.
-- [ ] **464.** إصلاح مقارنة Checksum في `.github/workflows/sync.yml` و`sync_backend.py` لتتطابق الحقول (`version` مقابل `checksum`) وتعمل بشكل حتمي.
+- [x] **464.** إصلاح مقارنة Checksum في `.github/workflows/sync.yml` و`sync_backend.py` لتتطابق الحقول (`version` مقابل `checksum`) وتعمل بشكل حتمي.
 - [x] **465.** حل تعارض حصة `GitLab CI` (`ci_quota_exceeded`) بإيقاف الجدولة في `.gitlab-ci.yml` والاعتماد على GitHub Actions كل 6 ساعات (أو ربط Runner خاص).
 - [x] **466.** إضافة اختبارات وحدة وتكامل للـ Worker (`backend/test/`) تغطي `/api/v1/servers`, `/api/v1/meta`, `/api/v1/user/points`, `/api/v1/license/activate`, `/sitemap.xml`, `/robots.txt`.
 - [x] **467.** فحص توافق `backend/wrangler.toml` بين البيئة الأساسية (`42326c36b367947b8ff21f4f1bad14af`) والبيئة الاحتياطية (`c1d646feb93ce90e1086c4332fad68b3`) والتأكد من مزامنة الأسرار (Secrets) في كليهما.

@@ -49,16 +49,14 @@ jobs:
       - name: Check if data actually changed
         id: check_changes
         run: |
-          # Compute local checksum of servers.json
-          LOCAL_CHECKSUM=$(sha256sum output/servers.json | awk '{print $1}')
-          echo "Local SHA256: $LOCAL_CHECKSUM"
+          LOCAL_VERSION=$(python3 -c "import json; d=json.load(open('output/servers.json')); print(f\"{d.get('version','')}:{d.get('total_servers','')}\")" 2>/dev/null || echo "")
+          echo "Local version: $LOCAL_VERSION"
 
-          # Fetch remote checksum from Cloudflare KV via Worker meta endpoint
-          REMOTE_CHECKSUM=$(curl -sf https://z-vpn.site/api/v1/meta \
-            | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('checksum',''))" 2>/dev/null || echo "")
-          echo "Remote SHA256: $REMOTE_CHECKSUM"
+          REMOTE_VERSION=$(curl -sf https://z-vpn.site/api/v1/meta \
+            | python3 -c "import sys,json; d=json.load(sys.stdin); print(f\"{d.get('version','')}:{d.get('total_servers','')}\")" 2>/dev/null || echo "")
+          echo "Remote version: $REMOTE_VERSION"
 
-          if [ "$LOCAL_CHECKSUM" = "$REMOTE_CHECKSUM" ]; then
+          if [ -n "$LOCAL_VERSION" ] && [ "$LOCAL_VERSION" = "$REMOTE_VERSION" ]; then
             echo "data_changed=false" >> "$GITHUB_OUTPUT"
             echo "Data unchanged – skipping git commit and push."
           else
