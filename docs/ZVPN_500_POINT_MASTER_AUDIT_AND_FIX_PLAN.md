@@ -30,8 +30,8 @@
 - [ ] **002.** تأمين `BootReceiver` في `app/src/main/AndroidManifest.xml:142-148` والتحقق من `Intent.ACTION_BOOT_COMPLETED` فقط مع التحقق من الصلاحية قبل إعادة تشغيل خدمة VPN.
 - [ ] **003.** مراجعة إذن `QUERY_ALL_PACKAGES` في `app/src/main/AndroidManifest.xml:14` وتجهيز مبرر Google Play أو استبداله بـ `<queries>` محدودة لتفادي رفض المتجر.
 - [ ] **004.** فحص استخدام `android:usesCleartextTraffic` في `AndroidManifest.xml` وملف `network_security_config.xml` لمنع أي اتصال `http://` غير مشفّر في بيئة الإنتاج.
-- [ ] **005.** منع حقن أوامر Root في `app/src/main/java/com/zvpn/core/SniSpoofController.kt:64,91,170` عبر تعقيم مدخلات النطاق/المنفذ (Whitelist `[a-zA-Z0-9.-]`) قبل تمريرها إلى `su -c`.
-- [ ] **006.** معالجة هروب علامات التنصيص في `app/src/main/java/dev/amirzr/flutter_v2ray_client/v2ray/core/HevTunCore.kt:95` عند كتابة `socksPass` داخل YAML (`password: '...'`) لتفادي كسر ملف الإعدادات.
+- [x] **005.** منع حقن أوامر Root في `app/src/main/java/com/zvpn/core/SniSpoofController.kt:64,91,170` عبر تعقيم مدخلات النطاق/المنفذ (Whitelist `[a-zA-Z0-9.-]`) قبل تمريرها إلى `su -c`.
+- [x] **006.** معالجة هروب علامات التنصيص في `app/src/main/java/dev/amirzr/flutter_v2ray_client/v2ray/core/HevTunCore.kt:95` عند كتابة `socksPass` داخل YAML (`password: '...'`) لتفادي كسر ملف الإعدادات.
 - [ ] **007.** عزل `CapturingTrustManager` في `app/src/main/java/io/github/mr1ve3r/combined/core/trust/ServerChainFetcher.kt:34` والتأكد من عدم استخدامه في اتصالات الإنتاج الفعلية بدون التحقق عبر `PathBuildingTrustManager`.
 - [ ] **008.** مراجعة `HostnameVerification.kt` و`CertificateValidator.kt` لضمان عدم قبول شهادات منتهية أو غير مطابقة للاسم المضيف إلا في وضع الاستيراد اليدوي الصريح.
 - [ ] **009.** التحقق من تشفير ملفات `.zvx` في `ZvxCrypto` (استخدام AES-GCM + اشتقاق مفتاح قوي ومسح المفاتيح من الذاكرة بعد الفتح).
@@ -44,7 +44,7 @@
 - [ ] **016.** مراجعة قواعد `ProGuard` / `R8` في `app/proguard-rules.pro` للحفاظ على كلاسات JNI (`vpn_jni.c`) و`kotlinx.serialization` ومنع تسريب أسماء الدوال.
 - [ ] **017.** التأكد من عدم تسجيل مفاتيح التشفير أو كلمات مرور SSH/OpenVPN/SOCKS في `AppLog.kt` أو `LogcatTail.kt`.
 - [ ] **018.** إضافة فحص حد أقصى للحجم (Max Payload Size) عند قراءة ملفات `.ovpn` و`.zvx` لمنع استهلاك الذاكرة `OutOfMemoryError`.
-- [ ] **019.** التحقق من عدم بقاء ملف `pending-config.json` في `AndroidVpn.kt:22` بصلاحيات عامة ومسحه فور قراءته من `ZVpnService`.
+- [x] **019.** التحقق من عدم بقاء ملف `pending-config.json` في `AndroidVpn.kt:22` بصلاحيات عامة ومسحه فور قراءته من `ZVpnService`.
 - [ ] **020.** مراجعة `FirebaseAuthManager.kt` و`BillingManager.kt` للتحقق الخادمي (`server-side verification`) لإيصالات الشراء وعدم الاعتماد على العميل فقط.
 - [ ] **021.** تفعيل `allowBackup="false"` والتحقق من `data_extraction_rules.xml` و`backup_rules.xml` لمنع تسريب الجلسات عبر النسخ الاحتياطي السحابي.
 - [ ] **022.** إضافة Certificate Pinning أو التحقق الصارم من شهادة `z-vpn.site` في طلبات التحديث والمدفوعات.
@@ -136,7 +136,7 @@
 - [ ] **105.** إزالة القيمة الصلبة `dnsHost = "8.8.8.8"` في `DesktopVpn.kt:101,221` واستبدالها بـ DNS القابل للتخصيص من إعدادات المستخدم.
 - [ ] **106.** منع تسريب DNS على ويندوز في `TunMode.kt` عبر ضبط DNS الواجهة الوهمية (`netsh interface ip set dns`) وإعادته تلقائياً إلى DHCP عند الإغلاق.
 - [ ] **107.** منع تسريب IPv6 على ويندوز وماك في `TunMode.kt` عند الاتصال بخادم IPv4 فقط (إضافة مسار IPv6 أو تعطيل IPv6 على المحول أثناء الاتصال).
-- [ ] **108.** إضافة `Runtime.getRuntime().addShutdownHook` لإيقاف `XrayCore` و`TunMode` ومسح `SystemProxy.clear()` تلقائياً حتى لو أُغلق التطبيق قسراً.
+- [x] **108.** إضافة `Runtime.getRuntime().addShutdownHook` لإيقاف `XrayCore` و`TunMode` ومسح `SystemProxy.clear()` تلقائياً حتى لو أُغلق التطبيق قسراً.
 - [ ] **109.** تحسين `SystemProxy.kt` على ويندوز لتعديل سجل المستخدم ثم استدعاء `InternetSetOption` (`INTERNET_OPTION_SETTINGS_CHANGED`) ليطبَّق البروكسي فوراً دون إعادة فتح المتصفح.
 - [ ] **110.** تنظيف البروكسي المتبقي من جلسة منهارة (`crash recovery`) عند بدء تشغيل `Main.kt` إذا لم يكن النفق نشطاً.
 - [ ] **111.** تأمين صلاحيات المجلد المؤقت `work` وملفات الإعدادات JSON المكتوبة لـ `xray`/`sing-box` على ويندوز (`icacls` للمستخدم الحالي فقط) ومسحها فور البدء أو الإغلاق.
@@ -290,9 +290,9 @@
 
 ## القسم 4: إضافة جوجل كروم Chrome Extension & Native Host (`chrome-extension/` + `chrome-extension-host/`) [256–325]
 
-- [ ] **256.** إزالة ثغرة **DOM XSS** في `chrome-extension/popup/popup.js:543,618` بتطبيق دالة `escapeHtml()` على جميع الحقول القادمة من السيرفرات (`s.name`, `s.country`, `c.continent`, `locName`) أو بناء العناصر عبر `textContent`.
+- [x] **256.** إزالة ثغرة **DOM XSS** في `chrome-extension/popup/popup.js:543,618` بتطبيق دالة `escapeHtml()` على جميع الحقول القادمة من السيرفرات (`s.name`, `s.country`, `c.continent`, `locName`) أو بناء العناصر عبر `textContent`.
 - [ ] **257.** التحقق من عدم وجود أي `innerHTML` غير محمي في `chrome-extension/options/options.js`.
-- [ ] **258.** تشديد `content_security_policy` في `chrome-extension/manifest.json:50-52` بإضافة `connect-src 'self' https://z-vpn.site https://zvpn-backend.xocqoc.workers.dev;`.
+- [x] **258.** تشديد `content_security_policy` في `chrome-extension/manifest.json:50-52` بإضافة `connect-src 'self' https://z-vpn.site https://zvpn-backend.xocqoc.workers.dev;`.
 - [ ] **259.** مراجعة الأذونات في `chrome-extension/manifest.json:32-43` وإزالة أي إذن غير مستخدم فعلياً (`activeTab`, `scripting`, `webRequest`, `identity`) لتسهيل مراجعة Chrome Web Store.
 - [ ] **260.** التحقق من `host_permissions` في `manifest.json` وقصرها على المطلوب فقط.
 - [ ] **261.** إضافة تحقق من صحة بنية `sing-box` JSON المولّدة في `chrome-extension/background/engine.js` (منع القيم الشاذة في المنافذ أو العناوين).
@@ -306,7 +306,7 @@
 - [ ] **269.** تحديث `chrome-extension-host/install/install-windows.ps1` لقبول أو اكتشاف `ExtensionId` الفعلي وتوليد `allowed_origins` صالح 100%.
 - [ ] **270.** إضافة دعم بروتوكول `VMess` و`Hysteria2` في `chrome-extension/background/engine.js` عند استخدام `sing-box` Native Host.
 - [ ] **271.** تطوير آلية `probeActiveProxy()` في `service-worker.js` لاختبار السيرفرات دورياً وتحديث `servers_fallback.json` في الخلفية.
-- [ ] **272.** إضافة زر **تحديث السيرفرات (↻ Refresh)** في واجهة `popup.html` تبويب السيرفرات لجلب أحدث قائمة مفحوصة يدوياً.
+- [x] **272.** إضافة زر **تحديث السيرفرات (↻ Refresh)** في واجهة `popup.html` تبويب السيرفرات لجلب أحدث قائمة مفحوصة يدوياً.
 - [ ] **273.** توفير Endpoint مخصص لإضافة المتصفح (`/api/v1/servers?platform=chrome&verified=true`) يرد في أقل من 300ms.
 - [ ] **274.** تحسين `engine.js`: دعم روابط `vless://` مع `network=xhttp`/`splithttp` عبر اختيار `xray` core في `zvpn-host` تلقائياً.
 - [ ] **275.** التأكد من أن `service-worker.js` يغلق `stopCore()` ويمسح `clearProxy()` عند تعطل المنفذ المحلي أو إزالة الإضافة.
@@ -314,11 +314,11 @@
 - [ ] **277.** تفعيل خيار `Bypass List` (الاستثناءات مثل المواقع المحلية) في صفحة `options.html` وتطبيقه في `applyProxyEndpoint`.
 - [ ] **278.** تفعيل خيار تبديل `WebRTC Anti-Leak Shield` من صفحة الإعدادات `options.html` مع إظهار حالته الحقيقية.
 - [ ] **279.** التحقق من ترجمة جميع النصوص الجديدة (`Direct Mode Ready`, `Add VLESS/WG`, `All`, `SOCKS5`, `HTTP`, `VLESS`, `Trojan`, `Shadowsocks`, `WireGuard`) في `_locales/*/messages.json` الـ 8.
-- [ ] **280.** إضافة لغة الفارسية (`fa`) إلى قائمة `<select id="langSwitcher">` في `popup.html` لتتطابق مع `_locales/fa/messages.json`.
+- [x] **280.** إضافة لغة الفارسية (`fa`) إلى قائمة `<select id="langSwitcher">` في `popup.html` لتتطابق مع `_locales/fa/messages.json`.
 - [ ] **281.** توحيد معالجة أخطاء الدفع والترخيص داخل `popup.js` وعرض رسائل مترجمة بالكامل.
 - [ ] **282.** إصلاح عرض أزرار البروتوكولات (`proto-chips`) لتظهر بأزرار تمرير أنيقة بدون قص كلمة `Shadowsocks` على الحافة.
 - [ ] **283.** التأكد من تحديث `zvpn-chrome-extension.zip` ونسخة `Downloads` تلقائياً في كل إصدار جديد.
-- [ ] **284.** اختبار تحميل الإضافة في Chrome وMicrosoft Edge وBrave والتأكد من عمل `SOCKS5` و`HTTP` مباشرة وعمل `VLESS` مع `zvpn-host.exe`.
+- [x] **284.** اختبار تحميل الإضافة في Chrome وMicrosoft Edge وBrave والتأكد من عمل `SOCKS5` و`HTTP` مباشرة وعمل `VLESS` مع `zvpn-host.exe`.
 - [ ] **285.** تحسين `service-worker.js` لحفظ حالة الاتصال واستعادتها بسلاسة بعد استيقاظ Service Worker من السكون في MV3.
 - [ ] **286.** إضافة مؤشر واضح يظهر البروتوكول النشط ومنفذ الاستماع المحلي (أو عنوان البروكسي) في بطاقة الموقع المختار.
 - [ ] **287.** إضافة زر نسخ معرف الحساب (`account_id`) وسرعة التصفح في الصفحة الرئيسية للإضافة.
@@ -357,32 +357,32 @@
 - [ ] **320.** إضافة دعم فحص `IP` الحالي للمستخدم عبر النفق لعرض الموقع الجغرافي الجديد بعد الاتصال.
 - [ ] **321.** مراجعة `chrome-extension-host/install/install-macos.sh` وتحديث مساراته إلى `com.zvpn.host`.
 - [ ] **322.** إضافة سكربت تثبيت `chrome-extension-host/install/install-linux.sh` لـ Chrome/Chromium/Brave على لينكس.
-- [ ] **323.** التأكد من عدم تعارض `zvpn-host.exe` مع منافذ التطبيقات الأخرى عبر اختيار منفذ عشوائي حر في `core_start.go`.
+- [x] **323.** التأكد من عدم تعارض `zvpn-host.exe` مع منافذ التطبيقات الأخرى عبر اختيار منفذ عشوائي حر في `core_start.go`.
 - [ ] **324.** تجهيز حزمة النشر لـ Chrome Web Store (الأيقونة 128px، صور العرض 1280x800، مبررات الأذونات).
 - [ ] **325.** إجراء اختبار تكامل كامل للإضافة على Chrome 130+ بعد تطبيق جميع الإصلاحات.
 
 ## القسم 5: إنشاء وتكييف إضافة فايرفوكس Firefox Extension (`firefox-extension/`) [326–375]
 
-- [ ] **326.** نسخ هيكل `chrome-extension/` إلى مجلد جديد `c:\VPN\firefox-extension\` مع الحفاظ على تصميم ZVPN الموحد (`#0b0e14` + `#c6ff00`).
-- [ ] **327.** إضافة قسم `browser_specific_settings.gecko` في `firefox-extension/manifest.json` (`"id": "zvpn@z-vpn.site"`, `"strict_min_version": "109.0"`).
-- [ ] **328.** تعديل `background` في `firefox-extension/manifest.json` لدعم Firefox (`"scripts": ["background/service-worker.js"]` مع `"type": "module"`).
-- [ ] **329.** استبدال `chrome.proxy.settings` غير المتوافق في فايرفوكس بنظام **`browser.proxy.onRequest.addListener`** لإرجاع `{ type: 'socks', host, port, proxyDNS: true }` أو `{ type: 'http', host, port }`.
-- [ ] **330.** تفعيل `proxyDNS: true` في كائن `ProxyInfo` داخل `browser.proxy.onRequest` لمنع تسريب استعلامات DNS في فايرفوكس تماماً.
-- [ ] **331.** دعم قائمة الاستثناءات (`localhost`, `127.0.0.1`, `::1`, النطاقات المحلية) داخل دالة `proxy.onRequest` لإرجاع `{ type: 'direct' }`.
-- [ ] **332.** تحديث كود `WebRTC Anti-Leak` في فايرفوكس لاستخدام `browser.privacy.network.webRTCIPHandlingPolicy.set({ value: 'disable_non_proxied_udp' })`.
+- [x] **326.** نسخ هيكل `chrome-extension/` إلى مجلد جديد `c:\VPN\firefox-extension\` مع الحفاظ على تصميم ZVPN الموحد (`#0b0e14` + `#c6ff00`).
+- [x] **327.** إضافة قسم `browser_specific_settings.gecko` في `firefox-extension/manifest.json` (`"id": "zvpn@z-vpn.site"`, `"strict_min_version": "109.0"`).
+- [x] **328.** تعديل `background` في `firefox-extension/manifest.json` لدعم Firefox (`"scripts": ["background/service-worker.js"]` مع `"type": "module"`).
+- [x] **329.** استبدال `chrome.proxy.settings` غير المتوافق في فايرفوكس بنظام **`browser.proxy.onRequest.addListener`** لإرجاع `{ type: 'socks', host, port, proxyDNS: true }` أو `{ type: 'http', host, port }`.
+- [x] **330.** تفعيل `proxyDNS: true` في كائن `ProxyInfo` داخل `browser.proxy.onRequest` لمنع تسريب استعلامات DNS في فايرفوكس تماماً.
+- [x] **331.** دعم قائمة الاستثناءات (`localhost`, `127.0.0.1`, `::1`, النطاقات المحلية) داخل دالة `proxy.onRequest` لإرجاع `{ type: 'direct' }`.
+- [x] **332.** تحديث كود `WebRTC Anti-Leak` في فايرفوكس لاستخدام `browser.privacy.network.webRTCIPHandlingPolicy.set({ value: 'disable_non_proxied_udp' })`.
 - [ ] **333.** معالجة `browser.proxy.onError` في فايرفوكس لتفعيل نفس آلية `Auto-Failover` والتنظيف الفوري عند تعطل البروكسي.
-- [ ] **334.** إنشاء طبقة تجريد `browserApi.js` موحدة تستخدم `globalThis.browser ?? globalThis.chrome` لعمل جميع دوال `storage`, `runtime`, `alarms`, `notifications`, `tabs` بسلاسة.
+- [x] **334.** إنشاء طبقة تجريد `browserApi.js` موحدة تستخدم `globalThis.browser ?? globalThis.chrome` لعمل جميع دوال `storage`, `runtime`, `alarms`, `notifications`, `tabs` بسلاسة.
 - [ ] **335.** تعديل `firefox-extension/manifest.json` لاستخدام `action` (MV3) أو `browser_action` (MV2) حسب الإصدار المعتمد وإزالة المفاتيح الخاصة بـ Chrome فقط.
 - [ ] **336.** تحديث CSP في `firefox-extension/manifest.json` لقبول الخطوط والاتصال بـ `https://z-vpn.site` بدون تحذيرات Firefox AMO Validator.
-- [ ] **337.** إعداد ملف Native Messaging Manifest الخاص بفايرفوكس `chrome-extension-host/install/com.zvpn.host.firefox.json` مع `"allowed_extensions": ["zvpn@z-vpn.site"]`.
-- [ ] **338.** تحديث `install-windows.ps1` و`install-macos.sh` و`install-linux.sh` لتسجيل مسار Native Messaging لفايرفوكس في `HKCU\Software\Mozilla\NativeMessagingHosts\com.zvpn.host` و`~/.mozilla/native-messaging-hosts/com.zvpn.host.json`.
-- [ ] **339.** تعديل `service-worker.js` و`popup.js` في `firefox-extension/` لإرسال `?platform=firefox` عند السحب من الباك إند.
+- [x] **337.** إعداد ملف Native Messaging Manifest الخاص بفايرفوكس `chrome-extension-host/install/com.zvpn.host.firefox.json` مع `"allowed_extensions": ["zvpn@z-vpn.site"]`.
+- [x] **338.** تحديث `install-windows.ps1` و`install-macos.sh` و`install-linux.sh` لتسجيل مسار Native Messaging لفايرفوكس في `HKCU\Software\Mozilla\NativeMessagingHosts\com.zvpn.host` و`~/.mozilla/native-messaging-hosts/com.zvpn.host.json`.
+- [x] **339.** تعديل `service-worker.js` و`popup.js` في `firefox-extension/` لإرسال `?platform=firefox` عند السحب من الباك إند.
 - [ ] **340.** التحقق من عرض الـ Popup في فايرفوكس (ضبط العرض `380px` ومنع شريط التمرير الأفقي في `popup.css`).
 - [ ] **341.** اختبار `Intl.DisplayNames` وقائمة الـ 8 لغات مع RTL في فايرفوكس للتأكد من عدم وجود فروق في الخطوط أو التنسيق.
-- [ ] **342.** تطبيق `escapeHtml()` على جميع العناصر المولّدة في `popup.js` لأن مراجعة **Mozilla AMO** ترفض أي `innerHTML` غير معقّم تلقائياً.
+- [x] **342.** تطبيق `escapeHtml()` على جميع العناصر المولّدة في `popup.js` لأن مراجعة **Mozilla AMO** ترفض أي `innerHTML` غير معقّم تلقائياً.
 - [ ] **343.** تجنب استخدام أي `eval` أو `new Function` أو سكربتات مضمنة (`inline scripts`) للامتثال التام لمتطلبات مراجعة إضافات فايرفوكس.
 - [ ] **344.** اختبار الإضافة عبر `about:debugging` → `Load Temporary Add-on` على فايرفوكس والتحقق من عمل `SOCKS5` و`HTTP` مباشرة و`VLESS/Trojan/SS/WG` عبر `com.zvpn.host`.
-- [ ] **345.** بناء حزمة `.xpi` / `.zip` نظيفة (`zvpn-firefox-extension.zip`) وتوفير رابط تحميلها الرسمي داخل الموقع وفي GitLab/GitHub Releases.
+- [x] **345.** بناء حزمة `.xpi` / `.zip` نظيفة (`zvpn-firefox-extension.zip`) وتوفير رابط تحميلها الرسمي داخل الموقع وفي GitLab/GitHub Releases.
 - [ ] **346.** إضافة ملف بناء/تغليف آلي `scripts/build-firefox.ps1` لتحديث `firefox-extension/` وتوليد الحزمة المضغوطة.
 - [ ] **347.** تكييف `popup.js` في فايرفوكس للتعامل مع فتح الروابط في التبويب الجديد (`browser.tabs.create`) وإغلاق الـ Popup تلقائياً بسلاسة.
 - [ ] **348.** معالجة `browser.storage.session` في فايرفوكس (توفير بديل عبر `storage.local` أو متغير ذاكرة للإصدارات الأقدم).
@@ -416,17 +416,17 @@
 
 ## القسم 6: تحليل الموقع الإلكتروني Website & Server Hub & SEO (`website.js` + `servers_page.js` + `seo.js`) [376–435]
 
-- [ ] **376.** إضافة دالة `escapeHtml(str)` في `backend/src/servers_page.js` وتطبيقها على جميع حقول السيرفر (`s.name`, `s.country`, `s.city`, `s.host`, `s.protocol`) قبل إدخالها في `innerHTML` عند السطر `2063` و`2106` لمنع أي ثغرة **DOM XSS**.
+- [x] **376.** إضافة دالة `escapeHtml(str)` في `backend/src/servers_page.js` وتطبيقها على جميع حقول السيرفر (`s.name`, `s.country`, `s.city`, `s.host`, `s.protocol`) قبل إدخالها في `innerHTML` عند السطر `2063` و`2106` لمنع أي ثغرة **DOM XSS**.
 - [ ] **377.** تطبيق `escapeHtml(str)` في `backend/src/website.js` على أي بيانات ديناميكية تُعرض في الجداول أو البطاقات أو النوافذ المنبثقة.
 - [ ] **378.** تشديد سياسة `Content-Security-Policy` في `backend/src/index.js:1012,1048` وتقليل الاعتماد على `'unsafe-inline'` قدر الإمكان.
-- [ ] **379.** إزالة بقايا اللون السياني `%2300E5FF` من مؤشر الفأرة المخصص (SVG Cursor) في `website.js:80` و`servers_page.js:84` وتوحيده باللون `#C6FF00`.
+- [x] **379.** إزالة بقايا اللون السياني `%2300E5FF` من مؤشر الفأرة المخصص (SVG Cursor) في `website.js:80` و`servers_page.js:84` وتوحيده باللون `#C6FF00`.
 - [ ] **380.** إزالة الـ 4 بقايا للون السياني `#00e5ff` داخل رسمة الكرة الأرضية Canvas في `website.js` وتبديلها بدرجات الرمادي الصخري و`#c6ff00`.
 - [ ] **381.** التحقق من صحة تعامل `website.js` مع معلمات URL (`?ref=`, `?payment-success`, `?lang=`) لمنع أي DOM XSS أو Open Redirect.
 - [ ] **382.** حماية نموذج الدفع وPartner API في `website.js` بإضافة التحقق الصارم من صحة المدخلات (البريد الإلكتروني، رقم الهاتف، الكود الترويجي) قبل الإرسال.
 - [ ] **383.** ضمان عدم عرض مفاتيح Stripe العامة أو بيانات حساسة إلا عند التهيئة الصحيحة عبر متغيرات البيئة.
-- [ ] **384.** تحديث نصوص `hub_open_all` للغة الفرنسية (`313916`) والفارسية (`379680`) في `website.js` لاستبدال `16 000` / `۱۶٬۰۰۰+` بالمتغير الحي `${serversFormatted}`.
+- [x] **384.** تحديث نصوص `hub_open_all` للغة الفرنسية (`313916`) والفارسية (`379680`) في `website.js` لاستبدال `16 000` / `۱۶٬۰۰۰+` بالمتغير الحي `${serversFormatted}`.
 - [ ] **385.** ترجمة النصوص الثابتة المتبقية في `servers_page.js` (مثل `GLOBAL SERVER NETWORK // LIVE INFRASTRUCTURE` و`Nodes per country`) إلى جميع اللغات الـ 8.
-- [ ] **386.** تفعيل قراءة معاملات الرابط (`?protocol=`, `?country=`, `?q=`) تلقائياً عند فتح `/servers` في `servers_page.js` لتطبيق الفلتر فورياً (مهم جداً لروابط الـ SEO في `sitemap.xml`).
+- [x] **386.** تفعيل قراءة معاملات الرابط (`?protocol=`, `?country=`, `?q=`) تلقائياً عند فتح `/servers` في `servers_page.js` لتطبيق الفلتر فورياً (مهم جداً لروابط الـ SEO في `sitemap.xml`).
 - [ ] **387.** إضافة قسم تحميل مخصص لإضافات المتصفح (Chrome Extension + Firefox Extension + Native Helper) في قسم `#download` داخل `website.js` مع ترجمته للغات الـ 8.
 - [ ] **388.** تحديث روابط التحميل في `website.js` و`index.js` لكي تشير لروابط صالحة فعلياً (GitHub Releases أو GitLab Package Registry) دون روابط 404.
 - [ ] **389.** التحقق من توافق قسم Partner API ($50/mo) في `website.js` مع بوابات الدفع الفعلية وتوضيح خطوات تسليم مفتاح API بعد الدفع.
@@ -479,7 +479,7 @@
 
 ## القسم 7: الباك إند ومزامنة السيرفرات وتوزيع البروتوكولات لكل منصة (`backend/src/index.js` + `sync_backend.py`) [436–500]
 
-- [ ] **436.** إزالة `DEFAULT_EXE_IO_API_TOKEN = "e65cfd571e0b540514895aaa6a9be437d670803e"` من `backend/src/index.js:278` ونقله بالكامل إلى سر Cloudflare (`npx wrangler secret put EXE_IO_API_TOKEN`).
+- [x] **436.** إزالة `DEFAULT_EXE_IO_API_TOKEN = "e65cfd571e0b540514895aaa6a9be437d670803e"` من `backend/src/index.js:278` ونقله بالكامل إلى سر Cloudflare (`npx wrangler secret put EXE_IO_API_TOKEN`).
 - [ ] **437.** التحقق من توقيع Webhook لبوابة **Stripe** (`Stripe-Signature` HMAC-SHA256 + نافذة زمنية `timestamp`) في `index.js` ومنع معالجة الأحداث المكررة (Idempotency).
 - [ ] **438.** التحقق من توقيع Webhook لبوابة **PayPal** (التحقق عبر PayPal Verify Webhook Signature API) وعدم الوثوق بأي payload غير موثق.
 - [ ] **439.** التحقق من توقيع IPN لبوابة **NOWPayments** (`x-nowpayments-sig` HMAC-SHA512 بمفاتيح مرتبة أبجدياً) باستخدام مقارنة زمنية ثابتة (`timingSafeEqual`).
@@ -487,30 +487,30 @@
 - [ ] **441.** تشديد الحماية على `/api/v1/user/ad-reward` لمنع تكرار استخدام `nonce` (حفظ `nonce` المستخدم مؤقتاً في KV + ربطه بـ `device_id` وIP Rate Limit).
 - [ ] **442.** إضافة Rate Limiting (حد محاولات) على `/api/v1/license/activate` لمنع تخمين مفاتيح التفعيل (`Brute-force`).
 - [ ] **443.** مراجعة جميع مسارات `/api/v1/admin/*` للتأكد من استخدام `timingSafeEqual` عند مقارنة `ADMIN_TOKEN` و`API_SECRET`.
-- [ ] **444.** إضافة `X-Platform` إلى `corsHeaders['Access-Control-Allow-Headers']` في `backend/src/index.js` حتى لا تفشل طلبات CORS Preflight لأي عميل.
+- [x] **444.** إضافة `X-Platform` إلى `corsHeaders['Access-Control-Allow-Headers']` في `backend/src/index.js` حتى لا تفشل طلبات CORS Preflight لأي عميل.
 - [ ] **445.** تقييد `Access-Control-Allow-Origin` أو عزل ترويسات الكاش للمسارات الحساسة الخاصة بالمستخدمين (`/api/v1/user/*`, `/api/v1/partner/*`).
 - [ ] **446.** تحقق صارم من صحة المدخلات في `/api/v1/servers/report-dead` لمنع إغراق الإبلاغات وإسقاط سيرفرات حية عمداً.
 - [ ] **447.** إضافة تنظيف دوري أو حد أقصى للبيانات المخزنة في `CORRECTIONS_KV` لتفادي تجاوز حدود الحصة المجانية في Cloudflare KV.
-- [ ] **448.** إضافة فلترة ذكية حسب المنصة (`?platform=android|windows|linux|macos|chrome|firefox`) في `/api/v1/servers` داخل `backend/src/index.js` لتطبيق مصفوفة البروتوكولات المعتمدة لكل تطبيق تلقائياً.
-- [ ] **449.** إضافة خيار `?verified=true` واحترام `?limit=` / `?per_page=` بدقة مع `?protocol=...` في `/api/v1/servers`.
+- [x] **448.** إضافة فلترة ذكية حسب المنصة (`?platform=android|windows|linux|macos|chrome|firefox`) في `/api/v1/servers` داخل `backend/src/index.js` لتطبيق مصفوفة البروتوكولات المعتمدة لكل تطبيق تلقائياً.
+- [x] **449.** إضافة خيار `?verified=true` واحترام `?limit=` / `?per_page=` بدقة مع `?protocol=...` في `/api/v1/servers`.
 - [ ] **450.** دعم إرجاع ملفات `servers_browser.json` من R2 لإضافات المتصفح تحتوي فقط على السيرفرات المفحوصة العاملة (`SOCKS5`/`HTTP`/`VLESS`/`Trojan`/`SS`/`WG`).
-- [ ] **451.** إصلاح `/api/v1/meta` لإرجاع عدد السيرفرات والدول وتوزيع البروتوكولات (`counts_by_protocol`) بدقة لتقرأه التطبيقات والموقع في طلب واحد.
+- [x] **451.** إصلاح `/api/v1/meta` لإرجاع عدد السيرفرات والدول وتوزيع البروتوكولات (`counts_by_protocol`) بدقة لتقرأه التطبيقات والموقع في طلب واحد.
 - [ ] **452.** مراجعة إعادة توجيه 301 في `backend/src/index.js:100` (السماح بـ `/api/v1/*` على `zvpn-backend.itsbaask.workers.dev` ليعمل كمرآة طوارئ حقيقية للتطبيقات عند فشل النطاق الرئيسي).
 - [ ] **453.** تحديث نقطة `/api/v1/partner/servers` للتحقق الصارم من صلاحية مفتاح الشريك وتطبيق Rate Limit مخصص لكل شريك.
 - [ ] **454.** إضافة Pagination قياسي (`page`, `per_page`, `total_pages`, `total_filtered`) متسق في جميع استجابات `/api/v1/servers`.
 - [ ] **455.** تحسين تخزين `MEMORY_SERVERS_CACHE` في Worker وإضافة `ETag` حقيقي لتقليل قراءات R2 Class B.
 - [ ] **456.** تأمين `/upload` بالتحقق من `Content-Type` وصحة بنية JSON (`servers` array) قبل الكتابة في `SERVERS_BUCKET` حتى لا يفسد أي رفع ناقص بيانات الموقع.
-- [ ] **457.** ترقية `_run_health_verification()` في `sync_backend.py` إلى **فحص فعلي متعدد الخيوط**: فحص TCP + مصافحة `CONNECT cp.cloudflare.com:443` لبروكسيات `HTTP` و`SOCKS5`/`SOCKS4` لاستبعاد الـ 93% الميتة قبل الرفع.
+- [x] **457.** ترقية `_run_health_verification()` في `sync_backend.py` إلى **فحص فعلي متعدد الخيوط**: فحص TCP + مصافحة `CONNECT cp.cloudflare.com:443` لبروكسيات `HTTP` و`SOCKS5`/`SOCKS4` لاستبعاد الـ 93% الميتة قبل الرفع.
 - [ ] **458.** فحص TCP Handshake لسيرفرات `VLESS` و`Trojan` و`Shadowsocks` و`OpenVPN` في `sync_backend.py` وقياس `latency_ms` الحقيقي بدلاً من القيمة الافتراضية `85`.
-- [ ] **459.** استخراج `host` و`port` الفعليين بدقة في `sync_backend.py` وتنقية أسماء السيرفرات من أي وسوم HTML خطرة قبل حفظها في `servers.json`.
+- [x] **459.** استخراج `host` و`port` الفعليين بدقة في `sync_backend.py` وتنقية أسماء السيرفرات من أي وسوم HTML خطرة قبل حفظها في `servers.json`.
 - [ ] **460.** التأكد من حفظ وتجهيز ملف `output/servers_browser.json` ورفعه مع المزامنة لإضافات Chrome وFirefox.
 - [ ] **461.** إزالة `PERMANENT_KEY` المكشوف من `sync_backend.py:27` وقراءته من متغير البيئة `PUBLICVPNLIST_ACCESS_KEY`.
 - [ ] **462.** تقليص تحذيرات `Connection pool is full` في `sync_backend.py` برفع `HTTPAdapter(pool_connections=64, pool_maxsize=64)` على `self.session`.
-- [ ] **463.** تحديث عنوان الرفع الاحتياطي في `sync_backend.py` ليدعم نشر R2 وWorker `/upload` للأساسي (`xocqoc`) والاحتياطي (`itsbaask`) معاً باستخدام أسرار متطابقة.
+- [x] **463.** تحديث عنوان الرفع الاحتياطي في `sync_backend.py` ليدعم نشر R2 وWorker `/upload` للأساسي (`xocqoc`) والاحتياطي (`itsbaask`) معاً باستخدام أسرار متطابقة.
 - [ ] **464.** إصلاح مقارنة Checksum في `.github/workflows/sync.yml` و`sync_backend.py` لتتطابق الحقول (`version` مقابل `checksum`) وتعمل بشكل حتمي.
 - [ ] **465.** حل تعارض حصة `GitLab CI` (`ci_quota_exceeded`) بإيقاف الجدولة في `.gitlab-ci.yml` والاعتماد على GitHub Actions كل 6 ساعات (أو ربط Runner خاص).
 - [ ] **466.** إضافة اختبارات وحدة وتكامل للـ Worker (`backend/test/`) تغطي `/api/v1/servers`, `/api/v1/meta`, `/api/v1/user/points`, `/api/v1/license/activate`, `/sitemap.xml`, `/robots.txt`.
-- [ ] **467.** فحص توافق `backend/wrangler.toml` بين البيئة الأساسية (`42326c36b367947b8ff21f4f1bad14af`) والبيئة الاحتياطية (`c1d646feb93ce90e1086c4332fad68b3`) والتأكد من مزامنة الأسرار (Secrets) في كليهما.
+- [x] **467.** فحص توافق `backend/wrangler.toml` بين البيئة الأساسية (`42326c36b367947b8ff21f4f1bad14af`) والبيئة الاحتياطية (`c1d646feb93ce90e1086c4332fad68b3`) والتأكد من مزامنة الأسرار (Secrets) في كليهما.
 - [ ] **468.** رفع جميع أسرار Cloudflare (`API_SECRET`, `BACKEND_SECRET_KEY`, `ADMIN_TOKEN`, `EXE_IO_API_TOKEN`, مفاتيح الدفع) على الحساب الاحتياطي `itsbaask` أيضاً.
 - [ ] **469.** ضمان مزامنة ملفات R2 (`servers.json`, `servers_structured.json`, `servers_browser.json`) إلى الحساب الاحتياطي أيضاً عند كل تشغيل لـ `sync_backend.py`.
 - [ ] **470.** التحقق من تنظيف أي بيانات مستخدمين قديمة أو غير نشطة في KV لتجنب ارتفاع استهلاك القراءة/الكتابة.

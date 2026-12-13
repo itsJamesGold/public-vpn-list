@@ -2118,16 +2118,20 @@ export function getServersPageHtml(config = {}) {
         else if (proto.includes('shadow') || proto === 'ss') protoClass = 'shadowsocks';
         else if (proto.includes('vmess')) protoClass = 'vmess';
         else if (proto.includes('trojan')) protoClass = 'trojan';
-        var cName = getLocalizedCountryName(s.country_code, s.country, s.ar_country);
+        var cName = escHtml(getLocalizedCountryName(s.country_code, s.country, s.ar_country));
+        var sName = escHtml(s.name || s.id);
+        var sId = escHtml(s.id);
+        var sCipher = escHtml(s.cipher || 'AES-256');
+        var sPort = escHtml(s.port);
         return '<tr>' +
           '<td><span style="color:#2ed573;">● ' + T('server_online') + '</span></td>' +
           '<td><div style="display:flex;align-items:center;gap:8px;">' + renderCyberFlag(s.country_code) + ' <b>' + cName + '</b></div></td>' +
-          '<td><div style="font-weight:700;">' + (s.name || s.id) + '</div><div style="font-size:0.74rem;color:var(--text-muted);">' + s.cipher + '</div></td>' +
-          '<td><span class="badge-proto ' + protoClass + '">' + proto.toUpperCase() + '</span> :' + s.port + '</td>' +
+          '<td><div style="font-weight:700;">' + sName + '</div><div style="font-size:0.74rem;color:var(--text-muted);">' + sCipher + '</div></td>' +
+          '<td><span class="badge-proto ' + protoClass + '">' + escHtml(proto.toUpperCase()) + '</span> :' + sPort + '</td>' +
           '<td><span style="font-family:var(--font-mono);">' + s.load_percent + '%</span></td>' +
           '<td><span style="color:#2ed573;font-family:var(--font-mono);font-weight:800;display:inline-flex;align-items:center;gap:4px;"><svg class="cyber-svg-icon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> ' + s.latency_ms + ' ms</span></td>' +
           '<td><span style="font-family:var(--font-mono);font-weight:700;">' + s.speed_mbps + ' Mbps</span></td>' +
-          '<td><button class="btn" style="padding:6px 14px;font-size:0.8rem;" data-id="' + s.id + '" onclick="openServerUnlockModalById(this.dataset.id)">' +
+          '<td><button class="btn" style="padding:6px 14px;font-size:0.8rem;" data-id="' + sId + '" onclick="openServerUnlockModalById(this.dataset.id)">' +
             (protoClass === 'openvpn' ? T('download_btn') : T('connect_btn')) + '</button></td>' +
         '</tr>';
       }).join('');

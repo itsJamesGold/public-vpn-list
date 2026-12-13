@@ -857,13 +857,26 @@ self.addEventListener('fetch', (e) => {
         }, 200, corsHeaders);
       }
 
-      // 1b. Metadata Endpoint (/api/v1/meta) — used by sync script to check if data changed
+      // 1b. Metadata Endpoint (/api/v1/meta) — used by sync script and apps
       if (pathname === '/api/v1/meta' || pathname === '/meta') {
+        if (!MEMORY_SERVERS_CACHE) {
+          await getProcessedServers(env);
+        }
         const cached = MEMORY_SERVERS_CACHE;
+        const list = cached?.servers || [];
+        const countsByProto = {};
+        const countriesSet = new Set();
+        for (const s of list) {
+          const p = (s.protocol || 'unknown').toLowerCase();
+          countsByProto[p] = (countsByProto[p] || 0) + 1;
+          if (s.country_code || s.country) countriesSet.add(s.country_code || s.country);
+        }
         const meta = {
           version: cached ? cached.version : null,
           etag: cached ? cached.etag : null,
           total_servers: cached ? cached.total_servers : null,
+          total_countries: countriesSet.size || null,
+          counts_by_protocol: countsByProto,
           cache_warm: !!cached,
           cache_age_seconds: cached ? Math.floor((Date.now() - MEMORY_SERVERS_TIME) / 1000) : null,
           hierarchy_warm: !!MEMORY_HIERARCHY_CACHE,

@@ -516,6 +516,16 @@ function getBestServer(countryCode = null) {
 function setupCatalogSearch() {
   $('serverSearch').addEventListener('input', renderCountryCatalog);
   $('tierFilter').addEventListener('change', renderCountryCatalog);
+  const refreshBtn = $('refreshServersBtn');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', async () => {
+      refreshBtn.disabled = true;
+      showToast('↻ Refreshing servers…');
+      await loadServersDataset(true);
+      refreshBtn.disabled = false;
+      showToast(`✓ ${cachedServers.length} servers loaded`);
+    });
+  }
   const chips = $('protoChips');
   if (chips) {
     chips.querySelectorAll('.proto-chip').forEach(chip => {
