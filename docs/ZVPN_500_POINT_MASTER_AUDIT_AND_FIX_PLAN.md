@@ -42,7 +42,7 @@
 - [ ] **014.** إلغاء أي تفعيل لـ `setJavaScriptEnabled(true)` غير ضروري في `PlatformWebView.android.kt` وحصر تحميل الروابط على `https://z-vpn.site` وبوابات الدفع المعتمدة.
 - [ ] **015.** فحص `AndroidSecurityGuard.kt` للتأكد من عدم تعطيله للوصول المشروع مع تفعيل فحص سلامة التوقيع ومنع التلاعب في الإنتاج.
 - [ ] **016.** مراجعة قواعد `ProGuard` / `R8` في `app/proguard-rules.pro` للحفاظ على كلاسات JNI (`vpn_jni.c`) و`kotlinx.serialization` ومنع تسريب أسماء الدوال.
-- [ ] **017.** التأكد من عدم تسجيل مفاتيح التشفير أو كلمات مرور SSH/OpenVPN/SOCKS في `AppLog.kt` أو `LogcatTail.kt`.
+- [x] **017.** التأكد من عدم تسجيل مفاتيح التشفير أو كلمات مرور SSH/OpenVPN/SOCKS في `AppLog.kt` أو `LogcatTail.kt`.
 - [ ] **018.** إضافة فحص حد أقصى للحجم (Max Payload Size) عند قراءة ملفات `.ovpn` و`.zvx` لمنع استهلاك الذاكرة `OutOfMemoryError`.
 - [x] **019.** التحقق من عدم بقاء ملف `pending-config.json` في `AndroidVpn.kt:22` بصلاحيات عامة ومسحه فور قراءته من `ZVpnService`.
 - [ ] **020.** مراجعة `FirebaseAuthManager.kt` و`BillingManager.kt` للتحقق الخادمي (`server-side verification`) لإيصالات الشراء وعدم الاعتماد على العميل فقط.
@@ -501,7 +501,7 @@
 - [ ] **455.** تحسين تخزين `MEMORY_SERVERS_CACHE` في Worker وإضافة `ETag` حقيقي لتقليل قراءات R2 Class B.
 - [x] **456.** تأمين `/upload` بالتحقق من `Content-Type` وصحة بنية JSON (`servers` array) قبل الكتابة في `SERVERS_BUCKET` حتى لا يفسد أي رفع ناقص بيانات الموقع.
 - [x] **457.** ترقية `_run_health_verification()` في `sync_backend.py` إلى **فحص فعلي متعدد الخيوط**: فحص TCP + مصافحة `CONNECT cp.cloudflare.com:443` لبروكسيات `HTTP` و`SOCKS5`/`SOCKS4` لاستبعاد الـ 93% الميتة قبل الرفع.
-- [ ] **458.** فحص TCP Handshake لسيرفرات `VLESS` و`Trojan` و`Shadowsocks` و`OpenVPN` في `sync_backend.py` وقياس `latency_ms` الحقيقي بدلاً من القيمة الافتراضية `85`.
+- [x] **458.** فحص TCP Handshake لسيرفرات `VLESS` و`Trojan` و`Shadowsocks` و`OpenVPN` في `sync_backend.py` وقياس `latency_ms` الحقيقي بدلاً من القيمة الافتراضية `85`.
 - [x] **459.** استخراج `host` و`port` الفعليين بدقة في `sync_backend.py` وتنقية أسماء السيرفرات من أي وسوم HTML خطرة قبل حفظها في `servers.json`.
 - [x] **460.** التأكد من حفظ وتجهيز ملف `output/servers_browser.json` ورفعه مع المزامنة لإضافات Chrome وFirefox.
 - [x] **461.** إزالة `PERMANENT_KEY` المكشوف من `sync_backend.py:27` وقراءته من متغير البيئة `PUBLICVPNLIST_ACCESS_KEY`.

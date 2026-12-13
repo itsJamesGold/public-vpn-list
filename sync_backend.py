@@ -910,7 +910,32 @@ class EnterpriseMultiSourceSyncEngine:
                 return None
             return None
 
+        def probe_tcp_latency(cand):
+            proto = str(cand.get("protocol") or "").lower().strip()
+            if proto not in ("vless", "trojan", "shadowsocks", "ss", "vmess"):
+                return cand
+            h = str(cand.get("server") or "").strip()
+            p = int(cand.get("port") or 0)
+            if not h or p <= 0:
+                return cand
+            t0 = time.time()
+            try:
+                with socket.create_connection((h, p), timeout=2.0):
+                    cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
+                    return cand
+            except Exception:
+                return None
+
         non_proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() not in ("http", "socks5")]
+        tcp_checkable = [c for c in non_proxies if str(c.get("protocol") or "").lower().strip() in ("vless", "trojan", "shadowsocks", "ss", "vmess")][:2500]
+        other_non_proxies = [c for c in non_proxies if c not in tcp_checkable]
+        verified_tcp = []
+        if tcp_checkable:
+            with ThreadPoolExecutor(max_workers=100) as ex:
+                for res in ex.map(probe_tcp_latency, tcp_checkable):
+                    if res is not None:
+                        verified_tcp.append(res)
+        non_proxies = other_non_proxies + verified_tcp
         proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() in ("http", "socks5")][:2500]
 
         verified_proxies = []
