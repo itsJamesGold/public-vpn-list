@@ -299,6 +299,16 @@ fun main(args: Array<String>) {
                         enabled = status.state != ConnectionState.Disconnecting,
                     ) { DesktopVpn.toggle(configRepository) },
                 )
+                add(
+                    TrayEntry.Action("Open Logs Directory") {
+                        val workDir = when (Os.current) {
+                            Os.WINDOWS -> System.getenv("LOCALAPPDATA")?.let { java.io.File(it, "ZVPN\\work") }
+                            Os.MACOS -> java.io.File(System.getProperty("user.home"), "Library/Application Support/ZVPN/work")
+                            else -> java.io.File(System.getProperty("user.home"), ".local/share/zvpn/work")
+                        } ?: java.io.File(System.getProperty("java.io.tmpdir"), "zvpn/work")
+                        runCatching { java.awt.Desktop.getDesktop().open(workDir.apply { mkdirs() }) }
+                    },
+                )
                 if (profiles.isNotEmpty()) {
                     add(
                         TrayEntry.Sub(
