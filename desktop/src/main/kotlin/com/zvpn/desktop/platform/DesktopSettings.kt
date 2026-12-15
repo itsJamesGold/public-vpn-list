@@ -35,9 +35,17 @@ class DesktopSettings(private val store: KeyValueStore) {
         return stored ?: AppSettings(runMode = RunMode.SystemProxy)
     }
 
+    fun saveLastConnectedServerId(id: String?) {
+        if (id.isNullOrBlank()) store.remove(LAST_SERVER_KEY)
+        else store.putString(LAST_SERVER_KEY, id)
+    }
+
+    fun getLastConnectedServerId(): String? = store.getString(LAST_SERVER_KEY)
+
     private companion object {
         const val KEY = "settings"
         const val MODE_KEY = "run_mode_version"
         const val MODE_VERSION = "2"
+        const val LAST_SERVER_KEY = "last_connected_server_id"
     }
 }

@@ -184,7 +184,8 @@ object DesktopVpn {
             val bypass = resolveHosts(DesktopXray.extractServerHosts(json))
             if (!route(socksPort, bypass, udpOverTcp = false)) {
                 core.stop(); xray = null
-                VpnManager.onError("Could not route traffic (TUN + system proxy failed)"); return@thread
+                val err = if (hasLocalNetworkAccess()) "Could not route traffic (TUN + system proxy failed)" else "No internet connection — check local network"
+                VpnManager.onError(err); return@thread
             }
             VpnManager.activeSocksPort = socksPort
             DesktopStats(metricsPort).also { stats = it; it.start() }
@@ -332,6 +333,13 @@ object DesktopVpn {
     private fun resolveHosts(hosts: List<String>): List<String> = hosts.flatMap { host ->
         runCatching { InetAddress.getAllByName(host).map { it.hostAddress } }.getOrDefault(emptyList())
     }.distinct()
+
+    private fun hasLocalNetworkAccess(): Boolean = runCatching {
+        val socket = java.net.Socket()
+        socket.connect(java.net.InetSocketAddress("1.1.1.1", 53), 2000)
+        socket.close()
+        true
+    }.getOrDefault(false)
 
     fun stop() {
         if (!VpnManager.onStopping()) return
