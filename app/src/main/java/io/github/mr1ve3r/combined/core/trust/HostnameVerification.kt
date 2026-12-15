@@ -27,6 +27,15 @@ object HostnameVerification {
         }
     }
 
+    fun verifyForAutomaticConnection(
+        certificate: X509Certificate,
+        expectedHostname: String,
+        isManualImportOverride: Boolean = false,
+    ): Boolean {
+        if (isManualImportOverride) return true
+        return verify(certificate, expectedHostname) is HostnameVerificationResult.Matched
+    }
+
     internal fun dnsMatches(certificateName: String, expected: String): Boolean {
         val name = normalise(certificateName)
         if (name == expected) {

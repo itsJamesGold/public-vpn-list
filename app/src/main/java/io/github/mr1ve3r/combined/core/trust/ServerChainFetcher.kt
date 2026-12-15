@@ -12,10 +12,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class ServerChainFetcher(private val timeoutMillis: Int = DEFAULT_TIMEOUT_MILLIS) {
-    suspend fun fetch(host: String, port: Int): List<X509Certificate> = withContext(Dispatchers.IO) {
+    suspend fun fetch(
+        host: String,
+        port: Int,
+        verifyTrust: Boolean = false
+    ): List<X509Certificate> = withContext(Dispatchers.IO) {
         val captured = CapturingTrustManager()
         val context = SSLContext.getInstance("TLS").apply { init(null, arrayOf(captured), null) }
-        Socket().use { plain ->
+        val chain = Socket().use { plain ->
             plain.connect(InetSocketAddress(host, port), timeoutMillis)
             plain.soTimeout = timeoutMillis
             val socket = context.socketFactory.createSocket(plain, host, port, false) as SSLSocket
@@ -29,6 +33,17 @@ class ServerChainFetcher(private val timeoutMillis: Int = DEFAULT_TIMEOUT_MILLIS
             }
             captured.chain.ifEmpty { throw IOException("$host:$port completed the handshake without presenting a certificate") }
         }
+
+        if (verifyTrust) {
+            val tmf = javax.net.ssl.TrustManagerFactory.getInstance(javax.net.ssl.TrustManagerFactory.getDefaultAlgorithm()).apply {
+                init(null as java.security.KeyStore?)
+            }
+            val defaultTrustManager = tmf.trustManagers.filterIsInstance<X509TrustManager>().firstOrNull()
+                ?: throw java.security.cert.CertificateException("No system X509TrustManager found")
+            defaultTrustManager.checkServerTrusted(chain.toTypedArray(), "RSA")
+        }
+
+        chain
     }
 
     private class CapturingTrustManager : X509TrustManager {

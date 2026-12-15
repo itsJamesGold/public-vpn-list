@@ -28,14 +28,14 @@
 
 - [x] **001.** تقييد `Ikev2EventReceiver` في `app/src/main/AndroidManifest.xml:130-140` بإزالة `android:exported="true"` أو اشتراط صلاحية نظامية لمنع التطبيقات الخارجية من حقن أحداث `VPN_MANAGER_EVENT` وهمية.
 - [x] **002.** تأمين `BootReceiver` في `app/src/main/AndroidManifest.xml:142-148` والتحقق من `Intent.ACTION_BOOT_COMPLETED` فقط مع التحقق من الصلاحية قبل إعادة تشغيل خدمة VPN.
-- [ ] **003.** مراجعة إذن `QUERY_ALL_PACKAGES` في `app/src/main/AndroidManifest.xml:14` وتجهيز مبرر Google Play أو استبداله بـ `<queries>` محدودة لتفادي رفض المتجر.
+- [x] **003.** مراجعة إذن `QUERY_ALL_PACKAGES` في `app/src/main/AndroidManifest.xml:14` وتجهيز مبرر Google Play أو استبداله بـ `<queries>` محدودة لتفادي رفض المتجر.
 - [x] **004.** فحص استخدام `android:usesCleartextTraffic` في `AndroidManifest.xml` وملف `network_security_config.xml` لمنع أي اتصال `http://` غير مشفّر في بيئة الإنتاج.
 - [x] **005.** منع حقن أوامر Root في `app/src/main/java/com/zvpn/core/SniSpoofController.kt:64,91,170` عبر تعقيم مدخلات النطاق/المنفذ (Whitelist `[a-zA-Z0-9.-]`) قبل تمريرها إلى `su -c`.
 - [x] **006.** معالجة هروب علامات التنصيص في `app/src/main/java/dev/amirzr/flutter_v2ray_client/v2ray/core/HevTunCore.kt:95` عند كتابة `socksPass` داخل YAML (`password: '...'`) لتفادي كسر ملف الإعدادات.
-- [ ] **007.** عزل `CapturingTrustManager` في `app/src/main/java/io/github/mr1ve3r/combined/core/trust/ServerChainFetcher.kt:34` والتأكد من عدم استخدامه في اتصالات الإنتاج الفعلية بدون التحقق عبر `PathBuildingTrustManager`.
-- [ ] **008.** مراجعة `HostnameVerification.kt` و`CertificateValidator.kt` لضمان عدم قبول شهادات منتهية أو غير مطابقة للاسم المضيف إلا في وضع الاستيراد اليدوي الصريح.
+- [x] **007.** عزل `CapturingTrustManager` في `app/src/main/java/io/github/mr1ve3r/combined/core/trust/ServerChainFetcher.kt:34` والتأكد من عدم استخدامه في اتصالات الإنتاج الفعلية بدون التحقق عبر `PathBuildingTrustManager`.
+- [x] **008.** مراجعة `HostnameVerification.kt` و`CertificateValidator.kt` لضمان عدم قبول شهادات منتهية أو غير مطابقة للاسم المضيف إلا في وضع الاستيراد اليدوي الصريح.
 - [x] **009.** التحقق من تشفير ملفات `.zvx` في `ZvxCrypto` (استخدام AES-GCM + اشتقاق مفتاح قوي ومسح المفاتيح من الذاكرة بعد الفتح).
-- [ ] **010.** تأمين `AndroidKeyValueStore.kt` باستخدام `EncryptedSharedPreferences` / Android Keystore لحفظ التوكنات ومفاتيح الاشتراك و`account_id` بدلاً من التخزين النصي.
+- [x] **010.** تأمين `AndroidKeyValueStore.kt` باستخدام `EncryptedSharedPreferences` / Android Keystore لحفظ التوكنات ومفاتيح الاشتراك و`account_id` بدلاً من التخزين النصي.
 - [ ] **011.** تفعيل `FLAG_SECURE` على شاشات المفاتيح الخاصة وعبارات الاسترداد ونافذة عرض الإعدادات الحساسة لمنع التقاط الشاشة.
 - [x] **012.** التحقق من `FileProvider` في `AndroidManifest.xml:98-106` و`res/xml/file_paths.xml` لحصر المشاركة في مجلد `cache/share` فقط.
 - [ ] **013.** مراجعة `DeepLinkImportHost.kt` و`MainActivity.kt` للتحقق الصارم من صحة الروابط المستقبلة عبر `vless://`, `vmess://`, `trojan://`, `ss://`, `wireguard://`, `zvpn://` قبل إضافتها للمخزن.

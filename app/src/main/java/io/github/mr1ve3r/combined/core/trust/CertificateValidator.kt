@@ -47,6 +47,16 @@ object CertificateValidator {
     fun consultsWholeStore(policy: TrustPolicy): Boolean = policy == TrustPolicy.STORE_AUTO
 
     fun buildsAChain(policy: TrustPolicy): Boolean = requiresCertificateAuthority(policy) || consultsWholeStore(policy)
+
+    fun isAcceptableForAutomaticConnection(
+        warnings: List<CertificateWarning>,
+        isManualImportOverride: Boolean = false,
+    ): Boolean {
+        if (isManualImportOverride) return true
+        return warnings.none { warning ->
+            warning is CertificateWarning.Expired || warning is CertificateWarning.NotYetValid
+        }
+    }
 }
 
 sealed interface CertificateWarning {
