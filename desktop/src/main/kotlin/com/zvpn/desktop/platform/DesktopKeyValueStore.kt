@@ -24,6 +24,10 @@ class DesktopKeyValueStore(name: String) : KeyValueStore {
         } catch (_: java.nio.file.AtomicMoveNotSupportedException) {
             java.nio.file.Files.move(tmp.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
         }
+        runCatching {
+            file.setReadable(true, true)
+            file.setWritable(true, true)
+        }
     }
 
     override fun getString(key: String): String? = props.getProperty(key)
