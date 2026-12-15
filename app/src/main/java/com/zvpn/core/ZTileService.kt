@@ -136,7 +136,8 @@ class ZTileService : TileService() {
 
     private fun render(state: ConnectionState, serverName: String?) {
         val tile = qsTile ?: return
-        tile.state = if (state.isActive) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+        val active = state.isActive || (state == ConnectionState.Idle && VpnManager.deviceVpnActive())
+        tile.state = if (active) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.icon = Icon.createWithResource(
             this,
             R.drawable.ic_tile_z,
@@ -145,7 +146,7 @@ class ZTileService : TileService() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             tile.subtitle = when {
                 isSecure -> null
-                state.isActive -> serverName
+                active -> serverName ?: getString(R.string.app_name)
                 else -> getString(R.string.state_idle)
             }
         }

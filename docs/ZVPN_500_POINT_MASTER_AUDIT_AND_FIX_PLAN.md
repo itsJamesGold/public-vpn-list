@@ -77,10 +77,10 @@
 - [x] **049.** إعادة تعيين `activeServerId` في `VpnManager.kt` و`ServerHealthTracker` عند الانقطاع المفاجئ أو خطأ الشبكة.
 - [x] **050.** تحديث `AndroidManifest.xml:110-128` لضمان التوافق الكامل مع Android 14/15 `FOREGROUND_SERVICE_SPECIAL_USE` وعدم حدوث `ForegroundServiceStartNotAllowedException`.
 - [x] **051.** إصلاح تحديث الإشعارات الحية (`NotificationUpdater.kt`, `VpnNotifications.kt`, `VpnNotificationState.kt`) لعرض السرعة الحية والوقت دون استنزاف البطارية.
-- [ ] **052.** إصلاح `ZTileService.kt` (Quick Settings Tile) و`ZWidgetProvider.kt` لكي يعكسا حالة الاتصال الفعلية بعد إعادة تشغيل الجهاز.
-- [ ] **053.** التحقق من `SubscriptionUpdateJobService.kt` لإعادة جدولة تحديث الاشتراكات في الخلفية دون استهلاك مفرط للبطارية.
-- [ ] **054.** إصلاح تحديث قواعد التوجيه (`RouteSplit.kt`, `GeoAssetsRepository.kt`) والتأكد من عدم تعطل النفق إذا كانت ملفات `geoip.db`/`geosite.db` قيد التحديث.
-- [ ] **055.** تحسين `HevTunCore.kt` و`TProxyService.kt` و`ZepTunCore.kt` لمنع تعليق النفق عند تبديل الشبكة من Wi-Fi إلى 4G/5G (`NetworkCallback`).
+- [x] **052.** إصلاح `ZTileService.kt` (Quick Settings Tile) و`ZWidgetProvider.kt` لكي يعكسا حالة الاتصال الفعلية بعد إعادة تشغيل الجهاز.
+- [x] **053.** التحقق من `SubscriptionUpdateJobService.kt` لإعادة جدولة تحديث الاشتراكات في الخلفية دون استهلاك مفرط للبطارية.
+- [x] **054.** إصلاح تحديث قواعد التوجيه (`RouteSplit.kt`, `GeoAssetsRepository.kt`) والتأكد من عدم تعطل النفق إذا كانت ملفات `geoip.db`/`geosite.db` قيد التحديث.
+- [x] **055.** تحسين `HevTunCore.kt` و`TProxyService.kt` و`ZepTunCore.kt` لمنع تعليق النفق عند تبديل الشبكة من Wi-Fi إلى 4G/5G (`NetworkCallback`).
 - [ ] **056.** معالجة `INLINE_CONFIG_LIMIT` (48KB) في `AndroidVpn.kt:19-30` بتنظيف الملف المؤقت عند `CMD_STOP` أو فشل البدء.
 - [ ] **057.** التحقق من دعم جميع معماريات أندرويد (`arm64-v8a`, `armeabi-v7a`, `x86_64`) للمكتبات الأصلية `.so` وتفعيل `16KB page size alignment` لـ Android 15.
 - [ ] **058.** تفعيل اختبارات `app/src/test` في CI والتأكد من نجاح `ConfigParserTest`, `OvpnSingBoxRulesTest`, `ShadowsocksAuditTest`, `SingBoxBuildTest`.

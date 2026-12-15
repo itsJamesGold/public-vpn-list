@@ -88,18 +88,18 @@ class ZWidgetProvider : AppWidgetProvider() {
 
         private fun snapshot(ctx: Context): Snapshot {
             val s = VpnManager.status.value
-            val on = s.state.isActive || s.state.isTransitioning
+            val activeDeviceVpn = VpnManager.deviceVpnActive()
+            val on = s.state.isActive || s.state.isTransitioning || activeDeviceVpn
+            val stateTextRes = when {
+                s.state == ConnectionState.Connected || activeDeviceVpn -> R.string.state_connected
+                s.state == ConnectionState.Connecting -> R.string.state_connecting
+                s.state == ConnectionState.Reconnecting -> R.string.state_reconnecting
+                s.state == ConnectionState.Disconnecting -> R.string.state_disconnecting
+                s.state == ConnectionState.Error -> R.string.state_error
+                else -> R.string.state_idle
+            }
             return Snapshot(
-                state = ctx.getString(
-                    when (s.state) {
-                        ConnectionState.Connected -> R.string.state_connected
-                        ConnectionState.Connecting -> R.string.state_connecting
-                        ConnectionState.Reconnecting -> R.string.state_reconnecting
-                        ConnectionState.Disconnecting -> R.string.state_disconnecting
-                        ConnectionState.Error -> R.string.state_error
-                        ConnectionState.Idle -> R.string.state_idle
-                    },
-                ),
+                state = ctx.getString(stateTextRes),
 
                 server = BidiText.auto(
                     s.serverName?.takeIf { it.isNotBlank() }
