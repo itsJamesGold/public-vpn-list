@@ -85,14 +85,17 @@ fun SshSheet(
                 F(password, Res.string.manual_password) { password = it }
             }
 
+            val pNum = port.toIntOrNull()?.coerceIn(1, 65535) ?: 22
+            val isValid = host.trim().isNotBlank()
+
             Button(
                 onClick = {
-                    if (PointsManager.unlockFeature("ssh_remote_tunnel", BillingConfig.FEATURE_SSH_KEYS_UNLOCK)) {
+                    if (isValid && PointsManager.unlockFeature("ssh_remote_tunnel", BillingConfig.FEATURE_SSH_KEYS_UNLOCK)) {
                         onSave(
                             name.trim(),
                             SshProfile(
                                 host = host.trim(),
-                                port = port.toIntOrNull() ?: 22,
+                                port = pNum,
                                 username = username.trim(),
                                 authType = authType,
                                 password = password,
@@ -102,6 +105,7 @@ fun SshSheet(
                         )
                     } // unlockFeature
                 },
+                enabled = isValid,
                 shape = RoundedCornerShape(18.dp),
                 modifier = Modifier.fillMaxWidth().height(54.dp),
             ) { Text(stringResource(Res.string.action_save), fontWeight = FontWeight.SemiBold) }
