@@ -232,10 +232,10 @@
 - [x] **199.** إضافة فحص وجود `/dev/net/tun` على لينكس (وإرشاد أو `modprobe tun`) قبل محاولة تشغيل `TunMode`.
 - [x] **200.** إصلاح دعم بروتوكول `OpenVPN` على لينكس إما عبر `sing-box` أو ربط `openvpn` CLI المحلي بطريقة آمنة دون حقن أوامر.
 - [x] **201.** التحقق من عمل `IPv6` على لينكس في وضع TUN (`ip -6 route` / تعطيل IPv6 على الواجهة عند عدم دعم الخادم لـ IPv6).
-- [ ] **202.** إضافة خدمة `systemd` اختيارية أو مستمع `DBus` لاستئناف الاتصال بسلاسة بعد Sleep/Hibernate على لينكس.
-- [ ] **203.** إصلاح مسارات التخزين على لينكس لتتبع معيار XDG (`~/.config/zvpn`, `~/.local/share/zvpn`, `~/.cache/zvpn`).
-- [ ] **204.** تنظيف `.gitlab-ci.yml` و`.github/workflows/desktop-release.yml` لبناء `.deb` و`AppImage` تلقائياً ورفعهما بوسم `latest`.
-- [ ] **205.** حل مشكلة حصة دقائق GitLab (`ci_quota_exceeded`) أو نقل مهام بناء لينكس بالكامل إلى GitHub Actions لضمان إصدارات مستمرة.
+- [x] **202.** إضافة خدمة `systemd` اختيارية أو مستمع `DBus` لاستئناف الاتصال بسلاسة بعد Sleep/Hibernate على لينكس.
+- [x] **203.** إصلاح مسارات التخزين على لينكس لتتبع معيار XDG (`~/.config/zvpn`, `~/.local/share/zvpn`, `~/.cache/zvpn`).
+- [x] **204.** تنظيف `.gitlab-ci.yml` و`.github/workflows/desktop-release.yml` لبناء `.deb` و`AppImage` تلقائياً ورفعهما بوسم `latest`.
+- [x] **205.** حل مشكلة حصة دقائق GitLab (`ci_quota_exceeded`) أو نقل مهام بناء لينكس بالكامل إلى GitHub Actions لضمان إصدارات مستمرة.
 - [ ] **206.** اختبار تثبيت `zvpn_amd64.deb` عبر `apt install ./zvpn_amd64.deb` وتشغيل `ZVPN.AppImage` على Ubuntu 22.04 و24.04 وFedora.
 - [ ] **207.** التحقق من عمل `xdg-desktop-portal` عند فتح روابط المتصفح أو استيراد الملفات داخل AppImage.
 - [ ] **208.** دعم خيار تشغيل `hev-socks5-tunnel` عبر خدمة `systemd` محلية (`zvpn-helper.service`) لعدم طلب كلمة مرور في كل اتصال.
