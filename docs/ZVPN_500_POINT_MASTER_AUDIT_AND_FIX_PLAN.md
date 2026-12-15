@@ -161,10 +161,10 @@
 - [x] **131.** تحسين أداة `tools/fetch-cores.sh` لتحميل أحدث إصدارات `xray-core` و`sing-box` و`hev-socks5-tunnel` مع التحقق الإلزامي من `SHA256SUMS`.
 - [x] **132.** فحص `desktop/build.gradle.kts` لضمان تضمين جميع موارد Compose وأيقونات `.ico`/`.icns` بشكل صحيح في `.msi` و`.dmg`.
 - [x] **133.** إضافة فحص التحديث التلقائي (`Auto-Updater`) في سطح المكتب بالتحقق من `https://z-vpn.site/api/v1/updates` مع التحقق من التوقيع.
-- [ ] **134.** التأكد من نجاح جميع اختبارات `desktop/src/test` (`BundledEnginesTest`, `EnginesLaunchTest`, `ProtocolSupportTest`, `TunModeTest`) في CI.
-- [ ] **135.** توحيد استهلاك ذاكرة JVM في `desktop/build.gradle.kts` (`-Xmx512m` في التشغيل العادي) لتقليل بصمة الرام على الأجهزة الضعيفة.
-- [ ] **136.** تطبيق ثيم ZVPN الداكن الأنيق (`#0b0e14` + `#c6ff00`) في `Theme.desktop.kt` وإزالة أي بقايا نيون سيان.
-- [ ] **137.** إصلاح `PlatformWebView.desktop.kt` لاستخدام متصفح النظام الافتراضي بأمان في عمليات الدفع وتسجيل الدخول بـ Google دون أخطاء JCEF.
+- [x] **134.** التأكد من نجاح جميع اختبارات `desktop/src/test` (`BundledEnginesTest`, `EnginesLaunchTest`, `ProtocolSupportTest`, `TunModeTest`) في CI.
+- [x] **135.** توحيد استهلاك ذاكرة JVM في `desktop/build.gradle.kts` (`-Xmx512m` في التشغيل العادي) لتقليل بصمة الرام على الأجهزة الضعيفة.
+- [x] **136.** تطبيق ثيم ZVPN الداكن الأنيق (`#0b0e14` + `#c6ff00`) في `Theme.desktop.kt` وإزالة أي بقايا نيون سيان.
+- [x] **137.** إصلاح `PlatformWebView.desktop.kt` لاستخدام متصفح النظام الافتراضي بأمان في عمليات الدفع وتسجيل الدخول بـ Google دون أخطاء JCEF.
 - [ ] **138.** إصلاح دعم السحب بالتمرير (`MouseDragScroll.desktop.kt`) و`Scrollbar.desktop.kt` على ويندوز وماك لتكون سلاسة القوائم احترافية.
 - [ ] **139.** دعم التبديل الفوري بين اللغات الـ 8 واتجاه RTL للعربية والفارسية في واجهة Compose Desktop.
 - [ ] **140.** ربط واجهة سطح المكتب مباشرة بفلتر `/api/v1/servers?platform=windows` (أو `macos`) عند جلب السيرفرات العامة.

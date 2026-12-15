@@ -71,12 +71,14 @@ dependencies {
 compose.desktop {
     application {
         mainClass = "com.zvpn.desktop.GuiKt"
+        jvmArgs("-Xmx512m", "-Xms64m")
         nativeDistributions {
             targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage, TargetFormat.Msi, TargetFormat.Dmg)
             packageName = "ZVPN"
             packageVersion = zvpnVersion
             description = "Z VPN client"
             vendor = "Z VPN"
+            jvmArgs("-Xmx512m", "-Xms64m")
             linux {
                 iconFile.set(project.file("icons/zvpn.png"))
                 packageName = "zvpn"
