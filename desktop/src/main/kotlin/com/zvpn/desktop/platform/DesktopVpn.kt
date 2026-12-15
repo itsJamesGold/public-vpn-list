@@ -112,7 +112,8 @@ object DesktopVpn {
             } else port
 
             val shimPort = localPort(SHIM_PORT, setOf(port, upstreamPort))
-            val bridge = SocksTunBridge("127.0.0.1", shimPort, "127.0.0.1", upstreamPort, dnsHost = "8.8.8.8")
+            val userDns = settingsProvider().vpnDns.ifBlank { "1.1.1.1" }
+            val bridge = SocksTunBridge("127.0.0.1", shimPort, "127.0.0.1", upstreamPort, dnsHost = userDns)
             shim = bridge
             if (!bridge.start()) { stop(); VpnManager.onError("Shim failed to start"); return@thread }
 
@@ -264,7 +265,8 @@ object DesktopVpn {
             if (sshPort < 0) { VpnManager.onError("SSH failed to connect"); return@thread }
 
             val shimPort = localPort(SHIM_PORT, setOf(sshPort))
-            val bridge = SocksTunBridge("127.0.0.1", shimPort, "127.0.0.1", sshPort, dnsHost = "8.8.8.8")
+            val userDns = settingsProvider().vpnDns.ifBlank { "1.1.1.1" }
+            val bridge = SocksTunBridge("127.0.0.1", shimPort, "127.0.0.1", sshPort, dnsHost = userDns)
             shim = bridge
             if (!bridge.start()) { controller.stop(); ssh = null; VpnManager.onError("Shim failed"); return@thread }
             val bypass = resolveHosts(listOf(sshProfile.host))

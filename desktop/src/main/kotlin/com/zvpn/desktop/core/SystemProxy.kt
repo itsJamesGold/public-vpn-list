@@ -60,13 +60,27 @@ object SystemProxy {
 
     private fun windows(host: String, port: Int, on: Boolean): Boolean {
         val key = """HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings"""
-        return if (on) {
+        val regOk = if (on) {
             exec("reg", "add", key, "/v", "ProxyServer", "/t", "REG_SZ", "/d", "$host:$port", "/f").first == 0 &&
                 exec("reg", "add", key, "/v", "ProxyOverride", "/t", "REG_SZ", "/d",
                     "localhost;127.*;10.*;172.16.*;192.168.*;<local>", "/f").first == 0 &&
                 exec("reg", "add", key, "/v", "ProxyEnable", "/t", "REG_DWORD", "/d", "1", "/f").first == 0
         } else {
             exec("reg", "add", key, "/v", "ProxyEnable", "/t", "REG_DWORD", "/d", "0", "/f").first == 0
+        }
+        notifyWinInetSettingsChanged()
+        return regOk
+    }
+
+    private fun notifyWinInetSettingsChanged() {
+        val ps = """
+            ${'$'}code = '[DllImport("wininet.dll", SetLastError = true)] public static extern bool InternetSetOption(IntPtr hInternet, int dwOption, IntPtr lpBuffer, int dwBufferLength);';
+            ${'$'}type = Add-Type -MemberDefinition ${'$'}code -Name NativeMethods -Namespace Win32 -PassThru;
+            ${'$'}type::InternetSetOption([IntPtr]::Zero, 39, [IntPtr]::Zero, 0);
+            ${'$'}type::InternetSetOption([IntPtr]::Zero, 37, [IntPtr]::Zero, 0);
+        """.trimIndent()
+        runCatching {
+            ProcessBuilder("powershell", "-NoProfile", "-Command", ps).start()
         }
     }
 
