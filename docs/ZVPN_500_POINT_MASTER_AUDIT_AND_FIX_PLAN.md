@@ -81,10 +81,10 @@
 - [x] **053.** التحقق من `SubscriptionUpdateJobService.kt` لإعادة جدولة تحديث الاشتراكات في الخلفية دون استهلاك مفرط للبطارية.
 - [x] **054.** إصلاح تحديث قواعد التوجيه (`RouteSplit.kt`, `GeoAssetsRepository.kt`) والتأكد من عدم تعطل النفق إذا كانت ملفات `geoip.db`/`geosite.db` قيد التحديث.
 - [x] **055.** تحسين `HevTunCore.kt` و`TProxyService.kt` و`ZepTunCore.kt` لمنع تعليق النفق عند تبديل الشبكة من Wi-Fi إلى 4G/5G (`NetworkCallback`).
-- [ ] **056.** معالجة `INLINE_CONFIG_LIMIT` (48KB) في `AndroidVpn.kt:19-30` بتنظيف الملف المؤقت عند `CMD_STOP` أو فشل البدء.
-- [ ] **057.** التحقق من دعم جميع معماريات أندرويد (`arm64-v8a`, `armeabi-v7a`, `x86_64`) للمكتبات الأصلية `.so` وتفعيل `16KB page size alignment` لـ Android 15.
-- [ ] **058.** تفعيل اختبارات `app/src/test` في CI والتأكد من نجاح `ConfigParserTest`, `OvpnSingBoxRulesTest`, `ShadowsocksAuditTest`, `SingBoxBuildTest`.
-- [ ] **059.** تحسين فحص البنج (`PingProbe.kt`) لعدم حجب واجهة المستخدم وتشغيله عبر `Dispatchers.IO` مع حد أقصى للتوازي (`Semaphore`).
+- [x] **056.** معالجة `INLINE_CONFIG_LIMIT` (48KB) في `AndroidVpn.kt:19-30` بتنظيف الملف المؤقت عند `CMD_STOP` أو فشل البدء.
+- [x] **057.** التحقق من دعم جميع معماريات أندرويد (`arm64-v8a`, `armeabi-v7a`, `x86_64`) للمكتبات الأصلية `.so` وتفعيل `16KB page size alignment` لـ Android 15.
+- [x] **058.** تفعيل اختبارات `app/src/test` في CI والتأكد من نجاح `ConfigParserTest`, `OvpnSingBoxRulesTest`, `ShadowsocksAuditTest`, `SingBoxBuildTest`.
+- [x] **059.** تحسين فحص البنج (`PingProbe.kt`) لعدم حجب واجهة المستخدم وتشغيله عبر `Dispatchers.IO` مع حد أقصى للتوازي (`Semaphore`).
 - [ ] **060.** ربط زر الإبلاغ عن السيرفر المعطّل في `PublicServerCard.kt` مع `ServerHealthTracker` لخصم السيرفرات الميتة تلقائياً ومنح السيرفر البديل.
 - [ ] **061.** تطبيق ثيم ZVPN الموحد (خلفية `#0b0e14` / `#12161f` ولمسة `#c6ff00`) في `Theme.android.kt` و`Color.kt` وإزالة أي ألوان سيان نيون متبقية.
 - [ ] **062.** توحيد دعم اللغات الـ 8 (العربية، الإنجليزية، الإسبانية، الفرنسية، الألمانية، الروسية، الصينية، الفارسية) في `LocaleManager.kt` مع ضبط اتجاه RTL للعربية والفارسية.

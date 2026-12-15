@@ -33,7 +33,12 @@ object AndroidVpn {
             putExtra(VpnManager.EXTRA_KIND, kind)
             putExtra(VpnManager.EXTRA_PROXY_ONLY, proxyOnly)
         }
-        ContextCompat.startForegroundService(context, intent)
+        runCatching {
+            ContextCompat.startForegroundService(context, intent)
+        }.onFailure {
+            handoff?.delete()
+            VpnManager.onError(it.message ?: "Failed to start VPN service")
+        }
     }
 
     private const val INLINE_CONFIG_LIMIT = 48 * 1024
