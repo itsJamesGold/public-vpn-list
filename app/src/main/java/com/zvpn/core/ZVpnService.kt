@@ -1331,7 +1331,10 @@ class ZVpnService : VpnService() {
         } else {
             addRoute("0.0.0.0", 0)
         }
-        if (!ipv6) return
+        if (!ipv6) {
+            runCatching { addAddress("fd00::1", 128); addRoute("::", 0) }
+            return
+        }
         if (bypassLan) {
             addRoute("2000::", 3)
             addRoute("fc00::", 18)

@@ -65,10 +65,10 @@
 - [x] **037.** اختبار `SstpController.kt` والتحقق من مصافحة TLS ومنع تعليق الخيط الرئيسي عند فشل الاتصال.
 - [x] **038.** اختبار `OpenConnectController.kt` و`OpenConnectAuthDialog.kt` و`OpenConnectSsoDialog.kt` على بوابات AnyConnect/ocserv.
 - [x] **039.** اختبار `PsiphonController.kt` وربط `PsiphonCountryField.kt` بدول حقيقية مدعومة.
-- [ ] **040.** اختبار `TorController.kt` و`TorForegroundService.kt` مع دعم الجسور (`TorBridgesScreen.kt` / obfs4) وإغلاق خدمة Tor فور فصل VPN.
-- [ ] **041.** اختبار `DnsTunnelController.kt` و`MasterDnsController.kt` والتأكد من أن DNS التمهيدي لا يتسرب خارج النفق.
-- [ ] **042.** إضافة فحص جاهزية المحرك (`TunnelReadiness.kt`) للتأكد الفعلي من مرور البيانات (`204` probe) قبل إعلان حالة `CONNECTED`.
-- [ ] **043.** منع تسريب IPv6 في `ZVpnService.kt`: إضافة مسار `::/0` داخل `VpnService.Builder` أو حظر IPv6 صراحةً عند استخدام خادم IPv4 فقط.
+- [x] **040.** اختبار `TorController.kt` و`TorForegroundService.kt` مع دعم الجسور (`TorBridgesScreen.kt` / obfs4) وإغلاق خدمة Tor فور فصل VPN.
+- [x] **041.** اختبار `DnsTunnelController.kt` و`MasterDnsController.kt` والتأكد من أن DNS التمهيدي لا يتسرب خارج النفق.
+- [x] **042.** إضافة فحص جاهزية المحرك (`TunnelReadiness.kt`) للتأكد الفعلي من مرور البيانات (`204` probe) قبل إعلان حالة `CONNECTED`.
+- [x] **043.** منع تسريب IPv6 في `ZVpnService.kt`: إضافة مسار `::/0` داخل `VpnService.Builder` أو حظر IPv6 صراحةً عند استخدام خادم IPv4 فقط.
 - [ ] **044.** منع تسريب DNS في `ZVpnService.kt`: ضبط `addDnsServer` داخل النفق دائماً وعدم ترك DNS مزوّد الخدمة نشطاً.
 - [ ] **045.** إضافة `addDisallowedApplication(packageName)` في `ZVpnService.kt` لتفادي حلقة التوجيه (`routing loop`) مع التطبيق نفسه ودمجها مع `PerAppProxyScreen.kt`.
 - [ ] **046.** تطبيق `Kill Switch` حقيقي على أندرويد (عبر `setBlocking` أو إرشاد المستخدم لتفعيل Always-On VPN + Block connections without VPN).
