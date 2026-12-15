@@ -89,6 +89,16 @@ object VpnManager {
 
     const val KIND_SINGBOX = "sing_box"
 
+    @Volatile
+    private var lastActionMs: Long = 0L
+
+    fun canPerformAction(): Boolean {
+        val now = com.zvpn.platform.currentTimeMillis()
+        if (now - lastActionMs < 500L) return false
+        lastActionMs = now
+        return true
+    }
+
     fun onStarting(remark: String) {
         activeSocksPort = null
         _status.value = Status(
@@ -127,6 +137,9 @@ object VpnManager {
 
     fun onError(reason: String) {
         ServerHealthTracker.recordFailure(activeServerId)
+        activeServerId = null
+        activeSocksPort = null
+        _activeKind.value = null
         _status.value = Status(
             state = ConnectionState.Error,
             error = reason,
@@ -135,6 +148,7 @@ object VpnManager {
     }
 
     fun onDisconnected() {
+        activeServerId = null
         activeSocksPort = null
         _activeKind.value = null
         val previous = _status.value

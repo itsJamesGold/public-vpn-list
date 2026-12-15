@@ -73,10 +73,10 @@
 - [x] **045.** إضافة `addDisallowedApplication(packageName)` في `ZVpnService.kt` لتفادي حلقة التوجيه (`routing loop`) مع التطبيق نفسه ودمجها مع `PerAppProxyScreen.kt`.
 - [x] **046.** تطبيق `Kill Switch` حقيقي على أندرويد (عبر `setBlocking` أو إرشاد المستخدم لتفعيل Always-On VPN + Block connections without VPN).
 - [x] **047.** إصلاح ضبط `MTU` التلقائي في `AndroidMtuProbe.kt` و`MtuOptimizeRow.kt` بحيث يختار قيمة آمنة (`1280`–`1420`) على الشبكات الخلوية 4G/5G.
-- [ ] **048.** حل مشكلة سباقات الحالة (`Race Conditions`) في `VpnManager.kt` عند الضغط المتكرر السريع على زر الاتصال/الفصل.
-- [ ] **049.** إعادة تعيين `activeServerId` في `VpnManager.kt` و`ServerHealthTracker` عند الانقطاع المفاجئ أو خطأ الشبكة.
-- [ ] **050.** تحديث `AndroidManifest.xml:110-128` لضمان التوافق الكامل مع Android 14/15 `FOREGROUND_SERVICE_SPECIAL_USE` وعدم حدوث `ForegroundServiceStartNotAllowedException`.
-- [ ] **051.** إصلاح تحديث الإشعارات الحية (`NotificationUpdater.kt`, `VpnNotifications.kt`, `VpnNotificationState.kt`) لعرض السرعة الحية والوقت دون استنزاف البطارية.
+- [x] **048.** حل مشكلة سباقات الحالة (`Race Conditions`) في `VpnManager.kt` عند الضغط المتكرر السريع على زر الاتصال/الفصل.
+- [x] **049.** إعادة تعيين `activeServerId` في `VpnManager.kt` و`ServerHealthTracker` عند الانقطاع المفاجئ أو خطأ الشبكة.
+- [x] **050.** تحديث `AndroidManifest.xml:110-128` لضمان التوافق الكامل مع Android 14/15 `FOREGROUND_SERVICE_SPECIAL_USE` وعدم حدوث `ForegroundServiceStartNotAllowedException`.
+- [x] **051.** إصلاح تحديث الإشعارات الحية (`NotificationUpdater.kt`, `VpnNotifications.kt`, `VpnNotificationState.kt`) لعرض السرعة الحية والوقت دون استنزاف البطارية.
 - [ ] **052.** إصلاح `ZTileService.kt` (Quick Settings Tile) و`ZWidgetProvider.kt` لكي يعكسا حالة الاتصال الفعلية بعد إعادة تشغيل الجهاز.
 - [ ] **053.** التحقق من `SubscriptionUpdateJobService.kt` لإعادة جدولة تحديث الاشتراكات في الخلفية دون استهلاك مفرط للبطارية.
 - [ ] **054.** إصلاح تحديث قواعد التوجيه (`RouteSplit.kt`, `GeoAssetsRepository.kt`) والتأكد من عدم تعطل النفق إذا كانت ملفات `geoip.db`/`geosite.db` قيد التحديث.
