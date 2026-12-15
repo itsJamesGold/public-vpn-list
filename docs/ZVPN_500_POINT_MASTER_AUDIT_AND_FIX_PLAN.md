@@ -137,10 +137,10 @@
 - [x] **107.** منع تسريب IPv6 على ويندوز وماك في `TunMode.kt` عند الاتصال بخادم IPv4 فقط (إضافة مسار IPv6 أو تعطيل IPv6 على المحول أثناء الاتصال).
 - [x] **108.** إضافة `Runtime.getRuntime().addShutdownHook` لإيقاف `XrayCore` و`TunMode` ومسح `SystemProxy.clear()` تلقائياً حتى لو أُغلق التطبيق قسراً.
 - [x] **109.** تحسين `SystemProxy.kt` على ويندوز لتعديل سجل المستخدم ثم استدعاء `InternetSetOption` (`INTERNET_OPTION_SETTINGS_CHANGED`) ليطبَّق البروكسي فوراً دون إعادة فتح المتصفح.
-- [ ] **110.** تنظيف البروكسي المتبقي من جلسة منهارة (`crash recovery`) عند بدء تشغيل `Main.kt` إذا لم يكن النفق نشطاً.
-- [ ] **111.** تأمين صلاحيات المجلد المؤقت `work` وملفات الإعدادات JSON المكتوبة لـ `xray`/`sing-box` على ويندوز (`icacls` للمستخدم الحالي فقط) ومسحها فور البدء أو الإغلاق.
-- [ ] **112.** مراجعة جميع خيوط `thread(...)` في `DesktopVpn.kt` واستبدالها بـ `CoroutineScope` منضبطة مع إلغاء سليم عند الضغط السريع على زر الاتصال.
-- [ ] **113.** تأمين `XrayCore.kt` ضد بقاء عمليات يتيمة (`zombie xray.exe` / `sing-box.exe`) عبر ربط PID ومراقبته وتنظيفه في `XrayCoreStopTest.kt`.
+- [x] **110.** تنظيف البروكسي المتبقي من جلسة منهارة (`crash recovery`) عند بدء تشغيل `Main.kt` إذا لم يكن النفق نشطاً.
+- [x] **111.** تأمين صلاحيات المجلد المؤقت `work` وملفات الإعدادات JSON المكتوبة لـ `xray`/`sing-box` على ويندوز (`icacls` للمستخدم الحالي فقط) ومسحها فور البدء أو الإغلاق.
+- [x] **112.** مراجعة جميع خيوط `thread(...)` في `DesktopVpn.kt` واستبدالها بـ `CoroutineScope` منضبطة مع إلغاء سليم عند الضغط السريع على زر الاتصال.
+- [x] **113.** تأمين `XrayCore.kt` ضد بقاء عمليات يتيمة (`zombie xray.exe` / `sing-box.exe`) عبر ربط PID ومراقبته وتنظيفه في `XrayCoreStopTest.kt`.
 - [ ] **114.** التحقق من عمل `LocalPortPicker.kt` لتفادي تعارض المنافذ (`10808`, `METRICS_PORT`, `SHIM_PORT`) مع تطبيقات أخرى مثل v2rayN أو Clash.
 - [ ] **115.** توحيد دعم `WireGuard` في `DesktopVpn.kt` باستخدام `SingBoxConfigs.prepareForDesktop` بالبنية الحديثة `endpoints` لنسخ `sing-box >= 1.13`.
 - [ ] **116.** إصلاح دعم `Hysteria2` و`TUIC` على ويندوز وماك والتأكد من مرور حركة UDP في `TunMode` (`udpOverTcp` و`hev-socks5-tunnel`).

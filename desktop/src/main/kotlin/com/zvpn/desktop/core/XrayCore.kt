@@ -47,9 +47,11 @@ class XrayCore(private val workDir: File) {
     }
 
     fun stop() {
-        val running = process ?: return
+        val running = process
         process = null
-        stopProcess(running)
+        if (running != null) stopProcess(running)
+        runCatching { File(workDir, "xray-config.json").delete() }
+        runCatching { File(workDir, "sing-box-config.json").delete() }
     }
 
     companion object {
