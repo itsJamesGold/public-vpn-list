@@ -26,4 +26,14 @@ internal object CoreCrashLog {
         }
         if (text.isNotBlank()) Log.e(TAG, "the core failed during the last run:\n" + text.take(SHOWN))
     }
+
+    fun sanitizedReport(context: Context): String {
+        val dir = context.filesDir
+        val file = File(dir, LAST).takeIf { it.isFile } ?: File(dir, FILE)
+        if (!file.isFile) return "No core crash logs found."
+        val text = runCatching { file.readText() }.getOrDefault("Unable to read crash log.")
+        return text
+            .replace(Regex("""(?i)(password|secret|key|token|auth|uuid)=[^&\s\n]+"""), "$1=[REDACTED]")
+            .replace(Regex("""(?i)(vless|vmess|trojan|ss|hy2)://[^\s\n]+"""), "$1://[REDACTED]")
+    }
 }
