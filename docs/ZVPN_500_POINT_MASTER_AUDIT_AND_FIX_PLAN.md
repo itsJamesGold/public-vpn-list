@@ -53,10 +53,10 @@
 - [x] **025.** تنظيف الذاكرة المحجوزة (`free`) وإغلاق واصفات الملفات (`close(fd)`) في `tunnel_loop.c` و`vpn_jni.c` عند إيقاف النفق لمنع تسريب الذاكرة.
 - [x] **026.** توحيد طبقة التوجيه في `ZVpnService.kt` و`StartPlanner.kt` بحيث يختار تلقائياً المحرك الصحيح (`Xray` / `SingBox` / `Ikev2` / `L2tp` / `Sstp` / `OpenConnect` / `Psiphon` / `Tor`) دون تعارض.
 - [x] **027.** فلترة السيرفرات في `PublicServersTab.kt` لاستبعاد بروتوكول `http` غير المشفّر أو أي بروتوكول غير مدعوم على نفق `VpnService` في أندرويد.
-- [ ] **028.** إصلاح دعم بروتوكول `OpenVPN` على أندرويد في `OvpnConfig.toSingBoxFragment` لضمان عمل ملفات `.ovpn` المستوردة من `VPNGate` و`PublicVPNList`.
-- [ ] **029.** التحقق من عمل `VLESS XTLS Reality` (`flow=xtls-rprx-vision`, `pbk`, `sid`, `fp`) في `SingBoxEngine.kt` و`XrayController.kt` على أندرويد.
-- [ ] **030.** التحقق من عمل `VMess` (TCP / WS / gRPC / TLS / `alterId=0`) وتصحيح ترميز Base64 للروابط غير القياسية.
-- [ ] **031.** التحقق من عمل `Trojan` (TLS / WS / gRPC / SNI / `allowInsecure`) مع تمرير `alpn` الصحيح.
+- [x] **028.** إصلاح دعم بروتوكول `OpenVPN` على أندرويد في `OvpnConfig.toSingBoxFragment` لضمان عمل ملفات `.ovpn` المستوردة من `VPNGate` و`PublicVPNList`.
+- [x] **029.** التحقق من عمل `VLESS XTLS Reality` (`flow=xtls-rprx-vision`, `pbk`, `sid`, `fp`) في `SingBoxEngine.kt` و`XrayController.kt` على أندرويد.
+- [x] **030.** التحقق من عمل `VMess` (TCP / WS / gRPC / TLS / `alterId=0`) وتصحيح ترميز Base64 للروابط غير القياسية.
+- [x] **031.** التحقق من عمل `Trojan` (TLS / WS / gRPC / SNI / `allowInsecure`) مع تمرير `alpn` الصحيح.
 - [ ] **032.** التحقق من عمل `Shadowsocks` (SIP002 + Legacy + `2022-blake3-*` + `plugin=obfs-local`/`v2ray-plugin`).
 - [ ] **033.** التحقق من عمل `WireGuard` في `SingBoxEngine.kt` (دعم `endpoints` الحديث في sing-box 1.13+ بجانب `outbounds` القديم و`reserved` و`mtu`).
 - [ ] **034.** التحقق من عمل `Hysteria2` و`TUIC` وتمرير `obfs` و`up_mbps`/`down_mbps` بشكل سليم.
