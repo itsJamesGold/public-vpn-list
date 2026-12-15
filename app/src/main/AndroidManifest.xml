@@ -47,6 +47,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.Zvpn"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
