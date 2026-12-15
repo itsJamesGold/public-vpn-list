@@ -21,7 +21,17 @@ object AndroidMtuProbe {
     private fun linkMtu(context: Context): Int? = runCatching {
         val manager = cm(context) ?: return@runCatching null
         val network = manager.activeNetwork ?: return@runCatching null
-        manager.getLinkProperties(network)?.mtu?.takeIf { it in 576..9000 }
+        val caps = manager.getNetworkCapabilities(network)
+        val lp = manager.getLinkProperties(network)
+        val rawMtu = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q && lp != null) {
+            lp.mtu.takeIf { it in 576..9000 }
+        } else null
+        if (caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
+            val cellMtu = rawMtu ?: 1360
+            cellMtu.coerceIn(1280, 1420)
+        } else {
+            rawMtu
+        }
     }.getOrNull()
 
     private fun vpnActive(context: Context): Boolean = runCatching {
@@ -46,8 +56,9 @@ object AndroidMtuProbe {
 
         val output = runCatching {
             val text = process.inputStream.bufferedReader().use { it.readText() }
-
-            if (!process.waitFor(seconds + 2L, TimeUnit.SECONDS)) process.destroy()
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                if (!process.waitFor(seconds + 2L, TimeUnit.SECONDS)) process.destroy()
+            }
             text
         }.getOrElse {
             runCatching { process.destroy() }

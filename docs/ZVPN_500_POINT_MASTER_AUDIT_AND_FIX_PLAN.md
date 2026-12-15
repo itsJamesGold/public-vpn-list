@@ -69,10 +69,10 @@
 - [x] **041.** اختبار `DnsTunnelController.kt` و`MasterDnsController.kt` والتأكد من أن DNS التمهيدي لا يتسرب خارج النفق.
 - [x] **042.** إضافة فحص جاهزية المحرك (`TunnelReadiness.kt`) للتأكد الفعلي من مرور البيانات (`204` probe) قبل إعلان حالة `CONNECTED`.
 - [x] **043.** منع تسريب IPv6 في `ZVpnService.kt`: إضافة مسار `::/0` داخل `VpnService.Builder` أو حظر IPv6 صراحةً عند استخدام خادم IPv4 فقط.
-- [ ] **044.** منع تسريب DNS في `ZVpnService.kt`: ضبط `addDnsServer` داخل النفق دائماً وعدم ترك DNS مزوّد الخدمة نشطاً.
-- [ ] **045.** إضافة `addDisallowedApplication(packageName)` في `ZVpnService.kt` لتفادي حلقة التوجيه (`routing loop`) مع التطبيق نفسه ودمجها مع `PerAppProxyScreen.kt`.
-- [ ] **046.** تطبيق `Kill Switch` حقيقي على أندرويد (عبر `setBlocking` أو إرشاد المستخدم لتفعيل Always-On VPN + Block connections without VPN).
-- [ ] **047.** إصلاح ضبط `MTU` التلقائي في `AndroidMtuProbe.kt` و`MtuOptimizeRow.kt` بحيث يختار قيمة آمنة (`1280`–`1420`) على الشبكات الخلوية 4G/5G.
+- [x] **044.** منع تسريب DNS في `ZVpnService.kt`: ضبط `addDnsServer` داخل النفق دائماً وعدم ترك DNS مزوّد الخدمة نشطاً.
+- [x] **045.** إضافة `addDisallowedApplication(packageName)` في `ZVpnService.kt` لتفادي حلقة التوجيه (`routing loop`) مع التطبيق نفسه ودمجها مع `PerAppProxyScreen.kt`.
+- [x] **046.** تطبيق `Kill Switch` حقيقي على أندرويد (عبر `setBlocking` أو إرشاد المستخدم لتفعيل Always-On VPN + Block connections without VPN).
+- [x] **047.** إصلاح ضبط `MTU` التلقائي في `AndroidMtuProbe.kt` و`MtuOptimizeRow.kt` بحيث يختار قيمة آمنة (`1280`–`1420`) على الشبكات الخلوية 4G/5G.
 - [ ] **048.** حل مشكلة سباقات الحالة (`Race Conditions`) في `VpnManager.kt` عند الضغط المتكرر السريع على زر الاتصال/الفصل.
 - [ ] **049.** إعادة تعيين `activeServerId` في `VpnManager.kt` و`ServerHealthTracker` عند الانقطاع المفاجئ أو خطأ الشبكة.
 - [ ] **050.** تحديث `AndroidManifest.xml:110-128` لضمان التوافق الكامل مع Android 14/15 `FOREGROUND_SERVICE_SPECIAL_USE` وعدم حدوث `ForegroundServiceStartNotAllowedException`.
