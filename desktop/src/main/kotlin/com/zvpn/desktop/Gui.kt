@@ -195,7 +195,7 @@ fun main(args: Array<String>) {
                 st.add(probe); st.remove(probe); true
             }.getOrDefault(false)
         }
-        var windowVisible by remember { mutableStateOf(true) }
+        var windowVisible by remember { mutableStateOf("--minimized" !in args) }
         var raiseWindow by remember { mutableStateOf(0) }
         val status by VpnManager.status.collectAsState()
         val desktopTier by LicenseManager.activeTier.collectAsState()
