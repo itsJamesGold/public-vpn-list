@@ -197,6 +197,14 @@ async function runTests() {
   }), env, mockCtx);
   assert.equal(notModRes.status, 304);
 
+  // 12. Referral code validation (code length < 6 chars)
+  const shortRefRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/user/referral', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code: 'ABC' })
+  }), env, mockCtx);
+  assert.equal(shortRefRes.status, 400);
+
   console.log('ALL_WORKER_TESTS_PASSED');
 }
 

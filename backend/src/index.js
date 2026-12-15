@@ -1941,6 +1941,7 @@ self.addEventListener('fetch', (e) => {
         if (!referralCode) {
           referralCode = 'ZVPN-' + userUid.slice(-6).toUpperCase();
           await setStorage(env, `user_ref_${accountKey}`, referralCode);
+          if (clientIP) await setStorage(env, `user_ref_ip_${referralCode}`, clientIP);
         }
 
         // Active Tier & Licenses
@@ -2047,6 +2048,7 @@ self.addEventListener('fetch', (e) => {
         if (!referralCode) {
           referralCode = 'ZVPN-' + targetId.slice(-6).toUpperCase();
           await setStorage(env, `user_ref_${targetId}`, referralCode);
+          if (clientIP) await setStorage(env, `user_ref_ip_${referralCode}`, clientIP);
         }
 
         return jsonResponse({
@@ -2110,6 +2112,7 @@ self.addEventListener('fetch', (e) => {
         if (!referralCode) {
           referralCode = 'ZVPN-' + boundAccount.slice(-6).toUpperCase();
           await setStorage(env, `user_ref_${boundAccount}`, referralCode);
+          if (clientIP) await setStorage(env, `user_ref_ip_${referralCode}`, clientIP);
         }
 
         return jsonResponse({
@@ -2255,12 +2258,18 @@ self.addEventListener('fetch', (e) => {
         const netStreakTime = await getStorage(env, `net_streak_${deviceProfile.networkFingerprint}`, 0);
         const hoursSinceNetStreak = (now - netStreakTime) / (1000 * 60 * 60);
 
-        if (hoursSinceLastStreak < 24 || hoursSinceDeviceStreak < 24 || hoursSinceNetStreak < 24) {
-          const remainingHours = Math.ceil(24 - Math.min(hoursSinceLastStreak, hoursSinceDeviceStreak));
+        if (hoursSinceLastStreak < 20 || hoursSinceDeviceStreak < 20 || hoursSinceNetStreak < 20) {
+          const minPassed = Math.min(hoursSinceLastStreak, hoursSinceDeviceStreak);
+          const remainingHours = Math.ceil(20 - minPassed);
           return jsonResponse({
-            error: 'Daily streak already claimed on this device today. Try again in 24 hours.',
+            error: 'Daily streak already claimed on this device today. Try again in 20 hours.',
             hours_remaining: Math.max(1, remainingHours)
           }, 400, corsHeaders);
+        }
+
+        // Reset streak to day 1 if user missed more than 48 hours
+        if (hoursSinceLastStreak > 48 && streakData.lastTime > 0) {
+          streakData.days = 1;
         }
 
         const rewards = [15, 20, 30, 40, 50, 75, 100];
@@ -2293,6 +2302,11 @@ self.addEventListener('fetch', (e) => {
         const boundAccount = await getEffectiveAccount(request, body, env, compositeFingerprint, masterDeviceId);
         let myOwnRefCode = (await getStorage(env, `user_ref_${boundAccount}`, '')) || ('ZVPN-' + boundAccount.slice(-6).toUpperCase());
 
+        // Validate code format (must be at least 6 characters)
+        if (code.length < 6) {
+          return jsonResponse({ error: 'Invalid referral code format. Code must be at least 6 characters.' }, 400, corsHeaders);
+        }
+
         // Rate limit: Max 10 referral attempts per IP per hour (prevents brute-force code guessing)
         const refRateLimitKey = `ref_rate_${clientIP}`;
         const refAttempts = await getStorage(env, refRateLimitKey, 0);
@@ -2306,25 +2320,30 @@ self.addEventListener('fetch', (e) => {
           return jsonResponse({ error: 'You cannot redeem your own referral code.' }, 400, corsHeaders);
         }
 
+        // Check if referral code belongs to the same IP address (prevent IP self-referral)
+        const codeOwnerIp = await getStorage(env, `user_ref_ip_${cleanCode}`, null);
+        if (codeOwnerIp && clientIP && codeOwnerIp === clientIP) {
+          return jsonResponse({ error: 'Referral codes cannot be redeemed from the same IP address or device.' }, 400, corsHeaders);
+        }
+
         const deviceRefKey = `dev_ref_${compositeFingerprint}_${cleanCode}`;
         const netRefKey = `net_ref_${deviceProfile.networkFingerprint}_${cleanCode}`;
         const userRefKey = `user_ref_claimed_${boundAccount}_${cleanCode}`;
+        const ipRefKey = `ip_ref_claimed_${clientIP}_${cleanCode}`;
+
         const alreadyRedeemedDev = await getStorage(env, deviceRefKey, null);
         const alreadyRedeemedNet = await getStorage(env, netRefKey, null);
         const alreadyRedeemedUser = await getStorage(env, userRefKey, null);
+        const alreadyRedeemedIp = await getStorage(env, ipRefKey, null);
 
-        if (alreadyRedeemedDev || alreadyRedeemedNet || alreadyRedeemedUser) {
-          return jsonResponse({ error: 'Referral code already redeemed on this device or account.' }, 400, corsHeaders);
-        }
-
-        // Validate code format (ZVPN-XXXXXX or 6+ characters)
-        if (code.length < 4) {
-          return jsonResponse({ error: 'Invalid referral code format. Code must be at least 6 characters.' }, 400, corsHeaders);
+        if (alreadyRedeemedDev || alreadyRedeemedNet || alreadyRedeemedUser || alreadyRedeemedIp) {
+          return jsonResponse({ error: 'Referral code already redeemed on this device, network, or IP address.' }, 400, corsHeaders);
         }
 
         await setStorage(env, deviceRefKey, '1');
         await setStorage(env, netRefKey, '1');
         await setStorage(env, userRefKey, '1');
+        await setStorage(env, ipRefKey, '1');
 
         let currentPoints = await getEffectivePoints(env, boundAccount, compositeFingerprint, masterDeviceId, '', legacyFingerprint);
 

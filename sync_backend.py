@@ -856,11 +856,17 @@ class EnterpriseMultiSourceSyncEngine:
 
             if not h or p <= 0 or p > 65535:
                 continue
-            if h.lower() in ("localhost", "ip6-localhost"):
+            h_clean = h.strip("[]").lower()
+            if h_clean in ("localhost", "ip6-localhost", "0.0.0.0", "broadcast") or h_clean.endswith(".local") or h_clean.endswith(".internal"):
                 continue
+
+            target_ip = _DNS_CACHE.get(h_clean, h_clean)
             try:
-                ip_obj = ipaddress.ip_address(h.strip("[]"))
-                if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_multicast or ip_obj.is_reserved:
+                ip_obj = ipaddress.ip_address(target_ip)
+                if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_multicast or ip_obj.is_reserved or ip_obj.is_unspecified:
+                    continue
+                cgnat_net = ipaddress.ip_network("100.64.0.0/10")
+                if ip_obj in cgnat_net:
                     continue
             except ValueError:
                 pass
