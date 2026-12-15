@@ -17,18 +17,25 @@ import androidx.compose.ui.unit.dp
 import java.awt.Desktop
 import java.net.URI
 
+private fun openSystemBrowser(url: String) {
+    if (!url.startsWith("http://") && !url.startsWith("https://")) return
+    val desktopOk = runCatching {
+        if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+            Desktop.getDesktop().browse(URI(url))
+            true
+        } else false
+    }.getOrDefault(false)
+    if (!desktopOk) {
+        runCatching { ProcessBuilder("xdg-open", url).start() }
+    }
+}
+
 @Composable
 actual fun PlatformWebView(tab: BrowserTabState, controller: BrowserController, modifier: Modifier) {
     val url = tab.url.trim()
 
     LaunchedEffect(url) {
-        if (url.startsWith("http://") || url.startsWith("https://")) {
-            runCatching {
-                if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
-                    Desktop.getDesktop().browse(URI(url))
-                }
-            }
-        }
+        openSystemBrowser(url)
     }
 
     Column(
@@ -48,13 +55,7 @@ actual fun PlatformWebView(tab: BrowserTabState, controller: BrowserController, 
         )
         if (url.isNotBlank()) {
             Spacer(Modifier.height(16.dp))
-            Button(onClick = {
-                runCatching {
-                    if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
-                        Desktop.getDesktop().browse(URI(url))
-                    }
-                }
-            }) {
+            Button(onClick = { openSystemBrowser(url) }) {
                 Text("Open in System Browser Again")
             }
         }

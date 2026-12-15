@@ -84,6 +84,7 @@ compose.desktop {
                 packageName = "zvpn"
                 menuGroup = "Network"
                 shortcut = true
+                appCategory = "Network"
             }
             windows {
                 iconFile.set(project.file("icons/zvpn.ico"))
