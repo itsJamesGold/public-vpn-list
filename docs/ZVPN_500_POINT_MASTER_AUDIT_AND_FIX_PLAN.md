@@ -153,10 +153,10 @@
 - [x] **123.** تفعيل `Kill Switch` حقيقي لسطح المكتب عبر حظر المسار الافتراضي أو قواعد Firewall مؤقتة قابلة للاسترجاع النظيف.
 - [x] **124.** ضمان حفظ `geoip.dat` و`geosite.dat` في مجلد بيانات المستخدم الدائم (`%LOCALAPPDATA%\ZVPN`) بدلاً من مجلد التثبيت المحمي على ويندوز.
 - [x] **125.** تحسين `SshController` على ويندوز لدعم مفاتيح `ed25519` و`ecdsa` بالإضافة إلى كلمة المرور.
-- [ ] **126.** التحقق من توافق `macOS` (`Os.MACOS`): توقيع التطبيق (`codesign`), وعمل `utun123`, وصلاحيات `osascript` في `TunMode.kt:268`.
-- [ ] **127.** إصلاح `SystemProxy.kt` على macOS لاستعادة حالة البروكسي السابقة لجميع واجهات الشبكة (`Wi-Fi`, `Ethernet`, `USB LAN`) وليس `Wi-Fi` فقط.
-- [ ] **128.** تأمين تمرير كلمة مرور المسؤول على macOS/Linux في `AdminPassword.kt` و`AdminPasswordDialog.kt` (مسح `CharArray` بـ `fill(' ')` فور الاستخدام).
-- [ ] **129.** إصلاح ميزة `TrayMenu.kt` (أيقونة شريط المهام) لتحديث الحالة وفتح النافذة بسلاسة على Windows 11 وmacOS.
+- [x] **126.** التحقق من توافق `macOS` (`Os.MACOS`): توقيع التطبيق (`codesign`), وعمل `utun123`, وصلاحيات `osascript` في `TunMode.kt:268`.
+- [x] **127.** إصلاح `SystemProxy.kt` على macOS لاستعادة حالة البروكسي السابقة لجميع واجهات الشبكة (`Wi-Fi`, `Ethernet`, `USB LAN`) وليس `Wi-Fi` فقط.
+- [x] **128.** تأمين تمرير كلمة مرور المسؤول على macOS/Linux في `AdminPassword.kt` و`AdminPasswordDialog.kt` (مسح `CharArray` بـ `fill(' ')` فور الاستخدام).
+- [x] **129.** إصلاح ميزة `TrayMenu.kt` (أيقونة شريط المهام) لتحديث الحالة وفتح النافذة بسلاسة على Windows 11 وmacOS.
 - [ ] **130.** إضافة `Single Instance Lock` عبر مقبس محلي أو Lock File في `Main.kt` لمنع فتح نسختين من التطبيق في وقت واحد.
 - [ ] **131.** تحسين أداة `tools/fetch-cores.sh` لتحميل أحدث إصدارات `xray-core` و`sing-box` و`hev-socks5-tunnel` مع التحقق الإلزامي من `SHA256SUMS`.
 - [ ] **132.** فحص `desktop/build.gradle.kts` لضمان تضمين جميع موارد Compose وأيقونات `.ico`/`.icns` بشكل صحيح في `.msi` و`.dmg`.
