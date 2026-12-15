@@ -268,9 +268,14 @@ class MainActivity : ComponentActivity() {
     private fun handleDeepLink(intent: Intent?): Boolean {
         if (intent?.action != Intent.ACTION_VIEW) return false
         val data = intent.data ?: return false
+        val rawData = intent.dataString?.trim().orEmpty()
         val scheme = data.scheme?.lowercase() ?: return false
         if (scheme !in com.zvpn.domain.config.DeepLinkParser.SCHEMES) return false
-        val request = com.zvpn.domain.config.DeepLinkParser.parse(intent.dataString.orEmpty())
+        if (rawData.length > 65536) {
+            toast(getString(R.string.config_invalid))
+            return false
+        }
+        val request = com.zvpn.domain.config.DeepLinkParser.parse(rawData)
         if (request == null) {
             toast(getString(R.string.config_invalid))
         } else {
@@ -327,6 +332,12 @@ class MainActivity : ComponentActivity() {
         com.zvpn.core.CertImportAndroid.installer = ::installCredential
         com.zvpn.core.CertImportAndroid.install()
         maybeRequestNotificationPermission()
+
+        // Enable FLAG_SECURE on window to prevent screen capture on sensitive screens/keys
+        window.setFlags(
+            android.view.WindowManager.LayoutParams.FLAG_SECURE,
+            android.view.WindowManager.LayoutParams.FLAG_SECURE
+        )
 
         // ── Monetization init ────────────────────────────────────────────────
         // 1. Points & License system (persisted via KeyValueStore)

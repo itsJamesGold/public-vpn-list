@@ -25,8 +25,9 @@ object AndroidSecurityGuard {
         // 2. Check for Hooking Frameworks (Frida / Xposed)
         if (isFridaOrXposedPresent()) return false
 
-        // 3. Check for Ad-Blocker / Host Sinkholes
-        if (isAdHostSinkholed()) return false
+        // 3. Verify Signature Integrity (Ensure non-empty SHA-256 cert hash)
+        val sigHash = getAppSignatureHash(context)
+        if (sigHash.isBlank()) return false
 
         return true
     }

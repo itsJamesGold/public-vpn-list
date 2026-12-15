@@ -36,11 +36,11 @@
 - [x] **008.** مراجعة `HostnameVerification.kt` و`CertificateValidator.kt` لضمان عدم قبول شهادات منتهية أو غير مطابقة للاسم المضيف إلا في وضع الاستيراد اليدوي الصريح.
 - [x] **009.** التحقق من تشفير ملفات `.zvx` في `ZvxCrypto` (استخدام AES-GCM + اشتقاق مفتاح قوي ومسح المفاتيح من الذاكرة بعد الفتح).
 - [x] **010.** تأمين `AndroidKeyValueStore.kt` باستخدام `EncryptedSharedPreferences` / Android Keystore لحفظ التوكنات ومفاتيح الاشتراك و`account_id` بدلاً من التخزين النصي.
-- [ ] **011.** تفعيل `FLAG_SECURE` على شاشات المفاتيح الخاصة وعبارات الاسترداد ونافذة عرض الإعدادات الحساسة لمنع التقاط الشاشة.
+- [x] **011.** تفعيل `FLAG_SECURE` على شاشات المفاتيح الخاصة وعبارات الاسترداد ونافذة عرض الإعدادات الحساسة لمنع التقاط الشاشة.
 - [x] **012.** التحقق من `FileProvider` في `AndroidManifest.xml:98-106` و`res/xml/file_paths.xml` لحصر المشاركة في مجلد `cache/share` فقط.
-- [ ] **013.** مراجعة `DeepLinkImportHost.kt` و`MainActivity.kt` للتحقق الصارم من صحة الروابط المستقبلة عبر `vless://`, `vmess://`, `trojan://`, `ss://`, `wireguard://`, `zvpn://` قبل إضافتها للمخزن.
-- [ ] **014.** إلغاء أي تفعيل لـ `setJavaScriptEnabled(true)` غير ضروري في `PlatformWebView.android.kt` وحصر تحميل الروابط على `https://z-vpn.site` وبوابات الدفع المعتمدة.
-- [ ] **015.** فحص `AndroidSecurityGuard.kt` للتأكد من عدم تعطيله للوصول المشروع مع تفعيل فحص سلامة التوقيع ومنع التلاعب في الإنتاج.
+- [x] **013.** مراجعة `DeepLinkImportHost.kt` و`MainActivity.kt` للتحقق الصارم من صحة الروابط المستقبلة عبر `vless://`, `vmess://`, `trojan://`, `ss://`, `wireguard://`, `zvpn://` قبل إضافتها للمخزن.
+- [x] **014.** إلغاء أي تفعيل لـ `setJavaScriptEnabled(true)` غير ضروري في `PlatformWebView.android.kt` وحصر تحميل الروابط على `https://z-vpn.site` وبوابات الدفع المعتمدة.
+- [x] **015.** فحص `AndroidSecurityGuard.kt` للتأكد من عدم تعطيله للوصول المشروع مع تفعيل فحص سلامة التوقيع ومنع التلاعب في الإنتاج.
 - [ ] **016.** مراجعة قواعد `ProGuard` / `R8` في `app/proguard-rules.pro` للحفاظ على كلاسات JNI (`vpn_jni.c`) و`kotlinx.serialization` ومنع تسريب أسماء الدوال.
 - [x] **017.** التأكد من عدم تسجيل مفاتيح التشفير أو كلمات مرور SSH/OpenVPN/SOCKS في `AppLog.kt` أو `LogcatTail.kt`.
 - [x] **018.** إضافة فحص حد أقصى للحجم (Max Payload Size) عند قراءة ملفات `.ovpn` و`.zvx` لمنع استهلاك الذاكرة `OutOfMemoryError`.

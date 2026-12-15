@@ -215,6 +215,10 @@ actual fun PlatformWebView(tab: BrowserTabState, controller: BrowserController, 
                         domStorageEnabled = true
                         allowFileAccess = false
                         allowContentAccess = false
+                        @Suppress("DEPRECATION")
+                        allowFileAccessFromFileURLs = false
+                        @Suppress("DEPRECATION")
+                        allowUniversalAccessFromFileURLs = false
                         setGeolocationEnabled(false)
                         cacheMode = WebSettings.LOAD_NO_CACHE
                         mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
