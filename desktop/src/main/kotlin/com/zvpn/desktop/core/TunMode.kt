@@ -117,12 +117,14 @@ class TunMode(
                 |cleanup() {
                 |  [ -n "${'$'}DONE" ] && return
                 |  DONE=1
+                |  resolvectl revert $tunName 2>/dev/null || true
                 |  ip route del default dev $tunName 2>/dev/null || true
+                |  ip link set dev $tunName down 2>/dev/null || true
+                |  ip link delete dev $tunName 2>/dev/null || true
                 |$bypassDel
-                |  [ -n "${'$'}HEV" ] && kill ${'$'}HEV 2>/dev/null || true
+                |  [ -n "${'$'}HEV" ] && kill -9 ${'$'}HEV 2>/dev/null || true
                 |}
-                |trap cleanup EXIT
-                |trap 'exit 0' INT TERM HUP
+                |trap cleanup EXIT INT TERM HUP
                 |$bypassAdd
                 |"${hev.absolutePath}" "${cfg.absolutePath}" &
                 |HEV=${'$'}!

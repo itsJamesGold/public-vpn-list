@@ -220,10 +220,10 @@
 - [x] **187.** استبدال تنفيذ سكربت `/bin/sh` المؤقت في `TunMode.kt:66,85` باستدعاء مباشر بمسار ثابت مملوك لـ `root` أو `setcap cap_net_admin,cap_net_bind_service+eip` على `hev-socks5-tunnel`.
 - [x] **188.** حل مشكلة غياب `DISPLAY`/`WAYLAND_DISPLAY` عند استدعاء `pkexec` من تطبيقات Compose Desktop على Wayland (GNOME / KDE).
 - [x] **189.** تأمين `SystemProxy.kt` على لينكس لدعم بيئات سطح المكتب المتعددة: GNOME (`gsettings`), KDE (`kwriteconfig5`/`kwriteconfig6`), ومتغيرات البيئة.
-- [ ] **190.** حل مشكلة تسريب DNS على لينكس (`systemd-resolved` / `resolvectl` مقابل `/etc/resolv.conf`) وإعادة DNS الأصلي فور الفصل.
-- [ ] **191.** إصلاح `TunMode.kt` لحذف واجهة `tun0` ومسارات التوجيه (`ip route del`) بالكامل إذا انهار `hev-socks5-tunnel` أو أُغلق التطبيق بـ `SIGTERM`/`SIGINT`.
-- [ ] **192.** تأمين تمرير كلمة مرور `sudo -S` في `TunMode.kt:85` عبر إغلاق مجرى الإدخال فوراً ومسح مصفوفة الأحرف، ومنع ظهورها في سجلات الأخطاء.
-- [ ] **193.** التحقق من عمل `hev-socks5-tunnel` و`xray` و`sing-box` على معمارية لينكس `x86_64` (و`aarch64`) مع ضبط أذونات التنفيذ (`chmod +x`) في `BundledBinary.kt`.
+- [x] **190.** حل مشكلة تسريب DNS على لينكس (`systemd-resolved` / `resolvectl` مقابل `/etc/resolv.conf`) وإعادة DNS الأصلي فور الفصل.
+- [x] **191.** إصلاح `TunMode.kt` لحذف واجهة `tun0` ومسارات التوجيه (`ip route del`) بالكامل إذا انهار `hev-socks5-tunnel` أو أُغلق التطبيق بـ `SIGTERM`/`SIGINT`.
+- [x] **192.** تأمين تمرير كلمة مرور `sudo -S` في `TunMode.kt:85` عبر إغلاق مجرى الإدخال فوراً ومسح مصفوفة الأحرف، ومنع ظهورها في سجلات الأخطاء.
+- [x] **193.** التحقق من عمل `hev-socks5-tunnel` و`xray` و`sing-box` على معمارية لينكس `x86_64` (و`aarch64`) مع ضبط أذونات التنفيذ (`chmod +x`) في `BundledBinary.kt`.
 - [ ] **194.** إصلاح حزمة `.deb` (`packageDeb` في `desktop/build.gradle.kts`) لإدراج الاعتماديات النظامية المطلوبة (`iproute2`, `libfuse2`, `policykit-1`) وملف `.desktop` والأيقونة.
 - [ ] **195.** إصلاح حزمة `AppImage` (`createDistributable` + `appimagetool`) على لينكس الحديث (Ubuntu 24.04+ حيث `libfuse2t64` غير مثبت افتراضياً) بتوفير Type-2 runtime متوافق.
 - [ ] **196.** إصلاح `TrayMenu.kt` على لينكس (`AppIndicator` / `libayatana-appindicator3`) لأن `java.awt.SystemTray` لا يعمل افتراضياً على GNOME Wayland الحديث.
