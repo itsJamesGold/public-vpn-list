@@ -54,6 +54,11 @@ class TunMode(
     }
 
     private fun startLinux(): Boolean {
+        val tunDev = File("/dev/net/tun")
+        if (!tunDev.exists()) {
+            println("[tun] /dev/net/tun missing; ensure tun kernel module is loaded (modprobe tun)")
+            return false
+        }
         val dir = createPrivateDir() ?: return false
         privateDir = dir
         val hev = File(dir, hevBinary.name)
@@ -118,6 +123,8 @@ class TunMode(
                 |  [ -n "${'$'}DONE" ] && return
                 |  DONE=1
                 |  resolvectl revert $tunName 2>/dev/null || true
+                |  ip -6 route del ::/1 dev $tunName 2>/dev/null || true
+                |  ip -6 route del 8000::/1 dev $tunName 2>/dev/null || true
                 |  ip route del default dev $tunName 2>/dev/null || true
                 |  ip link set dev $tunName down 2>/dev/null || true
                 |  ip link delete dev $tunName 2>/dev/null || true
@@ -131,6 +138,8 @@ class TunMode(
                 |for i in 1 2 3 4 5 6 7 8 9 10; do ip link show $tunName >/dev/null 2>&1 && break; sleep 0.3; done
                 |if ! ip link show $tunName >/dev/null 2>&1; then echo "hev did not create $tunName"; exit 1; fi
                 |ip route add default dev $tunName metric 1 || true
+                |ip -6 route add ::/1 dev $tunName 2>/dev/null || true
+                |ip -6 route add 8000::/1 dev $tunName 2>/dev/null || true
                 |( while kill -0 ${'$'}HEV 2>/dev/null; do sleep 1; done; kill -TERM ${'$'}${'$'} 2>/dev/null ) &
                 |echo $READY_MARKER
                 |read _ || true

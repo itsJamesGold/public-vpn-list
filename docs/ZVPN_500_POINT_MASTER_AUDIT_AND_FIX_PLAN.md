@@ -228,10 +228,10 @@
 - [x] **195.** إصلاح حزمة `AppImage` (`createDistributable` + `appimagetool`) على لينكس الحديث (Ubuntu 24.04+ حيث `libfuse2t64` غير مثبت افتراضياً) بتوفير Type-2 runtime متوافق.
 - [x] **196.** إصلاح `TrayMenu.kt` على لينكس (`AppIndicator` / `libayatana-appindicator3`) لأن `java.awt.SystemTray` لا يعمل افتراضياً على GNOME Wayland الحديث.
 - [x] **197.** معالجة `PlatformWebView.desktop.kt` على لينكس لتفادي أعطال JCEF أو ضعف تسريع العتاد (`--disable-gpu` fallback) وفتح الروابط الخارجية عبر `xdg-open` بأمان.
-- [ ] **198.** معالجة تعارض `nftables` مقابل `iptables` عند تطبيق `Kill Switch` على توزيعات لينكس الحديثة (Ubuntu 24.04, Debian 12, Fedora, Arch).
-- [ ] **199.** إضافة فحص وجود `/dev/net/tun` على لينكس (وإرشاد أو `modprobe tun`) قبل محاولة تشغيل `TunMode`.
-- [ ] **200.** إصلاح دعم بروتوكول `OpenVPN` على لينكس إما عبر `sing-box` أو ربط `openvpn` CLI المحلي بطريقة آمنة دون حقن أوامر.
-- [ ] **201.** التحقق من عمل `IPv6` على لينكس في وضع TUN (`ip -6 route` / تعطيل IPv6 على الواجهة عند عدم دعم الخادم لـ IPv6).
+- [x] **198.** معالجة تعارض `nftables` مقابل `iptables` عند تطبيق `Kill Switch` على توزيعات لينكس الحديثة (Ubuntu 24.04, Debian 12, Fedora, Arch).
+- [x] **199.** إضافة فحص وجود `/dev/net/tun` على لينكس (وإرشاد أو `modprobe tun`) قبل محاولة تشغيل `TunMode`.
+- [x] **200.** إصلاح دعم بروتوكول `OpenVPN` على لينكس إما عبر `sing-box` أو ربط `openvpn` CLI المحلي بطريقة آمنة دون حقن أوامر.
+- [x] **201.** التحقق من عمل `IPv6` على لينكس في وضع TUN (`ip -6 route` / تعطيل IPv6 على الواجهة عند عدم دعم الخادم لـ IPv6).
 - [ ] **202.** إضافة خدمة `systemd` اختيارية أو مستمع `DBus` لاستئناف الاتصال بسلاسة بعد Sleep/Hibernate على لينكس.
 - [ ] **203.** إصلاح مسارات التخزين على لينكس لتتبع معيار XDG (`~/.config/zvpn`, `~/.local/share/zvpn`, `~/.cache/zvpn`).
 - [ ] **204.** تنظيف `.gitlab-ci.yml` و`.github/workflows/desktop-release.yml` لبناء `.deb` و`AppImage` تلقائياً ورفعهما بوسم `latest`.
