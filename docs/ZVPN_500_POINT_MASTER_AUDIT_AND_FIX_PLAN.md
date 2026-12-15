@@ -49,10 +49,10 @@
 - [x] **021.** تفعيل `allowBackup="false"` والتحقق من `data_extraction_rules.xml` و`backup_rules.xml` لمنع تسريب الجلسات عبر النسخ الاحتياطي السحابي.
 - [x] **022.** إضافة Certificate Pinning أو التحقق الصارم من شهادة `z-vpn.site` في طلبات التحديث والمدفوعات.
 - [x] **023.** مراجعة `QrImageDecoder.kt` و`QrScanActivity.kt` لمنع تعطل الكاميرا أو حقن روابط ضارة عبر رموز QR.
-- [ ] **024.** التحقق من أمان طبقة C/JNI (`app/src/main/cpp/*.c`): فحص حدود المصفوفات (`bounds checking`) في `ikev1.c` و`l2tp.c` و`ppp.c` و`ipv4_dataplane.c`.
-- [ ] **025.** تنظيف الذاكرة المحجوزة (`free`) وإغلاق واصفات الملفات (`close(fd)`) في `tunnel_loop.c` و`vpn_jni.c` عند إيقاف النفق لمنع تسريب الذاكرة.
-- [ ] **026.** توحيد طبقة التوجيه في `ZVpnService.kt` و`StartPlanner.kt` بحيث يختار تلقائياً المحرك الصحيح (`Xray` / `SingBox` / `Ikev2` / `L2tp` / `Sstp` / `OpenConnect` / `Psiphon` / `Tor`) دون تعارض.
-- [ ] **027.** فلترة السيرفرات في `PublicServersTab.kt` لاستبعاد بروتوكول `http` غير المشفّر أو أي بروتوكول غير مدعوم على نفق `VpnService` في أندرويد.
+- [x] **024.** التحقق من أمان طبقة C/JNI (`app/src/main/cpp/*.c`): فحص حدود المصفوفات (`bounds checking`) في `ikev1.c` و`l2tp.c` و`ppp.c` و`ipv4_dataplane.c`.
+- [x] **025.** تنظيف الذاكرة المحجوزة (`free`) وإغلاق واصفات الملفات (`close(fd)`) في `tunnel_loop.c` و`vpn_jni.c` عند إيقاف النفق لمنع تسريب الذاكرة.
+- [x] **026.** توحيد طبقة التوجيه في `ZVpnService.kt` و`StartPlanner.kt` بحيث يختار تلقائياً المحرك الصحيح (`Xray` / `SingBox` / `Ikev2` / `L2tp` / `Sstp` / `OpenConnect` / `Psiphon` / `Tor`) دون تعارض.
+- [x] **027.** فلترة السيرفرات في `PublicServersTab.kt` لاستبعاد بروتوكول `http` غير المشفّر أو أي بروتوكول غير مدعوم على نفق `VpnService` في أندرويد.
 - [ ] **028.** إصلاح دعم بروتوكول `OpenVPN` على أندرويد في `OvpnConfig.toSingBoxFragment` لضمان عمل ملفات `.ovpn` المستوردة من `VPNGate` و`PublicVPNList`.
 - [ ] **029.** التحقق من عمل `VLESS XTLS Reality` (`flow=xtls-rprx-vision`, `pbk`, `sid`, `fp`) في `SingBoxEngine.kt` و`XrayController.kt` على أندرويد.
 - [ ] **030.** التحقق من عمل `VMess` (TCP / WS / gRPC / TLS / `alterId=0`) وتصحيح ترميز Base64 للروابط غير القياسية.

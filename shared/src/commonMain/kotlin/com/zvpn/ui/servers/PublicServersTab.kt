@@ -208,7 +208,9 @@ private fun buildModel(
     query: String,
     sort: SortOption,
 ): ListModel {
-    val servers = if (removedIds.isEmpty()) rawServers else rawServers.filterNot { it.id in removedIds }
+    val servers = rawServers.filterNot { s ->
+        s.id in removedIds || s.protocolLabel.equals("http", ignoreCase = true)
+    }
     val tierCounts = servers.groupingBy { it.tier }.eachCount()
     val inTier = servers.filter { it.tier == tier }
     val protoCounts = inTier.groupingBy { ProtocolFilter.fromId(it.protocolLabel) }.eachCount()

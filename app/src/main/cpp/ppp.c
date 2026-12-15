@@ -29,6 +29,7 @@ int ppp_mschapv2_generate_response(const uint8_t *authenticator_challenge, const
 
 static int send_ppp_frame(int esp_fd, esp_keys_t *esp, const struct sockaddr *peer, socklen_t peer_len,
                           l2tp_session_t *l2tp, uint16_t proto, const uint8_t *payload, size_t payload_len) {
+  if (payload_len > 1590) return -1;
   uint8_t ppp_buf[1600];
   ppp_buf[0] = 0xff; /* Address */
   ppp_buf[1] = 0x03; /* Control */
