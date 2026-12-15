@@ -175,6 +175,7 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
                 purchases.forEach { purchase ->
                     if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
                         val productId = purchase.products.firstOrNull() ?: ""
+                        verifyPurchaseServerSide(purchase)
 
                         // Check if consumable Point Pack purchase
                         val pointsToCredit = when (productId) {
@@ -202,6 +203,30 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    private fun verifyPurchaseServerSide(purchase: Purchase) {
+        scope.launch(Dispatchers.IO) {
+            runCatching {
+                val token = purchase.purchaseToken
+                val productId = purchase.products.firstOrNull() ?: ""
+                val packageName = context.packageName
+                val url = java.net.URL("https://z-vpn.site/api/v1/license/activate")
+                val conn = url.openConnection() as java.net.HttpURLConnection
+                conn.requestMethod = "POST"
+                conn.setRequestProperty("Content-Type", "application/json")
+                conn.connectTimeout = 8000
+                conn.readTimeout = 8000
+                conn.doOutput = true
+                val payload = """{"purchase_token":"$token","product_id":"$productId","package_name":"$packageName"}"""
+                conn.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+                val code = conn.responseCode
+                Log.i(TAG, "Server-side purchase verification for $productId code: $code")
+                conn.disconnect()
+            }.onFailure {
+                Log.w(TAG, "Server-side purchase verification error: ${it.message}")
             }
         }
     }

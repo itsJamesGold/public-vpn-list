@@ -55,6 +55,28 @@
 -keep class com.zvpn.core.OpenConnectController { *; }
 -keep class com.zvpn.core.OpenConnectController$* { *; }
 
+# Keep native JNI bridge methods and combined engine wrappers
+-keepclasseswithmembers,includedescriptorclasses class com.zvpn.** {
+    native <methods>;
+}
+-keepclasseswithmembers,includedescriptorclasses class io.github.mr1ve3r.combined.** {
+    native <methods>;
+}
+-keep class io.github.mr1ve3r.combined.engine.l2tp.** { *; }
+
+# Keep kotlinx.serialization models & serializers
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,SourceFile,LineNumberTable
+-keepclassmembers class * implements kotlinx.serialization.KSerializer {
+    *** INSTANCE;
+}
+-keepclassmembers class ** {
+    @kotlinx.serialization.Serializable *;
+}
+
+# Keep billing & auth models
+-keep class com.zvpn.billing.** { *; }
+-keep class com.zvpn.auth.** { *; }
+
 -dontwarn com.google.zxing.**
 -keep class com.google.zxing.qrcode.** { *; }
 -keep class com.google.zxing.MultiFormatReader { *; }

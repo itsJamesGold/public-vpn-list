@@ -146,8 +146,11 @@ class QrScanActivity : ComponentActivity() {
                 reader.decodeWithState(BinaryBitmap(HybridBinarizer(source)))
             }.getOrNull() ?: return
 
-            if (AmneziaQr.chunk(result.text) != null) {
-                val whole = amneziaChunks.offer(result.text)
+            val scannedText = result.text?.trim().orEmpty()
+            if (scannedText.length > 65536) return
+
+            if (AmneziaQr.chunk(scannedText) != null) {
+                val whole = amneziaChunks.offer(scannedText)
                 if (whole == null) {
                     val have = amneziaChunks.received
                     val want = amneziaChunks.expected
@@ -161,7 +164,7 @@ class QrScanActivity : ComponentActivity() {
             }
 
             if (decoded.compareAndSet(false, true)) {
-                runOnUiThread { finishWith(result.text) }
+                runOnUiThread { finishWith(scannedText) }
             }
         } catch (e: Exception) {
             Log.w(TAG, "frame decode failed: ${e.message}")

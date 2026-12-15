@@ -41,14 +41,14 @@
 - [x] **013.** مراجعة `DeepLinkImportHost.kt` و`MainActivity.kt` للتحقق الصارم من صحة الروابط المستقبلة عبر `vless://`, `vmess://`, `trojan://`, `ss://`, `wireguard://`, `zvpn://` قبل إضافتها للمخزن.
 - [x] **014.** إلغاء أي تفعيل لـ `setJavaScriptEnabled(true)` غير ضروري في `PlatformWebView.android.kt` وحصر تحميل الروابط على `https://z-vpn.site` وبوابات الدفع المعتمدة.
 - [x] **015.** فحص `AndroidSecurityGuard.kt` للتأكد من عدم تعطيله للوصول المشروع مع تفعيل فحص سلامة التوقيع ومنع التلاعب في الإنتاج.
-- [ ] **016.** مراجعة قواعد `ProGuard` / `R8` في `app/proguard-rules.pro` للحفاظ على كلاسات JNI (`vpn_jni.c`) و`kotlinx.serialization` ومنع تسريب أسماء الدوال.
+- [x] **016.** مراجعة قواعد `ProGuard` / `R8` في `app/proguard-rules.pro` للحفاظ على كلاسات JNI (`vpn_jni.c`) و`kotlinx.serialization` ومنع تسريب أسماء الدوال.
 - [x] **017.** التأكد من عدم تسجيل مفاتيح التشفير أو كلمات مرور SSH/OpenVPN/SOCKS في `AppLog.kt` أو `LogcatTail.kt`.
 - [x] **018.** إضافة فحص حد أقصى للحجم (Max Payload Size) عند قراءة ملفات `.ovpn` و`.zvx` لمنع استهلاك الذاكرة `OutOfMemoryError`.
 - [x] **019.** التحقق من عدم بقاء ملف `pending-config.json` في `AndroidVpn.kt:22` بصلاحيات عامة ومسحه فور قراءته من `ZVpnService`.
-- [ ] **020.** مراجعة `FirebaseAuthManager.kt` و`BillingManager.kt` للتحقق الخادمي (`server-side verification`) لإيصالات الشراء وعدم الاعتماد على العميل فقط.
+- [x] **020.** مراجعة `FirebaseAuthManager.kt` و`BillingManager.kt` للتحقق الخادمي (`server-side verification`) لإيصالات الشراء وعدم الاعتماد على العميل فقط.
 - [x] **021.** تفعيل `allowBackup="false"` والتحقق من `data_extraction_rules.xml` و`backup_rules.xml` لمنع تسريب الجلسات عبر النسخ الاحتياطي السحابي.
-- [ ] **022.** إضافة Certificate Pinning أو التحقق الصارم من شهادة `z-vpn.site` في طلبات التحديث والمدفوعات.
-- [ ] **023.** مراجعة `QrImageDecoder.kt` و`QrScanActivity.kt` لمنع تعطل الكاميرا أو حقن روابط ضارة عبر رموز QR.
+- [x] **022.** إضافة Certificate Pinning أو التحقق الصارم من شهادة `z-vpn.site` في طلبات التحديث والمدفوعات.
+- [x] **023.** مراجعة `QrImageDecoder.kt` و`QrScanActivity.kt` لمنع تعطل الكاميرا أو حقن روابط ضارة عبر رموز QR.
 - [ ] **024.** التحقق من أمان طبقة C/JNI (`app/src/main/cpp/*.c`): فحص حدود المصفوفات (`bounds checking`) في `ikev1.c` و`l2tp.c` و`ppp.c` و`ipv4_dataplane.c`.
 - [ ] **025.** تنظيف الذاكرة المحجوزة (`free`) وإغلاق واصفات الملفات (`close(fd)`) في `tunnel_loop.c` و`vpn_jni.c` عند إيقاف النفق لمنع تسريب الذاكرة.
 - [ ] **026.** توحيد طبقة التوجيه في `ZVpnService.kt` و`StartPlanner.kt` بحيث يختار تلقائياً المحرك الصحيح (`Xray` / `SingBox` / `Ikev2` / `L2tp` / `Sstp` / `OpenConnect` / `Psiphon` / `Tor`) دون تعارض.

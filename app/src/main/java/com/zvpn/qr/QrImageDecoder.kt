@@ -9,7 +9,11 @@ import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.common.HybridBinarizer
 
 object QrImageDecoder {
+    private const val MAX_IMAGE_BYTES = 10 * 1024 * 1024
+    private const val MAX_QR_TEXT_LENGTH = 64 * 1024
+
     fun decode(bytes: ByteArray): String? = runCatching {
+        if (bytes.size > MAX_IMAGE_BYTES) return null
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
         var sample = 1
@@ -33,6 +37,7 @@ object QrImageDecoder {
                 ),
             )
         }
-        reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text
+        val decodedText = reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text
+        decodedText?.takeIf { it.length <= MAX_QR_TEXT_LENGTH }
     }.getOrNull()
 }
