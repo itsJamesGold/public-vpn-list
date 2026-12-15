@@ -61,10 +61,10 @@
 - [x] **033.** التحقق من عمل `WireGuard` في `SingBoxEngine.kt` (دعم `endpoints` الحديث في sing-box 1.13+ بجانب `outbounds` القديم و`reserved` و`mtu`).
 - [x] **034.** التحقق من عمل `Hysteria2` و`TUIC` وتمرير `obfs` و`up_mbps`/`down_mbps` بشكل سليم.
 - [x] **035.** اختبار `Ikev2Controller.kt` و`Ikev2Proposals.kt` على Android 12–15 ومعالجة خطأ `EVENT_IKE_ERROR` وإظهار سبب واضح في `FailureReason.kt`.
-- [ ] **036.** اختبار `L2tpController.kt` وطبقة `app/src/main/cpp/l2tp.c` + `ikev1.c` على الشبكات الخلوية (`NAT-T` keepalive في `nat_t_keepalive.c`).
-- [ ] **037.** اختبار `SstpController.kt` والتحقق من مصافحة TLS ومنع تعليق الخيط الرئيسي عند فشل الاتصال.
-- [ ] **038.** اختبار `OpenConnectController.kt` و`OpenConnectAuthDialog.kt` و`OpenConnectSsoDialog.kt` على بوابات AnyConnect/ocserv.
-- [ ] **039.** اختبار `PsiphonController.kt` وربط `PsiphonCountryField.kt` بدول حقيقية مدعومة.
+- [x] **036.** اختبار `L2tpController.kt` وطبقة `app/src/main/cpp/l2tp.c` + `ikev1.c` على الشبكات الخلوية (`NAT-T` keepalive في `nat_t_keepalive.c`).
+- [x] **037.** اختبار `SstpController.kt` والتحقق من مصافحة TLS ومنع تعليق الخيط الرئيسي عند فشل الاتصال.
+- [x] **038.** اختبار `OpenConnectController.kt` و`OpenConnectAuthDialog.kt` و`OpenConnectSsoDialog.kt` على بوابات AnyConnect/ocserv.
+- [x] **039.** اختبار `PsiphonController.kt` وربط `PsiphonCountryField.kt` بدول حقيقية مدعومة.
 - [ ] **040.** اختبار `TorController.kt` و`TorForegroundService.kt` مع دعم الجسور (`TorBridgesScreen.kt` / obfs4) وإغلاق خدمة Tor فور فصل VPN.
 - [ ] **041.** اختبار `DnsTunnelController.kt` و`MasterDnsController.kt` والتأكد من أن DNS التمهيدي لا يتسرب خارج النفق.
 - [ ] **042.** إضافة فحص جاهزية المحرك (`TunnelReadiness.kt`) للتأكد الفعلي من مرور البيانات (`204` probe) قبل إعلان حالة `CONNECTED`.

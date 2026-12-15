@@ -20,7 +20,7 @@ class SstpController(
     val state: StateFlow<EngineState> get() = engine.state
     val events get() = engine.events
 
-    suspend fun connect(protector: SocketProtector): TunnelParams {
+    suspend fun connect(protector: SocketProtector): TunnelParams = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         Log.i(TAG, "Starting SSTP session for ${profile.server}:${profile.port}")
         val engineProfile = EngineProfile.Sstp(
             server = profile.server,
@@ -32,19 +32,19 @@ class SstpController(
             trustPolicy = if (profile.verifyCertificate) TrustPolicy.SYSTEM else TrustPolicy.INSECURE,
             trustedCertificateIds = emptyList(),
             pinnedFingerprints = emptySet(),
-            expectedHostname = null,
+            expectedHostname = profile.server,
             minTlsVersion = TlsVersion.TLS_1_2,
             pppAuthMethods = EngineProfile.Sstp.DEFAULT_AUTH_METHODS,
             proxy = null,
         )
-        return engine.connect(engineProfile, protector)
+        engine.connect(engineProfile, protector)
     }
 
     fun attachTun(fd: ParcelFileDescriptor) {
         engine.attachTun(fd)
     }
 
-    suspend fun stop() {
+    suspend fun stop() = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         Log.i(TAG, "Stopping SSTP session")
         runCatching { engine.disconnect() }
     }
