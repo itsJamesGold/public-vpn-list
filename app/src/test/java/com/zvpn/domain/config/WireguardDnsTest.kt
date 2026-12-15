@@ -49,4 +49,15 @@ class WireguardDnsTest {
         assertTrue(parsed.dnsServers.isEmpty())
         assertTrue(XrayJsonBuilder.build(parsed).contains("dns-query"))
     }
+
+    @Test
+    fun `wireguard url with raw unescaped base64 keys containing plus, slash, and equals is parsed correctly`() {
+        val link = "wireguard://c3VjaC9rZXkrYmFzZTY0PQ==@1.2.3.4:51820?publickey=cHVibGljK2tleS93aXRoK3BsdXMvYW5kL3NsYXNoPQ==&address=10.0.0.2/32#WireGuard%20Test"
+        val parsed = ConfigParser.parse(link)
+        assertEquals(Protocol.WIREGUARD, parsed.protocol)
+        assertEquals("1.2.3.4", parsed.address)
+        assertEquals(51820, parsed.port)
+        assertEquals("c3VjaC9rZXkrYmFzZTY0PQ==", parsed.userId)
+        assertEquals("cHVibGljK2tleS93aXRoK3BsdXMvYW5kL3NsYXNoPQ==", parsed.peerPublicKey)
+    }
 }
