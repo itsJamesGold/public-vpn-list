@@ -75,11 +75,13 @@ object DesktopVpn {
         val profile = config.activeProfile() ?: run { VpnManager.onError("Select a server first"); return }
 
         runMode = settingsProvider().runMode
+        val rawLink = (profile.source as? com.zvpn.domain.config.ProfileSource.Link)?.link.orEmpty()
 
         when {
             profile.dnsTunnelSettings() != null -> startDns(profile.name, profile.dnsTunnelSettings()!!)
             profile.sshSettings() != null -> startSsh(profile.name, profile.sshSettings()!!)
             profile.isSingBoxConfig -> startSingBoxConfig(profile.name, profile)
+            com.zvpn.domain.config.OvpnConfig.looksLikeOvpn(rawLink) -> startOpenVpn(profile.name, rawLink)
             else -> startXray(profile.name, profile, config)
         }
     }
@@ -206,6 +208,38 @@ object DesktopVpn {
             xray = core
 
             val hosts = com.zvpn.domain.config.SingBoxJson.servers(source.json).mapNotNull { it.address }
+            if (!route(prepared.socksPort, resolveHosts(hosts), udpOverTcp = false)) {
+                core.stop(); xray = null
+                VpnManager.onError("Could not route traffic (TUN + system proxy failed)"); return@thread
+            }
+            VpnManager.activeSocksPort = prepared.socksPort
+            DesktopSingBoxStats(prepared.clashApi, prepared.clashSecret).also { singBoxStats = it; it.start() }
+            VpnManager.onConnected(name)
+        }
+    }
+
+    private fun startOpenVpn(name: String, ovpnText: String) {
+        val fragment = runCatching {
+            com.zvpn.domain.config.OvpnConfig.toSingBoxFragment(ovpnText, name)
+        }.getOrElse {
+            VpnManager.onError("Failed to parse OpenVPN config: ${it.message}")
+            return
+        }
+        val socksPort = localPort(LocalProxy.SOCKS_PORT)
+        val prepared = runCatching {
+            com.zvpn.domain.config.SingBoxConfigs.prepareForDesktop(
+                fragment,
+                socksPort = socksPort,
+                clashApiPort = localPort(METRICS_PORT, setOf(socksPort)),
+            )
+        }.getOrElse { VpnManager.onError(it.message ?: "Invalid OpenVPN sing-box fragment"); return }
+        VpnManager.onStarting(name)
+        thread(name = "desktop-openvpn") {
+            val core = XrayCore(work)
+            if (!core.startSingBox(prepared.json)) { VpnManager.onError("sing-box OpenVPN engine failed to start"); return@thread }
+            xray = core
+
+            val hosts = com.zvpn.domain.config.SingBoxJson.servers(fragment).mapNotNull { it.address }
             if (!route(prepared.socksPort, resolveHosts(hosts), udpOverTcp = false)) {
                 core.stop(); xray = null
                 VpnManager.onError("Could not route traffic (TUN + system proxy failed)"); return@thread

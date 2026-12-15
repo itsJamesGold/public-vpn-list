@@ -226,6 +226,11 @@ class TunMode(
     }
 
     private fun startWindows(cfg: File): Boolean {
+        val wintunDll = File(hevBinary.parentFile, "wintun.dll")
+        if (!wintunDll.exists()) {
+            System.err.println("[tun] wintun.dll is missing next to ${hevBinary.name} in ${hevBinary.parentFile.absolutePath}. Please ensure wintun.dll is included in the installer.")
+            return false
+        }
         val ps = "Start-Process -FilePath '${hevBinary.absolutePath}' -ArgumentList '\"${cfg.absolutePath}\"' -Verb RunAs -WindowStyle Hidden"
         return launch("powershell", "-Command", ps)
     }

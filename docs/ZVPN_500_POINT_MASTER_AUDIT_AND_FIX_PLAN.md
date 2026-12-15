@@ -27,8 +27,7 @@
 ## القسم 1: تطبيق الهاتف Android (`app/` + `shared/src/androidMain/` + `shared/src/commonMain/`) [001–100]
 
 - [x] **001.** تقييد `Ikev2EventReceiver` في `app/src/main/AndroidManifest.xml:130-140` بإزالة `android:exported="true"` أو اشتراط صلاحية نظامية لمنع التطبيقات الخارجية من حقن أحداث `VPN_MANAGER_EVENT` وهمية.
-- [x] **002.** تأمين `BootReceiver` في `app/src/main/AndroidManifest.xml:142-148` والتحقق من `Intent.ACTION_BOOT_COMPLETED` فقط مع التحقق من الصلاحية قبل إعادة تشغيل خدمة VPN.
-- [x] **003.** مراجعة إذن `QUERY_ALL_PACKAGES` في `app/src/main/AndroidManifest.xml:14` وتجهيز مبرر Google Play أو استبداله بـ `<queries>` محدودة لتفادي رفض المتجر.
+- [x] **002.** تأمين `BootReceiver` في `app/src/main/AndroidManifest.xml:142-148` والتحقق من `Intent.ACTION_BOOT_COMPLETED` فقط مع التحقق من الصلاحية قبل إعادة تشغيل خدمة VPN.اكم- [x] **003.** مراجعة إذن `QUERY_ALL_PACKAGES` في `app/src/main/AndroidManifest.xml:14` وتجهيز مبرر Google Play أو استبداله بـ `<queries>` محدودة لتفادي رفض المتجر.
 - [x] **004.** فحص استخدام `android:usesCleartextTraffic` في `AndroidManifest.xml` وملف `network_security_config.xml` لمنع أي اتصال `http://` غير مشفّر في بيئة الإنتاج.
 - [x] **005.** منع حقن أوامر Root في `app/src/main/java/com/zvpn/core/SniSpoofController.kt:64,91,170` عبر تعقيم مدخلات النطاق/المنفذ (Whitelist `[a-zA-Z0-9.-]`) قبل تمريرها إلى `su -c`.
 - [x] **006.** معالجة هروب علامات التنصيص في `app/src/main/java/dev/amirzr/flutter_v2ray_client/v2ray/core/HevTunCore.kt:95` عند كتابة `socksPass` داخل YAML (`password: '...'`) لتفادي كسر ملف الإعدادات.
@@ -129,10 +128,10 @@
 
 ## القسم 2: تطبيق الكمبيوتر Windows / macOS (`desktop/` + `shared/src/desktopMain/`) [101–185]
 
-- [ ] **101.** توسيع `DesktopVpn.toggle()` في `desktop/src/main/kotlin/com/zvpn/desktop/platform/DesktopVpn.kt:67-72` ليشمل دعم استيراد وتشغيل ملفات `OpenVPN` (.ovpn) عبر `OvpnConfig.toSingBoxFragment` أو محرك مدمج.
-- [ ] **102.** تحديث فلتر السيرفرات في واجهة سطح المكتب لاستبعاد البروتوكولات غير المدعومة بعد (`IKEv2`, `L2TP`, `SSTP`, `OpenConnect`) بدلاً من إظهار خطأ `'This config type isn't supported on desktop yet'` عند `DesktopVpn.kt:155`.
-- [ ] **103.** توحيد معمارية `BundledBinary.kt` و`HevBinary.kt` للتحقق من بصمة `SHA-256` للأنوية المدمجة (`xray.exe`, `sing-box.exe`, `hev-socks5-tunnel.exe`, `wintun.dll`) قبل تشغيلها.
-- [ ] **104.** معالجة حالة غياب `wintun.dll` على ويندوز بتضمينها رسمياً مع المثبّت `.msi` والتحقق منها عند بدء `TunMode.kt` مع رسالة إرشادية واضحة.
+- [x] **101.** توسيع `DesktopVpn.toggle()` في `desktop/src/main/kotlin/com/zvpn/desktop/platform/DesktopVpn.kt:67-72` ليشمل دعم استيراد وتشغيل ملفات `OpenVPN` (.ovpn) عبر `OvpnConfig.toSingBoxFragment` أو محرك مدمج.
+- [x] **102.** تحديث فلتر السيرفرات في واجهة سطح المكتب لاستبعاد البروتوكولات غير المدعومة بعد (`IKEv2`, `L2TP`, `SSTP`, `OpenConnect`) بدلاً من إظهار خطأ `'This config type isn't supported on desktop yet'` عند `DesktopVpn.kt:155`.
+- [x] **103.** توحيد معمارية `BundledBinary.kt` و`HevBinary.kt` للتحقق من بصمة `SHA-256` للأنوية المدمجة (`xray.exe`, `sing-box.exe`, `hev-socks5-tunnel.exe`, `wintun.dll`) قبل تشغيلها.
+- [x] **104.** معالجة حالة غياب `wintun.dll` على ويندوز بتضمينها رسمياً مع المثبّت `.msi` والتحقق منها عند بدء `TunMode.kt` مع رسالة إرشادية واضحة.
 - [ ] **105.** إزالة القيمة الصلبة `dnsHost = "8.8.8.8"` في `DesktopVpn.kt:101,221` واستبدالها بـ DNS القابل للتخصيص من إعدادات المستخدم.
 - [ ] **106.** منع تسريب DNS على ويندوز في `TunMode.kt` عبر ضبط DNS الواجهة الوهمية (`netsh interface ip set dns`) وإعادته تلقائياً إلى DHCP عند الإغلاق.
 - [ ] **107.** منع تسريب IPv6 على ويندوز وماك في `TunMode.kt` عند الاتصال بخادم IPv4 فقط (إضافة مسار IPv6 أو تعطيل IPv6 على المحول أثناء الاتصال).
