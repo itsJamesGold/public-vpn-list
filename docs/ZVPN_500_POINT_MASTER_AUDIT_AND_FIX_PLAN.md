@@ -157,10 +157,10 @@
 - [x] **127.** إصلاح `SystemProxy.kt` على macOS لاستعادة حالة البروكسي السابقة لجميع واجهات الشبكة (`Wi-Fi`, `Ethernet`, `USB LAN`) وليس `Wi-Fi` فقط.
 - [x] **128.** تأمين تمرير كلمة مرور المسؤول على macOS/Linux في `AdminPassword.kt` و`AdminPasswordDialog.kt` (مسح `CharArray` بـ `fill(' ')` فور الاستخدام).
 - [x] **129.** إصلاح ميزة `TrayMenu.kt` (أيقونة شريط المهام) لتحديث الحالة وفتح النافذة بسلاسة على Windows 11 وmacOS.
-- [ ] **130.** إضافة `Single Instance Lock` عبر مقبس محلي أو Lock File في `Main.kt` لمنع فتح نسختين من التطبيق في وقت واحد.
-- [ ] **131.** تحسين أداة `tools/fetch-cores.sh` لتحميل أحدث إصدارات `xray-core` و`sing-box` و`hev-socks5-tunnel` مع التحقق الإلزامي من `SHA256SUMS`.
-- [ ] **132.** فحص `desktop/build.gradle.kts` لضمان تضمين جميع موارد Compose وأيقونات `.ico`/`.icns` بشكل صحيح في `.msi` و`.dmg`.
-- [ ] **133.** إضافة فحص التحديث التلقائي (`Auto-Updater`) في سطح المكتب بالتحقق من `https://z-vpn.site/api/v1/updates` مع التحقق من التوقيع.
+- [x] **130.** إضافة `Single Instance Lock` عبر مقبس محلي أو Lock File في `Main.kt` لمنع فتح نسختين من التطبيق في وقت واحد.
+- [x] **131.** تحسين أداة `tools/fetch-cores.sh` لتحميل أحدث إصدارات `xray-core` و`sing-box` و`hev-socks5-tunnel` مع التحقق الإلزامي من `SHA256SUMS`.
+- [x] **132.** فحص `desktop/build.gradle.kts` لضمان تضمين جميع موارد Compose وأيقونات `.ico`/`.icns` بشكل صحيح في `.msi` و`.dmg`.
+- [x] **133.** إضافة فحص التحديث التلقائي (`Auto-Updater`) في سطح المكتب بالتحقق من `https://z-vpn.site/api/v1/updates` مع التحقق من التوقيع.
 - [ ] **134.** التأكد من نجاح جميع اختبارات `desktop/src/test` (`BundledEnginesTest`, `EnginesLaunchTest`, `ProtocolSupportTest`, `TunModeTest`) في CI.
 - [ ] **135.** توحيد استهلاك ذاكرة JVM في `desktop/build.gradle.kts` (`-Xmx512m` في التشغيل العادي) لتقليل بصمة الرام على الأجهزة الضعيفة.
 - [ ] **136.** تطبيق ثيم ZVPN الداكن الأنيق (`#0b0e14` + `#c6ff00`) في `Theme.desktop.kt` وإزالة أي بقايا نيون سيان.
