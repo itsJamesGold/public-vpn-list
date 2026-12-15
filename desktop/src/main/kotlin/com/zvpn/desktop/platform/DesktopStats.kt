@@ -49,8 +49,11 @@ class DesktopStats(private val metricsPort: Int) {
         val conn = (URL("http://127.0.0.1:$metricsPort/debug/vars").openConnection() as HttpURLConnection).apply {
             connectTimeout = 800; readTimeout = 800
         }
-        val body = conn.inputStream.bufferedReader().use { it.readText() }
-        conn.disconnect()
+        val body = try {
+            conn.inputStream.bufferedReader().use { it.readText() }
+        } finally {
+            conn.disconnect()
+        }
         val vars = json.parseToJsonElement(body).jsonObject
 
         latestAutoSelect = vars["autoselect"]?.toString()

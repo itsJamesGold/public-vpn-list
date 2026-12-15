@@ -141,10 +141,10 @@
 - [x] **111.** تأمين صلاحيات المجلد المؤقت `work` وملفات الإعدادات JSON المكتوبة لـ `xray`/`sing-box` على ويندوز (`icacls` للمستخدم الحالي فقط) ومسحها فور البدء أو الإغلاق.
 - [x] **112.** مراجعة جميع خيوط `thread(...)` في `DesktopVpn.kt` واستبدالها بـ `CoroutineScope` منضبطة مع إلغاء سليم عند الضغط السريع على زر الاتصال.
 - [x] **113.** تأمين `XrayCore.kt` ضد بقاء عمليات يتيمة (`zombie xray.exe` / `sing-box.exe`) عبر ربط PID ومراقبته وتنظيفه في `XrayCoreStopTest.kt`.
-- [ ] **114.** التحقق من عمل `LocalPortPicker.kt` لتفادي تعارض المنافذ (`10808`, `METRICS_PORT`, `SHIM_PORT`) مع تطبيقات أخرى مثل v2rayN أو Clash.
-- [ ] **115.** توحيد دعم `WireGuard` في `DesktopVpn.kt` باستخدام `SingBoxConfigs.prepareForDesktop` بالبنية الحديثة `endpoints` لنسخ `sing-box >= 1.13`.
-- [ ] **116.** إصلاح دعم `Hysteria2` و`TUIC` على ويندوز وماك والتأكد من مرور حركة UDP في `TunMode` (`udpOverTcp` و`hev-socks5-tunnel`).
-- [ ] **117.** تحسين `DesktopStats.kt` و`DesktopSingBoxStats.kt` لقراءة إحصائيات التحميل والرفع اللحظية بدقة بدون تسريب مقابس HTTP.
+- [x] **114.** التحقق من عمل `LocalPortPicker.kt` لتفادي تعارض المنافذ (`10808`, `METRICS_PORT`, `SHIM_PORT`) مع تطبيقات أخرى مثل v2rayN أو Clash.
+- [x] **115.** توحيد دعم `WireGuard` في `DesktopVpn.kt` باستخدام `SingBoxConfigs.prepareForDesktop` بالبنية الحديثة `endpoints` لنسخ `sing-box >= 1.13`.
+- [x] **116.** إصلاح دعم `Hysteria2` و`TUIC` على ويندوز وماك والتأكد من مرور حركة UDP في `TunMode` (`udpOverTcp` و`hev-socks5-tunnel`).
+- [x] **117.** تحسين `DesktopStats.kt` و`DesktopSingBoxStats.kt` لقراءة إحصائيات التحميل والرفع اللحظية بدقة بدون تسريب مقابس HTTP.
 - [ ] **118.** إصلاح `DesktopProbe.kt` لفحص صلاحية النفق الفعلي (`204` عبر المنفذ المحلي) وليس فقط فتح المنفذ.
 - [ ] **119.** إصلاح `DesktopVpnDetector.kt` لاكتشاف تعارض وجود برنامج VPN آخر نشط (مثل WARP أو NordVPN) وتنبيه المستخدم.
 - [ ] **120.** تحسين `DesktopDnsTunnel.kt` للتحقق من منافذ 53 وعدم تعطله عند وجود خدمة DNS محلية.

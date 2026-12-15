@@ -44,8 +44,11 @@ class DesktopSingBoxStats(private val controller: String, private val secret: St
             readTimeout = 800
             secret?.let { setRequestProperty("Authorization", "Bearer $it") }
         }
-        val body = conn.inputStream.bufferedReader().use { it.readText() }
-        conn.disconnect()
+        val body = try {
+            conn.inputStream.bufferedReader().use { it.readText() }
+        } finally {
+            conn.disconnect()
+        }
         val root = json.parseToJsonElement(body).jsonObject
         (root["uploadTotal"]?.jsonPrimitive?.longOrNull ?: 0L) to (root["downloadTotal"]?.jsonPrimitive?.longOrNull ?: 0L)
     }.getOrNull()
