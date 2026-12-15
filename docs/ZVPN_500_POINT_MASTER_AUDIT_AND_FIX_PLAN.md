@@ -240,10 +240,10 @@
 - [x] **207.** التحقق من عمل `xdg-desktop-portal` عند فتح روابط المتصفح أو استيراد الملفات داخل AppImage.
 - [x] **208.** دعم خيار تشغيل `hev-socks5-tunnel` عبر خدمة `systemd` محلية (`zvpn-helper.service`) لعدم طلب كلمة مرور في كل اتصال.
 - [x] **209.** فحص توافق التطبيق مع توزيعات Debian 12 وUbuntu 24.04 وFedora 40 وArch Linux.
-- [ ] **210.** إصلاح خطوط العربية (`IBM Plex Sans Arabic` / `Noto Sans Arabic`) في حزمة لينكس لضمان عدم ظهور مربعات في `Compose Desktop`.
-- [ ] **211.** معالجة صلاحيات `/etc/resolv.conf` عندما يكون رابطاً رمزياً مداراً بواسطة `NetworkManager` أو `systemd-resolved`.
-- [ ] **212.** التحقق من استعادة جدول التوجيه (`ip rule` و`ip route`) بالكامل عند انقطاع كابل الشبكة أو فصل Wi-Fi فجأة.
-- [ ] **213.** إضافة فحص وجود `libayatana-appindicator3` أو توفير نافذة تحكم بديلة إذا لم تدعم البيئة أيقونة الشريط.
+- [x] **210.** إصلاح خطوط العربية (`IBM Plex Sans Arabic` / `Noto Sans Arabic`) في حزمة لينكس لضمان عدم ظهور مربعات في `Compose Desktop`.
+- [x] **211.** معالجة صلاحيات `/etc/resolv.conf` عندما يكون رابطاً رمزياً مداراً بواسطة `NetworkManager` أو `systemd-resolved`.
+- [x] **212.** التحقق من استعادة جدول التوجيه (`ip rule` و`ip route`) بالكامل عند انقطاع كابل الشبكة أو فصل Wi-Fi فجأة.
+- [x] **213.** إضافة فحص وجود `libayatana-appindicator3` أو توفير نافذة تحكم بديلة إذا لم تدعم البيئة أيقونة الشريط.
 - [x] **214.** اختبار `BundledBinary.kt` على أنظمة ملفات مثبتة بخيار `noexec` في `/tmp` باستخدام `~/.local/share/zvpn/bin` بدلاً منه.
 - [ ] **215.** ضبط `StartupWMClass` في ملف `.desktop` الخاص بحزمة `.deb` و`AppImage` لتتجمع الأيقونة بشكل صحيح في شريط المهام.
 - [ ] **216.** التحقق من دعم أنوية `xray` و`sing-box` على لينكس للبروتوكولات `VLESS`, `VMess`, `Trojan`, `Shadowsocks`, `WireGuard`, `Hysteria2`.
