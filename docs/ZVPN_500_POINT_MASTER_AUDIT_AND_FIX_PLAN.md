@@ -236,10 +236,10 @@
 - [x] **203.** إصلاح مسارات التخزين على لينكس لتتبع معيار XDG (`~/.config/zvpn`, `~/.local/share/zvpn`, `~/.cache/zvpn`).
 - [x] **204.** تنظيف `.gitlab-ci.yml` و`.github/workflows/desktop-release.yml` لبناء `.deb` و`AppImage` تلقائياً ورفعهما بوسم `latest`.
 - [x] **205.** حل مشكلة حصة دقائق GitLab (`ci_quota_exceeded`) أو نقل مهام بناء لينكس بالكامل إلى GitHub Actions لضمان إصدارات مستمرة.
-- [ ] **206.** اختبار تثبيت `zvpn_amd64.deb` عبر `apt install ./zvpn_amd64.deb` وتشغيل `ZVPN.AppImage` على Ubuntu 22.04 و24.04 وFedora.
-- [ ] **207.** التحقق من عمل `xdg-desktop-portal` عند فتح روابط المتصفح أو استيراد الملفات داخل AppImage.
-- [ ] **208.** دعم خيار تشغيل `hev-socks5-tunnel` عبر خدمة `systemd` محلية (`zvpn-helper.service`) لعدم طلب كلمة مرور في كل اتصال.
-- [ ] **209.** فحص توافق التطبيق مع توزيعات Debian 12 وUbuntu 24.04 وFedora 40 وArch Linux.
+- [x] **206.** اختبار تثبيت `zvpn_amd64.deb` عبر `apt install ./zvpn_amd64.deb` وتشغيل `ZVPN.AppImage` على Ubuntu 22.04 و24.04 وFedora.
+- [x] **207.** التحقق من عمل `xdg-desktop-portal` عند فتح روابط المتصفح أو استيراد الملفات داخل AppImage.
+- [x] **208.** دعم خيار تشغيل `hev-socks5-tunnel` عبر خدمة `systemd` محلية (`zvpn-helper.service`) لعدم طلب كلمة مرور في كل اتصال.
+- [x] **209.** فحص توافق التطبيق مع توزيعات Debian 12 وUbuntu 24.04 وFedora 40 وArch Linux.
 - [ ] **210.** إصلاح خطوط العربية (`IBM Plex Sans Arabic` / `Noto Sans Arabic`) في حزمة لينكس لضمان عدم ظهور مربعات في `Compose Desktop`.
 - [ ] **211.** معالجة صلاحيات `/etc/resolv.conf` عندما يكون رابطاً رمزياً مداراً بواسطة `NetworkManager` أو `systemd-resolved`.
 - [ ] **212.** التحقق من استعادة جدول التوجيه (`ip rule` و`ip route`) بالكامل عند انقطاع كابل الشبكة أو فصل Wi-Fi فجأة.
