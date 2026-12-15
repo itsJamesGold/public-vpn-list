@@ -9,6 +9,7 @@ enum class FailureReason(val stringResId: Int) {
     Timeout(R.string.fail_timeout),
     ServerUnreachable(R.string.fail_unreachable),
     PermissionRevoked(R.string.fail_permission),
+    IkeProtocolError(R.string.ikev2_err_proposal),
     Unknown(R.string.fail_unknown);
 
     fun localizedMessage(context: Context): String {
@@ -23,6 +24,7 @@ enum class FailureReason(val stringResId: Int) {
                 lower.contains("network") || lower.contains("connect") || lower.contains("internet") -> NoNetwork
                 lower.contains("auth") || lower.contains("credential") || lower.contains("password") || lower.contains("login") -> AuthFailed
                 lower.contains("timeout") || lower.contains("timed out") -> Timeout
+                lower.contains("ike") || lower.contains("proposal") || lower.contains("payload") -> IkeProtocolError
                 lower.contains("unreachable") || lower.contains("refused") || lower.contains("host") -> ServerUnreachable
                 lower.contains("permission") || lower.contains("revoke") || lower.contains("denied") -> PermissionRevoked
                 else -> Unknown

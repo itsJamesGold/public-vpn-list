@@ -57,10 +57,10 @@
 - [x] **029.** التحقق من عمل `VLESS XTLS Reality` (`flow=xtls-rprx-vision`, `pbk`, `sid`, `fp`) في `SingBoxEngine.kt` و`XrayController.kt` على أندرويد.
 - [x] **030.** التحقق من عمل `VMess` (TCP / WS / gRPC / TLS / `alterId=0`) وتصحيح ترميز Base64 للروابط غير القياسية.
 - [x] **031.** التحقق من عمل `Trojan` (TLS / WS / gRPC / SNI / `allowInsecure`) مع تمرير `alpn` الصحيح.
-- [ ] **032.** التحقق من عمل `Shadowsocks` (SIP002 + Legacy + `2022-blake3-*` + `plugin=obfs-local`/`v2ray-plugin`).
-- [ ] **033.** التحقق من عمل `WireGuard` في `SingBoxEngine.kt` (دعم `endpoints` الحديث في sing-box 1.13+ بجانب `outbounds` القديم و`reserved` و`mtu`).
-- [ ] **034.** التحقق من عمل `Hysteria2` و`TUIC` وتمرير `obfs` و`up_mbps`/`down_mbps` بشكل سليم.
-- [ ] **035.** اختبار `Ikev2Controller.kt` و`Ikev2Proposals.kt` على Android 12–15 ومعالجة خطأ `EVENT_IKE_ERROR` وإظهار سبب واضح في `FailureReason.kt`.
+- [x] **032.** التحقق من عمل `Shadowsocks` (SIP002 + Legacy + `2022-blake3-*` + `plugin=obfs-local`/`v2ray-plugin`).
+- [x] **033.** التحقق من عمل `WireGuard` في `SingBoxEngine.kt` (دعم `endpoints` الحديث في sing-box 1.13+ بجانب `outbounds` القديم و`reserved` و`mtu`).
+- [x] **034.** التحقق من عمل `Hysteria2` و`TUIC` وتمرير `obfs` و`up_mbps`/`down_mbps` بشكل سليم.
+- [x] **035.** اختبار `Ikev2Controller.kt` و`Ikev2Proposals.kt` على Android 12–15 ومعالجة خطأ `EVENT_IKE_ERROR` وإظهار سبب واضح في `FailureReason.kt`.
 - [ ] **036.** اختبار `L2tpController.kt` وطبقة `app/src/main/cpp/l2tp.c` + `ikev1.c` على الشبكات الخلوية (`NAT-T` keepalive في `nat_t_keepalive.c`).
 - [ ] **037.** اختبار `SstpController.kt` والتحقق من مصافحة TLS ومنع تعليق الخيط الرئيسي عند فشل الاتصال.
 - [ ] **038.** اختبار `OpenConnectController.kt` و`OpenConnectAuthDialog.kt` و`OpenConnectSsoDialog.kt` على بوابات AnyConnect/ocserv.
