@@ -424,11 +424,11 @@
 - [x] **382.** حماية نموذج الدفع وPartner API في `website.js` بإضافة التحقق الصارم من صحة المدخلات (البريد الإلكتروني، رقم الهاتف، الكود الترويجي) قبل الإرسال.
 - [x] **383.** ضمان عدم عرض مفاتيح Stripe العامة أو بيانات حساسة إلا عند التهيئة الصحيحة عبر متغيرات البيئة.
 - [x] **384.** تحديث نصوص `hub_open_all` للغة الفرنسية (`313916`) والفارسية (`379680`) في `website.js` لاستبدال `16 000` / `۱۶٬۰۰۰+` بالمتغير الحي `${serversFormatted}`.
-- [ ] **385.** ترجمة النصوص الثابتة المتبقية في `servers_page.js` (مثل `GLOBAL SERVER NETWORK // LIVE INFRASTRUCTURE` و`Nodes per country`) إلى جميع اللغات الـ 8.
+- [x] **385.** ترجمة النصوص الثابتة المتبقية في `servers_page.js` (مثل `GLOBAL SERVER NETWORK // LIVE INFRASTRUCTURE` و`Nodes per country`) إلى جميع اللغات الـ 8.
 - [x] **386.** تفعيل قراءة معاملات الرابط (`?protocol=`, `?country=`, `?q=`) تلقائياً عند فتح `/servers` في `servers_page.js` لتطبيق الفلتر فورياً (مهم جداً لروابط الـ SEO في `sitemap.xml`).
-- [ ] **387.** إضافة قسم تحميل مخصص لإضافات المتصفح (Chrome Extension + Firefox Extension + Native Helper) في قسم `#download` داخل `website.js` مع ترجمته للغات الـ 8.
-- [ ] **388.** تحديث روابط التحميل في `website.js` و`index.js` لكي تشير لروابط صالحة فعلياً (GitHub Releases أو GitLab Package Registry) دون روابط 404.
-- [ ] **389.** التحقق من توافق قسم Partner API ($50/mo) في `website.js` مع بوابات الدفع الفعلية وتوضيح خطوات تسليم مفتاح API بعد الدفع.
+- [x] **387.** إضافة قسم تحميل مخصص لإضافات المتصفح (Chrome Extension + Firefox Extension + Native Helper) في قسم `#download` داخل `website.js` مع ترجمته للغات الـ 8.
+- [x] **388.** تحديث روابط التحميل في `website.js` و`index.js` لكي تشير لروابط صالحة فعلياً (GitHub Releases أو GitLab Package Registry) دون روابط 404.
+- [x] **389.** التحقق من توافق قسم Partner API ($50/mo) في `website.js` مع بوابات الدفع الفعلية وتوضيح خطوات تسليم مفتاح API بعد الدفع.
 - [ ] **390.** إصلاح أي تداخل نصي في `servers_page.js` على الشاشات الصغيرة (Mobile Viewport 375px) وإغلاق قائمة اللغات عند النقر خارجها.
 - [ ] **391.** تفعيل زر التبديل السريع بين `Grid` و`Table` و`Map` في `servers_page.js` مع جعل `Grid` هو الافتراضي دائماً للزائر الجديد.
 - [ ] **392.** إضافة تنويه واضح في `servers_page.js` بجانب أزرار تحميل الإعدادات يوضّح التطبيقات المتوافقة لكل بروتوكول (`v2rayNG`/`Hiddify` لـ VLESS، `OpenVPN Connect` لـ `.ovpn`).
