@@ -3,13 +3,14 @@
 
 export const NATIVE_HOST_NAME = 'com.zvpn.host';
 export const DIRECT_BROWSER_PROTOCOLS = ['socks5', 'http', 'https', 'socks4'];
-export const NATIVE_ENGINE_PROTOCOLS = ['vless', 'trojan', 'shadowsocks', 'wireguard'];
+export const NATIVE_ENGINE_PROTOCOLS = ['vless', 'trojan', 'shadowsocks', 'wireguard', 'vmess', 'hysteria2', 'hy2'];
 export const SUPPORTED_PROTOCOLS = [...DIRECT_BROWSER_PROTOCOLS, ...NATIVE_ENGINE_PROTOCOLS];
 
 export function normalizeProtocol(proto) {
   const p = String(proto || '').toLowerCase().trim();
   if (p === 'ss') return 'shadowsocks';
   if (p === 'wg') return 'wireguard';
+  if (p === 'hy2') return 'hysteria2';
   return p;
 }
 
@@ -280,6 +281,76 @@ function parseWireGuard(uri) {
   return outbound;
 }
 
+function parseVmess(uri) {
+  let jsonStr = '';
+  const raw = uri.slice('vmess://'.length);
+  try {
+    jsonStr = atob(raw.replace(/-/g, '+').replace(/_/g, '/'));
+  } catch {
+    jsonStr = raw;
+  }
+  const obj = JSON.parse(jsonStr);
+  const server = String(obj.add || '').replace(/^\[|\]$/g, '');
+  const port = parseInt(obj.port, 10) || 443;
+  const uuid = String(obj.id || '');
+  const security = String(obj.tls || 'none').toLowerCase();
+  const network = String(obj.net || 'tcp').toLowerCase();
+
+  const outbound = {
+    type: 'vmess',
+    tag: 'proxy',
+    server,
+    server_port: port,
+    uuid,
+    security: obj.scy || 'auto'
+  };
+
+  if (security === 'tls') {
+    outbound.tls = {
+      enabled: true,
+      server_name: obj.sni || obj.host || server,
+      insecure: Boolean(obj.verify_cert === false)
+    };
+  }
+
+  if (network === 'ws') {
+    outbound.transport = {
+      type: 'ws',
+      path: obj.path || '/',
+      ...(obj.host ? { headers: { Host: obj.host } } : {})
+    };
+  } else if (network === 'grpc') {
+    outbound.transport = {
+      type: 'grpc',
+      service_name: obj.path || ''
+    };
+  }
+  return outbound;
+}
+
+function parseHysteria2(uri) {
+  const u = new URL(uri);
+  const params = u.searchParams;
+  const server = u.hostname.replace(/^\[|\]$/g, '');
+  const port = parseInt(u.port, 10) || 443;
+  const auth = safeDecode(u.username || u.password || '');
+  const sni = params.get('sni') || server;
+  const allowInsecure = params.get('insecure') === '1';
+
+  return {
+    type: 'hysteria2',
+    tag: 'proxy',
+    server,
+    server_port: port,
+    password: auth,
+    tls: {
+      enabled: true,
+      server_name: sni,
+      insecure: allowInsecure
+    }
+  };
+}
+
 export function buildSingBoxConfig(server) {
   const proto = normalizeProtocol(server?.protocol);
   const uri = String(server?.raw_uri || server?.config_uri || '').trim();
@@ -293,6 +364,10 @@ export function buildSingBoxConfig(server) {
       outbound = parseShadowsocks(uri);
     } else if (proto === 'wireguard') {
       outbound = parseWireGuard(uri);
+    } else if (proto === 'vmess') {
+      outbound = parseVmess(uri);
+    } else if (proto === 'hysteria2') {
+      outbound = parseHysteria2(uri);
     }
   } catch (e) {
     console.warn('[ZVPN Engine] Failed parsing server URI:', e);

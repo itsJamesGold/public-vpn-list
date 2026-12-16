@@ -302,11 +302,11 @@
 - [x] **266.** إنشاء GitHub Actions Workflow لبناء `zvpn-host.exe` (Windows) و`zvpn-host` (Linux/macOS) من `chrome-extension-host/` وربطه مع `sing-box` تلقائياً.
 - [x] **267.** تحديث موقع `z-vpn.site` لإتاحة تحميل مثبّت `ZVPN Browser Helper` بنقرة واحدة.
 - [x] **268.** تحديث `chrome-extension-host/install/com.zvpn.host.json` لإدراج معرّف الإضافة الثابت (`chrome-extension://<EXTENSION_ID>/`) بدلاً من `chrome-extension://*/` لأن Chrome يرفض `*` في `allowed_origins`!
-- [ ] **269.** تحديث `chrome-extension-host/install/install-windows.ps1` لقبول أو اكتشاف `ExtensionId` الفعلي وتوليد `allowed_origins` صالح 100%.
-- [ ] **270.** إضافة دعم بروتوكول `VMess` و`Hysteria2` في `chrome-extension/background/engine.js` عند استخدام `sing-box` Native Host.
-- [ ] **271.** تطوير آلية `probeActiveProxy()` في `service-worker.js` لاختبار السيرفرات دورياً وتحديث `servers_fallback.json` في الخلفية.
+- [x] **269.** تحديث `chrome-extension-host/install/install-windows.ps1` لقبول أو اكتشاف `ExtensionId` الفعلي وتوليد `allowed_origins` صالح 100%.
+- [x] **270.** إضافة دعم بروتوكول `VMess` و`Hysteria2` في `chrome-extension/background/engine.js` عند استخدام `sing-box` Native Host.
+- [x] **271.** تطوير آلية `probeActiveProxy()` في `service-worker.js` لاختبار السيرفرات دورياً وتحديث `servers_fallback.json` في الخلفية.
 - [x] **272.** إضافة زر **تحديث السيرفرات (↻ Refresh)** في واجهة `popup.html` تبويب السيرفرات لجلب أحدث قائمة مفحوصة يدوياً.
-- [ ] **273.** توفير Endpoint مخصص لإضافة المتصفح (`/api/v1/servers?platform=chrome&verified=true`) يرد في أقل من 300ms.
+- [x] **273.** توفير Endpoint مخصص لإضافة المتصفح (`/api/v1/servers?platform=chrome&verified=true`) يرد في أقل من 300ms.
 - [ ] **274.** تحسين `engine.js`: دعم روابط `vless://` مع `network=xhttp`/`splithttp` عبر اختيار `xray` core في `zvpn-host` تلقائياً.
 - [ ] **275.** التأكد من أن `service-worker.js` يغلق `stopCore()` ويمسح `clearProxy()` عند تعطل المنفذ المحلي أو إزالة الإضافة.
 - [ ] **276.** إضافة مؤشر مرئي للوقت المتبقي لاختبار النفق (`Connecting & Verifying tunnel…`) حتى لا يظن المستخدم أن الزر لا يستجيب.
