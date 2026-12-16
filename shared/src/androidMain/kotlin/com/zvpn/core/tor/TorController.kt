@@ -142,13 +142,34 @@ class TorController(
     private fun getTorBinary(): File? {
         val nativeLibDir = context.applicationInfo.nativeLibraryDir
         val sysTor = File(nativeLibDir, "libtor.so")
-        if (sysTor.exists()) return sysTor
+        if (sysTor.exists() && sysTor.length() > 0) return sysTor
 
         val stagedTor = File(context.filesDir, "tor/libtor.so")
         if (stagedTor.exists() && stagedTor.length() > 0) {
             stagedTor.setExecutable(true, false)
             return stagedTor
         }
+
+        val extractedFromApk = runCatching {
+            val apkFile = File(context.applicationInfo.sourceDir)
+            if (apkFile.exists()) {
+                val abis = Build.SUPPORTED_ABIS
+                java.util.zip.ZipFile(apkFile).use { zip ->
+                    for (abi in abis) {
+                        val entry = zip.getEntry("lib/$abi/libtor.so") ?: continue
+                        stagedTor.parentFile?.mkdirs()
+                        zip.getInputStream(entry).use { input ->
+                            stagedTor.outputStream().use { input.copyTo(it) }
+                        }
+                        stagedTor.setExecutable(true, false)
+                        return@runCatching stagedTor
+                    }
+                }
+            }
+            null
+        }.getOrNull()
+
+        if (extractedFromApk != null && extractedFromApk.exists()) return extractedFromApk
 
         val extracted = runCatching {
             context.assets.open("tor/libtor.so").use { input ->
