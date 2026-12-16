@@ -293,15 +293,15 @@
 - [x] **257.** التحقق من عدم وجود أي `innerHTML` غير محمي في `chrome-extension/options/options.js`.
 - [x] **258.** تشديد `content_security_policy` في `chrome-extension/manifest.json:50-52` بإضافة `connect-src 'self' https://z-vpn.site https://zvpn-backend.xocqoc.workers.dev;`.
 - [x] **259.** مراجعة الأذونات في `chrome-extension/manifest.json:32-43` وإزالة أي إذن غير مستخدم فعلياً (`activeTab`, `scripting`, `webRequest`, `identity`) لتسهيل مراجعة Chrome Web Store.
-- [ ] **260.** التحقق من `host_permissions` في `manifest.json` وقصرها على المطلوب فقط.
+- [x] **260.** التحقق من `host_permissions` في `manifest.json` وقصرها على المطلوب فقط.
 - [x] **261.** إضافة تحقق من صحة بنية `sing-box` JSON المولّدة في `chrome-extension/background/engine.js` (منع القيم الشاذة في المنافذ أو العناوين).
 - [x] **262.** تأمين `chrome-extension-host/main.go` و`core_singbox.go` عند معالجة `startArgs` ومنع أي مسار ملفات غير آمن (`Path Traversal`).
 - [x] **263.** حذف الملفات الثابتة المهملة مثل `chrome-extension/data/countries.json` لتقليل حجم الإضافة.
-- [ ] **264.** تنظيف `chrome-extension/options/options.html` و`options.js` ومطابقتهما مع بنية الوضع الهجين الجديد (`Direct SOCKS5/HTTP` + `Native Host`).
+- [x] **264.** تنظيف `chrome-extension/options/options.html` و`options.js` ومطابقتهما مع بنية الوضع الهجين الجديد (`Direct SOCKS5/HTTP` + `Native Host`).
 - [x] **265.** التحقق من عدم تسريب أي مفاتيح أو أسرار داخل `chrome-extension/background/service-worker.js` أو `popup.js`.
 - [x] **266.** إنشاء GitHub Actions Workflow لبناء `zvpn-host.exe` (Windows) و`zvpn-host` (Linux/macOS) من `chrome-extension-host/` وربطه مع `sing-box` تلقائياً.
-- [ ] **267.** تحديث موقع `z-vpn.site` لإتاحة تحميل مثبّت `ZVPN Browser Helper` بنقرة واحدة.
-- [ ] **268.** تحديث `chrome-extension-host/install/com.zvpn.host.json` لإدراج معرّف الإضافة الثابت (`chrome-extension://<EXTENSION_ID>/`) بدلاً من `chrome-extension://*/` لأن Chrome يرفض `*` في `allowed_origins`!
+- [x] **267.** تحديث موقع `z-vpn.site` لإتاحة تحميل مثبّت `ZVPN Browser Helper` بنقرة واحدة.
+- [x] **268.** تحديث `chrome-extension-host/install/com.zvpn.host.json` لإدراج معرّف الإضافة الثابت (`chrome-extension://<EXTENSION_ID>/`) بدلاً من `chrome-extension://*/` لأن Chrome يرفض `*` في `allowed_origins`!
 - [ ] **269.** تحديث `chrome-extension-host/install/install-windows.ps1` لقبول أو اكتشاف `ExtensionId` الفعلي وتوليد `allowed_origins` صالح 100%.
 - [ ] **270.** إضافة دعم بروتوكول `VMess` و`Hysteria2` في `chrome-extension/background/engine.js` عند استخدام `sing-box` Native Host.
 - [ ] **271.** تطوير آلية `probeActiveProxy()` في `service-worker.js` لاختبار السيرفرات دورياً وتحديث `servers_fallback.json` في الخلفية.

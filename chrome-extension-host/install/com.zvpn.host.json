@@ -4,6 +4,7 @@
   "path": "zvpn-host.exe",
   "type": "stdio",
   "allowed_origins": [
-    "chrome-extension://*/"
+    "chrome-extension://hkocdflghfepkjhhjcbclgnjbgigdfed/",
+    "chrome-extension://zvpn-chrome-extension-v104/"
   ]
 }
