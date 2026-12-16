@@ -78,9 +78,6 @@ data class BrowserPrivacy(
 private val ColorAnim = tween<Color>(durationMillis = 350, easing = FastOutSlowInEasing)
 
 @Composable
-private fun glass(): Color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.94f)
-
-@Composable
 private fun hairline(color: Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)): BorderStroke =
     BorderStroke(1.dp, color)
 
@@ -168,7 +165,7 @@ fun BrowserScreen(
                     .fillMaxSize()
                     .padding(contentPadding),
             ) {
-                // ── Omnibox Address Bar (Shown only during active web browsing) ──
+                // ── Address Bar (Shown only during active web page navigation) ───
                 AnimatedVisibility(
                     visible = tab.url.isNotBlank(),
                     enter = expandVertically(tween(300)) + fadeIn(tween(300)),
@@ -176,7 +173,6 @@ fun BrowserScreen(
                 ) {
                     AddressBar(
                         url = tab.url,
-                        privacy = live,
                         isLoading = tab.loading,
                         progress = if (tab.loading) tab.progress else null,
                         isBookmarked = controller.isBookmarked,
@@ -207,7 +203,7 @@ fun BrowserScreen(
                     }
                 }
 
-                // ── World-Class Bottom Toolbar (Shown ONLY during active web browsing) ──
+                // ── Navigation Toolbar (Shown ONLY during active web browsing) ──
                 AnimatedVisibility(
                     visible = tab.url.isNotBlank(),
                     enter = expandVertically(tween(300)) + fadeIn(tween(300)),
@@ -241,7 +237,6 @@ fun BrowserScreen(
         TabSwitcher(
             tabs = controller.tabs,
             activeId = controller.activeId,
-            isConnected = live.torCircuitActive || live.routedThroughVpn,
             onSelect = { controller.select(it); showTabs = false },
             onClose = controller::close,
             onNew = { controller.newTab(); showTabs = false },
@@ -271,28 +266,52 @@ fun BrowserScreen(
                     .padding(horizontal = 20.dp)
                     .padding(bottom = 28.dp)
                     .navigationBarsPadding(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
                     text = "Browser Options",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(bottom = 6.dp),
+                    modifier = Modifier.padding(bottom = 4.dp),
                 )
 
-                val open = tab.url.isNotBlank()
-                if (open) MenuRow(if (tab.loading) "Stop loading" else "Reload page") { controller.reloadOrStop(); showMenu = false }
-                if (open) MenuRow(if (controller.isBookmarked) "Remove bookmark ⭐" else "Bookmark page ☆") { controller.toggleBookmark(); showMenu = false }
-                if (open) MenuRow("Share page link 📤") { platform.shareText(tab.url); showMenu = false }
-
-                MenuRow("Privacy Shield & Security Center 🛡️") {
-                    showMenu = false
-                    showShieldSheet = true
+                // Quick Action Bar
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    val open = tab.url.isNotBlank()
+                    QuickActionButton(
+                        icon = if (tab.loading) Res.drawable.ic_close else Res.drawable.ic_sync,
+                        label = if (tab.loading) "Stop" else "Reload",
+                        enabled = open,
+                        onClick = { controller.reloadOrStop(); showMenu = false },
+                    )
+                    QuickActionButton(
+                        icon = Res.drawable.ic_star,
+                        label = if (controller.isBookmarked) "Saved" else "Bookmark",
+                        enabled = open,
+                        onClick = { controller.toggleBookmark(); showMenu = false },
+                    )
+                    QuickActionButton(
+                        icon = Res.drawable.ic_ios_share,
+                        label = "Share",
+                        enabled = open,
+                        onClick = { platform.shareText(tab.url); showMenu = false },
+                    )
+                    QuickActionButton(
+                        icon = Res.drawable.ic_encrypted,
+                        label = "Shield",
+                        enabled = true,
+                        onClick = { showMenu = false; showShieldSheet = true },
+                    )
                 }
 
-                MenuSwitchRow("Desktop site mode", checked = controller.desktopMode, onCheckedChange = { controller.toggleDesktopMode() })
-                MenuSwitchRow("JavaScript enabled", checked = controller.javaScriptEnabled, onCheckedChange = { controller.toggleJavaScript() })
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+
+                MenuSwitchRow("Desktop Site", checked = controller.desktopMode, onCheckedChange = { controller.toggleDesktopMode() })
+                MenuSwitchRow("JavaScript", checked = controller.javaScriptEnabled, onCheckedChange = { controller.toggleJavaScript() })
 
                 // Text Zoom Level
                 Row(
@@ -300,11 +319,11 @@ fun BrowserScreen(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainer)
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("Text Zoom", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
+                    Text("Text Zoom", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         listOf(80, 100, 125, 150).forEach { zoom ->
                             FilterChip(
@@ -318,9 +337,9 @@ fun BrowserScreen(
 
                 MenuRow("Bookmarks (${controller.bookmarks.size})") { library = 0; showMenu = false }
                 MenuRow("History (${controller.history.size})") { library = 1; showMenu = false }
-                MenuRow("Clear all browsing data 🔥", danger = true) {
+                MenuRow("Clear Browsing Data", danger = true) {
                     controller.clearAll()
-                    platform.toast("All cookies, cache, and history cleared")
+                    platform.toast("Browsing data cleared")
                     showMenu = false
                 }
             }
@@ -344,7 +363,6 @@ fun BrowserScreen(
                     .padding(bottom = 24.dp)
                     .navigationBarsPadding(),
             ) {
-                // Tab switcher (Bookmarks vs History)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -402,7 +420,7 @@ fun BrowserScreen(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = if (isBm) "No bookmarks saved yet" else "No browsing history found",
+                            text = if (isBm) "No saved bookmarks" else "No browsing history",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -476,6 +494,44 @@ fun BrowserScreen(
     }
 }
 
+// ───────── Quick Action Button ─────────
+
+@Composable
+private fun QuickActionButton(
+    icon: org.jetbrains.compose.resources.DrawableResource,
+    label: String,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        enabled = enabled,
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.size(72.dp),
+    ) {
+        Column(
+            Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = label,
+                tint = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                maxLines = 1,
+            )
+        }
+    }
+}
+
 // ───────── Shield & Security Center BottomSheet ─────────
 
 @Composable
@@ -521,13 +577,13 @@ private fun ShieldSecuritySheet(
                 }
                 Surface(
                     shape = CircleShape,
-                    color = Color(0xFF10B981).copy(alpha = 0.15f),
+                    color = MaterialTheme.colorScheme.primaryContainer,
                 ) {
                     Text(
                         text = "PROTECTED",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF10B981),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                     )
                 }
@@ -551,7 +607,7 @@ private fun ShieldSecuritySheet(
                             text = "${controller.totalBlocked}",
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.ExtraBold,
-                            color = Color(0xFF10B981),
+                            color = MaterialTheme.colorScheme.primary,
                         )
                         Text("Trackers Blocked", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -582,17 +638,17 @@ private fun ShieldSecuritySheet(
 
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = "0 Leaks",
+                            text = "Shielded",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF06B6D4),
+                            color = MaterialTheme.colorScheme.primary,
                         )
-                        Text("DNS Leak Safety", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("DNS Protection", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
 
-            // Security toggles
+            // Security controls
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -602,7 +658,7 @@ private fun ShieldSecuritySheet(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = "Strict Security Controls",
+                    text = "Security Controls",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -612,29 +668,19 @@ private fun ShieldSecuritySheet(
                     checked = httpsStrict,
                     onCheckedChange = { BrowserDataManager.setHttpsStrict(it) },
                 )
-                MenuSwitchRow(
-                    label = "Block 3rd-Party Tracking Cookies",
-                    checked = true,
-                    onCheckedChange = {},
-                )
-                MenuSwitchRow(
-                    label = "Anti-Fingerprinting Mask",
-                    checked = true,
-                    onCheckedChange = {},
-                )
             }
 
             Button(
                 onClick = {
                     controller.clearAll()
-                    platform.toast("All cookies, cache & web storage destroyed")
+                    platform.toast("All cookies, cache & web storage cleared")
                     onDismiss()
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("🔥 Burn All Browsing Data Now")
+                Text("Clear All Browsing Data")
             }
         }
     }
@@ -698,55 +744,54 @@ private fun NewTabPage(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 18.dp)
-            .padding(top = 12.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+            .padding(top = 8.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // ── 1. Hero Status & Dual Routing Mode Switcher ─────────────────────
+        // ── 1. Header & Dual Routing Mode Switcher ─────────────────────────
         Reveal(0) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 HeroButton(
                     isConnected = if (isTorMode) isTorConnected else true,
                     isConnecting = isTorMode && isTorConnecting,
-                    isTorMode = isTorMode,
                     onClick = {
                         if (isTorMode) controller.toggleTor()
                         else onOpenShield()
                     },
                 )
 
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(8.dp))
 
                 Text(
                     text = if (isTorMode) {
                         when {
-                            isTorConnected -> "Tor Stealth Protected 🧅"
-                            isTorConnecting -> "Bootstrapping Tor Circuit… ${controller.torProgress}%"
+                            isTorConnected -> "Tor Circuit Connected"
+                            isTorConnecting -> "Establishing Tor Circuit (${controller.torProgress}%)"
                             else -> "Tor Disconnected"
                         }
                     } else {
-                        "VPN Direct Ultra-Speed ⚡"
+                        "Direct VPN Connection"
                     },
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.ExtraBold,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
                 )
 
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(2.dp))
 
                 Text(
-                    text = if (isTorMode) "Encrypted 3-hop onion circuit • Zero identity leakage" else "Supercharged 10x speed • Ad-blocking • Leak shielding",
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = if (isTorMode) "Multi-hop onion routing via Tor network" else "Standard browser routing via active VPN",
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
 
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(12.dp))
 
                 // Dual Routing Switcher Pill
                 Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    border = hairline(MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
+                    border = hairline(),
                 ) {
                     Row(
                         modifier = Modifier.padding(4.dp),
@@ -755,22 +800,14 @@ private fun NewTabPage(
                         FilterChip(
                             selected = isTorMode,
                             onClick = { controller.setRoutingMode(BrowserRoutingMode.TorOnion) },
-                            label = { Text("🧅 Tor Onion Stealth", fontWeight = FontWeight.Bold) },
+                            label = { Text("Tor Onion", fontWeight = FontWeight.Bold) },
                             shape = RoundedCornerShape(14.dp),
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            )
                         )
                         FilterChip(
                             selected = !isTorMode,
                             onClick = { controller.setRoutingMode(BrowserRoutingMode.VpnDirect) },
-                            label = { Text("⚡ VPN Direct (10x Speed)", fontWeight = FontWeight.Bold) },
+                            label = { Text("VPN Direct", fontWeight = FontWeight.Bold) },
                             shape = RoundedCornerShape(14.dp),
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            )
                         )
                     }
                 }
@@ -779,7 +816,7 @@ private fun NewTabPage(
 
         // ── 2. Omnibox Search Bar & Search Engine Selector ───────────────────
         Reveal(1) {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 HeroSearch(
                     searchEngine = searchEngine,
                     onGo = onOpen,
@@ -801,11 +838,9 @@ private fun NewTabPage(
                                 .clickable { controller.setSearchEngine(se) },
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(se.iconEmoji, fontSize = 14.sp)
-                                Spacer(Modifier.width(6.dp))
                                 Text(
                                     text = se.name,
                                     style = MaterialTheme.typography.labelMedium,
@@ -819,11 +854,11 @@ private fun NewTabPage(
             }
         }
 
-        // ── 3. World-Class Global Quick Access Grid (4 Columns) ─────────────
+        // ── 3. Quick Access Directory Grid (4 Columns) ─────────────────────
         Reveal(2) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "Global Directory & Quick Access",
+                    text = "Quick Access Directory",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -870,7 +905,7 @@ private fun GlobalSiteTile(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         border = hairline(),
-        modifier = modifier.height(92.dp),
+        modifier = modifier.height(86.dp),
     ) {
         Column(
             Modifier
@@ -882,10 +917,15 @@ private fun GlobalSiteTile(
             Surface(
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                modifier = Modifier.size(34.dp),
+                modifier = Modifier.size(32.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(text = tile.emoji, fontSize = 18.sp)
+                    Icon(
+                        painter = painterResource(Res.drawable.ic_public),
+                        contentDescription = tile.title,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(16.dp),
+                    )
                 }
             }
             Spacer(Modifier.height(4.dp))
@@ -901,7 +941,7 @@ private fun GlobalSiteTile(
                 text = tile.category,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 9.sp,
+                fontSize = 11.sp,
                 maxLines = 1,
             )
         }
@@ -911,7 +951,7 @@ private fun GlobalSiteTile(
 // ───────── Hero Button & Pulse ─────────
 
 @Composable
-private fun HeroButton(isConnected: Boolean, isConnecting: Boolean, isTorMode: Boolean, onClick: () -> Unit) {
+private fun HeroButton(isConnected: Boolean, isConnecting: Boolean, onClick: () -> Unit) {
     val accent = MaterialTheme.colorScheme.primary
     val transition = rememberInfiniteTransition(label = "hero-breath")
     val breath by transition.animateFloat(
@@ -928,7 +968,7 @@ private fun HeroButton(isConnected: Boolean, isConnecting: Boolean, isTorMode: B
 
     Box(
         Modifier
-            .size(136.dp)
+            .size(124.dp)
             .drawBehind {
                 if (glow > 0.01f) {
                     drawCircle(
@@ -945,26 +985,26 @@ private fun HeroButton(isConnected: Boolean, isConnecting: Boolean, isTorMode: B
             onClick = onClick,
             shape = CircleShape,
             color = Color.Transparent,
-            modifier = Modifier.size(104.dp),
+            modifier = Modifier.size(96.dp),
         ) {
             Box(contentAlignment = Alignment.Center) {
                 MorphingBlob(
                     progress = if (isConnected) 1f else 0f,
                     brush = if (isConnected) Brush.linearGradient(listOf(accent, accent.copy(alpha = 0.7f))) else ZGradients.idle,
-                    modifier = Modifier.size(98.dp),
+                    modifier = Modifier.size(90.dp),
                 ) {
                     if (isConnecting) {
                         CircularProgressIndicator(
                             color = MaterialTheme.colorScheme.onPrimary,
                             strokeWidth = 3.dp,
-                            modifier = Modifier.size(32.dp),
+                            modifier = Modifier.size(30.dp),
                         )
                     } else {
                         Icon(
                             painter = painterResource(Res.drawable.logo_white),
                             contentDescription = "Browser status",
                             tint = Color.White,
-                            modifier = Modifier.size(32.dp),
+                            modifier = Modifier.size(30.dp),
                         )
                     }
                 }
@@ -992,7 +1032,7 @@ private fun HeroSearch(
         border = hairline(cs.primary.copy(alpha = 0.35f)),
         modifier = Modifier
             .fillMaxWidth()
-            .height(54.dp),
+            .height(52.dp),
     ) {
         Row(
             Modifier
@@ -1000,7 +1040,12 @@ private fun HeroSearch(
                 .padding(start = 14.dp, end = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = searchEngine.iconEmoji, fontSize = 18.sp)
+            Icon(
+                painter = painterResource(Res.drawable.ic_search),
+                contentDescription = "Search",
+                tint = cs.onSurfaceVariant,
+                modifier = Modifier.size(18.dp),
+            )
             Spacer(Modifier.width(10.dp))
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 if (text.isEmpty()) {
@@ -1027,7 +1072,7 @@ private fun HeroSearch(
                 onClick = { onGo(text) },
                 shape = CircleShape,
                 color = buttonColor,
-                modifier = Modifier.size(42.dp),
+                modifier = Modifier.size(40.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
@@ -1063,34 +1108,34 @@ private fun PrivacyCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        text = "Active Privacy Telemetry",
+                        text = "Privacy Telemetry",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "Zero DNS leaks • Tracker blocker active • Tap for details",
+                        text = "Real-time protection & DNS shielding",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
                 Surface(
                     shape = CircleShape,
-                    color = Color(0xFF10B981).copy(alpha = 0.15f),
+                    color = MaterialTheme.colorScheme.primaryContainer,
                 ) {
                     Text(
-                        text = "$trackers Ads Blocked",
+                        text = "$trackers Trackers Blocked",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF10B981),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                     )
                 }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
-            StatusRow("Encrypted Routing", isConnected, "Active", "Connecting…")
-            StatusRow("DNS Leak Protection", true, "Shielded", "Off")
-            StatusRow("Ad & Telemetry Blocker", trackers > 0, "$trackers blocked", "Standby")
+            StatusRow("Encrypted Routing", isConnected, "Active", "Standby")
+            StatusRow("DNS Protection", true, "Shielded", "Off")
+            StatusRow("Tracker Isolation", trackers > 0, "$trackers blocked", "Active")
         }
     }
 }
@@ -1098,7 +1143,7 @@ private fun PrivacyCard(
 @Composable
 private fun StatusRow(label: String, ok: Boolean, okText: String, offText: String) {
     val dot by animateColorAsState(
-        if (ok) Color(0xFF10B981) else MaterialTheme.colorScheme.outline,
+        if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
         ColorAnim, label = "status-dot",
     )
     Row(
@@ -1119,7 +1164,7 @@ private fun StatusRow(label: String, ok: Boolean, okText: String, offText: Strin
                 text = if (ok) okText else offText,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = if (ok) Color(0xFF10B981) else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -1130,7 +1175,6 @@ private fun StatusRow(label: String, ok: Boolean, okText: String, offText: Strin
 @Composable
 private fun AddressBar(
     url: String,
-    privacy: BrowserPrivacy,
     isLoading: Boolean,
     progress: Float?,
     isBookmarked: Boolean,
@@ -1150,7 +1194,7 @@ private fun AddressBar(
         Surface(
             shape = RoundedCornerShape(26.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            border = BorderStroke(1.2.dp, if (isHttps) Color(0xFF10B981).copy(alpha = 0.6f) else MaterialTheme.colorScheme.outlineVariant),
+            border = BorderStroke(1.2.dp, if (isHttps) MaterialTheme.colorScheme.primary.copy(alpha = 0.6f) else MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp),
@@ -1169,7 +1213,7 @@ private fun AddressBar(
                     Icon(
                         painter = painterResource(Res.drawable.ic_encrypted),
                         contentDescription = "Shield",
-                        tint = if (isHttps) Color(0xFF10B981) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = if (isHttps) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -1204,7 +1248,7 @@ private fun AddressBar(
                     Icon(
                         painter = painterResource(Res.drawable.ic_star),
                         contentDescription = "Bookmark",
-                        tint = if (isBookmarked) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                        tint = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -1338,21 +1382,21 @@ private fun BottomToolbar(
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onBack, enabled = canGoBack) {
-                Icon(painterResource(Res.drawable.ic_arrow_back), "Back", tint = cs.onSurface)
+            IconButton(onClick = onBack, enabled = canGoBack, modifier = Modifier.size(40.dp)) {
+                Icon(painterResource(Res.drawable.ic_arrow_back), "Back", tint = cs.onSurface, modifier = Modifier.size(20.dp))
             }
-            IconButton(onClick = onForward, enabled = canGoForward) {
-                Icon(painterResource(Res.drawable.ic_chevron_right), "Forward", tint = cs.onSurface)
+            IconButton(onClick = onForward, enabled = canGoForward, modifier = Modifier.size(40.dp)) {
+                Icon(painterResource(Res.drawable.ic_chevron_right), "Forward", tint = cs.onSurface, modifier = Modifier.size(20.dp))
             }
-            IconButton(onClick = onHome) {
+            IconButton(onClick = onHome, modifier = Modifier.size(40.dp)) {
                 Icon(
-                    painter = painterResource(Res.drawable.logo_white),
+                    painter = painterResource(Res.drawable.ic_home),
                     contentDescription = "Home",
                     tint = homeTint,
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier.size(20.dp),
                 )
             }
-            IconButton(onClick = onShare) {
+            IconButton(onClick = onShare, modifier = Modifier.size(40.dp)) {
                 Icon(
                     painter = painterResource(Res.drawable.ic_ios_share),
                     contentDescription = "Share",
@@ -1360,7 +1404,7 @@ private fun BottomToolbar(
                     modifier = Modifier.size(20.dp),
                 )
             }
-            IconButton(onClick = onTabs) {
+            IconButton(onClick = onTabs, modifier = Modifier.size(40.dp)) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = badgeBg,
@@ -1376,7 +1420,7 @@ private fun BottomToolbar(
                     }
                 }
             }
-            IconButton(onClick = onMenu) {
+            IconButton(onClick = onMenu, modifier = Modifier.size(40.dp)) {
                 Icon(
                     painter = painterResource(Res.drawable.ic_more_vert),
                     contentDescription = "Menu",
@@ -1394,7 +1438,6 @@ private fun BottomToolbar(
 private fun TabSwitcher(
     tabs: List<BrowserTabState>,
     activeId: Int,
-    isConnected: Boolean,
     onSelect: (Int) -> Unit,
     onClose: (Int) -> Unit,
     onNew: () -> Unit,
@@ -1428,7 +1471,7 @@ private fun TabSwitcher(
                 Button(
                     onClick = onNew,
                     colors = ButtonDefaults.buttonColors(containerColor = cs.primary, contentColor = cs.onPrimary)
-                ) { Text("New tab +", fontWeight = FontWeight.Bold) }
+                ) { Text("New Tab +", fontWeight = FontWeight.Bold) }
             }
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
@@ -1510,7 +1553,12 @@ private fun BrowserLockOverlay(
             modifier = Modifier.size(84.dp),
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Text(text = "🔒", fontSize = 40.sp)
+                Icon(
+                    painter = painterResource(Res.drawable.ic_lock),
+                    contentDescription = "Lock",
+                    tint = cs.primary,
+                    modifier = Modifier.size(40.dp),
+                )
             }
         }
 
@@ -1541,7 +1589,7 @@ private fun BrowserLockOverlay(
                 colors = ButtonDefaults.buttonColors(containerColor = cs.primary, contentColor = cs.onPrimary),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Unlock for $cost Points ⚡", fontWeight = FontWeight.Bold)
+                Text("Unlock Browser ($cost Points)", fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(10.dp))
         }
@@ -1552,13 +1600,13 @@ private fun BrowserLockOverlay(
             colors = ButtonDefaults.buttonColors(containerColor = cs.surfaceContainerHigh, contentColor = cs.onSurface),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Watch Ad to Earn Points 🎬", fontWeight = FontWeight.SemiBold)
+            Text("Earn Points via Ad", fontWeight = FontWeight.SemiBold)
         }
 
         Spacer(Modifier.height(10.dp))
 
         TextButton(onClick = onUpgrade) {
-            Text("🚀 Upgrade to VIP for Unlimited Access", color = cs.primary)
+            Text("Upgrade to Premium for Unlimited Access", color = cs.primary)
         }
     }
 }
