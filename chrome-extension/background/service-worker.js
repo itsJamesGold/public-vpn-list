@@ -319,9 +319,10 @@ async function fetchSupportedServersFromBackend(forceRefresh = false) {
   }
 
   if (merged.length > 0) {
-    await setState('cached_servers', merged);
+    const capped = merged.slice(0, 500);
+    await setState('cached_servers', capped);
     await setState('cached_servers_at', Date.now());
-    return merged;
+    return capped;
   }
   return Array.isArray(cached) ? cached : [];
 }
