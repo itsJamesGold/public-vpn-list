@@ -312,11 +312,11 @@
 - [x] **276.** إضافة مؤشر مرئي للوقت المتبقي لاختبار النفق (`Connecting & Verifying tunnel…`) حتى لا يظن المستخدم أن الزر لا يستجيب.
 - [x] **277.** تفعيل خيار `Bypass List` (الاستثناءات مثل المواقع المحلية) في صفحة `options.html` وتطبيقه في `applyProxyEndpoint`.
 - [x] **278.** تفعيل خيار تبديل `WebRTC Anti-Leak Shield` من صفحة الإعدادات `options.html` مع إظهار حالته الحقيقية.
-- [ ] **279.** التحقق من ترجمة جميع النصوص الجديدة (`Direct Mode Ready`, `Add VLESS/WG`, `All`, `SOCKS5`, `HTTP`, `VLESS`, `Trojan`, `Shadowsocks`, `WireGuard`) في `_locales/*/messages.json` الـ 8.
+- [x] **279.** التحقق من ترجمة جميع النصوص الجديدة (`Direct Mode Ready`, `Add VLESS/WG`, `All`, `SOCKS5`, `HTTP`, `VLESS`, `Trojan`, `Shadowsocks`, `WireGuard`) في `_locales/*/messages.json` الـ 8.
 - [x] **280.** إضافة لغة الفارسية (`fa`) إلى قائمة `<select id="langSwitcher">` في `popup.html` لتتطابق مع `_locales/fa/messages.json`.
-- [ ] **281.** توحيد معالجة أخطاء الدفع والترخيص داخل `popup.js` وعرض رسائل مترجمة بالكامل.
-- [ ] **282.** إصلاح عرض أزرار البروتوكولات (`proto-chips`) لتظهر بأزرار تمرير أنيقة بدون قص كلمة `Shadowsocks` على الحافة.
-- [ ] **283.** التأكد من تحديث `zvpn-chrome-extension.zip` ونسخة `Downloads` تلقائياً في كل إصدار جديد.
+- [x] **281.** توحيد معالجة أخطاء الدفع والترخيص داخل `popup.js` وعرض رسائل مترجمة بالكامل.
+- [x] **282.** إصلاح عرض أزرار البروتوكولات (`proto-chips`) لتظهر بأزرار تمرير أنيقة بدون قص كلمة `Shadowsocks` على الحافة.
+- [x] **283.** التأكد من تحديث `zvpn-chrome-extension.zip` ونسخة `Downloads` تلقائياً في كل إصدار جديد.
 - [x] **284.** اختبار تحميل الإضافة في Chrome وMicrosoft Edge وBrave والتأكد من عمل `SOCKS5` و`HTTP` مباشرة وعمل `VLESS` مع `zvpn-host.exe`.
 - [ ] **285.** تحسين `service-worker.js` لحفظ حالة الاتصال واستعادتها بسلاسة بعد استيقاظ Service Worker من السكون في MV3.
 - [ ] **286.** إضافة مؤشر واضح يظهر البروتوكول النشط ومنفذ الاستماع المحلي (أو عنوان البروكسي) في بطاقة الموقع المختار.
