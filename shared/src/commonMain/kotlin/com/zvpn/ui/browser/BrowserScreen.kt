@@ -6,20 +6,13 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -43,12 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -57,14 +46,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil3.compose.AsyncImage
 import com.zvpn.domain.ads.PointsManager
 import com.zvpn.domain.billing.BillingConfig
 import com.zvpn.domain.billing.UserTier
 import com.zvpn.shared.resources.*
-import com.zvpn.ui.components.MorphingBlob
 import com.zvpn.ui.platform.BackHandler
 import com.zvpn.ui.platform.LocalPlatform
-import com.zvpn.ui.theme.ZGradients
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 
@@ -85,13 +73,13 @@ private fun hairline(color: Color = MaterialTheme.colorScheme.outlineVariant.cop
 private fun Reveal(index: Int, content: @Composable () -> Unit) {
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        delay(index * 50L)
-        progress.animateTo(1f, tween(380, easing = FastOutSlowInEasing))
+        delay(index * 40L)
+        progress.animateTo(1f, tween(320, easing = FastOutSlowInEasing))
     }
     Box(
         Modifier.graphicsLayer {
             alpha = progress.value
-            translationY = (1f - progress.value) * 16.dp.toPx()
+            translationY = (1f - progress.value) * 12.dp.toPx()
         },
     ) { content() }
 }
@@ -156,10 +144,6 @@ fun BrowserScreen(
                 onWatchAd = onWatchAd,
             )
         } else {
-            if (tab.url.isBlank()) {
-                TorBackdrop(torState = if (isTorMode) controller.torState else BrowserTorState.Connected)
-            }
-
             Column(
                 Modifier
                     .fillMaxSize()
@@ -257,7 +241,7 @@ fun BrowserScreen(
     if (showMenu) {
         ModalBottomSheet(
             onDismissRequest = { showMenu = false },
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
             Column(
@@ -353,7 +337,7 @@ fun BrowserScreen(
 
         ModalBottomSheet(
             onDismissRequest = { library = null },
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
             Column(
@@ -686,45 +670,6 @@ private fun ShieldSecuritySheet(
     }
 }
 
-// ───────── Tor Backdrop Visuals ─────────
-
-@Composable
-private fun TorBackdrop(torState: BrowserTorState) {
-    val level by animateFloatAsState(
-        targetValue = when (torState) {
-            BrowserTorState.Connected -> 1f
-            BrowserTorState.Connecting -> 0.45f
-            BrowserTorState.Disconnected -> 0.12f
-        },
-        animationSpec = tween(600),
-        label = "backdrop-level",
-    )
-    val transition = rememberInfiniteTransition(label = "pulse")
-    val pulse by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(2600, easing = LinearEasing), RepeatMode.Restart),
-        label = "pulse-anim",
-    )
-    val primaryColor = MaterialTheme.colorScheme.primary
-    Canvas(Modifier.fillMaxSize()) {
-        val w = size.width
-        val h = size.height
-        val center = Offset(w / 2f, h * 0.22f)
-        val ringCount = 4
-        val p0 = pulse
-        for (i in 0 until ringCount) {
-            val p = (p0 + i.toFloat() / ringCount) % 1f
-            drawCircle(
-                color = primaryColor.copy(alpha = 0.22f * (1f - p) * level),
-                radius = h * 0.05f + p * h * 0.36f,
-                center = center,
-                style = Stroke(width = 2.dp.toPx()),
-            )
-        }
-    }
-}
-
 // ───────── New Tab Page (Global Hub) ─────────
 
 @Composable
@@ -743,38 +688,69 @@ private fun NewTabPage(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 18.dp)
-            .padding(top = 8.dp, bottom = 24.dp),
+            .padding(horizontal = 16.dp)
+            .padding(top = 12.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // ── 1. Header & Dual Routing Mode Switcher ─────────────────────────
+        // ── 1. Header & Dual Routing Switcher ──────────────────────────────
         Reveal(0) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                HeroButton(
-                    isConnected = if (isTorMode) isTorConnected else true,
-                    isConnecting = isTorMode && isTorConnecting,
-                    onClick = {
-                        if (isTorMode) controller.toggleTor()
-                        else onOpenShield()
-                    },
-                )
+                // Minimal Mode Switcher Pill
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    border = hairline(),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(3.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        FilterChip(
+                            selected = isTorMode,
+                            onClick = { controller.setRoutingMode(BrowserRoutingMode.TorOnion) },
+                            label = { Text("Tor Onion", fontWeight = FontWeight.SemiBold, fontSize = 12.sp) },
+                            shape = RoundedCornerShape(16.dp),
+                        )
+                        FilterChip(
+                            selected = !isTorMode,
+                            onClick = { controller.setRoutingMode(BrowserRoutingMode.VpnDirect) },
+                            label = { Text("VPN Direct", fontWeight = FontWeight.SemiBold, fontSize = 12.sp) },
+                            shape = RoundedCornerShape(16.dp),
+                        )
+                    }
+                }
 
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(10.dp))
 
-                Text(
-                    text = if (isTorMode) {
-                        when {
-                            isTorConnected -> "Tor Circuit Connected"
-                            isTorConnecting -> "Establishing Tor Circuit (${controller.torProgress}%)"
-                            else -> "Tor Disconnected"
-                        }
-                    } else {
-                        "Direct VPN Connection"
-                    },
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val statusDotColor by animateColorAsState(
+                        if (isTorMode) {
+                            if (isTorConnected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+                        } else MaterialTheme.colorScheme.primary,
+                        ColorAnim, label = "dot-color",
+                    )
+                    Box(
+                        Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(statusDotColor)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = if (isTorMode) {
+                            when {
+                                isTorConnected -> "Tor Circuit Active"
+                                isTorConnecting -> "Establishing Tor Circuit (${controller.torProgress}%)"
+                                else -> "Tor Disconnected"
+                            }
+                        } else {
+                            "Direct VPN Routing"
+                        },
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
 
                 Spacer(Modifier.height(2.dp))
 
@@ -784,37 +760,10 @@ private fun NewTabPage(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
-
-                Spacer(Modifier.height(12.dp))
-
-                // Dual Routing Switcher Pill
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    border = hairline(),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        FilterChip(
-                            selected = isTorMode,
-                            onClick = { controller.setRoutingMode(BrowserRoutingMode.TorOnion) },
-                            label = { Text("Tor Onion", fontWeight = FontWeight.Bold) },
-                            shape = RoundedCornerShape(14.dp),
-                        )
-                        FilterChip(
-                            selected = !isTorMode,
-                            onClick = { controller.setRoutingMode(BrowserRoutingMode.VpnDirect) },
-                            label = { Text("VPN Direct", fontWeight = FontWeight.Bold) },
-                            shape = RoundedCornerShape(14.dp),
-                        )
-                    }
-                }
             }
         }
 
-        // ── 2. Omnibox Search Bar & Search Engine Selector ───────────────────
+        // ── 2. Minimal Omnibox Search & Search Engine Chips ──────────────────
         Reveal(1) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 HeroSearch(
@@ -824,42 +773,38 @@ private fun NewTabPage(
 
                 // Search engine chips row
                 LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     items(BrowserDataManager.SEARCH_ENGINES) { se ->
                         val isSel = se.id == searchEngine.id
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSel) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
                             border = BorderStroke(1.dp, if (isSel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f)),
                             modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable { controller.setSearchEngine(se) },
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = se.name,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (isSel) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-                                )
-                            }
+                            Text(
+                                text = se.name,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
+                                color = if (isSel) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                            )
                         }
                     }
                 }
             }
         }
 
-        // ── 3. Quick Access Directory Grid (4 Columns) ─────────────────────
+        // ── 3. Ultra-Minimalist Quick Access Favicon Grid (4-Col) ────────────
         Reveal(2) {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Quick Access Directory",
-                    style = MaterialTheme.typography.titleMedium,
+                    text = "Quick Access",
+                    style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -879,7 +824,7 @@ private fun NewTabPage(
             }
         }
 
-        // ── 4. Privacy Diagnostics Card ─────────────────────────────────────
+        // ── 4. Minimalist Privacy Summary Card ─────────────────────────────
         Reveal(3) {
             PrivacyCard(
                 p = privacy,
@@ -887,12 +832,10 @@ private fun NewTabPage(
                 onCardClick = onOpenShield,
             )
         }
-
-        Spacer(Modifier.height(16.dp))
     }
 }
 
-// ───────── Global Site Tile (Compact 4-Col Card) ─────────
+// ───────── Ultra-Minimalist Global Site Tile (Real Favicon) ─────────
 
 @Composable
 private fun GlobalSiteTile(
@@ -900,12 +843,15 @@ private fun GlobalSiteTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val host = hostOf(tile.url)
+    val faviconUrl = remember(tile.url) { "https://www.google.com/s2/favicons?domain=$host&sz=128" }
+
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.6f),
         border = hairline(),
-        modifier = modifier.height(86.dp),
+        modifier = modifier.height(84.dp),
     ) {
         Column(
             Modifier
@@ -915,105 +861,32 @@ private fun GlobalSiteTile(
             verticalArrangement = Arrangement.Center,
         ) {
             Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                modifier = Modifier.size(32.dp),
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.5f),
+                modifier = Modifier.size(36.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_public),
+                    AsyncImage(
+                        model = faviconUrl,
                         contentDescription = tile.title,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(16.dp),
+                        modifier = Modifier.size(22.dp),
                     )
                 }
             }
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(6.dp))
             Text(
                 text = tile.title,
                 style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(
-                text = tile.category,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 11.sp,
-                maxLines = 1,
-            )
         }
     }
 }
 
-// ───────── Hero Button & Pulse ─────────
-
-@Composable
-private fun HeroButton(isConnected: Boolean, isConnecting: Boolean, onClick: () -> Unit) {
-    val accent = MaterialTheme.colorScheme.primary
-    val transition = rememberInfiniteTransition(label = "hero-breath")
-    val breath by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(2200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "breath",
-    )
-    val glow by animateFloatAsState(
-        targetValue = if (isConnected || isConnecting) 1f else 0f,
-        animationSpec = tween(600),
-        label = "hero-glow",
-    )
-
-    Box(
-        Modifier
-            .size(124.dp)
-            .drawBehind {
-                if (glow > 0.01f) {
-                    drawCircle(
-                        brush = Brush.radialGradient(
-                            colors = listOf(accent.copy(alpha = 0.35f * glow * (0.6f + 0.4f * breath)), Color.Transparent),
-                        ),
-                        radius = size.minDimension / 2f * (0.85f + 0.15f * breath),
-                    )
-                }
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        Surface(
-            onClick = onClick,
-            shape = CircleShape,
-            color = Color.Transparent,
-            modifier = Modifier.size(96.dp),
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                MorphingBlob(
-                    progress = if (isConnected) 1f else 0f,
-                    brush = if (isConnected) Brush.linearGradient(listOf(accent, accent.copy(alpha = 0.7f))) else ZGradients.idle,
-                    modifier = Modifier.size(90.dp),
-                ) {
-                    if (isConnecting) {
-                        CircularProgressIndicator(
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            strokeWidth = 3.dp,
-                            modifier = Modifier.size(30.dp),
-                        )
-                    } else {
-                        Icon(
-                            painter = painterResource(Res.drawable.logo_white),
-                            contentDescription = "Browser status",
-                            tint = Color.White,
-                            modifier = Modifier.size(30.dp),
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-// ───────── Hero Search Bar ─────────
+// ───────── Minimalist Omnibox Hero Search ─────────
 
 @Composable
 private fun HeroSearch(
@@ -1027,17 +900,17 @@ private fun HeroSearch(
     val iconColor by animateColorAsState(if (canGo) cs.onPrimary else cs.onSurfaceVariant, ColorAnim, label = "search-icon")
 
     Surface(
-        shape = RoundedCornerShape(26.dp),
+        shape = RoundedCornerShape(24.dp),
         color = cs.surfaceContainerHigh,
         border = hairline(cs.primary.copy(alpha = 0.35f)),
         modifier = Modifier
             .fillMaxWidth()
-            .height(52.dp),
+            .height(50.dp),
     ) {
         Row(
             Modifier
                 .fillMaxSize()
-                .padding(start = 14.dp, end = 6.dp),
+                .padding(start = 14.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -1050,7 +923,7 @@ private fun HeroSearch(
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 if (text.isEmpty()) {
                     Text(
-                        text = "Search via ${searchEngine.name} or type URL…",
+                        text = "Search ${searchEngine.name} or type URL…",
                         style = MaterialTheme.typography.bodyMedium,
                         color = cs.onSurfaceVariant,
                         maxLines = 1,
@@ -1068,20 +941,17 @@ private fun HeroSearch(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-            Surface(
+            IconButton(
                 onClick = { onGo(text) },
-                shape = CircleShape,
-                color = buttonColor,
-                modifier = Modifier.size(40.dp),
+                enabled = canGo,
+                modifier = Modifier.size(38.dp),
             ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_chevron_right),
-                        contentDescription = "Go",
-                        tint = iconColor,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
+                Icon(
+                    painter = painterResource(Res.drawable.ic_chevron_right),
+                    contentDescription = "Go",
+                    tint = iconColor,
+                    modifier = Modifier.size(18.dp),
+                )
             }
         }
     }
@@ -1099,12 +969,12 @@ private fun PrivacyCard(
 
     Surface(
         onClick = onCardClick,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         border = hairline(),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(
