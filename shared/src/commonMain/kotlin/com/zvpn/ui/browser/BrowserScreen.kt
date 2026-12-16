@@ -2,7 +2,6 @@
 
 package com.zvpn.ui.browser
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -17,10 +16,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.togetherWith
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -80,24 +77,32 @@ data class BrowserPrivacy(
 
 private val ColorAnim = tween<Color>(durationMillis = 350, easing = FastOutSlowInEasing)
 
-@Composable
-private fun glass(): Color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.88f)
+// Sleek Cyber Palette
+private val DarkBg = Color(0xFF0B0E14)
+private val CardSurface = Color(0xFF12161F)
+private val LimeAccent = Color(0xFFC6FF00)
+private val TorPurple = Color(0xFFA855F7)
+private val EmeraldGreen = Color(0xFF10B981)
+private val CyanBorder = Color(0xFF06B6D4)
 
 @Composable
-private fun hairline(): BorderStroke =
-    BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
+private fun glass(): Color = CardSurface.copy(alpha = 0.92f)
+
+@Composable
+private fun hairline(color: Color = Color.White.copy(alpha = 0.12f)): BorderStroke =
+    BorderStroke(1.dp, color)
 
 @Composable
 private fun Reveal(index: Int, content: @Composable () -> Unit) {
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        delay(index * 60L)
-        progress.animateTo(1f, tween(400, easing = FastOutSlowInEasing))
+        delay(index * 50L)
+        progress.animateTo(1f, tween(380, easing = FastOutSlowInEasing))
     }
     Box(
         Modifier.graphicsLayer {
             alpha = progress.value
-            translationY = (1f - progress.value) * 20.dp.toPx()
+            translationY = (1f - progress.value) * 16.dp.toPx()
         },
     ) { content() }
 }
@@ -149,7 +154,7 @@ fun BrowserScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+            .background(DarkBg),
     ) {
         if (!isBrowserUnlocked) {
             BrowserLockOverlay(
@@ -171,7 +176,7 @@ fun BrowserScreen(
                     .fillMaxSize()
                     .padding(contentPadding),
             ) {
-                // ── Omnibox Address Bar ─────────────────────────────────────────
+                // ── Omnibox Address Bar (Shown only during active web browsing) ──
                 AnimatedVisibility(
                     visible = tab.url.isNotBlank(),
                     enter = expandVertically(tween(300)) + fadeIn(tween(300)),
@@ -210,7 +215,7 @@ fun BrowserScreen(
                     }
                 }
 
-                // ── World-Class Bottom Toolbar (Shown only during active web browsing) ──
+                // ── World-Class Bottom Toolbar (Shown ONLY during active web browsing) ──
                 AnimatedVisibility(
                     visible = tab.url.isNotBlank(),
                     enter = expandVertically(tween(300)) + fadeIn(tween(300)),
@@ -266,7 +271,7 @@ fun BrowserScreen(
         ModalBottomSheet(
             onDismissRequest = { showMenu = false },
             shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            containerColor = CardSurface,
         ) {
             Column(
                 Modifier
@@ -280,6 +285,7 @@ fun BrowserScreen(
                     text = "Browser Options",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
+                    color = Color.White,
                     modifier = Modifier.padding(bottom = 6.dp),
                 )
 
@@ -301,12 +307,12 @@ fun BrowserScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .background(Color.White.copy(alpha = 0.05f))
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("Text Zoom", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                    Text("Text Zoom", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, color = Color.White)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         listOf(80, 100, 125, 150).forEach { zoom ->
                             FilterChip(
@@ -331,13 +337,13 @@ fun BrowserScreen(
 
     // ── Bookmarks & History Library Sheet ────────────────────────────────────
     library?.let { initialKind ->
-        var currentTab by remember { mutableStateOf(initialKind) }
+        var currentTab by remember { mutableIntStateOf(initialKind) }
         var searchFilter by remember { mutableStateOf("") }
 
         ModalBottomSheet(
             onDismissRequest = { library = null },
             shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            containerColor = CardSurface,
         ) {
             Column(
                 Modifier
@@ -417,7 +423,7 @@ fun BrowserScreen(
                         items(filteredItems) { (title, url) ->
                             Surface(
                                 shape = RoundedCornerShape(16.dp),
-                                color = MaterialTheme.colorScheme.surfaceContainer,
+                                color = Color.White.copy(alpha = 0.05f),
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Row(
@@ -436,6 +442,7 @@ fun BrowserScreen(
                                             text = title.ifBlank { hostOf(url) },
                                             style = MaterialTheme.typography.titleSmall,
                                             fontWeight = FontWeight.SemiBold,
+                                            color = Color.White,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                         )
@@ -492,7 +499,7 @@ private fun ShieldSecuritySheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        containerColor = CardSurface,
     ) {
         Column(
             Modifier
@@ -512,6 +519,7 @@ private fun ShieldSecuritySheet(
                         text = "Privacy Shield & Security",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
+                        color = Color.White,
                     )
                     Text(
                         text = "Real-time anti-surveillance & tracker isolation",
@@ -521,13 +529,13 @@ private fun ShieldSecuritySheet(
                 }
                 Surface(
                     shape = CircleShape,
-                    color = Color(0xFF10B981).copy(alpha = 0.15f),
+                    color = EmeraldGreen.copy(alpha = 0.15f),
                 ) {
                     Text(
                         text = "PROTECTED",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF10B981),
+                        color = EmeraldGreen,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                     )
                 }
@@ -536,7 +544,7 @@ private fun ShieldSecuritySheet(
             // Stats row
             Surface(
                 shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surfaceContainer,
+                color = Color.White.copy(alpha = 0.05f),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -551,7 +559,7 @@ private fun ShieldSecuritySheet(
                             text = "${controller.totalBlocked}",
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.ExtraBold,
-                            color = Color(0xFF10B981),
+                            color = EmeraldGreen,
                         )
                         Text("Trackers Blocked", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -568,7 +576,7 @@ private fun ShieldSecuritySheet(
                             text = if (isTorMode) "Tor 3-Hop" else "VPN Direct",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = if (isTorMode) TorPurple else LimeAccent,
                         )
                         Text("Tunnel Path", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -585,7 +593,7 @@ private fun ShieldSecuritySheet(
                             text = "0 Leaks",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF06B6D4),
+                            color = CyanBorder,
                         )
                         Text("DNS Leak Safety", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -597,7 +605,7 @@ private fun ShieldSecuritySheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(18.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainer)
+                    .background(Color.White.copy(alpha = 0.05f))
                     .padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -605,7 +613,7 @@ private fun ShieldSecuritySheet(
                     text = "Strict Security Controls",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = LimeAccent,
                 )
                 MenuSwitchRow(
                     label = "HTTPS Strict Mode (Auto-Upgrade)",
@@ -669,7 +677,7 @@ private fun TorBackdrop(torState: BrowserTorState) {
         for (i in 0 until ringCount) {
             val p = (p0 + i.toFloat() / ringCount) % 1f
             drawCircle(
-                color = Color.White.copy(alpha = 0.16f * (1f - p) * level),
+                color = TorPurple.copy(alpha = 0.22f * (1f - p) * level),
                 radius = h * 0.05f + p * h * 0.36f,
                 center = center,
                 style = Stroke(width = 2.dp.toPx()),
@@ -696,9 +704,9 @@ private fun NewTabPage(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp)
-            .padding(top = 16.dp, bottom = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(22.dp),
+            .padding(horizontal = 18.dp)
+            .padding(top = 12.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         // ── 1. Hero Status & Dual Routing Mode Switcher ─────────────────────
         Reveal(0) {
@@ -706,6 +714,7 @@ private fun NewTabPage(
                 HeroButton(
                     isConnected = if (isTorMode) isTorConnected else true,
                     isConnecting = isTorMode && isTorConnecting,
+                    isTorMode = isTorMode,
                     onClick = {
                         if (isTorMode) controller.toggleTor()
                         else onOpenShield()
@@ -724,15 +733,17 @@ private fun NewTabPage(
                     } else {
                         "VPN Direct Ultra-Speed ⚡"
                     },
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isTorMode && isTorConnected || !isTorMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = if (isTorMode) TorPurple else LimeAccent,
                 )
 
+                Spacer(Modifier.height(4.dp))
+
                 Text(
-                    text = if (isTorMode) "Encrypted 3-hop onion circuit with zero identity leakage" else "Supercharged 10x speed with ad-blocking and leak shielding",
+                    text = if (isTorMode) "Encrypted 3-hop onion circuit • Zero identity leakage" else "Supercharged 10x speed • Ad-blocking • Leak shielding",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = Color.White.copy(alpha = 0.7f),
                     textAlign = TextAlign.Center,
                 )
 
@@ -740,9 +751,9 @@ private fun NewTabPage(
 
                 // Dual Routing Switcher Pill
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    border = hairline(),
+                    shape = RoundedCornerShape(20.dp),
+                    color = CardSurface,
+                    border = hairline(if (isTorMode) TorPurple.copy(alpha = 0.5f) else LimeAccent.copy(alpha = 0.5f)),
                 ) {
                     Row(
                         modifier = Modifier.padding(4.dp),
@@ -751,14 +762,22 @@ private fun NewTabPage(
                         FilterChip(
                             selected = isTorMode,
                             onClick = { controller.setRoutingMode(BrowserRoutingMode.TorOnion) },
-                            label = { Text("🧅 Tor Onion Stealth") },
-                            shape = RoundedCornerShape(12.dp),
+                            label = { Text("🧅 Tor Onion Stealth", fontWeight = FontWeight.Bold) },
+                            shape = RoundedCornerShape(14.dp),
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = TorPurple.copy(alpha = 0.25f),
+                                selectedLabelColor = TorPurple,
+                            )
                         )
                         FilterChip(
                             selected = !isTorMode,
                             onClick = { controller.setRoutingMode(BrowserRoutingMode.VpnDirect) },
-                            label = { Text("⚡ VPN Direct (10x Speed)") },
-                            shape = RoundedCornerShape(12.dp),
+                            label = { Text("⚡ VPN Direct (10x Speed)", fontWeight = FontWeight.Bold) },
+                            shape = RoundedCornerShape(14.dp),
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = LimeAccent.copy(alpha = 0.25f),
+                                selectedLabelColor = LimeAccent,
+                            )
                         )
                     }
                 }
@@ -781,28 +800,24 @@ private fun NewTabPage(
                     items(BrowserDataManager.SEARCH_ENGINES) { se ->
                         val isSel = se.id == searchEngine.id
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = if (isSel) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (isSel) LimeAccent.copy(alpha = 0.18f) else CardSurface,
+                            border = BorderStroke(1.dp, if (isSel) LimeAccent else Color.White.copy(alpha = 0.1f)),
                             modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
-                                .clickable { controller.setSearchEngine(se) }
-                                .border(
-                                    width = 1.dp,
-                                    color = if (isSel) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                    shape = RoundedCornerShape(10.dp),
-                                ),
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { controller.setSearchEngine(se) },
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(se.iconEmoji, fontSize = 14.sp)
                                 Spacer(Modifier.width(6.dp))
                                 Text(
                                     text = se.name,
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = MaterialTheme.typography.labelMedium,
                                     fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (isSel) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                                    color = if (isSel) LimeAccent else Color.White.copy(alpha = 0.8f),
                                 )
                             }
                         }
@@ -811,18 +826,18 @@ private fun NewTabPage(
             }
         }
 
-        // ── 3. World-Class Global Quick Access Grid ─────────────────────────
+        // ── 3. World-Class Global Quick Access Grid (4 Columns) ─────────────
         Reveal(2) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
                     text = "Global Directory & Quick Access",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = Color.White,
                 )
 
-                BrowserDataManager.CURATED_QUICK_TILES.chunked(3).forEach { rowTiles ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                BrowserDataManager.CURATED_QUICK_TILES.chunked(4).forEach { rowTiles ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         rowTiles.forEach { tile ->
                             GlobalSiteTile(
                                 tile = tile,
@@ -830,7 +845,7 @@ private fun NewTabPage(
                                 modifier = Modifier.weight(1f),
                             )
                         }
-                        repeat(3 - rowTiles.size) { Spacer(Modifier.weight(1f)) }
+                        repeat(4 - rowTiles.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }
@@ -849,7 +864,7 @@ private fun NewTabPage(
     }
 }
 
-// ───────── Global Site Tile ─────────
+// ───────── Global Site Tile (Compact 4-Col Card) ─────────
 
 @Composable
 private fun GlobalSiteTile(
@@ -859,41 +874,41 @@ private fun GlobalSiteTile(
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
-        color = glass(),
+        shape = RoundedCornerShape(16.dp),
+        color = CardSurface,
         border = hairline(),
-        modifier = modifier.height(100.dp),
+        modifier = modifier.height(92.dp),
     ) {
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = 6.dp, vertical = 8.dp),
+                .padding(horizontal = 4.dp, vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
-                modifier = Modifier.size(38.dp),
+                color = Color.White.copy(alpha = 0.08f),
+                modifier = Modifier.size(34.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(text = tile.emoji, fontSize = 20.sp)
+                    Text(text = tile.emoji, fontSize = 18.sp)
                 }
             }
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(4.dp))
             Text(
                 text = tile.title,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = Color.White,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = tile.category,
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 10.sp,
+                color = Color.White.copy(alpha = 0.5f),
+                fontSize = 9.sp,
                 maxLines = 1,
             )
         }
@@ -903,8 +918,8 @@ private fun GlobalSiteTile(
 // ───────── Hero Button & Pulse ─────────
 
 @Composable
-private fun HeroButton(isConnected: Boolean, isConnecting: Boolean, onClick: () -> Unit) {
-    val accent = MaterialTheme.colorScheme.primary
+private fun HeroButton(isConnected: Boolean, isConnecting: Boolean, isTorMode: Boolean, onClick: () -> Unit) {
+    val accent = if (isTorMode) TorPurple else LimeAccent
     val transition = rememberInfiniteTransition(label = "hero-breath")
     val breath by transition.animateFloat(
         initialValue = 0f,
@@ -920,12 +935,12 @@ private fun HeroButton(isConnected: Boolean, isConnecting: Boolean, onClick: () 
 
     Box(
         Modifier
-            .size(156.dp)
+            .size(136.dp)
             .drawBehind {
                 if (glow > 0.01f) {
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(accent.copy(alpha = 0.38f * glow * (0.6f + 0.4f * breath)), Color.Transparent),
+                            colors = listOf(accent.copy(alpha = 0.35f * glow * (0.6f + 0.4f * breath)), Color.Transparent),
                         ),
                         radius = size.minDimension / 2f * (0.85f + 0.15f * breath),
                     )
@@ -937,26 +952,26 @@ private fun HeroButton(isConnected: Boolean, isConnecting: Boolean, onClick: () 
             onClick = onClick,
             shape = CircleShape,
             color = Color.Transparent,
-            modifier = Modifier.size(118.dp),
+            modifier = Modifier.size(104.dp),
         ) {
             Box(contentAlignment = Alignment.Center) {
                 MorphingBlob(
                     progress = if (isConnected) 1f else 0f,
-                    brush = if (isConnected) ZGradients.connected else ZGradients.idle,
-                    modifier = Modifier.size(112.dp),
+                    brush = if (isConnected) Brush.linearGradient(listOf(accent, accent.copy(alpha = 0.7f))) else ZGradients.idle,
+                    modifier = Modifier.size(98.dp),
                 ) {
                     if (isConnecting) {
                         CircularProgressIndicator(
                             color = Color.White,
                             strokeWidth = 3.dp,
-                            modifier = Modifier.size(36.dp),
+                            modifier = Modifier.size(32.dp),
                         )
                     } else {
                         Icon(
                             painter = painterResource(Res.drawable.logo_white),
-                            contentDescription = "Tor status",
+                            contentDescription = "Browser status",
                             tint = Color.White,
-                            modifier = Modifier.size(36.dp),
+                            modifier = Modifier.size(32.dp),
                         )
                     }
                 }
@@ -973,33 +988,32 @@ private fun HeroSearch(
     onGo: (String) -> Unit,
 ) {
     var text by remember { mutableStateOf("") }
-    val cs = MaterialTheme.colorScheme
     val canGo = text.isNotBlank()
-    val buttonColor by animateColorAsState(if (canGo) cs.primary else cs.surfaceContainerHighest, ColorAnim, label = "search-button")
-    val iconColor by animateColorAsState(if (canGo) cs.onPrimary else cs.onSurfaceVariant, ColorAnim, label = "search-icon")
+    val buttonColor by animateColorAsState(if (canGo) LimeAccent else Color.White.copy(alpha = 0.1f), ColorAnim, label = "search-button")
+    val iconColor by animateColorAsState(if (canGo) Color.Black else Color.White.copy(alpha = 0.6f), ColorAnim, label = "search-icon")
 
     Surface(
         shape = RoundedCornerShape(26.dp),
-        color = glass(),
-        border = hairline(),
+        color = CardSurface,
+        border = hairline(LimeAccent.copy(alpha = 0.3f)),
         modifier = Modifier
             .fillMaxWidth()
-            .height(56.dp),
+            .height(54.dp),
     ) {
         Row(
             Modifier
                 .fillMaxSize()
-                .padding(start = 16.dp, end = 6.dp),
+                .padding(start = 14.dp, end = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = searchEngine.iconEmoji, fontSize = 20.sp)
+            Text(text = searchEngine.iconEmoji, fontSize = 18.sp)
             Spacer(Modifier.width(10.dp))
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 if (text.isEmpty()) {
                     Text(
                         text = "Search via ${searchEngine.name} or type URL…",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = cs.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White.copy(alpha = 0.5f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -1008,8 +1022,8 @@ private fun HeroSearch(
                     value = text,
                     onValueChange = { text = it },
                     singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = cs.onSurface),
-                    cursorBrush = SolidColor(cs.primary),
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = Color.White),
+                    cursorBrush = SolidColor(LimeAccent),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
                     keyboardActions = KeyboardActions(onGo = { onGo(text) }),
                     modifier = Modifier.fillMaxWidth(),
@@ -1019,14 +1033,14 @@ private fun HeroSearch(
                 onClick = { onGo(text) },
                 shape = CircleShape,
                 color = buttonColor,
-                modifier = Modifier.size(44.dp),
+                modifier = Modifier.size(42.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_chevron_right),
                         contentDescription = "Go",
                         tint = iconColor,
-                        modifier = Modifier.size(22.dp),
+                        modifier = Modifier.size(20.dp),
                     )
                 }
             }
@@ -1042,45 +1056,44 @@ private fun PrivacyCard(
     isConnected: Boolean,
     onCardClick: () -> Unit = {},
 ) {
-    val checks = listOf(p.routedThroughVpn, p.torCircuitActive, p.dnsProtected)
-    val verified = checks.count { it }
     val trackers = p.trackersBlocked ?: 0
 
     Surface(
         onClick = onCardClick,
-        shape = RoundedCornerShape(22.dp),
-        color = glass(),
+        shape = RoundedCornerShape(20.dp),
+        color = CardSurface,
         border = hairline(),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        text = "Active Protection Telemetry",
+                        text = "Active Privacy Telemetry",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
+                        color = Color.White,
                     )
                     Text(
                         text = "Zero DNS leaks • Tracker blocker active • Tap for details",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = LimeAccent,
                     )
                 }
                 Surface(
                     shape = CircleShape,
-                    color = Color(0xFF10B981).copy(alpha = 0.15f),
+                    color = EmeraldGreen.copy(alpha = 0.15f),
                 ) {
                     Text(
                         text = "$trackers Ads Blocked",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF10B981),
+                        color = EmeraldGreen,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                     )
                 }
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+            HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
             StatusRow("Encrypted Routing", isConnected, "Active", "Connecting…")
             StatusRow("DNS Leak Protection", true, "Shielded", "Off")
             StatusRow("Ad & Telemetry Blocker", trackers > 0, "$trackers blocked", "Standby")
@@ -1091,7 +1104,7 @@ private fun PrivacyCard(
 @Composable
 private fun StatusRow(label: String, ok: Boolean, okText: String, offText: String) {
     val dot by animateColorAsState(
-        if (ok) Color(0xFF10B981) else MaterialTheme.colorScheme.outline,
+        if (ok) EmeraldGreen else MaterialTheme.colorScheme.outline,
         ColorAnim, label = "status-dot",
     )
     Row(
@@ -1099,7 +1112,7 @@ private fun StatusRow(label: String, ok: Boolean, okText: String, offText: Strin
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(text = label, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.7f))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier
@@ -1107,12 +1120,12 @@ private fun StatusRow(label: String, ok: Boolean, okText: String, offText: Strin
                     .clip(CircleShape)
                     .background(dot),
             )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(6.dp))
             Text(
                 text = if (ok) okText else offText,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = if (ok) EmeraldGreen else Color.White.copy(alpha = 0.5f),
             )
         }
     }
@@ -1142,8 +1155,8 @@ private fun AddressBar(
     ) {
         Surface(
             shape = RoundedCornerShape(26.dp),
-            color = glass(),
-            border = BorderStroke(1.2.dp, if (isHttps) Color(0xFF10B981).copy(alpha = 0.6f) else MaterialTheme.colorScheme.outlineVariant),
+            color = CardSurface,
+            border = BorderStroke(1.2.dp, if (isHttps) EmeraldGreen.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.2f)),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp),
@@ -1162,7 +1175,7 @@ private fun AddressBar(
                     Icon(
                         painter = painterResource(Res.drawable.ic_encrypted),
                         contentDescription = "Shield",
-                        tint = if (isHttps) Color(0xFF10B981) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = if (isHttps) EmeraldGreen else Color.White.copy(alpha = 0.6f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -1174,15 +1187,15 @@ private fun AddressBar(
                         Text(
                             text = "Search or type web address…",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = Color.White.copy(alpha = 0.5f),
                         )
                     }
                     BasicTextField(
                         value = text,
                         onValueChange = { text = it },
                         singleLine = true,
-                        textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                        textStyle = MaterialTheme.typography.bodyMedium.copy(color = Color.White),
+                        cursorBrush = SolidColor(LimeAccent),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
                         keyboardActions = KeyboardActions(onGo = { onGo(text) }),
                         modifier = Modifier.fillMaxWidth(),
@@ -1197,7 +1210,7 @@ private fun AddressBar(
                     Icon(
                         painter = painterResource(Res.drawable.ic_star),
                         contentDescription = "Bookmark",
-                        tint = if (isBookmarked) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                        tint = if (isBookmarked) Color(0xFFF59E0B) else Color.White.copy(alpha = 0.4f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -1210,7 +1223,7 @@ private fun AddressBar(
                     Icon(
                         painter = painterResource(if (isLoading) Res.drawable.ic_close else Res.drawable.ic_sync),
                         contentDescription = "Reload",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = Color.White,
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -1228,6 +1241,8 @@ private fun AddressBar(
                 Spacer(Modifier.height(4.dp))
                 LinearProgressIndicator(
                     progress = { animated },
+                    color = LimeAccent,
+                    trackColor = Color.White.copy(alpha = 0.1f),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(3.dp)
@@ -1245,14 +1260,14 @@ private fun MenuRow(label: String, danger: Boolean = false, onClick: () -> Unit)
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = Color.White.copy(alpha = 0.05f),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.Medium,
-            color = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+            color = if (danger) MaterialTheme.colorScheme.error else Color.White,
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
         )
     }
@@ -1263,7 +1278,7 @@ private fun MenuSwitchRow(label: String, checked: Boolean, onCheckedChange: (Boo
     Surface(
         onClick = { onCheckedChange(!checked) },
         shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = Color.White.copy(alpha = 0.05f),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -1275,7 +1290,7 @@ private fun MenuSwitchRow(label: String, checked: Boolean, onCheckedChange: (Boo
                 text = label,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = Color.White,
             )
             Switch(
                 checked = checked,
@@ -1301,21 +1316,21 @@ private fun BottomToolbar(
     onMenu: () -> Unit,
 ) {
     val homeTint by animateColorAsState(
-        if (isProtected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+        if (isProtected) LimeAccent else Color.White,
         ColorAnim, label = "home-tint",
     )
     val badgeBg by animateColorAsState(
-        if (isProtected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
+        if (isProtected) LimeAccent else Color.White.copy(alpha = 0.2f),
         ColorAnim, label = "badge-bg",
     )
     val badgeFg by animateColorAsState(
-        if (isProtected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+        if (isProtected) Color.Black else Color.White,
         ColorAnim, label = "badge-fg",
     )
 
     Surface(
         shape = RoundedCornerShape(32.dp),
-        color = glass(),
+        color = CardSurface,
         border = hairline(),
         modifier = Modifier
             .fillMaxWidth()
@@ -1329,10 +1344,10 @@ private fun BottomToolbar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack, enabled = canGoBack) {
-                Icon(painterResource(Res.drawable.ic_arrow_back), "Back")
+                Icon(painterResource(Res.drawable.ic_arrow_back), "Back", tint = Color.White)
             }
             IconButton(onClick = onForward, enabled = canGoForward) {
-                Icon(painterResource(Res.drawable.ic_chevron_right), "Forward")
+                Icon(painterResource(Res.drawable.ic_chevron_right), "Forward", tint = Color.White)
             }
             IconButton(onClick = onHome) {
                 Icon(
@@ -1346,6 +1361,7 @@ private fun BottomToolbar(
                 Icon(
                     painter = painterResource(Res.drawable.ic_ios_share),
                     contentDescription = "Share",
+                    tint = Color.White,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -1369,6 +1385,7 @@ private fun BottomToolbar(
                 Icon(
                     painter = painterResource(Res.drawable.ic_more_vert),
                     contentDescription = "Menu",
+                    tint = Color.White,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -1391,7 +1408,7 @@ private fun TabSwitcher(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        containerColor = CardSurface,
     ) {
         Column(
             Modifier
@@ -1410,8 +1427,12 @@ private fun TabSwitcher(
                     text = "Open Tabs · ${tabs.size}",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
+                    color = Color.White,
                 )
-                Button(onClick = onNew) { Text("New tab +") }
+                Button(
+                    onClick = onNew,
+                    colors = ButtonDefaults.buttonColors(containerColor = LimeAccent, contentColor = Color.Black)
+                ) { Text("New tab +", fontWeight = FontWeight.Bold) }
             }
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
@@ -1419,73 +1440,56 @@ private fun TabSwitcher(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                items(tabs, key = { it.id }) { t ->
-                    TabCard(
-                        t = t,
-                        active = t.id == activeId,
-                        isConnected = isConnected,
-                        onSelect = { onSelect(t.id) },
-                        onClose = { onClose(t.id) },
-                    )
+                items(tabs) { t ->
+                    val isSel = t.id == activeId
+                    Surface(
+                        onClick = { onSelect(t.id) },
+                        shape = RoundedCornerShape(18.dp),
+                        color = if (isSel) LimeAccent.copy(alpha = 0.15f) else Color.White.copy(alpha = 0.05f),
+                        border = BorderStroke(1.5.dp, if (isSel) LimeAccent else Color.White.copy(alpha = 0.1f)),
+                        modifier = Modifier.height(110.dp),
+                    ) {
+                        Box(Modifier.fillMaxSize().padding(12.dp)) {
+                            Column(Modifier.align(Alignment.TopStart).padding(end = 28.dp)) {
+                                Text(
+                                    text = t.title.ifBlank { if (t.url.isBlank()) "New Tab" else hostOf(t.url) },
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    text = t.url.ifBlank { "Search or type URL" },
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color.White.copy(alpha = 0.6f),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            IconButton(
+                                onClick = { onClose(t.id) },
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .size(24.dp),
+                            ) {
+                                Icon(
+                                    painter = painterResource(Res.drawable.ic_close),
+                                    contentDescription = "Close tab",
+                                    tint = Color.White.copy(alpha = 0.7f),
+                                    modifier = Modifier.size(14.dp),
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
     }
 }
 
-@Composable
-private fun TabCard(
-    t: BrowserTabState,
-    active: Boolean,
-    isConnected: Boolean,
-    onSelect: () -> Unit,
-    onClose: () -> Unit,
-) {
-    val activeColor = if (isConnected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
-    val borderColor by animateColorAsState(
-        if (active) activeColor else MaterialTheme.colorScheme.outlineVariant,
-        ColorAnim, label = "tab-border",
-    )
-    Surface(
-        onClick = onSelect,
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(if (active) 2.dp else 1.dp, borderColor),
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(96.dp),
-    ) {
-        Box(Modifier.fillMaxSize().padding(14.dp)) {
-            Column(Modifier.align(Alignment.BottomStart).padding(end = 28.dp)) {
-                Text(
-                    text = if (t.url.isBlank()) "New tab" else t.title.ifBlank { hostOf(t.url) },
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = if (t.url.isBlank()) "Private Hub" else hostOf(t.url),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            IconButton(
-                onClick = onClose,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .size(28.dp),
-            ) {
-                Icon(painterResource(Res.drawable.ic_close), "Close tab", modifier = Modifier.size(16.dp))
-            }
-        }
-    }
-}
-
-// ───────── Paywall Overlay for Private Browser ─────────
+// ───────── Browser Lock Overlay ─────────
 
 @Composable
 private fun BrowserLockOverlay(
@@ -1495,72 +1499,69 @@ private fun BrowserLockOverlay(
     onUpgrade: () -> Unit,
     onWatchAd: () -> Unit,
 ) {
-    val cs = MaterialTheme.colorScheme
-    val typo = MaterialTheme.typography
-
-    Box(
-        Modifier
+    Column(
+        modifier = Modifier
             .fillMaxSize()
-            .background(cs.background),
-        contentAlignment = Alignment.Center,
+            .background(DarkBg)
+            .padding(28.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth(0.9f)
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+        Surface(
+            shape = CircleShape,
+            color = LimeAccent.copy(alpha = 0.15f),
+            modifier = Modifier.size(84.dp),
         ) {
-            Surface(
-                shape = CircleShape,
-                color = cs.primaryContainer,
-                modifier = Modifier.size(80.dp),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_encrypted),
-                        contentDescription = null,
-                        tint = cs.primary,
-                        modifier = Modifier.size(40.dp),
-                    )
-                }
+            Box(contentAlignment = Alignment.Center) {
+                Text(text = "🔒", fontSize = 40.sp)
             }
+        }
 
-            Text(
-                text = "Private World Browser",
-                style = typo.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-            )
+        Spacer(Modifier.height(20.dp))
 
-            Text(
-                text = "Unlock the ultimate anonymous browser with built-in Tor onion routing, ad-blocking, and zero-leak privacy shields.",
-                style = typo.bodyMedium,
-                color = cs.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
+        Text(
+            text = "Unlock Stealth Browser",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+        )
 
-            Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(8.dp))
 
+        Text(
+            text = "Access encrypted Tor onion routing, tracker isolation, and ad-blocking.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color.White.copy(alpha = 0.7f),
+            textAlign = TextAlign.Center,
+        )
+
+        Spacer(Modifier.height(24.dp))
+
+        if (totalPts >= cost) {
             Button(
                 onClick = onUnlockWithPoints,
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = LimeAccent, contentColor = Color.Black),
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
             ) {
-                Text("Unlock with Points ($cost pts)")
+                Text("Unlock for $cost Points ⚡", fontWeight = FontWeight.Bold)
             }
+            Spacer(Modifier.height(10.dp))
+        }
 
-            OutlinedButton(
-                onClick = onWatchAd,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-            ) {
-                Text("Watch an Ad for Points")
-            }
+        Button(
+            onClick = onWatchAd,
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.1f), contentColor = Color.White),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text("Watch Ad to Earn Points 🎬", fontWeight = FontWeight.SemiBold)
+        }
 
-            TextButton(onClick = onUpgrade) {
-                Text("Get Premium (Unlimited Access)")
-            }
+        Spacer(Modifier.height(10.dp))
+
+        TextButton(onClick = onUpgrade) {
+            Text("🚀 Upgrade to VIP for Unlimited Access", color = LimeAccent)
         }
     }
 }
