@@ -4,7 +4,7 @@ import java.util.Locale
 
 enum class Continent(val label: String, val icon: String) {
     Americas("Americas", "🌎"),
-    Europe("Europe", "🇪🇺"),
+    Europe("Europe", "🌍"),
     AsiaPacific("Asia-Pacific", "🌏"),
     MeAfrica("ME/Africa", "🌍")
 }

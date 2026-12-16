@@ -59,7 +59,7 @@ private fun tierLabel(tier: ServerTier): String = when (tier) {
 
 private fun continentEmoji(cont: String): String = when (cont.lowercase().trim()) {
     "asia", "asia-pacific", "oceania" -> "🌏"
-    "europe" -> "🇪🇺"
+    "europe" -> "🌍"
     "americas", "north america", "south america" -> "🌎"
     "middle east", "me/africa", "africa" -> "🌍"
     else -> "🌐"

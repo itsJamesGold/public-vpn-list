@@ -143,7 +143,7 @@ srv = srv.replace(
   '<svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 10c1-2 3-2 4-1 2 2 1 4 3 4s3-1 3-2"/></svg> <span data-t="cont_americas">Americas</span>'
 );
 srv = srv.replace(
-  '<span>🇪🇺</span><span data-t="cont_europe">Europe</span>',
+  '<span>🌍</span><span data-t="cont_europe">Europe</span>',
   '<svg class="cyber-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 6 13.5 9 16.5 9 14 11 15 14 12 12.5 9 14 10 11 7.5 9 10.5 9"/></svg> <span data-t="cont_europe">Europe</span>'
 );
 srv = srv.replace(
