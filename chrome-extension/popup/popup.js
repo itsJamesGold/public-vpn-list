@@ -684,7 +684,8 @@ function setupRewards() {
     btn.disabled = true;
     btn.textContent = 'Loading…';
 
-    const lastAd = parseInt(localStorage.getItem('zvpn_last_ad') || '0');
+    const store = await chrome.storage.local.get('zvpn_last_ad');
+    const lastAd = parseInt(store.zvpn_last_ad || '0', 10);
     const now = Date.now();
     const cooldown = 3 * 60 * 1000;
 
@@ -699,7 +700,7 @@ function setupRewards() {
     await new Promise(res => setTimeout(res, 1200));
 
     await send({ type: 'AD_REWARD' });
-    localStorage.setItem('zvpn_last_ad', String(Date.now()));
+    await chrome.storage.local.set({ zvpn_last_ad: Date.now() });
 
     await refreshState();
     showToast(t('adRewardEarned', '🎉 +20 PTS! Ad reward credited'));
