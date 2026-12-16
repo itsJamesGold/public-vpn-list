@@ -48,6 +48,8 @@ object PointsManager {
     private const val KEY_TRANSACTIONS      = "zvpn_points_tx_history"
     private const val KEY_UNLOCKED_FEATURES = "zvpn_unlocked_features"
     private const val KEY_AUTO_DEDUCT_POINTS  = "zvpn_auto_deduct_points"
+    private const val KEY_PENDING_DISCONNECT_AD = "zvpn_pending_disconnect_ad"
+    private const val KEY_DISCONNECT_COUNT     = "zvpn_disconnect_count"
 
     // ── Public Economy Constants (delegates to BillingConfig) ─────────────────
     val AD_REWARD_POINTS          get() = BillingConfig.AD_REWARD_POINTS
@@ -97,6 +99,26 @@ object PointsManager {
 
     /** Call after the Celebration Dialog is dismissed to clear the result */
     fun clearLastSmartReward() { _lastSmartReward.value = null }
+
+    // ── Pending Interstitial Disconnect Ad Guard ─────────────────────────────
+    val pendingDisconnectAdRequired: Boolean
+        get() = store?.getBoolean(KEY_PENDING_DISCONNECT_AD, false) ?: false
+
+    val disconnectCount: Int
+        get() = store?.getInt(KEY_DISCONNECT_COUNT, 0) ?: 0
+
+    fun markPendingDisconnectAd(isFreeUser: Boolean) {
+        if (!isFreeUser) return
+        val current = (store?.getInt(KEY_DISCONNECT_COUNT, 0) ?: 0) + 1
+        store?.putInt(KEY_DISCONNECT_COUNT, current)
+        if (current % 2 == 0) {
+            store?.putBoolean(KEY_PENDING_DISCONNECT_AD, true)
+        }
+    }
+
+    fun clearPendingDisconnectAd() {
+        store?.putBoolean(KEY_PENDING_DISCONNECT_AD, false)
+    }
 
     // ── Smart Grace Period (Prevents brutal disconnects while gaming/streaming) ─
     private val _isGraceActive = MutableStateFlow(false)

@@ -1443,6 +1443,10 @@ class ZVpnService : VpnService() {
         val tunToClose = tun
         tun = null
         connected = false
+        val currentTier = com.zvpn.billing.BillingManager.currentTier
+        val isFree = currentTier != com.zvpn.domain.billing.UserTier.Premium && currentTier != com.zvpn.domain.billing.UserTier.PremiumPlus
+        com.zvpn.domain.ads.PointsManager.markPendingDisconnectAd(isFree)
+
         VpnManager.onDisconnected()
         stopForeground(Service.STOP_FOREGROUND_REMOVE)
         ZWidgetProvider.refresh(this, force = true)

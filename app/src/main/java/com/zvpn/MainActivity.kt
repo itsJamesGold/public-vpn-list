@@ -256,6 +256,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         runCatching { com.zvpn.core.Ikev2Controller.resync(this) }
+        checkAndShowPendingDisconnectAd()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -393,22 +394,11 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // 6. Show interstitial on every 2nd VPN disconnect (free users only)
+        // 6. Anti-Bypass Interstitial Guard: check and show pending disconnect ad on every 2nd VPN disconnect
         lifecycleScope.launch {
             VpnManager.status.collect { status ->
                 if (status.state == ConnectionState.Idle || status.state == ConnectionState.Error) {
-                    val tier = billingManager.userTier.value
-                    val isPro = tier == UserTier.Premium || tier == UserTier.PremiumPlus
-                    if (!isPro && !PointsManager.isAdRewardActive) {
-                        vpnDisconnectCount++
-                        if (vpnDisconnectCount % 2 == 0) {
-                            UnityAdsManager.showInterstitial(
-                                activity = this@MainActivity,
-                                onComplete = { },
-                                onFailed = { },
-                            )
-                        }
-                    }
+                    checkAndShowPendingDisconnectAd()
                 }
             }
         }
@@ -682,6 +672,23 @@ class MainActivity : ComponentActivity() {
             } else {
                 controller.startProvisioned(this@MainActivity, remark)
             }
+        }
+    }
+
+    private fun checkAndShowPendingDisconnectAd() {
+        val tier = billingManager.userTier.value
+        val isPro = tier == UserTier.Premium || tier == UserTier.PremiumPlus
+        if (isPro || PointsManager.isAdRewardActive) {
+            PointsManager.clearPendingDisconnectAd()
+            return
+        }
+        if (PointsManager.pendingDisconnectAdRequired) {
+            PointsManager.clearPendingDisconnectAd()
+            UnityAdsManager.showInterstitial(
+                activity = this,
+                onComplete = { android.util.Log.d("MainActivity", "Pending disconnect interstitial shown") },
+                onFailed = { err -> android.util.Log.w("MainActivity", "Pending disconnect interstitial failed: $err") },
+            )
         }
     }
 
