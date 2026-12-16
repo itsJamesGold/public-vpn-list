@@ -56,7 +56,7 @@ import kotlin.coroutines.suspendCoroutine
 
 /** MUST match the SOCKS port your Tor really listens on. */
 private const val TOR_SOCKS_HOST = "127.0.0.1"
-private const val TOR_SOCKS_PORT = 9050
+private val TOR_SOCKS_PORT get() = com.zvpn.domain.config.LocalPorts.TOR_SOCKS
 
 private enum class TorGate { Checking, Ready, Blocked }
 
