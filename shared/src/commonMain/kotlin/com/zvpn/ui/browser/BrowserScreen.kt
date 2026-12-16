@@ -510,18 +510,45 @@ private fun NewTabPage(
             Spacer(Modifier.height(16.dp))
 
             val currentMode by BrowserDataManager.routingMode.collectAsState()
-            val modes = listOf(
-                "Tor" to BrowserRoutingMode.TorOnion,
-                "VPN" to BrowserRoutingMode.VpnDirect,
-            )
-            SingleChoiceSegmentedButtonRow(Modifier.widthIn(max = 240.dp).fillMaxWidth()) {
-                modes.forEachIndexed { index, (label, mode) ->
-                    SegmentedButton(
-                        selected = currentMode == mode,
-                        onClick = { controller.setRoutingMode(mode) },
-                        shape = SegmentedButtonDefaults.itemShape(index, modes.size),
-                        icon = {},
-                    ) { Text(label) }
+            val isTor = currentMode == BrowserRoutingMode.TorOnion
+
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+            ) {
+                Row(
+                    modifier = Modifier.padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Surface(
+                        onClick = { controller.setRoutingMode(BrowserRoutingMode.TorOnion) },
+                        shape = RoundedCornerShape(16.dp),
+                        color = if (isTor) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                        border = if (isTor) BorderStroke(1.dp, MaterialTheme.colorScheme.primary) else null,
+                    ) {
+                        Text(
+                            text = "Tor Network",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = if (isTor) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
+                        )
+                    }
+                    Surface(
+                        onClick = { controller.setRoutingMode(BrowserRoutingMode.VpnDirect) },
+                        shape = RoundedCornerShape(16.dp),
+                        color = if (!isTor) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                        border = if (!isTor) BorderStroke(1.dp, MaterialTheme.colorScheme.primary) else null,
+                    ) {
+                        Text(
+                            text = "VPN Direct",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = if (!isTor) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
+                        )
+                    }
                 }
             }
 
