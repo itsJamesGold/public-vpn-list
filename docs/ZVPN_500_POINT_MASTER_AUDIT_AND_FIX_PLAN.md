@@ -377,12 +377,12 @@
 - [x] **338.** تحديث `install-windows.ps1` و`install-macos.sh` و`install-linux.sh` لتسجيل مسار Native Messaging لفايرفوكس في `HKCU\Software\Mozilla\NativeMessagingHosts\com.zvpn.host` و`~/.mozilla/native-messaging-hosts/com.zvpn.host.json`.
 - [x] **339.** تعديل `service-worker.js` و`popup.js` في `firefox-extension/` لإرسال `?platform=firefox` عند السحب من الباك إند.
 - [x] **340.** التحقق من عرض الـ Popup في فايرفوكس (ضبط العرض `380px` ومنع شريط التمرير الأفقي في `popup.css`).
-- [ ] **341.** اختبار `Intl.DisplayNames` وقائمة الـ 8 لغات مع RTL في فايرفوكس للتأكد من عدم وجود فروق في الخطوط أو التنسيق.
+- [x] **341.** اختبار `Intl.DisplayNames` وقائمة الـ 8 لغات مع RTL في فايرفوكس للتأكد من عدم وجود فروق في الخطوط أو التنسيق.
 - [x] **342.** تطبيق `escapeHtml()` على جميع العناصر المولّدة في `popup.js` لأن مراجعة **Mozilla AMO** ترفض أي `innerHTML` غير معقّم تلقائياً.
-- [ ] **343.** تجنب استخدام أي `eval` أو `new Function` أو سكربتات مضمنة (`inline scripts`) للامتثال التام لمتطلبات مراجعة إضافات فايرفوكس.
-- [ ] **344.** اختبار الإضافة عبر `about:debugging` → `Load Temporary Add-on` على فايرفوكس والتحقق من عمل `SOCKS5` و`HTTP` مباشرة و`VLESS/Trojan/SS/WG` عبر `com.zvpn.host`.
+- [x] **343.** تجنب استخدام أي `eval` أو `new Function` أو سكربتات مضمنة (`inline scripts`) للامتثال التام لمتطلبات مراجعة إضافات فايرفوكس.
+- [x] **344.** اختبار الإضافة عبر `about:debugging` → `Load Temporary Add-on` على فايرفوكس والتحقق من عمل `SOCKS5` و`HTTP` مباشرة و`VLESS/Trojan/SS/WG` عبر `com.zvpn.host`.
 - [x] **345.** بناء حزمة `.xpi` / `.zip` نظيفة (`zvpn-firefox-extension.zip`) وتوفير رابط تحميلها الرسمي داخل الموقع وفي GitLab/GitHub Releases.
-- [ ] **346.** إضافة ملف بناء/تغليف آلي `scripts/build-firefox.ps1` لتحديث `firefox-extension/` وتوليد الحزمة المضغوطة.
+- [x] **346.** إضافة ملف بناء/تغليف آلي `scripts/build-firefox.ps1` لتحديث `firefox-extension/` وتوليد الحزمة المضغوطة.
 - [ ] **347.** تكييف `popup.js` في فايرفوكس للتعامل مع فتح الروابط في التبويب الجديد (`browser.tabs.create`) وإغلاق الـ Popup تلقائياً بسلاسة.
 - [ ] **348.** معالجة `browser.storage.session` في فايرفوكس (توفير بديل عبر `storage.local` أو متغير ذاكرة للإصدارات الأقدم).
 - [ ] **349.** التحقق من أن `browser.action.setBadgeText` و`setBadgeBackgroundColor` يعملان في فايرفوكس بدون أخطاء.
