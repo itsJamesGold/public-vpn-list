@@ -387,10 +387,10 @@
 - [x] **348.** معالجة `browser.storage.session` في فايرفوكس (توفير بديل عبر `storage.local` أو متغير ذاكرة للإصدارات الأقدم).
 - [x] **349.** التحقق من أن `browser.action.setBadgeText` و`setBadgeBackgroundColor` يعملان في فايرفوكس بدون أخطاء.
 - [x] **350.** إضافة فحص `browser.extension.isAllowedIncognitoAccess()` في فايرفوكس وتنبيه المستخدم عند الحاجة.
-- [ ] **351.** تعديل `options.js` في فايرفوكس لإدارة استثناءات المواقع وتمريرها مباشرة إلى `proxy.onRequest`.
-- [ ] **352.** اختبار `browser.proxy.onRequest` في فايرفوكس مع روابط `http://` و`https://` و`ws://` و`wss://`.
-- [ ] **353.** تأمين تعامل `proxy.onRequest` مع طلبات `localhost` و`127.0.0.1` و`z-vpn.site`.
-- [ ] **354.** تعديل نصوص واجهة فايرفوكس لإزالة أي إشارة إلى `Chrome` واستبدالها بـ `Firefox`.
+- [x] **351.** تعديل `options.js` في فايرفوكس لإدارة استثناءات المواقع وتمريرها مباشرة إلى `proxy.onRequest`.
+- [x] **352.** اختبار `browser.proxy.onRequest` في فايرفوكس مع روابط `http://` و`https://` و`ws://` و`wss://`.
+- [x] **353.** تأمين تعامل `proxy.onRequest` مع طلبات `localhost` و`127.0.0.1` و`z-vpn.site`.
+- [x] **354.** تعديل نصوص واجهة فايرفوكس لإزالة أي إشارة إلى `Chrome` واستبدالها بـ `Firefox`.
 - [ ] **355.** اختبار التوافق الكامل لإضافة فايرفوكس على Windows وLinux وmacOS.
 - [ ] **356.** إضافة حزمة `zvpn-firefox-extension` إلى جدول التحميلات في `website.js` و`index.js`.
 - [ ] **357.** التحقق من نجاح فحص `web-ext lint` على مجلد `firefox-extension/` بدون أي أخطاء أو تحذيرات حرجة.
