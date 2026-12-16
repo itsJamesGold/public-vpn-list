@@ -12,6 +12,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -241,7 +242,7 @@ fun BrowserScreen(
     if (showMenu) {
         ModalBottomSheet(
             onDismissRequest = { showMenu = false },
-            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
             Column(
@@ -670,7 +671,7 @@ private fun ShieldSecuritySheet(
     }
 }
 
-// ───────── New Tab Page (Global Hub) ─────────
+// ───────── New Tab Page (Chrome / Brave Style Browser Home) ─────────
 
 @Composable
 private fun NewTabPage(
@@ -688,14 +689,26 @@ private fun NewTabPage(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(top = 12.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(horizontal = 18.dp)
+            .padding(top = 20.dp, bottom = 28.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
-        // ── 1. Header & Dual Routing Switcher ──────────────────────────────
+        // ── 1. App Logo & Clean Mode Switcher ──────────────────────────────
         Reveal(0) {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                // Minimal Mode Switcher Pill
+            Column(
+                Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Icon(
+                    painter = painterResource(Res.drawable.logo_white),
+                    contentDescription = "ZVPN Browser",
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(44.dp)
+                )
+
+                // Mode Segmented Pill
                 Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -708,7 +721,13 @@ private fun NewTabPage(
                         FilterChip(
                             selected = isTorMode,
                             onClick = { controller.setRoutingMode(BrowserRoutingMode.TorOnion) },
-                            label = { Text("Tor Onion", fontWeight = FontWeight.SemiBold, fontSize = 12.sp) },
+                            label = {
+                                Text(
+                                    text = if (isTorMode && isTorConnecting) "Tor (${controller.torProgress}%)" else "Tor Network",
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 12.sp
+                                )
+                            },
                             shape = RoundedCornerShape(16.dp),
                         )
                         FilterChip(
@@ -719,51 +738,10 @@ private fun NewTabPage(
                         )
                     }
                 }
-
-                Spacer(Modifier.height(10.dp))
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    val statusDotColor by animateColorAsState(
-                        if (isTorMode) {
-                            if (isTorConnected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
-                        } else MaterialTheme.colorScheme.primary,
-                        ColorAnim, label = "dot-color",
-                    )
-                    Box(
-                        Modifier
-                            .size(8.dp)
-                            .clip(CircleShape)
-                            .background(statusDotColor)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = if (isTorMode) {
-                            when {
-                                isTorConnected -> "Tor Circuit Active"
-                                isTorConnecting -> "Establishing Tor Circuit (${controller.torProgress}%)"
-                                else -> "Tor Disconnected"
-                            }
-                        } else {
-                            "Direct VPN Routing"
-                        },
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-
-                Spacer(Modifier.height(2.dp))
-
-                Text(
-                    text = if (isTorMode) "Multi-hop onion routing via Tor network" else "Standard browser routing via active VPN",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
             }
         }
 
-        // ── 2. Minimal Omnibox Search & Search Engine Chips ──────────────────
+        // ── 2. Prominent Search Bar (Chrome / Brave Style) ───────────
         Reveal(1) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 HeroSearch(
@@ -799,17 +777,17 @@ private fun NewTabPage(
             }
         }
 
-        // ── 3. Ultra-Minimalist Quick Access Favicon Grid (4-Col) ────────────
+        // ── 3. Ultra-Minimalist Top Site Favicon Grid (4-Col) ────────────
         Reveal(2) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Quick Access",
+                    text = "Top Sites",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
 
-                BrowserDataManager.CURATED_QUICK_TILES.chunked(4).forEach { rowTiles ->
+                BrowserDataManager.CURATED_QUICK_TILES.take(8).chunked(4).forEach { rowTiles ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         rowTiles.forEach { tile ->
                             GlobalSiteTile(
@@ -896,7 +874,6 @@ private fun HeroSearch(
     var text by remember { mutableStateOf("") }
     val cs = MaterialTheme.colorScheme
     val canGo = text.isNotBlank()
-    val buttonColor by animateColorAsState(if (canGo) cs.primary else cs.surfaceContainerHighest, ColorAnim, label = "search-button")
     val iconColor by animateColorAsState(if (canGo) cs.onPrimary else cs.onSurfaceVariant, ColorAnim, label = "search-icon")
 
     Surface(
