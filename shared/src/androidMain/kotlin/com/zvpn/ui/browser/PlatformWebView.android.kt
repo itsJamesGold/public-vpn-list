@@ -88,7 +88,8 @@ private fun portOpen(): Boolean = runCatching {
 actual fun PlatformWebView(tab: BrowserTabState, controller: BrowserController, modifier: Modifier) {
     val context = LocalContext.current
     val torState by TorStateHolder.state.collectAsStateWithLifecycle()
-    val isTorMode = controller.routingMode == BrowserRoutingMode.TorOnion
+    val currentRoutingMode by BrowserDataManager.routingMode.collectAsStateWithLifecycle()
+    val isTorMode = currentRoutingMode == BrowserRoutingMode.TorOnion
 
     // Persistent gate: in VPN Direct mode, always Ready. In Tor mode, check connection
     var gate by remember(isTorMode) {
