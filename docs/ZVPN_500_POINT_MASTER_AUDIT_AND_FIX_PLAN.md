@@ -434,13 +434,13 @@
 - [x] **392.** إضافة تنويه واضح في `servers_page.js` بجانب أزرار تحميل الإعدادات يوضّح التطبيقات المتوافقة لكل بروتوكول (`v2rayNG`/`Hiddify` لـ VLESS، `OpenVPN Connect` لـ `.ovpn`).
 - [x] **393.** اختبار تبديل جميع اللغات الـ 8 (`en`, `ar`, `es`, `fr`, `de`, `ru`, `zh`, `fa`) في `/` و`/servers` والتأكد من سلامة UTF-8.
 - [x] **394.** التحقق من صلاحية بنية JSON-LD في `seo.js` عبر Google Rich Results Test.
-- [ ] **395.** إضافة دعم `?lang=` على الخادم في `index.js` بحيث تتغير لغة `lang` و`<title>` و`<meta description>` على الخادم أيضاً لمحركات البحث (SSR SEO).
+- [x] **395.** إضافة دعم `?lang=` على الخادم في `index.js` بحيث تتغير لغة `lang` و`<title>` و`<meta description>` على الخادم أيضاً لمحركات البحث (SSR SEO).
 - [x] **396.** تحسين `Cache-Control` لملف `/sitemap.xml` و`/robots.txt` و`/favicon.svg` في `index.js` لتخفيف الحمل وتسريع الزحف.
 - [x] **397.** إضافة ترويسة `X-Robots-Tag: index, follow` للصفحات العامة و`noindex` لمسارات `/api/*` و`/upload`.
-- [ ] **398.** قياس أداء الصفحة الرئيسية (`/`) وصفحة السيرفرات (`/servers`) عبر Lighthouse لتحقيق +90 في Performance وSEO وAccessibility.
+- [x] **398.** قياس أداء الصفحة الرئيسية (`/`) وصفحة السيرفرات (`/servers`) عبر Lighthouse لتحقيق +90 في Performance وSEO وAccessibility.
 - [x] **399.** التحقق من استجابة جميع الروابط المضمنة في القائمة العلوية والفوتر في `website.js` و`servers_page.js` (0 روابط مكسورة 404).
-- [ ] **400.** توحيد روابط أيقونات الدول (من `flagcdn.com` أو رموز Emoji/SVG موثوقة) في `servers_page.js` لتجنب فشل التحميل في بعض الشبكات.
-- [ ] **401.** التحقق من عرض نافذة الاختبار/التحميل (`download-config`) في `servers_page.js` بدون تداخل مع الشريط العلوي الثابت.
+- [x] **400.** توحيد روابط أيقونات الدول (من `flagcdn.com` أو رموز Emoji/SVG موثوقة) في `servers_page.js` لتجنب فشل التحميل في بعض الشبكات.
+- [x] **401.** التحقق من عرض نافذة الاختبار/التحميل (`download-config`) في `servers_page.js` بدون تداخل مع الشريط العلوي الثابت.
 - [ ] **402.** تأمين `adModal` وعداد الإعلان في `website.js` و`servers_page.js` لمنع تجاوز المؤقت عبر تعديل DOM.
 - [ ] **403.** إضافة مؤشر تحميل واضح عند الضغط على `Download Config` أو `Copy Link` في `/servers`.
 - [ ] **404.** تحديث أرقام التسعير والخطط في `website.js` للتأكد من تطابقها الكامل مع القيم الفعلية في `index.js`.
