@@ -1049,7 +1049,7 @@ self.addEventListener('fetch', (e) => {
           'X-Content-Type-Options': 'nosniff',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',
-          'Content-Security-Policy': "default-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'none';",
+          'Content-Security-Policy': "default-src 'self' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-ancestors 'none';",
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
         };
         const langParam = (url.searchParams.get('lang') || 'en').toLowerCase().slice(0, 5);
@@ -1083,7 +1083,7 @@ self.addEventListener('fetch', (e) => {
           'X-Content-Type-Options': 'nosniff',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',
-          'Content-Security-Policy': "default-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'none';",
+          'Content-Security-Policy': "default-src 'self' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-ancestors 'none';",
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
         };
         const langParam = (url.searchParams.get('lang') || 'en').toLowerCase().slice(0, 5);
