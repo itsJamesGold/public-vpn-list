@@ -509,50 +509,163 @@ private fun NewTabPage(
 
             Spacer(Modifier.height(16.dp))
 
-            val currentMode by BrowserDataManager.routingMode.collectAsState()
-            val isTor = currentMode == BrowserRoutingMode.TorOnion
+            // ── Dual Routing & Direct Disconnect / Connect Control Card ──
+            val platform = LocalPlatform.current
+            val vpnStatus by com.zvpn.core.VpnManager.status.collectAsState()
+            val vpnConnected = vpnStatus.state == com.zvpn.domain.model.ConnectionState.Connected
 
             Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+                shape = RoundedCornerShape(22.dp),
+                color = cs.surfaceContainerHigh,
+                border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.35f)),
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                Row(
-                    modifier = Modifier.padding(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Surface(
-                        onClick = { controller.setRoutingMode(BrowserRoutingMode.TorOnion) },
-                        shape = RoundedCornerShape(16.dp),
-                        color = if (isTor) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-                        border = if (isTor) BorderStroke(1.dp, MaterialTheme.colorScheme.primary) else null,
+                    // Mode Switcher Pills
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text(
-                            text = "Tor Network",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = if (isTor) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
-                        )
+                        Surface(
+                            onClick = { controller.setRoutingMode(BrowserRoutingMode.TorOnion) },
+                            shape = RoundedCornerShape(16.dp),
+                            color = if (isTorMode) cs.primaryContainer else cs.surfaceContainer,
+                            border = BorderStroke(1.dp, if (isTorMode) cs.primary else cs.outlineVariant.copy(alpha = 0.2f)),
+                            modifier = Modifier.weight(1f).height(40.dp),
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(7.dp)
+                                        .clip(CircleShape)
+                                        .background(if (isTorConnected) Color(0xFF10B981) else if (isTorConnecting) Color(0xFFF59E0B) else cs.outline)
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    text = "Tor Network",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (isTorMode) cs.onPrimaryContainer else cs.onSurface
+                                )
+                            }
+                        }
+
+                        Surface(
+                            onClick = { controller.setRoutingMode(BrowserRoutingMode.VpnDirect) },
+                            shape = RoundedCornerShape(16.dp),
+                            color = if (!isTorMode) cs.primaryContainer else cs.surfaceContainer,
+                            border = BorderStroke(1.dp, if (!isTorMode) cs.primary else cs.outlineVariant.copy(alpha = 0.2f)),
+                            modifier = Modifier.weight(1f).height(40.dp),
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(7.dp)
+                                        .clip(CircleShape)
+                                        .background(if (vpnConnected) Color(0xFF10B981) else cs.outline)
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    text = "VPN Direct",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (!isTorMode) cs.onPrimaryContainer else cs.onSurface
+                                )
+                            }
+                        }
                     }
-                    Surface(
-                        onClick = { controller.setRoutingMode(BrowserRoutingMode.VpnDirect) },
-                        shape = RoundedCornerShape(16.dp),
-                        color = if (!isTor) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-                        border = if (!isTor) BorderStroke(1.dp, MaterialTheme.colorScheme.primary) else null,
+
+                    // Direct Connect / Disconnect Action Button
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(cs.surfaceContainer)
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(
-                            text = "VPN Direct",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = if (!isTor) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
-                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = if (isTorMode) {
+                                    when {
+                                        isTorConnected -> "Tor Circuit Active"
+                                        isTorConnecting -> "Establishing Tor (${controller.torProgress}%)"
+                                        else -> "Tor Disconnected"
+                                    }
+                                } else {
+                                    if (vpnConnected) "VPN Direct Connected" else "VPN Direct Standby"
+                                },
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = cs.onSurface,
+                            )
+                            Text(
+                                text = if (isTorMode) "Multi-hop onion circuit" else "Direct VPN server routing",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = cs.onSurfaceVariant,
+                            )
+                        }
+
+                        if (isTorMode) {
+                            Button(
+                                onClick = { controller.toggleTor() },
+                                shape = RoundedCornerShape(12.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (isTorConnected || isTorConnecting) cs.errorContainer else cs.primaryContainer,
+                                    contentColor = if (isTorConnected || isTorConnecting) cs.onErrorContainer else cs.onPrimaryContainer,
+                                ),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                                modifier = Modifier.height(34.dp)
+                            ) {
+                                Text(
+                                    text = if (isTorConnected || isTorConnecting) "Disconnect Tor" else "Connect Tor",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                        } else {
+                            Button(
+                                onClick = {
+                                    if (vpnConnected) {
+                                        com.zvpn.core.VpnManager.onStopping()
+                                        com.zvpn.core.VpnManager.onDisconnected()
+                                        platform.toast("VPN disconnected")
+                                    } else {
+                                        platform.toast("Select a VPN server to connect")
+                                    }
+                                },
+                                shape = RoundedCornerShape(12.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (vpnConnected) cs.errorContainer else cs.primaryContainer,
+                                    contentColor = if (vpnConnected) cs.onErrorContainer else cs.onPrimaryContainer,
+                                ),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                                modifier = Modifier.height(34.dp)
+                            ) {
+                                Text(
+                                    text = if (vpnConnected) "Disconnect VPN" else "Connect VPN",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                        }
                     }
                 }
             }
 
-            Spacer(Modifier.height(32.dp))
+            Spacer(Modifier.height(28.dp))
 
             Column(
                 Modifier.fillMaxWidth(),
