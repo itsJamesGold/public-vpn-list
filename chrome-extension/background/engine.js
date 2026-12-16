@@ -85,7 +85,7 @@ export function sendHostCommand(type, payload = {}, timeoutMs = 12000) {
 
 export async function checkEngineStatus() {
   try {
-    const ack = await sendHostCommand('hello', {}, 4000);
+    const ack = await sendHostCommand('hello', {}, 1500);
     if (ack && ack.ok) {
       return {
         installed: true,
