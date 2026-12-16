@@ -585,7 +585,12 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
   }
 });
 
-// ─── Message Dispatcher ──────────────────────────────────────────────────────
+// ─── Message Dispatcher & Lifecycle Cleanup ──────────────────────────────────
+chrome.runtime.onSuspend?.addListener(async () => {
+  await clearProxy();
+  await stopCore();
+});
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   handleMessage(msg).then(sendResponse).catch(e => sendResponse({ error: e.message }));
   return true;

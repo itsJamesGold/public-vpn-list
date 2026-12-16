@@ -307,11 +307,11 @@
 - [x] **271.** تطوير آلية `probeActiveProxy()` في `service-worker.js` لاختبار السيرفرات دورياً وتحديث `servers_fallback.json` في الخلفية.
 - [x] **272.** إضافة زر **تحديث السيرفرات (↻ Refresh)** في واجهة `popup.html` تبويب السيرفرات لجلب أحدث قائمة مفحوصة يدوياً.
 - [x] **273.** توفير Endpoint مخصص لإضافة المتصفح (`/api/v1/servers?platform=chrome&verified=true`) يرد في أقل من 300ms.
-- [ ] **274.** تحسين `engine.js`: دعم روابط `vless://` مع `network=xhttp`/`splithttp` عبر اختيار `xray` core في `zvpn-host` تلقائياً.
-- [ ] **275.** التأكد من أن `service-worker.js` يغلق `stopCore()` ويمسح `clearProxy()` عند تعطل المنفذ المحلي أو إزالة الإضافة.
-- [ ] **276.** إضافة مؤشر مرئي للوقت المتبقي لاختبار النفق (`Connecting & Verifying tunnel…`) حتى لا يظن المستخدم أن الزر لا يستجيب.
-- [ ] **277.** تفعيل خيار `Bypass List` (الاستثناءات مثل المواقع المحلية) في صفحة `options.html` وتطبيقه في `applyProxyEndpoint`.
-- [ ] **278.** تفعيل خيار تبديل `WebRTC Anti-Leak Shield` من صفحة الإعدادات `options.html` مع إظهار حالته الحقيقية.
+- [x] **274.** تحسين `engine.js`: دعم روابط `vless://` مع `network=xhttp`/`splithttp` عبر اختيار `xray` core في `zvpn-host` تلقائياً.
+- [x] **275.** التأكد من أن `service-worker.js` يغلق `stopCore()` ويمسح `clearProxy()` عند تعطل المنفذ المحلي أو إزالة الإضافة.
+- [x] **276.** إضافة مؤشر مرئي للوقت المتبقي لاختبار النفق (`Connecting & Verifying tunnel…`) حتى لا يظن المستخدم أن الزر لا يستجيب.
+- [x] **277.** تفعيل خيار `Bypass List` (الاستثناءات مثل المواقع المحلية) في صفحة `options.html` وتطبيقه في `applyProxyEndpoint`.
+- [x] **278.** تفعيل خيار تبديل `WebRTC Anti-Leak Shield` من صفحة الإعدادات `options.html` مع إظهار حالته الحقيقية.
 - [ ] **279.** التحقق من ترجمة جميع النصوص الجديدة (`Direct Mode Ready`, `Add VLESS/WG`, `All`, `SOCKS5`, `HTTP`, `VLESS`, `Trojan`, `Shadowsocks`, `WireGuard`) في `_locales/*/messages.json` الـ 8.
 - [x] **280.** إضافة لغة الفارسية (`fa`) إلى قائمة `<select id="langSwitcher">` في `popup.html` لتتطابق مع `_locales/fa/messages.json`.
 - [ ] **281.** توحيد معالجة أخطاء الدفع والترخيص داخل `popup.js` وعرض رسائل مترجمة بالكامل.
