@@ -369,14 +369,14 @@
 - [x] **330.** تفعيل `proxyDNS: true` في كائن `ProxyInfo` داخل `browser.proxy.onRequest` لمنع تسريب استعلامات DNS في فايرفوكس تماماً.
 - [x] **331.** دعم قائمة الاستثناءات (`localhost`, `127.0.0.1`, `::1`, النطاقات المحلية) داخل دالة `proxy.onRequest` لإرجاع `{ type: 'direct' }`.
 - [x] **332.** تحديث كود `WebRTC Anti-Leak` في فايرفوكس لاستخدام `browser.privacy.network.webRTCIPHandlingPolicy.set({ value: 'disable_non_proxied_udp' })`.
-- [ ] **333.** معالجة `browser.proxy.onError` في فايرفوكس لتفعيل نفس آلية `Auto-Failover` والتنظيف الفوري عند تعطل البروكسي.
+- [x] **333.** معالجة `browser.proxy.onError` في فايرفوكس لتفعيل نفس آلية `Auto-Failover` والتنظيف الفوري عند تعطل البروكسي.
 - [x] **334.** إنشاء طبقة تجريد `browserApi.js` موحدة تستخدم `globalThis.browser ?? globalThis.chrome` لعمل جميع دوال `storage`, `runtime`, `alarms`, `notifications`, `tabs` بسلاسة.
-- [ ] **335.** تعديل `firefox-extension/manifest.json` لاستخدام `action` (MV3) أو `browser_action` (MV2) حسب الإصدار المعتمد وإزالة المفاتيح الخاصة بـ Chrome فقط.
-- [ ] **336.** تحديث CSP في `firefox-extension/manifest.json` لقبول الخطوط والاتصال بـ `https://z-vpn.site` بدون تحذيرات Firefox AMO Validator.
+- [x] **335.** تعديل `firefox-extension/manifest.json` لاستخدام `action` (MV3) أو `browser_action` (MV2) حسب الإصدار المعتمد وإزالة المفاتيح الخاصة بـ Chrome فقط.
+- [x] **336.** تحديث CSP في `firefox-extension/manifest.json` لقبول الخطوط والاتصال بـ `https://z-vpn.site` بدون تحذيرات Firefox AMO Validator.
 - [x] **337.** إعداد ملف Native Messaging Manifest الخاص بفايرفوكس `chrome-extension-host/install/com.zvpn.host.firefox.json` مع `"allowed_extensions": ["zvpn@z-vpn.site"]`.
 - [x] **338.** تحديث `install-windows.ps1` و`install-macos.sh` و`install-linux.sh` لتسجيل مسار Native Messaging لفايرفوكس في `HKCU\Software\Mozilla\NativeMessagingHosts\com.zvpn.host` و`~/.mozilla/native-messaging-hosts/com.zvpn.host.json`.
 - [x] **339.** تعديل `service-worker.js` و`popup.js` في `firefox-extension/` لإرسال `?platform=firefox` عند السحب من الباك إند.
-- [ ] **340.** التحقق من عرض الـ Popup في فايرفوكس (ضبط العرض `380px` ومنع شريط التمرير الأفقي في `popup.css`).
+- [x] **340.** التحقق من عرض الـ Popup في فايرفوكس (ضبط العرض `380px` ومنع شريط التمرير الأفقي في `popup.css`).
 - [ ] **341.** اختبار `Intl.DisplayNames` وقائمة الـ 8 لغات مع RTL في فايرفوكس للتأكد من عدم وجود فروق في الخطوط أو التنسيق.
 - [x] **342.** تطبيق `escapeHtml()` على جميع العناصر المولّدة في `popup.js` لأن مراجعة **Mozilla AMO** ترفض أي `innerHTML` غير معقّم تلقائياً.
 - [ ] **343.** تجنب استخدام أي `eval` أو `new Function` أو سكربتات مضمنة (`inline scripts`) للامتثال التام لمتطلبات مراجعة إضافات فايرفوكس.

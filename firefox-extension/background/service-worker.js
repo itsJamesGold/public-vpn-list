@@ -598,7 +598,18 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
   }
 });
 
-// ─── Message Dispatcher ──────────────────────────────────────────────────────
+// ─── Firefox Proxy Error Failover ─────────────────────────────────────────────
+if (globalThis.browser?.proxy?.onError) {
+  globalThis.browser.proxy.onError.addListener(async (err) => {
+    console.warn('[ZVPN Firefox] Proxy error detected:', err);
+    const activeServer = await getState('connected_server', null);
+    if (activeServer) {
+      await handleServerConnectionFailure(activeServer);
+    }
+  });
+}
+
+// ─── Message Dispatcher & Lifecycle Cleanup ──────────────────────────────────
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   handleMessage(msg).then(sendResponse).catch(e => sendResponse({ error: e.message }));
   return true;
