@@ -28,9 +28,9 @@ if [[ ! -x "$HOST_BIN_SRC" ]]; then
   fi
 fi
 
-INSTALL_DIR="$HOME/.local/share/noctis"
+INSTALL_DIR="$HOME/.local/share/zvpn"
 mkdir -p "$INSTALL_DIR"
-HOST_BIN_DEST="$INSTALL_DIR/noctis-host"
+HOST_BIN_DEST="$INSTALL_DIR/zvpn-host"
 # rm before cp: overwriting a signed Mach-O in place reuses the inode, and the
 # kernel's per-inode code-signing cache keeps the OLD binary's cdhash bound to
 # it. The new bytes then fail signature validation at exec -> "Killed: 9". A
@@ -83,7 +83,7 @@ for dat in geoip.dat geosite.dat; do
   fi
 done
 
-NM_NAME="com.noctis.host"
+NM_NAME="com.zvpn.host"
 
 # Each entry must point to <UserDataDir>/NativeMessagingHosts.
 TARGETS=(
