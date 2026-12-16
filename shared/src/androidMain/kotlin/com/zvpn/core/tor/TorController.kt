@@ -37,9 +37,9 @@ class TorController(
 
         return try {
             val nativeLibDir = context.applicationInfo.nativeLibraryDir
-            val torBinary = File(nativeLibDir, "libtor.so")
-            if (!torBinary.exists()) {
-                val err = "Tor binary (libtor.so) missing in nativeLibraryDir ($nativeLibDir). Ensure extractNativeLibs=true in manifest."
+            val torBinary = getTorBinary()
+            if (torBinary == null || !torBinary.exists()) {
+                val err = "Tor binary (libtor.so) missing in nativeLibraryDir ($nativeLibDir). Ensure app is properly installed."
                 Log.e(TAG, err)
                 onStopped(err)
                 return false
@@ -137,6 +137,30 @@ class TorController(
                 dest.writeText("")
             }
         }
+    }
+
+    private fun getTorBinary(): File? {
+        val nativeLibDir = context.applicationInfo.nativeLibraryDir
+        val sysTor = File(nativeLibDir, "libtor.so")
+        if (sysTor.exists()) return sysTor
+
+        val stagedTor = File(context.filesDir, "tor/libtor.so")
+        if (stagedTor.exists() && stagedTor.length() > 0) {
+            stagedTor.setExecutable(true, false)
+            return stagedTor
+        }
+
+        val extracted = runCatching {
+            context.assets.open("tor/libtor.so").use { input ->
+                stagedTor.parentFile?.mkdirs()
+                stagedTor.outputStream().use { input.copyTo(it) }
+            }
+            stagedTor.setExecutable(true, false)
+            stagedTor
+        }.getOrNull()
+
+        if (extracted != null && extracted.exists()) return extracted
+        return File(nativeLibDir).listFiles()?.firstOrNull { it.name.contains("tor") }
     }
 
     private companion object {

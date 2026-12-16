@@ -210,25 +210,31 @@ fun BrowserScreen(
                     }
                 }
 
-                // ── World-Class Bottom Toolbar ──────────────────────────────────
-                BottomToolbar(
-                    canGoBack = tab.canGoBack || tab.url.isNotBlank(),
-                    canGoForward = tab.canGoForward,
-                    tabCount = controller.tabs.size,
-                    isProtected = live.torCircuitActive || live.routedThroughVpn,
-                    onBack = controller::back,
-                    onForward = controller::forward,
-                    onHome = controller::home,
-                    onTabs = { showTabs = true },
-                    onShare = {
-                        if (tab.url.isNotBlank()) {
-                            platform.shareText(tab.url)
-                        } else {
-                            platform.toast("No active web page to share")
-                        }
-                    },
-                    onMenu = { showMenu = true },
-                )
+                // ── World-Class Bottom Toolbar (Shown only during active web browsing) ──
+                AnimatedVisibility(
+                    visible = tab.url.isNotBlank(),
+                    enter = expandVertically(tween(300)) + fadeIn(tween(300)),
+                    exit = shrinkVertically(tween(200)) + fadeOut(tween(150)),
+                ) {
+                    BottomToolbar(
+                        canGoBack = tab.canGoBack || tab.url.isNotBlank(),
+                        canGoForward = tab.canGoForward,
+                        tabCount = controller.tabs.size,
+                        isProtected = live.torCircuitActive || live.routedThroughVpn,
+                        onBack = controller::back,
+                        onForward = controller::forward,
+                        onHome = controller::home,
+                        onTabs = { showTabs = true },
+                        onShare = {
+                            if (tab.url.isNotBlank()) {
+                                platform.shareText(tab.url)
+                            } else {
+                                platform.toast("No active web page to share")
+                            }
+                        },
+                        onMenu = { showMenu = true },
+                    )
+                }
             }
         }
     }

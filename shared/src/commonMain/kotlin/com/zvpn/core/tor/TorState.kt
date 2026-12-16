@@ -15,6 +15,9 @@ object TorStateHolder {
     private val _state = MutableStateFlow<TorServiceState>(TorServiceState.Stopped)
     val state: StateFlow<TorServiceState> = _state.asStateFlow()
 
+    @Volatile
+    var userSettings: com.zvpn.domain.model.AppSettings? = null
+
     fun update(newState: TorServiceState) {
         _state.value = newState
     }

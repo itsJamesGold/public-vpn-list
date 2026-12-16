@@ -47,7 +47,7 @@ class TorForegroundService : Service() {
     }
 
     private fun startTor() {
-        val settings = com.zvpn.domain.model.AppSettings()
+        val settings = TorStateHolder.userSettings ?: com.zvpn.domain.model.AppSettings()
         torController = TorController(
             context = this,
             settings = settings,
