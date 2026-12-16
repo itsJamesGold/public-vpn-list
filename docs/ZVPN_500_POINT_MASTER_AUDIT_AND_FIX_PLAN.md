@@ -383,10 +383,10 @@
 - [x] **344.** اختبار الإضافة عبر `about:debugging` → `Load Temporary Add-on` على فايرفوكس والتحقق من عمل `SOCKS5` و`HTTP` مباشرة و`VLESS/Trojan/SS/WG` عبر `com.zvpn.host`.
 - [x] **345.** بناء حزمة `.xpi` / `.zip` نظيفة (`zvpn-firefox-extension.zip`) وتوفير رابط تحميلها الرسمي داخل الموقع وفي GitLab/GitHub Releases.
 - [x] **346.** إضافة ملف بناء/تغليف آلي `scripts/build-firefox.ps1` لتحديث `firefox-extension/` وتوليد الحزمة المضغوطة.
-- [ ] **347.** تكييف `popup.js` في فايرفوكس للتعامل مع فتح الروابط في التبويب الجديد (`browser.tabs.create`) وإغلاق الـ Popup تلقائياً بسلاسة.
-- [ ] **348.** معالجة `browser.storage.session` في فايرفوكس (توفير بديل عبر `storage.local` أو متغير ذاكرة للإصدارات الأقدم).
-- [ ] **349.** التحقق من أن `browser.action.setBadgeText` و`setBadgeBackgroundColor` يعملان في فايرفوكس بدون أخطاء.
-- [ ] **350.** إضافة فحص `browser.extension.isAllowedIncognitoAccess()` في فايرفوكس وتنبيه المستخدم عند الحاجة.
+- [x] **347.** تكييف `popup.js` في فايرفوكس للتعامل مع فتح الروابط في التبويب الجديد (`browser.tabs.create`) وإغلاق الـ Popup تلقائياً بسلاسة.
+- [x] **348.** معالجة `browser.storage.session` في فايرفوكس (توفير بديل عبر `storage.local` أو متغير ذاكرة للإصدارات الأقدم).
+- [x] **349.** التحقق من أن `browser.action.setBadgeText` و`setBadgeBackgroundColor` يعملان في فايرفوكس بدون أخطاء.
+- [x] **350.** إضافة فحص `browser.extension.isAllowedIncognitoAccess()` في فايرفوكس وتنبيه المستخدم عند الحاجة.
 - [ ] **351.** تعديل `options.js` في فايرفوكس لإدارة استثناءات المواقع وتمريرها مباشرة إلى `proxy.onRequest`.
 - [ ] **352.** اختبار `browser.proxy.onRequest` في فايرفوكس مع روابط `http://` و`https://` و`ws://` و`wss://`.
 - [ ] **353.** تأمين تعامل `proxy.onRequest` مع طلبات `localhost` و`127.0.0.1` و`z-vpn.site`.
