@@ -101,6 +101,7 @@ fun BrowserScreen(
     userTier: UserTier = UserTier.Free,
     onUpgrade: () -> Unit = {},
     onWatchAd: () -> Unit = {},
+    onOpenServers: () -> Unit = {},
 ) {
     val platform = LocalPlatform.current
     val unlockedFeatures by PointsManager.unlockedFeatures.collectAsState()
@@ -193,6 +194,7 @@ fun BrowserScreen(
                             onOpenShield = { showShieldSheet = true },
                             onOpenTabs = { showTabs = true },
                             onOpenMenu = { showMenu = true },
+                            onOpenServers = onOpenServers,
                         )
                     }
                 }
@@ -384,6 +386,7 @@ private fun NewTabPage(
     onOpenShield: () -> Unit,
     onOpenTabs: () -> Unit,
     onOpenMenu: () -> Unit,
+    onOpenServers: () -> Unit = {},
 ) {
     val cs = MaterialTheme.colorScheme
     val isTorMode = controller.routingMode == BrowserRoutingMode.TorOnion
@@ -391,17 +394,35 @@ private fun NewTabPage(
     val isTorConnecting = controller.torState == BrowserTorState.Connecting
     val searchEngine by BrowserDataManager.selectedSearchEngine.collectAsState()
 
+    val vpnStatus by com.zvpn.core.VpnManager.status.collectAsState()
+    val vpnConnected = vpnStatus.state == com.zvpn.domain.model.ConnectionState.Connected
+    val vpnConnecting = vpnStatus.state == com.zvpn.domain.model.ConnectionState.Connecting || vpnStatus.state == com.zvpn.domain.model.ConnectionState.Disconnecting
+
+    var showVpnDisconnectConfirmDialog by remember { mutableStateOf(false) }
+
     val routeState = when {
-        !isTorMode -> RouteState.On
-        isTorConnected -> RouteState.On
-        isTorConnecting -> RouteState.Connecting
-        else -> RouteState.Off
+        isTorMode -> when {
+            isTorConnected -> RouteState.On
+            isTorConnecting -> RouteState.Connecting
+            else -> RouteState.Off
+        }
+        else -> when {
+            vpnConnected -> RouteState.On
+            vpnConnecting -> RouteState.Connecting
+            else -> RouteState.Off
+        }
     }
     val statusText = when {
-        !isTorMode -> "Browsing through VPN"
-        isTorConnected -> "Connected through Tor"
-        isTorConnecting -> "Connecting to Tor… ${controller.torProgress}%"
-        else -> "Tor is off"
+        isTorMode -> when {
+            isTorConnected -> "Connected through Tor"
+            isTorConnecting -> "Connecting to Tor… ${controller.torProgress}%"
+            else -> "Tor is off"
+        }
+        else -> when {
+            vpnConnected -> "Browsing through VPN"
+            vpnConnecting -> "Connecting to VPN…"
+            else -> "VPN is off"
+        }
     }
 
     // A single entrance for the whole page.
@@ -639,11 +660,9 @@ private fun NewTabPage(
                             Button(
                                 onClick = {
                                     if (vpnConnected) {
-                                        com.zvpn.core.VpnManager.onStopping()
-                                        com.zvpn.core.VpnManager.onDisconnected()
-                                        platform.toast("VPN disconnected")
+                                        showVpnDisconnectConfirmDialog = true
                                     } else {
-                                        platform.toast("Select a VPN server to connect")
+                                        onOpenServers()
                                     }
                                 },
                                 shape = RoundedCornerShape(12.dp),
@@ -663,6 +682,31 @@ private fun NewTabPage(
                         }
                     }
                 }
+            }
+
+            if (showVpnDisconnectConfirmDialog) {
+                AlertDialog(
+                    onDismissRequest = { showVpnDisconnectConfirmDialog = false },
+                    title = { Text("Disconnect VPN?") },
+                    text = { Text("Disconnecting VPN will stop encrypted traffic routing.") },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                showVpnDisconnectConfirmDialog = false
+                                com.zvpn.core.VpnManager.onStopping()
+                                com.zvpn.core.VpnManager.onDisconnected()
+                                platform.toast("VPN disconnected")
+                            }
+                        ) {
+                            Text("Disconnect", color = cs.error)
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showVpnDisconnectConfirmDialog = false }) {
+                            Text("Cancel")
+                        }
+                    }
+                )
             }
 
             Spacer(Modifier.height(28.dp))
