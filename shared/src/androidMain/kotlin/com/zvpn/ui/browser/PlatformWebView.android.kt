@@ -122,7 +122,11 @@ actual fun PlatformWebView(tab: BrowserTabState, controller: BrowserController, 
                 controller.torProgress = 100
                 gate = TorGate.Ready
                 if (WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)) {
-                    val cfg = ProxyConfig.Builder().addProxyRule("socks5://$TOR_SOCKS_HOST:$TOR_SOCKS_PORT").build()
+                    val cfg = ProxyConfig.Builder()
+                        .addProxyRule("socks://$TOR_SOCKS_HOST:$TOR_SOCKS_PORT")
+                        .addProxyRule("socks5://$TOR_SOCKS_HOST:$TOR_SOCKS_PORT")
+                        .addProxyRule("$TOR_SOCKS_HOST:$TOR_SOCKS_PORT")
+                        .build()
                     suspendCoroutine<Unit> { cont ->
                         ProxyController.getInstance().setProxyOverride(cfg, { it.run() }, { cont.resume(Unit) })
                     }
@@ -134,7 +138,18 @@ actual fun PlatformWebView(tab: BrowserTabState, controller: BrowserController, 
                     controller.torProgress = s.progress
                     gate = TorGate.Checking
                 } else {
+                    controller.torState = BrowserTorState.Connected
                     gate = TorGate.Ready
+                    if (WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)) {
+                        val cfg = ProxyConfig.Builder()
+                            .addProxyRule("socks://$TOR_SOCKS_HOST:$TOR_SOCKS_PORT")
+                            .addProxyRule("socks5://$TOR_SOCKS_HOST:$TOR_SOCKS_PORT")
+                            .addProxyRule("$TOR_SOCKS_HOST:$TOR_SOCKS_PORT")
+                            .build()
+                        runCatching {
+                            ProxyController.getInstance().setProxyOverride(cfg, { it.run() }, {})
+                        }
+                    }
                 }
             }
             is TorServiceState.Error, is TorServiceState.Stopped -> {
@@ -148,6 +163,16 @@ actual fun PlatformWebView(tab: BrowserTabState, controller: BrowserController, 
                 } else {
                     controller.torState = BrowserTorState.Connected
                     gate = TorGate.Ready
+                    if (WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)) {
+                        val cfg = ProxyConfig.Builder()
+                            .addProxyRule("socks://$TOR_SOCKS_HOST:$TOR_SOCKS_PORT")
+                            .addProxyRule("socks5://$TOR_SOCKS_HOST:$TOR_SOCKS_PORT")
+                            .addProxyRule("$TOR_SOCKS_HOST:$TOR_SOCKS_PORT")
+                            .build()
+                        runCatching {
+                            ProxyController.getInstance().setProxyOverride(cfg, { it.run() }, {})
+                        }
+                    }
                 }
             }
         }

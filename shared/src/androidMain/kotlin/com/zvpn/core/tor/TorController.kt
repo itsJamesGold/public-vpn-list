@@ -62,7 +62,8 @@ class TorController(
 
             val dataDir = File(context.filesDir, "tor_data").apply { mkdirs() }
             val torrc = File(torDir, "torrc").apply {
-                writeText(TorConfigBuilder.build(settings, nativeLibDir, torDir, dataDir, upstreamSocksPort))
+                val effectiveSettings = if (settings.torBridgesMode == "default") settings.copy(torBridgesMode = "none") else settings
+                writeText(TorConfigBuilder.build(effectiveSettings, nativeLibDir, torDir, dataDir, upstreamSocksPort))
             }
 
             val cmd = mutableListOf(
