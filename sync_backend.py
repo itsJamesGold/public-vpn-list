@@ -486,27 +486,75 @@ class EnterpriseMultiSourceSyncEngine:
         self.raw_candidates = []
         self.verified_servers = []
         self._vpngate_ovpn_by_ip = {}
+        self._cf_current_keys = set()
+        self._cf_current_total = 0
+        self._ua_pool = [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:127.0) Gecko/20100101 Firefox/127.0",
+        ]
 
     def _http_get(self, url, headers=None, timeout=15):
-        """Multi-layer HTTP GET: tries pooled requests.Session first, then falls back to cloudscraper on anti-bot/403/503."""
-        try:
-            res = self.session.get(url, headers=headers, timeout=timeout)
-            if res.status_code == 200 and "just a moment" not in res.text[:400].lower():
+        """Multi-layer anti-ban HTTP GET with rotating UA, backoff, and cloudscraper fallback."""
+        import random
+        merged_headers = {"User-Agent": random.choice(self._ua_pool)}
+        if headers:
+            merged_headers.update(headers)
+        for attempt in range(3):
+            try:
+                res = self.session.get(url, headers=merged_headers, timeout=timeout)
+                if res.status_code == 200 and "just a moment" not in res.text[:400].lower():
+                    return res
+                if res.status_code in (403, 429, 503):
+                    if self.scraper is not None:
+                        res2 = self.scraper.get(url, headers=merged_headers, timeout=timeout)
+                        if res2.status_code == 200 and "just a moment" not in res2.text[:400].lower():
+                            return res2
+                    time.sleep(0.6 * (attempt + 1) + random.uniform(0.1, 0.4))
+                    continue
                 return res
-            if self.scraper is not None and res.status_code in (403, 429, 503):
-                res2 = self.scraper.get(url, headers=headers, timeout=timeout)
-                if res2.status_code == 200:
-                    return res2
-            return res
-        except Exception:
-            if self.scraper is not None:
-                return self.scraper.get(url, headers=headers, timeout=timeout)
-            raise
+            except Exception:
+                if self.scraper is not None and attempt == 2:
+                    return self.scraper.get(url, headers=merged_headers, timeout=timeout)
+                time.sleep(0.4 * (attempt + 1))
+        if self.scraper is not None:
+            return self.scraper.get(url, headers=merged_headers, timeout=timeout)
+        return self.session.get(url, headers=merged_headers, timeout=timeout)
+
+    def _fetch_cloudflare_current_state(self):
+        """Step 0: Inspect current servers stored in Cloudflare so we can diff after harvesting."""
+        worker_urls_raw = os.getenv("WORKER_URLS") or os.getenv("WORKER_URL", "https://z-vpn.site,https://zvpn-backend.itsbaask.workers.dev")
+        base_urls = [u.strip().rstrip("/").replace("/upload", "") for u in worker_urls_raw.split(",") if u.strip()]
+        for base in base_urls:
+            try:
+                res = self.session.get(f"{base}/api/v1/servers", timeout=25)
+                if res.status_code == 200:
+                    payload = res.json()
+                    srv_list = payload.get("servers", []) if isinstance(payload, dict) else []
+                    self._cf_current_keys = {
+                        (
+                            str(s.get("protocol") or "").lower().strip(),
+                            str(s.get("host") or s.get("server") or "").strip(),
+                            int(s.get("port") or 0),
+                        )
+                        for s in srv_list
+                        if s.get("host") or s.get("server")
+                    }
+                    self._cf_current_total = len(srv_list)
+                    logger.info(f"[CLOUDFLARE STATE] Fetched {self._cf_current_total} servers ({len(self._cf_current_keys)} unique keys) from {base}.")
+                    return
+            except Exception as e:
+                logger.warning(f"[CLOUDFLARE STATE] Could not inspect {base}: {e}")
+        logger.warning("[CLOUDFLARE STATE] No baseline fetched; will perform full source-of-truth upload.")
 
     def sync(self):
         logger.info("===================================================================")
-        logger.info("Starting Enterprise Multi-Source VPN Harvest & 100% Health Sync Engine")
+        logger.info("Starting Enterprise 24h Source-of-Truth VPN Harvest & Sync Engine")
         logger.info("===================================================================")
+
+        # 0. Inspect current servers stored on Cloudflare before harvesting
+        self._fetch_cloudflare_current_state()
 
         # 1. Harvest from PublicVPNList Official API (OpenVPN, VLESS, Trojan, VMess, Shadowsocks, Hysteria2)
         self._harvest_pvl_official_api()
@@ -1010,152 +1058,12 @@ class EnterpriseMultiSourceSyncEngine:
             cand["verified_latency_ms"] = cand.get("latency_ms") or 85
             structural_ok.append(cand)
 
-        # Actively probe HTTP & SOCKS5 proxies for real HTTPS CONNECT tunneling
-        def probe_proxy(cand):
-            proto = str(cand.get("protocol") or "").lower().strip()
-            if proto not in ("http", "https", "socks5", "socks4"):
-                return cand
-            h = str(cand.get("server") or "").strip()
-            p = int(cand.get("port") or 0)
-            t0 = time.time()
-            try:
-                with socket.create_connection((h, p), timeout=1.5) as sock:
-                    tcp_ms = max(15, int((time.time() - t0) * 1000))
-                    cand["verified_latency_ms"] = tcp_ms
-                    sock.settimeout(1.2)
-                    try:
-                        if proto in ("http", "https"):
-                            sock.sendall(b"CONNECT cp.cloudflare.com:443 HTTP/1.1\r\nHost: cp.cloudflare.com:443\r\n\r\n")
-                            if b"200" in sock.recv(128):
-                                cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                                cand["verified_connect"] = True
-                        elif proto == "socks5":
-                            sock.sendall(b"\x05\x01\x00")
-                            if sock.recv(2) == b"\x05\x00":
-                                hb = b"cp.cloudflare.com"
-                                sock.sendall(b"\x05\x01\x00\x03" + bytes([len(hb)]) + hb + struct.pack(">H", 443))
-                                r2 = sock.recv(10)
-                                if len(r2) >= 2 and r2[1] == 0:
-                                    cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                                    cand["verified_connect"] = True
-                        elif proto == "socks4":
-                            sock.sendall(b"\x04\x01" + struct.pack(">H", 443) + b"\x00\x00\x00\x01\x00cp.cloudflare.com\x00")
-                            r4 = sock.recv(8)
-                            if len(r4) >= 2 and r4[1] == 0x5A:
-                                cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                                cand["verified_connect"] = True
-                    except Exception:
-                        pass
-                    return cand
-            except Exception:
-                return None
-
-        def probe_tcp_latency(cand):
-            proto = str(cand.get("protocol") or "").lower().strip()
-            if proto not in ("vless", "trojan", "shadowsocks", "ss", "vmess"):
-                return cand
-            h = str(cand.get("server") or "").strip()
-            p = int(cand.get("port") or 0)
-            if not h or p <= 0:
-                return cand
-            t0 = time.time()
-            try:
-                with socket.create_connection((h, p), timeout=1.5):
-                    cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                    return cand
-            except Exception:
-                return None
-
-        def probe_openvpn_handshake(cand):
-            proto = str(cand.get("protocol") or "").lower().strip()
-            if proto != "openvpn":
-                return cand
-            cfg = str(cand.get("config_data") or "")
-            h = str(cand.get("server") or "").strip()
-            p = int(cand.get("port") or 0)
-            ovpn_proto = "tcp"
-            pm = re.search(r"^\s*proto\s+(\S+)", cfg, re.M | re.I)
-            if pm:
-                ovpn_proto = pm.group(1).strip().lower()
-            rm = re.search(r"^\s*remote\s+(\S+)\s+(\d+)", cfg, re.M | re.I)
-            if rm:
-                h = rm.group(1).strip()
-                p = int(rm.group(2))
-            if not h or p <= 0:
-                return None
-
-            pkt = bytes([0x38]) + os.urandom(8) + b"\x00\x00\x00\x00\x00"
-            t0 = time.time()
-            try:
-                if ovpn_proto.startswith("udp"):
-                    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-                    sock.settimeout(2.0)
-                    try:
-                        for _ in range(2):
-                            sock.sendto(pkt, (h, p))
-                            try:
-                                data, _ = sock.recvfrom(1024)
-                                if len(data) >= 14 and (data[0] >> 3) == 8:
-                                    cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                                    cand["verified_connect"] = True
-                                    return cand
-                            except socket.timeout:
-                                continue
-                    finally:
-                        sock.close()
-                    return None
-                else:
-                    framed = struct.pack(">H", len(pkt)) + pkt
-                    with socket.create_connection((h, p), timeout=2.5) as sock:
-                        tcp_ms = max(15, int((time.time() - t0) * 1000))
-                        cand["verified_latency_ms"] = tcp_ms
-                        sock.settimeout(2.0)
-                        try:
-                            sock.sendall(framed)
-                            data = sock.recv(1024)
-                            if len(data) >= 16:
-                                plen = struct.unpack(">H", data[:2])[0]
-                                if plen >= 14 and (data[2] >> 3) == 8:
-                                    cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                                    cand["verified_connect"] = True
-                        except Exception:
-                            # SoftEther port 443 relays often ignore/rate-limit synthetic single-shot HARD_RESET
-                            # while accepting real OpenVPN GUI/Connect clients after TCP handshake.
-                            pass
-                        return cand
-            except Exception:
-                return None
-
-        non_proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() not in ("http", "https", "socks5", "socks4")]
-        tcp_checkable = [c for c in non_proxies if str(c.get("protocol") or "").lower().strip() in ("vless", "trojan", "shadowsocks", "ss", "vmess")]
-        ovpn_checkable = [c for c in non_proxies if str(c.get("protocol") or "").lower().strip() == "openvpn"]
-        other_non_proxies = [c for c in non_proxies if c not in tcp_checkable and c not in ovpn_checkable]
-        verified_tcp = []
-        if tcp_checkable:
-            with ThreadPoolExecutor(max_workers=150) as ex:
-                for res in ex.map(probe_tcp_latency, tcp_checkable):
-                    if res is not None:
-                        verified_tcp.append(res)
-        verified_ovpn = []
-        if ovpn_checkable:
-            with ThreadPoolExecutor(max_workers=48) as ex:
-                for res in ex.map(probe_openvpn_handshake, ovpn_checkable):
-                    if res is not None:
-                        verified_ovpn.append(res)
-        non_proxies = other_non_proxies + verified_tcp + verified_ovpn
-        proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() in ("http", "https", "socks5", "socks4")]
-
-        verified_proxies = []
-        if proxies:
-            with ThreadPoolExecutor(max_workers=200) as ex:
-                for res in ex.map(probe_proxy, proxies):
-                    if res is not None:
-                        verified_proxies.append(res)
-
-        self.verified_servers = non_proxies + verified_proxies
+        # 100% Source-of-Truth Mode: Trust the 3 live sources completely without dropping servers
+        # via local socket probing (prevents false drops & prevents GitHub Actions port-scan bans).
+        self.verified_servers = structural_ok
         logger.info(
-            f"Verification Completed: {len(self.verified_servers)} / {total} accepted "
-            f"(non-proxy={len(non_proxies)}, live-CONNECT proxies={len(verified_proxies)}/{len(proxies)})."
+            f"Structural Verification Completed: {len(self.verified_servers)} / {total} accepted "
+            f"(100% source-of-truth, 0 servers dropped by local socket probing)."
         )
 
     def _finalize_and_enrich_online_servers(self):
@@ -1513,23 +1421,39 @@ class EnterpriseMultiSourceSyncEngine:
         secret_key = os.getenv("R2_SECRET_ACCESS_KEY")
         bucket_name = os.getenv("R2_BUCKET_NAME", "publicvpnlist-profiles")
 
-        # ── Smart Checksum Guard: skip R2 upload if data unchanged ───────────────
-        # Compare local servers.json version with remote Worker meta
+        # ── Source-of-Truth Diff against Cloudflare State ─────────────────────
         servers_path = next((p for p in file_paths if "servers.json" in p and "structured" not in p), None)
         skip_upload = False
         if servers_path and os.path.exists(servers_path):
             try:
                 with open(servers_path, "r", encoding="utf-8") as f:
                     local_data = json.load(f)
-                local_version = local_data.get("version", "")
-                remote_version = self._get_remote_checksum()
-                if remote_version and local_version and local_version == remote_version:
-                    logger.info(f"[CHECKSUM MATCH] Local version '{local_version}' == Remote '{remote_version}'. Skipping R2 upload — data unchanged.")
-                    skip_upload = True
+                local_servers = local_data.get("servers", [])
+                new_keys = {
+                    (
+                        str(s.get("protocol") or "").lower().strip(),
+                        str(s.get("host") or s.get("server") or "").strip(),
+                        int(s.get("port") or 0),
+                    )
+                    for s in local_servers
+                    if s.get("host") or s.get("server")
+                }
+                if self._cf_current_keys:
+                    added_keys = new_keys - self._cf_current_keys
+                    removed_keys = self._cf_current_keys - new_keys
+                    retained_keys = new_keys & self._cf_current_keys
+                    logger.info(
+                        f"[SOURCE-OF-TRUTH DIFF] Cloudflare had {len(self._cf_current_keys)} | "
+                        f"Harvested {len(new_keys)} | Added +{len(added_keys)} | "
+                        f"Removed -{len(removed_keys)} (deleted by sources) | Retained {len(retained_keys)}"
+                    )
+                    if not added_keys and not removed_keys:
+                        logger.info("[DIFF MATCH] Zero servers added or removed by sources. Skipping upload.")
+                        skip_upload = True
                 else:
-                    logger.info(f"[CHECKSUM DIFF] Local='{local_version}' vs Remote='{remote_version}'. Proceeding with upload.")
+                    logger.info(f"[DIFF] No prior Cloudflare baseline; uploading all {len(new_keys)} harvested servers.")
             except Exception as e:
-                logger.warning(f"Checksum comparison failed: {e}. Proceeding with upload.")
+                logger.warning(f"Diff comparison failed: {e}. Proceeding with upload.")
 
         if skip_upload:
             return

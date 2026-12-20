@@ -1237,9 +1237,9 @@ self.addEventListener('fetch', (e) => {
         return res;
       }
 
-      // ── 4.0c Dedicated Desktop & Android Datasets (/api/v1/servers/desktop, /api/v1/servers/android) ──
-      if ((pathname === '/api/v1/servers/desktop' || pathname === '/servers_desktop.json' || pathname === '/api/v1/servers/android' || pathname === '/servers_android.json') && request.method === 'GET') {
-        const isDesktop = pathname.includes('desktop');
+      // ── 4.0c Dedicated Desktop, Linux, Windows, macOS & Android Datasets ──
+      if ((pathname === '/api/v1/servers/desktop' || pathname === '/servers_desktop.json' || pathname === '/api/v1/servers/linux' || pathname === '/api/v1/servers/windows' || pathname === '/api/v1/servers/macos' || pathname === '/api/v1/servers/android' || pathname === '/servers_android.json') && request.method === 'GET') {
+        const isDesktop = pathname.includes('desktop') || pathname.includes('linux') || pathname.includes('windows') || pathname.includes('macos');
         const r2Key = isDesktop ? 'servers_desktop.json' : 'servers_android.json';
         const r2Obj = await env.SERVERS_BUCKET.get(r2Key);
         if (r2Obj) {

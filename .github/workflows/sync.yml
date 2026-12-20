@@ -2,21 +2,23 @@ name: VPN Sources Sync and R2 Deployment
 
 on:
   schedule:
-    - cron: '0 */6 * * *'  # Runs every 6 hours
+    - cron: '17 3 * * *'  # Runs once every 24 hours at 03:17 UTC (off-peak anti-ban)
   workflow_dispatch:      # Allows manual trigger from GitHub UI
 
+concurrency:
+  group: zvpn-24h-source-sync
+  cancel-in-progress: true
+
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          persist-credentials: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -30,9 +32,9 @@ jobs:
 
       - name: Download GeoLite2 MaxMind Database
         run: |
-          test -f GeoLite2-Country.mmdb || curl -L -o GeoLite2-Country.mmdb https://raw.githubusercontent.com/alireza0/GeoLite2-Country.mmdb/main/GeoLite2-Country.mmdb || true
+          test -f GeoLite2-Country.mmdb || curl -fsSL -o GeoLite2-Country.mmdb https://raw.githubusercontent.com/alireza0/GeoLite2-Country.mmdb/main/GeoLite2-Country.mmdb || true
 
-      - name: Run Enterprise Sync and Deploy to R2 & Dual Workers
+      - name: Run 24h Source-of-Truth Sync (Cloudflare Diff + Multi-Source Harvest)
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -45,30 +47,3 @@ jobs:
           WORKER_URLS: ${{ secrets.WORKER_URLS || 'https://z-vpn.site,https://zvpn-backend.itsbaask.workers.dev' }}
         run: |
           python sync_backend.py
-
-      - name: Check if data actually changed
-        id: check_changes
-        run: |
-          LOCAL_VERSION=$(python3 -c "import json; d=json.load(open('output/servers.json')); print(f\"{d.get('version','')}:{d.get('total_servers','')}\")" 2>/dev/null || echo "")
-          echo "Local version: $LOCAL_VERSION"
-
-          REMOTE_VERSION=$(curl -sf https://z-vpn.site/api/v1/meta \
-            | python3 -c "import sys,json; d=json.load(sys.stdin); print(f\"{d.get('version','')}:{d.get('total_servers','')}\")" 2>/dev/null || echo "")
-          echo "Remote version: $REMOTE_VERSION"
-
-          if [ -n "$LOCAL_VERSION" ] && [ "$LOCAL_VERSION" = "$REMOTE_VERSION" ]; then
-            echo "data_changed=false" >> "$GITHUB_OUTPUT"
-            echo "Data unchanged – skipping git commit and push."
-          else
-            echo "data_changed=true" >> "$GITHUB_OUTPUT"
-            echo "Data changed – will commit and push."
-          fi
-
-      - name: Commit and Push Updated Servers to Repository
-        if: steps.check_changes.outputs.data_changed == 'true'
-        continue-on-error: true
-        run: |
-          git config --global user.name "ZVPN Bot"
-          git config --global user.email "bot@z-vpn.site"
-          BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
-          git diff --quiet && git diff --staged --quiet || (git add output/ && git commit -m "Auto-sync VPN servers & deploy R2 payload [skip ci]" && git pull --rebase origin $BRANCH_NAME && git push origin $BRANCH_NAME)
