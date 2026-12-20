@@ -447,6 +447,19 @@ def parse_server_endpoint(uri: str, proto: str) -> tuple:
             parts = hp.split(":")
             host = parts[0]
             port = int(parts[1])
+        elif uri.startswith("vmess://"):
+            body = uri[8:].split("#")[0].strip()
+            if "@" in body:
+                hp = body.rsplit("@", 1)[1].split("?")[0].split("/")[0]
+                parts = hp.split(":")
+                host = parts[0]
+                port = int(parts[1])
+            else:
+                b = body + "=" * (-len(body) % 4)
+                dec = base64.urlsafe_b64decode(b).decode("utf-8", errors="ignore")
+                obj = json.loads(dec)
+                host = str(obj.get("add") or "").strip()
+                port = int(obj.get("port") or 0)
         elif "://" in uri:
             body = uri.split("://", 1)[1].split("#")[0].split("?")[0].split("/")[0]
             if "@" in body:
@@ -661,7 +674,7 @@ class EnterpriseMultiSourceSyncEngine:
             return None
 
         if dl_jobs:
-            with ThreadPoolExecutor(max_workers=24) as ex:
+            with ThreadPoolExecutor(max_workers=6) as ex:
                 for item in ex.map(fetch_proto_uri, dl_jobs):
                     if item:
                         dedup = f"{item['protocol']}_{item['server']}_{item['port']}"
@@ -1007,32 +1020,35 @@ class EnterpriseMultiSourceSyncEngine:
             t0 = time.time()
             try:
                 with socket.create_connection((h, p), timeout=1.5) as sock:
-                    sock.settimeout(1.5)
-                    if proto in ("http", "https"):
-                        sock.sendall(b"CONNECT cp.cloudflare.com:443 HTTP/1.1\r\nHost: cp.cloudflare.com:443\r\n\r\n")
-                        resp = sock.recv(128)
-                        if b"200" in resp:
-                            cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                            return cand
-                    elif proto == "socks5":
-                        sock.sendall(b"\x05\x01\x00")
-                        if sock.recv(2) == b"\x05\x00":
-                            hb = b"cp.cloudflare.com"
-                            sock.sendall(b"\x05\x01\x00\x03" + bytes([len(hb)]) + hb + struct.pack(">H", 443))
-                            r2 = sock.recv(10)
-                            if len(r2) >= 2 and r2[1] == 0:
+                    tcp_ms = max(15, int((time.time() - t0) * 1000))
+                    cand["verified_latency_ms"] = tcp_ms
+                    sock.settimeout(1.2)
+                    try:
+                        if proto in ("http", "https"):
+                            sock.sendall(b"CONNECT cp.cloudflare.com:443 HTTP/1.1\r\nHost: cp.cloudflare.com:443\r\n\r\n")
+                            if b"200" in sock.recv(128):
                                 cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                                return cand
-                    elif proto == "socks4":
-                        # SOCKS4a CONNECT to cp.cloudflare.com:443
-                        sock.sendall(b"\x04\x01" + struct.pack(">H", 443) + b"\x00\x00\x00\x01\x00cp.cloudflare.com\x00")
-                        r4 = sock.recv(8)
-                        if len(r4) >= 2 and r4[1] == 0x5A:
-                            cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                            return cand
+                                cand["verified_connect"] = True
+                        elif proto == "socks5":
+                            sock.sendall(b"\x05\x01\x00")
+                            if sock.recv(2) == b"\x05\x00":
+                                hb = b"cp.cloudflare.com"
+                                sock.sendall(b"\x05\x01\x00\x03" + bytes([len(hb)]) + hb + struct.pack(">H", 443))
+                                r2 = sock.recv(10)
+                                if len(r2) >= 2 and r2[1] == 0:
+                                    cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
+                                    cand["verified_connect"] = True
+                        elif proto == "socks4":
+                            sock.sendall(b"\x04\x01" + struct.pack(">H", 443) + b"\x00\x00\x00\x01\x00cp.cloudflare.com\x00")
+                            r4 = sock.recv(8)
+                            if len(r4) >= 2 and r4[1] == 0x5A:
+                                cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
+                                cand["verified_connect"] = True
+                    except Exception:
+                        pass
+                    return cand
             except Exception:
                 return None
-            return None
 
         def probe_tcp_latency(cand):
             proto = str(cand.get("protocol") or "").lower().strip()
