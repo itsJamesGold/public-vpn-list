@@ -1,18 +1,18 @@
 /* ─── ZVPN Chrome Extension — Premium Native App Design ───────────────── */
 :root {
-  --bg:             #0b0e14;
-  --bg-card:        #12161f;
-  --bg-elevated:    #171c28;
-  --bg-hover:       #1e2434;
+  --bg:             #07090e;
+  --bg-card:        #0e121b;
+  --bg-elevated:    #141926;
+  --bg-hover:       #1a2030;
   --text:           #f3f4f8;
-  --text-muted:     #8c90a2;
+  --text-muted:     #8e95a8;
   --text-dim:       #5d6275;
   --accent:         #c6ff00;
   --accent-2:       #94a3b8;
   --accent-glow:    rgba(198, 255, 0, 0.16);
   --accent-glow-sm: rgba(198, 255, 0, 0.08);
-  --border:         rgba(255, 255, 255, 0.08);
-  --border-active:  #2f364e;
+  --border:         rgba(255, 255, 255, 0.075);
+  --border-active:  rgba(198, 255, 0, 0.38);
   --danger:         #ff4757;
   --danger-glow:    rgba(255, 71, 87, 0.25);
   --success:        #2ed573;
@@ -660,4 +660,17 @@ body {
   display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 9px; font-weight: 800;
   background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25);
   text-transform: uppercase;
+}
+.shield-pill-btn {
+  padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--bg-elevated); color: var(--text-muted); font-size: 10px; font-weight: 800;
+  cursor: pointer; white-space: nowrap; transition: var(--transition); font-family: inherit;
+}
+.shield-pill-btn.active {
+  background: rgba(198, 255, 0, 0.12); border-color: rgba(198, 255, 0, 0.35); color: var(--accent);
+}
+.shield-pill-btn:hover { border-color: var(--accent); }
+.spinning { animation: spin .7s linear infinite; }
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 1px solid var(--accent); outline-offset: 1px;
 }

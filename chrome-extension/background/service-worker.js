@@ -629,6 +629,13 @@ async function handleMessage(msg) {
       return { ok: true };
     }
 
+    case 'SET_WEBRTC': {
+      const enabled = Boolean(msg.enabled);
+      await setState('webrtc_shield', enabled);
+      await setWebRTCShield(enabled);
+      return { ok: true, enabled };
+    }
+
     case 'GET_SERVERS': {
       const servers = await fetchSupportedServersFromBackend(Boolean(msg.forceRefresh));
       return { servers };

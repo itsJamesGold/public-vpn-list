@@ -150,13 +150,27 @@ document.addEventListener('DOMContentLoaded', async () => {
 async function refreshEngineStatus() {
   const banner = $('engineBanner');
   const txt = $('engineStatusText');
-  const btn = $('engineInstallBtn');
-  if (!banner || !txt || !btn) return;
+  const webrtcBtn = $('webrtcQuickBtn');
+  if (!banner || !txt) return;
 
   helperInstalled = true;
   banner.className = 'engine-banner ready';
   txt.textContent = 'Browser Proxy Ready · Zero Setup';
-  btn.style.display = 'none';
+  if (webrtcBtn) {
+    const st = await chrome.storage.local.get('webrtc_shield').catch(() => ({}));
+    let enabled = st.webrtc_shield !== false;
+    const paint = () => {
+      webrtcBtn.classList.toggle('active', enabled);
+      webrtcBtn.textContent = enabled ? '🛡️ WebRTC ON' : '🛡️ WebRTC OFF';
+    };
+    paint();
+    webrtcBtn.onclick = async () => {
+      enabled = !enabled;
+      paint();
+      await send({ type: 'SET_WEBRTC', enabled });
+      showToast(enabled ? '🛡️ WebRTC Leak Shield Enabled' : 'WebRTC Leak Shield Paused');
+    };
+  }
 }
 
 // ─── Apply Locale & RTL ───────────────────────────────────────────────────────
@@ -504,8 +518,10 @@ function setupCatalogSearch() {
   if (refreshBtn) {
     refreshBtn.addEventListener('click', async () => {
       refreshBtn.disabled = true;
+      refreshBtn.classList.add('spinning');
       showToast('↻ Refreshing servers…');
       await loadServersDataset(true);
+      refreshBtn.classList.remove('spinning');
       refreshBtn.disabled = false;
       showToast(`✓ ${cachedServers.length} servers loaded`);
     });
