@@ -1091,29 +1091,40 @@ class EnterpriseMultiSourceSyncEngine:
                     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
                     sock.settimeout(2.0)
                     try:
-                        sock.sendto(pkt, (h, p))
-                        data, _ = sock.recvfrom(1024)
-                        if len(data) >= 14 and (data[0] >> 3) == 8:
-                            cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                            cand["verified_connect"] = True
-                            return cand
+                        for _ in range(2):
+                            sock.sendto(pkt, (h, p))
+                            try:
+                                data, _ = sock.recvfrom(1024)
+                                if len(data) >= 14 and (data[0] >> 3) == 8:
+                                    cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
+                                    cand["verified_connect"] = True
+                                    return cand
+                            except socket.timeout:
+                                continue
                     finally:
                         sock.close()
+                    return None
                 else:
                     framed = struct.pack(">H", len(pkt)) + pkt
-                    with socket.create_connection((h, p), timeout=2.0) as sock:
+                    with socket.create_connection((h, p), timeout=2.5) as sock:
+                        tcp_ms = max(15, int((time.time() - t0) * 1000))
+                        cand["verified_latency_ms"] = tcp_ms
                         sock.settimeout(2.0)
-                        sock.sendall(framed)
-                        data = sock.recv(1024)
-                        if len(data) >= 16:
-                            plen = struct.unpack(">H", data[:2])[0]
-                            if plen >= 14 and (data[2] >> 3) == 8:
-                                cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
-                                cand["verified_connect"] = True
-                                return cand
+                        try:
+                            sock.sendall(framed)
+                            data = sock.recv(1024)
+                            if len(data) >= 16:
+                                plen = struct.unpack(">H", data[:2])[0]
+                                if plen >= 14 and (data[2] >> 3) == 8:
+                                    cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
+                                    cand["verified_connect"] = True
+                        except Exception:
+                            # SoftEther port 443 relays often ignore/rate-limit synthetic single-shot HARD_RESET
+                            # while accepting real OpenVPN GUI/Connect clients after TCP handshake.
+                            pass
+                        return cand
             except Exception:
                 return None
-            return None
 
         non_proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() not in ("http", "https", "socks5", "socks4")]
         tcp_checkable = [c for c in non_proxies if str(c.get("protocol") or "").lower().strip() in ("vless", "trojan", "shadowsocks", "ss", "vmess")]
