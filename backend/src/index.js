@@ -883,10 +883,13 @@ self.addEventListener('fetch', (e) => {
         const cached = MEMORY_SERVERS_CACHE;
         const list = cached?.servers || [];
         const countsByProto = {};
+        const countsBySource = {};
         const countriesSet = new Set();
         for (const s of list) {
           const p = (s.protocol || 'unknown').toLowerCase();
+          const src = (s.source_name || 'unknown').toLowerCase();
           countsByProto[p] = (countsByProto[p] || 0) + 1;
+          countsBySource[src] = (countsBySource[src] || 0) + 1;
           if (s.country_code || s.country) countriesSet.add(s.country_code || s.country);
         }
         const meta = {
@@ -895,6 +898,7 @@ self.addEventListener('fetch', (e) => {
           total_servers: cached ? cached.total_servers : null,
           total_countries: countriesSet.size || null,
           counts_by_protocol: countsByProto,
+          counts_by_source: countsBySource,
           cache_warm: !!cached,
           cache_age_seconds: cached ? Math.floor((Date.now() - MEMORY_SERVERS_TIME) / 1000) : null,
           hierarchy_warm: !!MEMORY_HIERARCHY_CACHE,
@@ -1223,6 +1227,34 @@ self.addEventListener('fetch', (e) => {
         const list = (processed?.data?.servers || [])
           .filter(s => browserAllowed.has((s.protocol || '').toLowerCase()))
           .map(({ config_data, ...rest }) => rest);
+        const res = jsonResponse({
+          schema_version: 2,
+          version: processed?.data?.version || null,
+          total_servers: list.length,
+          servers: list
+        }, 200, corsHeaders);
+        res.headers.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
+        return res;
+      }
+
+      // ── 4.0c Dedicated Desktop & Android Datasets (/api/v1/servers/desktop, /api/v1/servers/android) ──
+      if ((pathname === '/api/v1/servers/desktop' || pathname === '/servers_desktop.json' || pathname === '/api/v1/servers/android' || pathname === '/servers_android.json') && request.method === 'GET') {
+        const isDesktop = pathname.includes('desktop');
+        const r2Key = isDesktop ? 'servers_desktop.json' : 'servers_android.json';
+        const r2Obj = await env.SERVERS_BUCKET.get(r2Key);
+        if (r2Obj) {
+          const data = await r2Obj.json();
+          const res = jsonResponse(data, 200, corsHeaders);
+          res.headers.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
+          return res;
+        }
+        const processed = await getProcessedServers(env);
+        const allowed = isDesktop
+          ? new Set(['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'])
+          : new Set(['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'openvpn', 'ikev2', 'l2tp', 'sstp', 'openconnect', 'ssh', 'psiphon', 'tor', 'dnstunnel', 'socks5']);
+        const list = (processed?.data?.servers || [])
+          .filter(s => allowed.has((s.protocol || '').toLowerCase()))
+          .map(s => isDesktop ? (({ config_data, ...rest }) => rest)(s) : s);
         const res = jsonResponse({
           schema_version: 2,
           version: processed?.data?.version || null,
@@ -2409,7 +2441,7 @@ self.addEventListener('fetch', (e) => {
         }
 
         const fileName = request.headers.get('X-File-Name') || 'servers.json';
-        const allowedFiles = new Set(['servers.json', 'servers_structured.json', 'servers_browser.json']);
+        const allowedFiles = new Set(['servers.json', 'servers_structured.json', 'servers_browser.json', 'servers_desktop.json', 'servers_android.json']);
         if (!allowedFiles.has(fileName)) {
           return jsonResponse({ error: 'Forbidden: Unauthorized file target.' }, 403, corsHeaders);
         }
@@ -2424,7 +2456,7 @@ self.addEventListener('fetch', (e) => {
         } catch (_) {
           return jsonResponse({ error: 'Invalid JSON payload.' }, 400, corsHeaders);
         }
-        if ((fileName === 'servers.json' || fileName === 'servers_browser.json') && (!parsedUpload || !Array.isArray(parsedUpload.servers) || parsedUpload.servers.length === 0)) {
+        if (fileName !== 'servers_structured.json' && (!parsedUpload || !Array.isArray(parsedUpload.servers) || parsedUpload.servers.length === 0)) {
           return jsonResponse({ error: `Invalid ${fileName}: non-empty servers array required.` }, 400, corsHeaders);
         }
         if (fileName === 'servers_structured.json' && (!parsedUpload || typeof parsedUpload !== 'object' || (!parsedUpload.continents && !parsedUpload.countries))) {

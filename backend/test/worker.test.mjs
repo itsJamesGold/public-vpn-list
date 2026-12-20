@@ -106,6 +106,7 @@ async function runTests() {
   assert.ok(metaRes.headers.get('X-Servers-Count'));
   const metaJson = await metaRes.json();
   assert.equal(metaJson.total_servers, 2);
+  assert.ok(metaJson.counts_by_source && metaJson.counts_by_source.publicvpnlist === 1, 'Expected counts_by_source in /api/v1/meta');
 
   // 5. Backup workers.dev API failover should NOT 301-redirect
   const failoverRes = await worker.fetch(new Request('https://zvpn-backend.itsbaask.workers.dev/api/v1/meta'), env, mockCtx);

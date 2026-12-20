@@ -16,6 +16,12 @@ from requests.adapters import HTTPAdapter
 from bs4 import BeautifulSoup
 
 try:
+    import cloudscraper
+    CLOUDSCRAPER_AVAILABLE = True
+except ImportError:
+    CLOUDSCRAPER_AVAILABLE = False
+
+try:
     import geoip2.database
     GEOIP_AVAILABLE = True
 except ImportError:
@@ -456,16 +462,33 @@ class EnterpriseMultiSourceSyncEngine:
     def __init__(self, access_key=None):
         self.access_key = access_key or os.getenv("PUBLICVPNLIST_ACCESS_KEY", "")
         self.session = requests.Session()
-        adapter = HTTPAdapter(pool_connections=64, pool_maxsize=64)
+        adapter = HTTPAdapter(pool_connections=128, pool_maxsize=128)
         self.session.mount("https://", adapter)
         self.session.mount("http://", adapter)
         self.session.headers.update({
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
             "Accept": "application/json, text/plain, text/html, */*",
         })
+        self.scraper = cloudscraper.create_scraper() if CLOUDSCRAPER_AVAILABLE else None
         self.raw_candidates = []
         self.verified_servers = []
         self._vpngate_ovpn_by_ip = {}
+
+    def _http_get(self, url, headers=None, timeout=15):
+        """Multi-layer HTTP GET: tries pooled requests.Session first, then falls back to cloudscraper on anti-bot/403/503."""
+        try:
+            res = self.session.get(url, headers=headers, timeout=timeout)
+            if res.status_code == 200 and "just a moment" not in res.text[:400].lower():
+                return res
+            if self.scraper is not None and res.status_code in (403, 429, 503):
+                res2 = self.scraper.get(url, headers=headers, timeout=timeout)
+                if res2.status_code == 200:
+                    return res2
+            return res
+        except Exception:
+            if self.scraper is not None:
+                return self.scraper.get(url, headers=headers, timeout=timeout)
+            raise
 
     def sync(self):
         logger.info("===================================================================")
@@ -502,98 +525,185 @@ class EnterpriseMultiSourceSyncEngine:
         self._build_catalogs_and_save()
 
     def _harvest_pvl_official_api(self):
-        """Harvest all PublicVPNList servers using Official API v1 with permanent token."""
-        logger.info("Harvesting PublicVPNList Official API (OpenVPN, VLESS, Trojan, VMess, Shadowsocks, Hysteria2)...")
+        """Harvest ALL PublicVPNList servers using Official API v1 (dynamic pagination) + HTML/download.php fallback."""
+        logger.info("Harvesting PublicVPNList (API v1 + Multi-Page HTML Fallback)...")
         headers = {
-            "Authorization": f"Bearer {self.access_key}",
             "Accept": "application/json",
-            "User-Agent": "Mozilla/5.0"
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/125.0.0.0 Safari/537.36"
         }
+        if self.access_key:
+            headers["Authorization"] = f"Bearer {self.access_key}"
 
-        protocols_pages = [
-            ("openvpn", 25),
-            ("vless", 25),
-            ("shadowsocks", 6),
-            ("trojan", 5),
-            ("vmess", 2),
-            ("hysteria2", 2),
-        ]
-
-        def fetch_api_page(proto, page_num):
-            url = f"https://publicvpnlist.com/api/v1/servers?protocol={proto}&page={page_num}&per_page=100"
-            try:
-                res = self.session.get(url, headers=headers, timeout=10)
-                if res.status_code == 200:
-                    data = res.json().get("data", [])
-                    return proto, data
-            except Exception as e:
-                logger.warning(f"PVL API page fetch error ({proto} p{page_num}): {e}")
-            return proto, []
-
-        tasks = []
-        with ThreadPoolExecutor(max_workers=12) as executor:
-            for proto, max_pages in protocols_pages:
-                for p in range(1, max_pages + 1):
-                    tasks.append(executor.submit(fetch_api_page, proto, p))
-
+        protocols = ["openvpn", "vless", "shadowsocks", "trojan", "vmess", "hysteria2"]
         pvl_count = 0
-        for future in as_completed(tasks):
-            proto, items = future.result()
-            for it in items:
-                sid = it.get("id")
-                host = it.get("hostname") or it.get("ip") or it.get("exit_ip")
-                port = it.get("port")
-                if not host or not port:
-                    continue
-                raw_cand = {
-                    "source_name": "publicvpnlist",
-                    "source_id": sid,
-                    "protocol": proto,
-                    "server": host,
-                    "port": int(port),
-                    "exit_ip": it.get("exit_ip") or host,
-                    "speed_mbps": it.get("speed_mbps") or it.get("checker_measured_throughput_mbps"),
-                    "latency_ms": it.get("latency_ms") or it.get("checker_measured_tunnel_rtt_ms"),
-                    "country_code": it.get("country_code"),
-                    "country_name": it.get("country_name"),
-                    "config_download_url": it.get("config_download_url"),
-                    "raw_uri": None,
-                    "config_data": None
-                }
-                self.raw_candidates.append(raw_cand)
-                pvl_count += 1
+        seen_pvl_ids = set()
 
-        logger.info(f"PublicVPNList Official API: Successfully harvested {pvl_count} candidate endpoints.")
-        if pvl_count == 0:
-            self._harvest_pvl_apiless_fallback()
+        if self.access_key:
+            def fetch_proto_all_pages(proto):
+                collected = []
+                page_num = 1
+                while page_num <= 100:
+                    url = f"https://publicvpnlist.com/api/v1/servers?protocol={proto}&page={page_num}&per_page=100"
+                    try:
+                        res = self._http_get(url, headers=headers, timeout=12)
+                        if res.status_code != 200:
+                            break
+                        payload = res.json()
+                        items = payload.get("data", []) if isinstance(payload, dict) else []
+                        if not items:
+                            break
+                        collected.extend((proto, it) for it in items)
+                        meta = payload.get("meta") or payload.get("pagination") or {}
+                        last_page = int(meta.get("last_page") or meta.get("total_pages") or 0)
+                        if (last_page and page_num >= last_page) or len(items) < 100:
+                            break
+                        page_num += 1
+                    except Exception as e:
+                        logger.warning(f"PVL API page fetch error ({proto} p{page_num}): {e}")
+                        break
+                return collected
 
-    def _harvest_pvl_apiless_fallback(self):
-        """Fallback harvester when API token is missing or API returns 401/error: Scrapes PublicVPNList pages and VPNGate mirror."""
-        logger.info("Executing PublicVPNList API-less Direct Scraping & Mirror Fallback...")
+            with ThreadPoolExecutor(max_workers=6) as executor:
+                for chunk in executor.map(fetch_proto_all_pages, protocols):
+                    for proto, it in chunk:
+                        sid = it.get("id")
+                        host = it.get("hostname") or it.get("ip") or it.get("exit_ip")
+                        port = it.get("port")
+                        if not host or not port:
+                            continue
+                        dedup = f"{proto}_{sid or host}_{port}"
+                        if dedup in seen_pvl_ids:
+                            continue
+                        seen_pvl_ids.add(dedup)
+                        self.raw_candidates.append({
+                            "source_name": "publicvpnlist",
+                            "source_id": sid,
+                            "protocol": proto,
+                            "server": host,
+                            "port": int(port),
+                            "exit_ip": it.get("exit_ip") or host,
+                            "speed_mbps": it.get("speed_mbps") or it.get("checker_measured_throughput_mbps"),
+                            "latency_ms": it.get("latency_ms") or it.get("checker_measured_tunnel_rtt_ms"),
+                            "country_code": it.get("country_code"),
+                            "country_name": it.get("country_name"),
+                            "config_download_url": it.get("config_download_url"),
+                            "raw_uri": None,
+                            "config_data": None
+                        })
+                        pvl_count += 1
+
+        logger.info(f"PublicVPNList Official API: Harvested {pvl_count} candidate endpoints.")
+        if pvl_count < 100:
+            self._harvest_pvl_apiless_fallback(seen_pvl_ids)
+
+    def _harvest_pvl_apiless_fallback(self, seen_pvl_ids=None):
+        """Multi-layer HTML + protocols/download.php harvester when API token is absent or returns 401."""
+        import html as html_lib
+        logger.info("Executing PublicVPNList Multi-Page HTML & protocols/download.php Harvester...")
+        seen_pvl_ids = seen_pvl_ids or set()
         count = 0
-        try:
-            res = self.session.get("https://publicvpnlist.com/", timeout=10)
-            if res.status_code == 200:
-                ips = re.findall(r'\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b', res.text)
-                unique_ips = list(set(ips))
-                for ip in unique_ips:
-                    if ip in ["1.2.3.4", "127.0.0.1", "0.0.0.0"]: continue
-                    sid = f"pvl_web_{ip.replace('.', '_')}"
-                    self.raw_candidates.append({
-                        "source_name": "publicvpnlist",
-                        "source_id": sid,
-                        "protocol": "openvpn",
-                        "server": ip,
-                        "port": 1194,
-                        "exit_ip": ip,
-                        "speed_mbps": 20.0,
-                        "latency_ms": 100
-                    })
-                    count += 1
-        except Exception as e:
-            logger.warning(f"PVL web scraping fallback note: {e}")
 
-        logger.info(f"PublicVPNList API-less Fallback: Harvested {count} candidate endpoints without API.")
+        proto_pages = [
+            ("vless", "https://publicvpnlist.com/vless/"),
+            ("trojan", "https://publicvpnlist.com/trojan/"),
+            ("vmess", "https://publicvpnlist.com/vmess/"),
+            ("shadowsocks", "https://publicvpnlist.com/shadowsocks/"),
+            ("hysteria2", "https://publicvpnlist.com/hysteria2/"),
+        ]
+        dl_jobs = []
+        seen_dl_urls = set()
+        for proto, base_url in proto_pages:
+            for page_num in range(1, 15):
+                page_url = base_url if page_num == 1 else f"{base_url}?page={page_num}"
+                try:
+                    res = self._http_get(page_url, timeout=12)
+                    if res.status_code != 200:
+                        break
+                    raw_links = re.findall(r"""href=["']([^"']*protocols/download\.php\?[^"']+)["']""", res.text, re.I)
+                    new_found = 0
+                    for lnk in raw_links:
+                        clean_url = html_lib.unescape(lnk)
+                        if clean_url.startswith("/"):
+                            clean_url = "https://publicvpnlist.com" + clean_url
+                        if clean_url not in seen_dl_urls:
+                            seen_dl_urls.add(clean_url)
+                            dl_jobs.append((proto, clean_url))
+                            new_found += 1
+                    if new_found == 0 or f"page={page_num + 1}" not in res.text:
+                        break
+                except Exception as e:
+                    logger.warning(f"PVL HTML page error ({page_url}): {e}")
+                    break
+
+        def fetch_proto_uri(job):
+            proto, url = job
+            try:
+                r = self._http_get(url, timeout=10)
+                if r.status_code == 200:
+                    uri = r.text.strip().splitlines()[0].strip()
+                    if "://" in uri:
+                        h, p = extract_host_port_from_uri(uri)
+                        if h and p > 0:
+                            sid = re.search(r"id=([a-zA-Z0-9]+)", url)
+                            return {
+                                "source_name": "publicvpnlist",
+                                "source_id": sid.group(1) if sid else f"pvl_{proto}_{h}_{p}",
+                                "protocol": proto,
+                                "server": h,
+                                "port": p,
+                                "exit_ip": h,
+                                "raw_uri": uri,
+                                "speed_mbps": 50.0,
+                                "latency_ms": 80,
+                            }
+            except Exception:
+                pass
+            return None
+
+        if dl_jobs:
+            with ThreadPoolExecutor(max_workers=24) as ex:
+                for item in ex.map(fetch_proto_uri, dl_jobs):
+                    if item:
+                        dedup = f"{item['protocol']}_{item['server']}_{item['port']}"
+                        if dedup not in seen_pvl_ids:
+                            seen_pvl_ids.add(dedup)
+                            self.raw_candidates.append(item)
+                            count += 1
+
+        # Scrape OpenVPN verified table rows from /download-vpn-list/ and /openvpn-configs/
+        for ovpn_page in ["https://publicvpnlist.com/download-vpn-list/", "https://publicvpnlist.com/openvpn-configs/"]:
+            try:
+                res = self._http_get(ovpn_page, timeout=12)
+                if res.status_code == 200:
+                    soup = BeautifulSoup(res.text, "html.parser")
+                    for tr in soup.select("tr"):
+                        code_el = tr.find("code")
+                        if not code_el:
+                            continue
+                        ip = code_el.get_text(strip=True)
+                        if not re.match(r"^\d{1,3}(?:\.\d{1,3}){3}$", ip):
+                            continue
+                        tds = [td.get_text(strip=True) for td in tr.find_all("td")]
+                        port = next((int(x) for x in tds if x.isdigit() and 1 <= int(x) <= 65535), 1194)
+                        dedup = f"openvpn_{ip}_{port}"
+                        if dedup in seen_pvl_ids:
+                            continue
+                        seen_pvl_ids.add(dedup)
+                        self.raw_candidates.append({
+                            "source_name": "publicvpnlist",
+                            "source_id": f"pvl_ovpn_{ip.replace('.', '_')}_{port}",
+                            "protocol": "openvpn",
+                            "server": ip,
+                            "port": port,
+                            "exit_ip": ip,
+                            "speed_mbps": 25.0,
+                            "latency_ms": 95,
+                        })
+                        count += 1
+            except Exception as e:
+                logger.warning(f"PVL OpenVPN table fallback note ({ovpn_page}): {e}")
+
+        logger.info(f"PublicVPNList Multi-Layer HTML Harvester: Added {count} candidate endpoints.")
 
     def _harvest_vpngate(self):
         """Harvest live OpenVPN CSV endpoints from VPNGate."""
@@ -655,13 +765,13 @@ class EnterpriseMultiSourceSyncEngine:
         seen_ips = set()
         count = 0
 
-        # A) Fetch all pages from /api/data/vpn-list
+        # A) Fetch all pages from /api/data/vpn-list (no page cap)
         page = 1
         total_items = None
-        while page <= 10:
+        while page <= 50:
             try:
                 url = f"https://proxyfreeonly.com/api/data/vpn-list?page={page}&limit=500"
-                res = self.session.get(url, timeout=15)
+                res = self._http_get(url, timeout=15)
                 if res.status_code != 200:
                     break
                 data = res.json()
@@ -805,8 +915,8 @@ class EnterpriseMultiSourceSyncEngine:
                         for pr in protos:
                             pr_low = str(pr).lower().strip()
                             if pr_low == "https":
-                                norm_proto = "http"
-                                raw_uri = f"http://{ip}:{port}?security=tls&allowInsecure=1#{cc or 'PFO'}"
+                                norm_proto = "https"
+                                raw_uri = f"https://{ip}:{port}?allowInsecure=1#{cc or 'PFO'}"
                             elif pr_low in ("http", "socks4", "socks5"):
                                 norm_proto = pr_low
                                 raw_uri = f"{norm_proto}://{ip}:{port}#{cc or 'PFO'}"
@@ -890,20 +1000,21 @@ class EnterpriseMultiSourceSyncEngine:
         # Actively probe HTTP & SOCKS5 proxies for real HTTPS CONNECT tunneling
         def probe_proxy(cand):
             proto = str(cand.get("protocol") or "").lower().strip()
-            if proto not in ("http", "socks5"):
+            if proto not in ("http", "https", "socks5", "socks4"):
                 return cand
             h = str(cand.get("server") or "").strip()
             p = int(cand.get("port") or 0)
             t0 = time.time()
             try:
-                with socket.create_connection((h, p), timeout=2.5) as sock:
-                    sock.settimeout(2.5)
-                    if proto == "http":
+                with socket.create_connection((h, p), timeout=1.5) as sock:
+                    sock.settimeout(1.5)
+                    if proto in ("http", "https"):
                         sock.sendall(b"CONNECT cp.cloudflare.com:443 HTTP/1.1\r\nHost: cp.cloudflare.com:443\r\n\r\n")
-                        if b"200" in sock.recv(128):
+                        resp = sock.recv(128)
+                        if b"200" in resp:
                             cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
                             return cand
-                    else:
+                    elif proto == "socks5":
                         sock.sendall(b"\x05\x01\x00")
                         if sock.recv(2) == b"\x05\x00":
                             hb = b"cp.cloudflare.com"
@@ -912,6 +1023,13 @@ class EnterpriseMultiSourceSyncEngine:
                             if len(r2) >= 2 and r2[1] == 0:
                                 cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
                                 return cand
+                    elif proto == "socks4":
+                        # SOCKS4a CONNECT to cp.cloudflare.com:443
+                        sock.sendall(b"\x04\x01" + struct.pack(">H", 443) + b"\x00\x00\x00\x01\x00cp.cloudflare.com\x00")
+                        r4 = sock.recv(8)
+                        if len(r4) >= 2 and r4[1] == 0x5A:
+                            cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
+                            return cand
             except Exception:
                 return None
             return None
@@ -926,27 +1044,27 @@ class EnterpriseMultiSourceSyncEngine:
                 return cand
             t0 = time.time()
             try:
-                with socket.create_connection((h, p), timeout=2.0):
+                with socket.create_connection((h, p), timeout=1.5):
                     cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
                     return cand
             except Exception:
                 return None
 
-        non_proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() not in ("http", "socks5")]
-        tcp_checkable = [c for c in non_proxies if str(c.get("protocol") or "").lower().strip() in ("vless", "trojan", "shadowsocks", "ss", "vmess")][:2500]
+        non_proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() not in ("http", "https", "socks5", "socks4")]
+        tcp_checkable = [c for c in non_proxies if str(c.get("protocol") or "").lower().strip() in ("vless", "trojan", "shadowsocks", "ss", "vmess")]
         other_non_proxies = [c for c in non_proxies if c not in tcp_checkable]
         verified_tcp = []
         if tcp_checkable:
-            with ThreadPoolExecutor(max_workers=100) as ex:
+            with ThreadPoolExecutor(max_workers=150) as ex:
                 for res in ex.map(probe_tcp_latency, tcp_checkable):
                     if res is not None:
                         verified_tcp.append(res)
         non_proxies = other_non_proxies + verified_tcp
-        proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() in ("http", "socks5")][:2500]
+        proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() in ("http", "https", "socks5", "socks4")]
 
         verified_proxies = []
         if proxies:
-            with ThreadPoolExecutor(max_workers=100) as ex:
+            with ThreadPoolExecutor(max_workers=200) as ex:
                 for res in ex.map(probe_proxy, proxies):
                     if res is not None:
                         verified_proxies.append(res)
@@ -1086,6 +1204,12 @@ class EnterpriseMultiSourceSyncEngine:
             # Points cost per minute (consumed by app PointsManager per 60s tick)
             points_cost = {"premium_plus": 10, "premium": 4, "free": 1}.get(server_tier, 1)
 
+            # Quality score (0..100) factoring latency, throughput, and protocol strength
+            proto_bonus = 20 if (proto in PREMIUM_PLUS_PROTOS or is_reality) else (12 if proto in PREMIUM_PROTOS else 5)
+            lat_score = max(0, 50 - int(lat_val / 6))
+            spd_score = min(30, int(speed_val / 3))
+            quality_score = min(100, max(10, proto_bonus + lat_score + spd_score))
+
             entry = {
                 "id": f"{src}_{sid}_{idx_num}",
                 "source_name": src,
@@ -1105,6 +1229,7 @@ class EnterpriseMultiSourceSyncEngine:
                 "config_data": strip_ovpn_comments(config_data) if config_data else None,
                 "speed_mbps": speed_val,
                 "latency_ms": lat_val,
+                "quality_score": quality_score,
                 "tier": server_tier,
                 "points_cost_per_min": points_cost,
                 "status": "online"
@@ -1201,11 +1326,21 @@ class EnterpriseMultiSourceSyncEngine:
 
         timestamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
+        sources_health = {}
+        by_protocol = {}
+        for s in all_catalog:
+            src_k = (s.get("source_name") or "unknown").lower()
+            pr_k = (s.get("protocol") or "unknown").lower()
+            sources_health[src_k] = sources_health.get(src_k, 0) + 1
+            by_protocol[pr_k] = by_protocol.get(pr_k, 0) + 1
+
         # Save files locally
         flat_payload = {
             "schema_version": 2,
             "version": timestamp,
             "total_servers": len(all_catalog),
+            "sources_health": sources_health,
+            "by_protocol": by_protocol,
             "servers": all_catalog
         }
 
@@ -1215,21 +1350,32 @@ class EnterpriseMultiSourceSyncEngine:
             "updated_at": timestamp,
             "total_continents": len(continents_tree),
             "total_servers": len(all_catalog),
+            "sources_health": sources_health,
             "continents": continents_tree
         }
 
         browser_protos = {"socks5", "http", "https", "socks4"}
+        desktop_protos = {"vless", "vmess", "trojan", "shadowsocks", "ss", "wireguard", "wg", "hysteria2", "hy2", "tuic", "ssh", "dnstunnel", "socks5", "http"}
+        android_protos = desktop_protos | {"openvpn", "ikev2", "l2tp", "sstp", "openconnect", "psiphon", "tor"}
+
         browser_servers = [
             {k: v for k, v in s.items() if k != "config_data"}
             for s in all_catalog
             if (s.get("protocol") or "").lower() in browser_protos
         ]
-        browser_payload = {
-            "schema_version": 2,
-            "version": flat_payload.get("version"),
-            "total_servers": len(browser_servers),
-            "servers": browser_servers
-        }
+        desktop_servers = [
+            {k: v for k, v in s.items() if k != "config_data"}
+            for s in all_catalog
+            if (s.get("protocol") or "").lower() in desktop_protos
+        ]
+        android_servers = [
+            s for s in all_catalog
+            if (s.get("protocol") or "").lower() in android_protos
+        ]
+
+        browser_payload = {"schema_version": 2, "version": timestamp, "total_servers": len(browser_servers), "servers": browser_servers}
+        desktop_payload = {"schema_version": 2, "version": timestamp, "total_servers": len(desktop_servers), "servers": desktop_servers}
+        android_payload = {"schema_version": 2, "version": timestamp, "total_servers": len(android_servers), "servers": android_servers}
 
         # Staging and Production local paths
         paths_to_write = [
@@ -1238,6 +1384,8 @@ class EnterpriseMultiSourceSyncEngine:
             ("output/servers_structured_staging.json", structured_payload),
             ("output/servers_structured.json", structured_payload),
             ("output/servers_browser.json", browser_payload),
+            ("output/servers_desktop.json", desktop_payload),
+            ("output/servers_android.json", android_payload),
         ]
 
         for p, payload in paths_to_write:
@@ -1246,7 +1394,13 @@ class EnterpriseMultiSourceSyncEngine:
             logger.info(f"Saved {p} ({len(payload.get('servers', all_catalog))} items).")
 
         # Deploy to Cloudflare R2 / Worker
-        self._deploy_to_cloudflare(["output/servers.json", "output/servers_structured.json", "output/servers_browser.json"])
+        self._deploy_to_cloudflare([
+            "output/servers.json",
+            "output/servers_structured.json",
+            "output/servers_browser.json",
+            "output/servers_desktop.json",
+            "output/servers_android.json",
+        ])
 
     def _get_remote_checksum(self):
         """Fetch current server version from Worker /api/v1/meta to skip upload if unchanged."""
