@@ -111,11 +111,11 @@ async function runTests() {
   const failoverRes = await worker.fetch(new Request('https://zvpn-backend.itsbaask.workers.dev/api/v1/meta'), env, mockCtx);
   assert.equal(failoverRes.status, 200);
 
-  // 6. Platform filtering (?platform=chrome excludes openvpn) & pagination
+  // 6. Platform filtering (?platform=chrome returns ONLY browser-native protocols) & pagination
   const chromeRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers?platform=chrome'), env, mockCtx);
   assert.equal(chromeRes.status, 200);
   const chromeJson = await chromeRes.json();
-  assert.ok(chromeJson.servers.every(s => s.protocol !== 'openvpn'), 'Chrome platform must exclude OpenVPN');
+  assert.ok(chromeJson.servers.every(s => ['socks5', 'http', 'https', 'socks4'].includes(s.protocol)), 'Chrome platform must only include browser-native protocols');
 
   const pagedRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers?page=1&per_page=1'), env, mockCtx);
   assert.equal(pagedRes.status, 200);
@@ -129,7 +129,7 @@ async function runTests() {
   const browserRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers/browser'), env, mockCtx);
   assert.equal(browserRes.status, 200);
   const browserJson = await browserRes.json();
-  assert.ok(browserJson.servers.every(s => s.protocol !== 'openvpn'), 'Browser endpoint must exclude OpenVPN');
+  assert.ok(browserJson.servers.every(s => ['socks5', 'http', 'https', 'socks4'].includes(s.protocol)), 'Browser endpoint must only include browser-native protocols');
 
   // 6b. Dead server report validation
   const badDeadRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/servers/report-dead', {

@@ -95,12 +95,12 @@
     </div>
 
     <!-- Engine Status Banner -->
-    <div class="engine-banner" id="engineBanner">
+    <div class="engine-banner ready" id="engineBanner">
       <div class="engine-status-left">
         <span class="engine-dot"></span>
-        <span id="engineStatusText">Checking proxy engine…</span>
+        <span id="engineStatusText">Browser Proxy Ready · Zero Setup</span>
       </div>
-      <button class="engine-install-btn" id="engineInstallBtn" style="display:none">Install Helper</button>
+      <button class="engine-install-btn" id="engineInstallBtn" style="display:none"></button>
     </div>
 
     <!-- Active Location Tile -->
@@ -150,7 +150,7 @@
     <div class="network-banner">
       <div class="network-badge">BROWSER ENGINE</div>
       <div class="network-title" id="networkTitle">Loading live servers…</div>
-      <div class="network-sub">Direct (SOCKS5 · HTTP) &amp; Engine (VLESS · Trojan · SS · WG)</div>
+      <div class="network-sub">Direct Browser Proxy (SOCKS5 · HTTP · HTTPS · SOCKS4)</div>
     </div>
 
     <!-- Protocol Filter Chips -->
@@ -158,10 +158,8 @@
       <button class="proto-chip active" data-proto="all">All</button>
       <button class="proto-chip" data-proto="socks5">SOCKS5</button>
       <button class="proto-chip" data-proto="http">HTTP</button>
-      <button class="proto-chip" data-proto="vless">VLESS</button>
-      <button class="proto-chip" data-proto="trojan">Trojan</button>
-      <button class="proto-chip" data-proto="shadowsocks">Shadowsocks</button>
-      <button class="proto-chip" data-proto="wireguard">WireGuard</button>
+      <button class="proto-chip" data-proto="https">HTTPS</button>
+      <button class="proto-chip" data-proto="socks4">SOCKS4</button>
     </div>
 
     <!-- Search & Filter Controls -->

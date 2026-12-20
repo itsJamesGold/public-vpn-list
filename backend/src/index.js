@@ -1138,10 +1138,10 @@ self.addEventListener('fetch', (e) => {
           macos: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'],
           linux: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'],
           desktop: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'],
-          chrome: ['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg'],
-          'chrome-extension': ['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg'],
-          firefox: ['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg'],
-          'firefox-extension': ['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg']
+          chrome: ['socks5', 'http', 'https', 'socks4'],
+          'chrome-extension': ['socks5', 'http', 'https', 'socks4'],
+          firefox: ['socks5', 'http', 'https', 'socks4'],
+          'firefox-extension': ['socks5', 'http', 'https', 'socks4']
         };
 
         if (reqPlatform && PLATFORM_PROTOCOLS[reqPlatform]) {
@@ -1210,15 +1210,16 @@ self.addEventListener('fetch', (e) => {
 
                   // ── 4.0b Dedicated Browser Extensions Dataset (/api/v1/servers/browser) ──
       if ((pathname === '/api/v1/servers/browser' || pathname === '/servers_browser.json') && request.method === 'GET') {
+        const browserAllowed = new Set(['socks5', 'http', 'https', 'socks4']);
         const r2Obj = await env.SERVERS_BUCKET.get('servers_browser.json');
         if (r2Obj) {
           const data = await r2Obj.json();
-          const res = jsonResponse(data, 200, corsHeaders);
+          const filtered = (data?.servers || []).filter(s => browserAllowed.has((s.protocol || '').toLowerCase()));
+          const res = jsonResponse({ ...data, total_servers: filtered.length, servers: filtered }, 200, corsHeaders);
           res.headers.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
           return res;
         }
         const processed = await getProcessedServers(env);
-        const browserAllowed = new Set(['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg']);
         const list = (processed?.data?.servers || [])
           .filter(s => browserAllowed.has((s.protocol || '').toLowerCase()))
           .map(({ config_data, ...rest }) => rest);

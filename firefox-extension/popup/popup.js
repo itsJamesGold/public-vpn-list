@@ -153,20 +153,10 @@ async function refreshEngineStatus() {
   const btn = $('engineInstallBtn');
   if (!banner || !txt || !btn) return;
 
-  const res = await send({ type: 'GET_ENGINE_STATUS' });
-  if (res && res.installed) {
-    helperInstalled = true;
-    banner.className = 'engine-banner ready';
-    txt.textContent = `Hybrid Engine Ready (Direct + v${res.version || '1.4.1'} sing-box)`;
-    btn.style.display = 'none';
-  } else {
-    helperInstalled = false;
-    banner.className = 'engine-banner ready';
-    txt.textContent = 'Direct Mode Ready (SOCKS5 / HTTP)';
-    btn.textContent = 'Add VLESS/WG';
-    btn.style.display = 'inline-block';
-    btn.onclick = () => send({ type: 'OPEN_TAB', url: `${BACKEND}/#download` });
-  }
+  helperInstalled = true;
+  banner.className = 'engine-banner ready';
+  txt.textContent = 'Browser Proxy Ready · Zero Setup';
+  btn.style.display = 'none';
 }
 
 // ─── Apply Locale & RTL ───────────────────────────────────────────────────────
@@ -369,9 +359,6 @@ function setupHeroConnect() {
       await refreshState();
       if (res && res.ok) {
         showToast(t('connectedTo', '✓ Connected to ') + (state.server.country || 'VPN'));
-      } else if (res?.error === 'HELPER_MISSING') {
-        showToast('⚠ Install ZVPN Native Helper to run VLESS/Trojan/SS/WG');
-        refreshEngineStatus();
       } else {
         showToast('✕ ' + (res?.message || 'Connection failed'));
       }
@@ -436,17 +423,14 @@ function rebuildCountryCatalogFromServers() {
   renderCountryCatalog();
 }
 
-const ALL_SUPPORTED_PROTOS = new Set(['socks5', 'http', 'https', 'socks4', 'vless', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg']);
+const ALL_SUPPORTED_PROTOS = new Set(['socks5', 'http', 'https', 'socks4']);
 
 function normalizeProto(p) {
-  const s = String(p || '').toLowerCase().trim();
-  if (s === 'ss') return 'shadowsocks';
-  if (s === 'wg') return 'wireguard';
-  return s;
+  return String(p || '').toLowerCase().trim();
 }
 
 async function loadServersDataset(forceRefresh = false) {
-  const CACHE_VER = 2;
+  const CACHE_VER = 3;
   // 1. Instant render from chrome.storage.local if cache version matches
   try {
     const st = await chrome.storage.local.get(['cached_servers', 'servers_cache_ver']);

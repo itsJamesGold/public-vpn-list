@@ -1218,7 +1218,7 @@ class EnterpriseMultiSourceSyncEngine:
             "continents": continents_tree
         }
 
-        browser_protos = {"socks5", "http", "https", "socks4", "vless", "trojan", "shadowsocks", "ss", "wireguard", "wg"}
+        browser_protos = {"socks5", "http", "https", "socks4"}
         browser_servers = [
             {k: v for k, v in s.items() if k != "config_data"}
             for s in all_catalog

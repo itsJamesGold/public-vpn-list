@@ -31,7 +31,6 @@
 
   "permissions": [
     "proxy",
-    "nativeMessaging",
     "storage",
     "alarms",
     "notifications",
