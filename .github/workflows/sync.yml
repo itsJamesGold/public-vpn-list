@@ -1,49 +1,53 @@
-name: VPN Sources Sync and R2 Deployment
+name: VPN Sources Sync (24h, no Git storage)
 
 on:
   schedule:
-    - cron: '17 3 * * *'  # Runs once every 24 hours at 03:17 UTC (off-peak anti-ban)
-  workflow_dispatch:      # Allows manual trigger from GitHub UI
+    - cron: '17 3 * * *'        # مرة كل 24 ساعة، خارج ساعات الذروة
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'تجاوز حارس الحصاد الجزئي (FORCE_SYNC=1) — استخدمه فقط بعد مراجعة السجل'
+        type: boolean
+        default: false
 
+# false: لا نقطع تشغيلاً أثناء الرفع (الرفع مرتَّب لكن لا داعي للمخاطرة)
 concurrency:
   group: zvpn-24h-source-sync
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: read                # لا كتابة في المستودع إطلاقاً، ولا upload-artifact (ممنوع تخزين السيرفرات)
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
+          cache: pip
 
-      - name: Install Dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install requests beautifulsoup4 boto3 cloudscraper geoip2
+      - run: pip install -r requirements.txt
 
-      - name: Download GeoLite2 MaxMind Database
-        run: |
-          test -f GeoLite2-Country.mmdb || curl -fsSL -o GeoLite2-Country.mmdb https://raw.githubusercontent.com/alireza0/GeoLite2-Country.mmdb/main/GeoLite2-Country.mmdb || true
+      # حُذفت خطوة تنزيل GeoLite2 من مستودع طرف ثالث بلا فحص سلامة؛
+      # الدولة تؤخذ من المصادر أولاً، وغياب قاعدة MaxMind لا يكسر شيئاً.
 
-      - name: Run 24h Source-of-Truth Sync (Cloudflare Diff + Multi-Source Harvest)
+      - name: Harvest 3 sources → guard → diff → publish to R2
         env:
+          # لا قيم افتراضية داخل الملف: غياب السر = فشل صريح
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # حساب احتياطي اختياري (إن لم يوجد يُتجاهل)
+          R2_BACKUP_ACCESS_KEY_ID: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
+          R2_BACKUP_SECRET_ACCESS_KEY: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
+          R2_BACKUP_BUCKET_NAME: ${{ secrets.R2_BACKUP_BUCKET_NAME }}
+          BACKUP_CLOUDFLARE_ACCOUNT_ID: ${{ secrets.BACKUP_CLOUDFLARE_ACCOUNT_ID }}
           PUBLICVPNLIST_ACCESS_KEY: ${{ secrets.PUBLICVPNLIST_ACCESS_KEY }}
-          BACKEND_SECRET_KEY: ${{ secrets.BACKEND_SECRET_KEY || 'zvpn_admin_sec_997321_xocqoc' }}
-          API_SECRET: ${{ secrets.API_SECRET || 'zvpn_admin_sec_997321_xocqoc' }}
-          WORKER_URL: ${{ secrets.WORKER_URL || 'https://z-vpn.site,https://zvpn-backend.itsbaask.workers.dev' }}
-          WORKER_URLS: ${{ secrets.WORKER_URLS || 'https://z-vpn.site,https://zvpn-backend.itsbaask.workers.dev' }}
+          FORCE_SYNC: ${{ inputs.force && '1' || '0' }}
         run: |
-          python sync_backend.py
+          python run_sync.py || { echo "::warning::first attempt failed, retrying in 5 min"; sleep 300; python run_sync.py; }

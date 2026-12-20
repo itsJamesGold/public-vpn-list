@@ -135,6 +135,9 @@ import { PROGRAMMATIC_SEO_SLUGS } from './seo.js';
 import { ARABIC_COUNTRIES } from './arabic_countries.js';
 import { md5, generateLicenseKey, toBase64, hmacSha512, hmacSha256, sortObject } from './crypto_utils.js';
 import { ZVPN_LOGO_SVG } from './logo.js';
+import { DATASET_KEY, platformOf, filterByPlatform } from './platforms.js';
+import { serveDataset } from './dataset.js';
+import { handleUpload } from './upload.js';
 
 // In-Memory Fast Edge Cache Stores (Layer 1 Cache)
 
@@ -738,6 +741,7 @@ self.addEventListener('fetch', (e) => {
     } else {
       cacheUrl.searchParams.set('__format', 'data');
     }
+    cacheUrl.searchParams.set('__p', platformOf(request, url) || '');
     const cacheKey = new Request(cacheUrl.toString(), request);
 
     // High-Scale Edge CDN Caching for millions of users:
@@ -1104,6 +1108,13 @@ self.addEventListener('fetch', (e) => {
       // 4. Enterprise High-Scale Flat Servers Endpoint (/servers, /api/v1/servers, or /?format=json)
       // Supports In-Memory Memoization, HTTP ETag & 304 Not Modified, Edge CDN Caching
       if (pathname === '/servers' || pathname === '/api/v1/servers' || (isRootPage && wantsJson)) {
+        const reqPlatformQuick = platformOf(request, url);
+        const filterParams = ['continent', 'country', 'protocol', 'tier', 'limit', 'per_page', 'page'];
+        if (reqPlatformQuick && DATASET_KEY[reqPlatformQuick] && !filterParams.some(k => url.searchParams.has(k))) {
+          const dsRes = await serveDataset(request, env, ctx, DATASET_KEY[reqPlatformQuick], corsHeaders);
+          if (dsRes.status !== 404) return dsRes;
+        }
+
         const processed = await getProcessedServers(env);
         if (!processed || !processed.data) {
           return jsonResponse({ error: 'Servers dataset not found in R2 bucket.' }, 404, corsHeaders);
@@ -1137,7 +1148,7 @@ self.addEventListener('fetch', (e) => {
         const reqPlatform = (url.searchParams.get('platform') || request.headers.get('X-Platform') || '').toLowerCase().trim();
 
         const PLATFORM_PROTOCOLS = {
-          android: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'openvpn', 'ikev2', 'l2tp', 'sstp', 'openconnect', 'ssh', 'psiphon', 'tor', 'dnstunnel', 'socks5'],
+          android: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'openvpn', 'ikev2', 'l2tp', 'sstp', 'openconnect', 'ssh', 'psiphon', 'tor', 'dnstunnel', 'socks5', 'http'],
           windows: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'],
           macos: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'],
           linux: ['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'],
@@ -1212,57 +1223,31 @@ self.addEventListener('fetch', (e) => {
         return res;
       }
 
-                  // ── 4.0b Dedicated Browser Extensions Dataset (/api/v1/servers/browser) ──
-      if ((pathname === '/api/v1/servers/browser' || pathname === '/servers_browser.json') && request.method === 'GET') {
-        const browserAllowed = new Set(['socks5', 'http', 'https', 'socks4']);
-        const r2Obj = await env.SERVERS_BUCKET.get('servers_browser.json');
-        if (r2Obj) {
-          const data = await r2Obj.json();
-          const filtered = (data?.servers || []).filter(s => browserAllowed.has((s.protocol || '').toLowerCase()));
-          const res = jsonResponse({ ...data, total_servers: filtered.length, servers: filtered }, 200, corsHeaders);
-          res.headers.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
-          return res;
-        }
+      // ── 4.0b/4.0c Dedicated Platform Datasets (zero-parse R2 streaming + version-busted Edge Cache) ──
+      const PLATFORM_DATASET_ROUTES = {
+        '/api/v1/servers/browser': 'browser',
+        '/servers_browser.json': 'browser',
+        '/api/v1/servers/desktop': 'desktop',
+        '/servers_desktop.json': 'desktop',
+        '/api/v1/servers/linux': 'desktop',
+        '/api/v1/servers/windows': 'desktop',
+        '/api/v1/servers/macos': 'desktop',
+        '/api/v1/servers/android': 'android',
+        '/servers_android.json': 'android',
+      };
+      if (request.method === 'GET' && PLATFORM_DATASET_ROUTES[pathname]) {
+        const plat = PLATFORM_DATASET_ROUTES[pathname];
+        const dsRes = await serveDataset(request, env, ctx, DATASET_KEY[plat], corsHeaders);
+        if (dsRes.status !== 404) return dsRes;
         const processed = await getProcessedServers(env);
-        const list = (processed?.data?.servers || [])
-          .filter(s => browserAllowed.has((s.protocol || '').toLowerCase()))
-          .map(({ config_data, ...rest }) => rest);
-        const res = jsonResponse({
+        const list = filterByPlatform(processed?.data?.servers || [], plat)
+          .map(s => plat === 'android' ? s : (({ config_data, ...rest }) => rest)(s));
+        return jsonResponse({
           schema_version: 2,
           version: processed?.data?.version || null,
           total_servers: list.length,
           servers: list
         }, 200, corsHeaders);
-        res.headers.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
-        return res;
-      }
-
-      // ── 4.0c Dedicated Desktop, Linux, Windows, macOS & Android Datasets ──
-      if ((pathname === '/api/v1/servers/desktop' || pathname === '/servers_desktop.json' || pathname === '/api/v1/servers/linux' || pathname === '/api/v1/servers/windows' || pathname === '/api/v1/servers/macos' || pathname === '/api/v1/servers/android' || pathname === '/servers_android.json') && request.method === 'GET') {
-        const isDesktop = pathname.includes('desktop') || pathname.includes('linux') || pathname.includes('windows') || pathname.includes('macos');
-        const r2Key = isDesktop ? 'servers_desktop.json' : 'servers_android.json';
-        const r2Obj = await env.SERVERS_BUCKET.get(r2Key);
-        if (r2Obj) {
-          const data = await r2Obj.json();
-          const res = jsonResponse(data, 200, corsHeaders);
-          res.headers.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
-          return res;
-        }
-        const processed = await getProcessedServers(env);
-        const allowed = isDesktop
-          ? new Set(['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'ssh', 'dnstunnel', 'socks5', 'http'])
-          : new Set(['vless', 'vmess', 'trojan', 'shadowsocks', 'ss', 'wireguard', 'wg', 'hysteria2', 'hy2', 'tuic', 'openvpn', 'ikev2', 'l2tp', 'sstp', 'openconnect', 'ssh', 'psiphon', 'tor', 'dnstunnel', 'socks5']);
-        const list = (processed?.data?.servers || [])
-          .filter(s => allowed.has((s.protocol || '').toLowerCase()))
-          .map(s => isDesktop ? (({ config_data, ...rest }) => rest)(s) : s);
-        const res = jsonResponse({
-          schema_version: 2,
-          version: processed?.data?.version || null,
-          total_servers: list.length,
-          servers: list
-        }, 200, corsHeaders);
-        res.headers.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
-        return res;
       }
 
       // ── 4.0 Enterprise Multi-Protocol Server Catalog (/api/v1/servers/catalog) ──
@@ -1573,33 +1558,21 @@ self.addEventListener('fetch', (e) => {
         }
         reporters.add(clientIP);
 
-        let removedGlobally = false;
-        if (reporters.size >= 3) {
-          IN_MEMORY_DEAD_SERVERS.add(serverId);
-          removedGlobally = true;
-          if (MEMORY_SERVERS_CACHE && Array.isArray(MEMORY_SERVERS_CACHE.servers)) {
-            MEMORY_SERVERS_CACHE.servers = MEMORY_SERVERS_CACHE.servers.filter(s => s.id !== serverId);
-            MEMORY_SERVERS_CACHE.total_servers = MEMORY_SERVERS_CACHE.servers.length;
-            MEMORY_HIERARCHY_CACHE = null;
-          }
+        // Log report in KV for review only — never let crowd reports delete source-of-truth servers
+        if (env.CORRECTIONS_KV) {
+          ctx.waitUntil(env.CORRECTIONS_KV.put(`dead_${serverId}_${clientIP}`, '1', { expirationTtl: 86400 }));
         }
 
-        // Find an instant working replacement (gift Premium/Premium+ server in same country)
+        // Find an instant working replacement from the FREE tier only (never leak Premium configs)
         let giftServer = null;
         const processed = await getProcessedServers(env);
         if (processed && processed.data && Array.isArray(processed.data.servers)) {
           const candidates = processed.data.servers.filter(s =>
             s.id !== serverId &&
-            !IN_MEMORY_DEAD_SERVERS.has(s.id) &&
+            s.tier === 'free' &&
             (!countryCode || (s.country_code || '').toUpperCase() === countryCode)
           );
-          // Prefer premium/premium_plus as a gift, then lowest latency
-          candidates.sort((a, b) => {
-            const gA = (a.tier === 'premium_plus' || a.tier === 'premium') ? 0 : 1;
-            const gB = (b.tier === 'premium_plus' || b.tier === 'premium') ? 0 : 1;
-            if (gA !== gB) return gA - gB;
-            return (a.latency_ms || 150) - (b.latency_ms || 150);
-          });
+          candidates.sort((a, b) => (a.latency_ms || 150) - (b.latency_ms || 150));
           if (candidates.length > 0) {
             giftServer = { ...candidates[0], is_gift_unlock: true };
           }
@@ -1609,11 +1582,9 @@ self.addEventListener('fetch', (e) => {
           success: true,
           server_id: serverId,
           report_count: reporters.size,
-          removed_globally: removedGlobally,
+          removed_globally: false,
           gift_server: giftServer,
-          message: removedGlobally
-            ? 'Server removed due to downtime. Gift Premium server provided from same country!'
-            : 'Report recorded locally. Gift Premium server provided from same country!'
+          message: 'Report logged. Free replacement server provided from same country.'
         }, 200, corsHeaders);
       }
 
@@ -3597,7 +3568,7 @@ fi
       // GET /api/v1/admin/devices — Admin Device Management Panel
       if (pathname === '/api/v1/admin/devices') {
         const authHeader = request.headers.get('Authorization') || '';
-        const secret = authHeader.replace('Bearer ', '').trim() || request.headers.get('X-API-Secret') || url.searchParams.get('secret') || '';
+        const secret = authHeader.replace('Bearer ', '').trim() || request.headers.get('X-API-Secret') || '';
         const expectedSecret = env.API_SECRET || env.BACKEND_SECRET_KEY;
         if (!expectedSecret || !timingSafeEqualStr(secret, expectedSecret)) {
           return jsonResponse({ error: 'Admin access required.' }, 401, corsHeaders);
@@ -3700,7 +3671,6 @@ function jsonResponse(data, status = 200, headers = {}) {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'X-Robots-Tag': 'noindex, nofollow',
-      'X-ZVPN-Failover': 'https://zvpn-backend.itsbaask.workers.dev',
       ...headers
     }
   });
