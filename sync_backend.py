@@ -1066,16 +1066,72 @@ class EnterpriseMultiSourceSyncEngine:
             except Exception:
                 return None
 
+        def probe_openvpn_handshake(cand):
+            proto = str(cand.get("protocol") or "").lower().strip()
+            if proto != "openvpn":
+                return cand
+            cfg = str(cand.get("config_data") or "")
+            h = str(cand.get("server") or "").strip()
+            p = int(cand.get("port") or 0)
+            ovpn_proto = "tcp"
+            pm = re.search(r"^\s*proto\s+(\S+)", cfg, re.M | re.I)
+            if pm:
+                ovpn_proto = pm.group(1).strip().lower()
+            rm = re.search(r"^\s*remote\s+(\S+)\s+(\d+)", cfg, re.M | re.I)
+            if rm:
+                h = rm.group(1).strip()
+                p = int(rm.group(2))
+            if not h or p <= 0:
+                return None
+
+            pkt = bytes([0x38]) + os.urandom(8) + b"\x00\x00\x00\x00\x00"
+            t0 = time.time()
+            try:
+                if ovpn_proto.startswith("udp"):
+                    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                    sock.settimeout(2.0)
+                    try:
+                        sock.sendto(pkt, (h, p))
+                        data, _ = sock.recvfrom(1024)
+                        if len(data) >= 14 and (data[0] >> 3) == 8:
+                            cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
+                            cand["verified_connect"] = True
+                            return cand
+                    finally:
+                        sock.close()
+                else:
+                    framed = struct.pack(">H", len(pkt)) + pkt
+                    with socket.create_connection((h, p), timeout=2.0) as sock:
+                        sock.settimeout(2.0)
+                        sock.sendall(framed)
+                        data = sock.recv(1024)
+                        if len(data) >= 16:
+                            plen = struct.unpack(">H", data[:2])[0]
+                            if plen >= 14 and (data[2] >> 3) == 8:
+                                cand["verified_latency_ms"] = max(15, int((time.time() - t0) * 1000))
+                                cand["verified_connect"] = True
+                                return cand
+            except Exception:
+                return None
+            return None
+
         non_proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() not in ("http", "https", "socks5", "socks4")]
         tcp_checkable = [c for c in non_proxies if str(c.get("protocol") or "").lower().strip() in ("vless", "trojan", "shadowsocks", "ss", "vmess")]
-        other_non_proxies = [c for c in non_proxies if c not in tcp_checkable]
+        ovpn_checkable = [c for c in non_proxies if str(c.get("protocol") or "").lower().strip() == "openvpn"]
+        other_non_proxies = [c for c in non_proxies if c not in tcp_checkable and c not in ovpn_checkable]
         verified_tcp = []
         if tcp_checkable:
             with ThreadPoolExecutor(max_workers=150) as ex:
                 for res in ex.map(probe_tcp_latency, tcp_checkable):
                     if res is not None:
                         verified_tcp.append(res)
-        non_proxies = other_non_proxies + verified_tcp
+        verified_ovpn = []
+        if ovpn_checkable:
+            with ThreadPoolExecutor(max_workers=48) as ex:
+                for res in ex.map(probe_openvpn_handshake, ovpn_checkable):
+                    if res is not None:
+                        verified_ovpn.append(res)
+        non_proxies = other_non_proxies + verified_tcp + verified_ovpn
         proxies = [c for c in structural_ok if str(c.get("protocol") or "").lower().strip() in ("http", "https", "socks5", "socks4")]
 
         verified_proxies = []
