@@ -81,6 +81,15 @@ object DesktopVpn {
             profile.dnsTunnelSettings() != null -> startDns(profile.name, profile.dnsTunnelSettings()!!)
             profile.sshSettings() != null -> startSsh(profile.name, profile.sshSettings()!!)
             profile.isSingBoxConfig -> startSingBoxConfig(profile.name, profile)
+            profile.isIkev2 -> VpnManager.onError("IKEv2 uses Android system VPN and is not supported on Desktop")
+            profile.isOpenConnect -> VpnManager.onError("OpenConnect is currently supported on Android only")
+            profile.isL2tp -> VpnManager.onError("L2TP/IPsec is currently supported on Android only")
+            profile.isSstp -> VpnManager.onError("SSTP is currently supported on Android only")
+            profile.isPsiphon -> VpnManager.onError("Psiphon is currently supported on Android only")
+            profile.isTor -> VpnManager.onError("Tor is currently supported on Android only")
+            profile.isMasterDns -> VpnManager.onError("MasterDNS is currently supported on Android only")
+            profile.isSniSpoof -> VpnManager.onError("SNI Spoof requires Android root and is not supported on Desktop")
+            profile.isCrossChain -> VpnManager.onError("Cross-chain is currently supported on Android only")
             com.zvpn.domain.config.OvpnConfig.looksLikeOvpn(rawLink) -> startOpenVpn(profile.name, rawLink)
             else -> startXray(profile.name, profile, config)
         }
@@ -171,9 +180,11 @@ object DesktopVpn {
         }
         val socksPort = localPort(LocalProxy.SOCKS_PORT)
         val metricsPort = localPort(METRICS_PORT, setOf(socksPort))
-        val json = DesktopXray.augmentWithMetrics(
-            DesktopXray.withSocksPort(baseJson, LocalProxy.SOCKS_PORT, socksPort),
-            metricsPort,
+        val json = com.zvpn.domain.config.OvpnConfig.fixXrayDnsForOpenVpn(
+            DesktopXray.augmentWithMetrics(
+                DesktopXray.withSocksPort(baseJson, LocalProxy.SOCKS_PORT, socksPort),
+                metricsPort,
+            ),
         )
         VpnManager.onStarting(name)
         thread(name = "desktop-xray") {
@@ -235,10 +246,11 @@ object DesktopVpn {
                 clashApiPort = localPort(METRICS_PORT, setOf(socksPort)),
             )
         }.getOrElse { VpnManager.onError(it.message ?: "Invalid OpenVPN sing-box fragment"); return }
+        val fixedOpenVpnJson = com.zvpn.domain.config.OvpnConfig.fixOpenVpnConfig(prepared.json)
         VpnManager.onStarting(name)
         thread(name = "desktop-openvpn") {
             val core = XrayCore(work)
-            if (!core.startSingBox(prepared.json)) { VpnManager.onError("sing-box OpenVPN engine failed to start"); return@thread }
+            if (!core.startSingBox(fixedOpenVpnJson)) { VpnManager.onError("sing-box OpenVPN engine failed to start"); return@thread }
             xray = core
 
             val hosts = com.zvpn.domain.config.SingBoxJson.servers(fragment).mapNotNull { it.address }

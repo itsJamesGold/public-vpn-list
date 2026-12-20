@@ -113,14 +113,33 @@ object SingBoxConfigs {
             })
             rules.forEach { add(it) }
         }
+        val existingOutbounds = (root["outbounds"] as? JsonArray)?.mapNotNull { it as? JsonObject }.orEmpty()
+        val endpoints = (root["endpoints"] as? JsonArray)?.mapNotNull { it as? JsonObject }.orEmpty()
+        val finalTag = route?.string("final")
+            ?: endpoints.firstOrNull()?.string("tag")
+            ?: existingOutbounds.firstOrNull { it.string("tag") !in setOf("direct", "block", "dns") }?.string("tag")
         val newRoute = JsonObject(buildMap<String, JsonElement> {
             route?.let { putAll(it) }
             put("rules", newRules)
+            if (finalTag != null && route?.get("final") == null) put("final", JsonPrimitive(finalTag))
         })
+
+        val preparedOutbounds = if (endpoints.isNotEmpty() && existingOutbounds.none { it.string("tag") == "direct" }) {
+            buildJsonArray {
+                existingOutbounds.forEach { add(it) }
+                add(buildJsonObject {
+                    put("type", "direct")
+                    put("tag", "direct")
+                })
+            }
+        } else {
+            root["outbounds"]
+        }
 
         val prepared = JsonObject(buildMap {
             putAll(root)
             put("inbounds", newInbounds)
+            if (preparedOutbounds != null) put("outbounds", preparedOutbounds)
             put("route", newRoute)
             if (newExperimental != null) put("experimental", newExperimental)
         })

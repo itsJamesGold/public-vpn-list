@@ -212,8 +212,12 @@ function parseShadowsocks(uri) {
   let port = 0;
 
   if (body.includes('@')) {
-    const [userInfo, hostPort] = body.split('@');
-    const decoded = userInfo.includes(':') ? userInfo : atob(userInfo.replace(/-/g, '+').replace(/_/g, '/'));
+    const atIdx = body.lastIndexOf('@');
+    const userInfo = body.slice(0, atIdx);
+    const hostPort = body.slice(atIdx + 1).replace(/\/+$/, '');
+    const b64 = userInfo.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = b64.padEnd(Math.ceil(b64.length / 4) * 4, '=');
+    const decoded = userInfo.includes(':') ? userInfo : atob(padded);
     const colon = decoded.indexOf(':');
     method = decoded.slice(0, colon);
     password = decoded.slice(colon + 1);
@@ -221,10 +225,12 @@ function parseShadowsocks(uri) {
     server = hostPort.slice(0, lastColon).replace(/^\[|\]$/g, '');
     port = parseInt(hostPort.slice(lastColon + 1), 10);
   } else {
-    const decoded = atob(body.replace(/-/g, '+').replace(/_/g, '/'));
+    const b64 = body.replace(/\/+$/, '').replace(/-/g, '+').replace(/_/g, '/');
+    const padded = b64.padEnd(Math.ceil(b64.length / 4) * 4, '=');
+    const decoded = atob(padded);
     const at = decoded.lastIndexOf('@');
     const userInfo = decoded.slice(0, at);
-    const hostPort = decoded.slice(at + 1);
+    const hostPort = decoded.slice(at + 1).replace(/\/+$/, '');
     const colon = userInfo.indexOf(':');
     method = userInfo.slice(0, colon);
     password = userInfo.slice(colon + 1);

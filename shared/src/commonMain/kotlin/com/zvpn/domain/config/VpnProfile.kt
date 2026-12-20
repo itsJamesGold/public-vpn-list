@@ -597,6 +597,17 @@ data class VpnProfile(
                 )
                 return fromSstp(sstp, id, addedAt, parsed.remark).copy(isLocked = locked, subscriptionId = subscriptionId)
             }
+            if (parsed.protocol == Protocol.PSIPHON) {
+                return fromPsiphon(
+                    PsiphonProfile(country = parsed.address.takeIf { it.length == 2 } ?: "US"),
+                    id,
+                    addedAt,
+                    parsed.remark,
+                ).copy(isLocked = locked, subscriptionId = subscriptionId)
+            }
+            if (parsed.protocol == Protocol.TOR) {
+                return fromTor(id, addedAt, parsed.remark).copy(isLocked = locked, subscriptionId = subscriptionId)
+            }
             return VpnProfile(
                 id = id,
                 name = parsed.remark.ifBlank { "${parsed.address}:${parsed.port}" },
