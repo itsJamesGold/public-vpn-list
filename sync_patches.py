@@ -484,19 +484,48 @@ def fingerprint(s):
     return server_key(s) + (hashlib.sha1(blob).hexdigest()[:16],)
 
 
+class R2RestAdapter:
+    """Cloudflare R2 REST API fallback using CLOUDFLARE_API_TOKEN when S3 keys are absent."""
+    def __init__(self, account_id: str, api_token: str):
+        self.base = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/r2/buckets"
+        self.headers = {"Authorization": f"Bearer {api_token}"}
+
+    def get_object(self, Bucket: str, Key: str):
+        import io
+        r = requests.get(f"{self.base}/{Bucket}/objects/{Key}", headers=self.headers, timeout=60)
+        if r.status_code == 404:
+            raise RuntimeError(f"404 NoSuchKey: {Key}")
+        r.raise_for_status()
+        return {"Body": io.BytesIO(r.content)}
+
+    def upload_file(self, Filename: str, Bucket: str, Key: str, ExtraArgs=None):
+        hdrs = dict(self.headers)
+        if ExtraArgs:
+            if ExtraArgs.get("ContentType"):
+                hdrs["Content-Type"] = ExtraArgs["ContentType"]
+            if ExtraArgs.get("CacheControl"):
+                hdrs["Cache-Control"] = ExtraArgs["CacheControl"]
+        with open(Filename, "rb") as f:
+            r = requests.put(f"{self.base}/{Bucket}/objects/{Key}", headers=hdrs, data=f, timeout=180)
+        r.raise_for_status()
+
+
 def s3_targets():
-    """[(client, bucket)] للحساب الرئيسي ثم الاحتياطي (R2_BACKUP_*) إن وُجد."""
+    """[(client, bucket)] للحساب الرئيسي ثم الاحتياطي (R2_BACKUP_*) أو عبر CLOUDFLARE_API_TOKEN."""
     import boto3
     from botocore.config import Config
     out = []
     for prefix in ("", "BACKUP_"):
         acc = os.getenv(f"{prefix}CLOUDFLARE_ACCOUNT_ID")
         ak, sk = os.getenv(f"R2_{prefix}ACCESS_KEY_ID"), os.getenv(f"R2_{prefix}SECRET_ACCESS_KEY")
+        api_tok = os.getenv(f"{prefix}CLOUDFLARE_API_TOKEN")
         bucket = os.getenv(f"R2_{prefix}BUCKET_NAME") or ("publicvpnlist-profiles" if not prefix else None)
         if acc and ak and sk and bucket:
             out.append((boto3.client("s3", endpoint_url=f"https://{acc}.r2.cloudflarestorage.com",
                                      aws_access_key_id=ak, aws_secret_access_key=sk,
                                      config=Config(signature_version="s3v4"), region_name="auto"), bucket))
+        elif acc and api_tok and bucket:
+            out.append((R2RestAdapter(acc, api_tok), bucket))
     return out
 
 
