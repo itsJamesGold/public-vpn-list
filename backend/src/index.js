@@ -138,6 +138,7 @@ import { ZVPN_LOGO_SVG } from './logo.js';
 import { DATASET_KEY, platformOf, filterByPlatform } from './platforms.js';
 import { serveDataset } from './dataset.js';
 import { handleUpload } from './upload.js';
+import { runCronStage, stageFromCron } from './cron_sync.js';
 
 // In-Memory Fast Edge Cache Stores (Layer 1 Cache)
 
@@ -644,6 +645,13 @@ async function setEffectivePoints(env, boundAccount, compositeFingerprint, maste
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    const stage = stageFromCron(event.cron);
+    ctx.waitUntil(runCronStage(stage, env).then(res => {
+      console.log('CRON_SYNC', JSON.stringify(res));
+    }));
+  },
+
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname.toLowerCase();
@@ -3563,6 +3571,20 @@ fi
           device_contributed: devicePts,
           total_points: merged
         }, 200, corsHeaders);
+      }
+
+      // POST /api/v1/admin/cron-sync?stage=1..5 — Admin manual trigger for Cloudflare-native sync
+      if (pathname === '/api/v1/admin/cron-sync' && request.method === 'POST') {
+        const authHeader = request.headers.get('Authorization') || '';
+        const secret = authHeader.replace(/^Bearer\s+/i, '').trim();
+        const expectedSecret = env.API_SECRET || env.BACKEND_SECRET_KEY;
+        if (!expectedSecret || !secret || !timingSafeEqualStr(secret, expectedSecret)) {
+          return jsonResponse({ error: 'Admin access required.' }, 401, corsHeaders);
+        }
+        const stage = parseInt(url.searchParams.get('stage') || '1', 10);
+        const force = url.searchParams.get('force') === '1';
+        const result = await runCronStage(stage, env, force);
+        return jsonResponse(result, result.aborted ? 409 : 200, corsHeaders);
       }
 
       // GET /api/v1/admin/devices — Admin Device Management Panel

@@ -26,6 +26,9 @@ ENVIRONMENT = "production"
 [observability]
 enabled = true
 
+[triggers]
+crons = ["0 3 * * *", "2 3 * * *", "4 3 * * *", "6 3 * * *", "8 3 * * *"]
+
 # ── Backup Cloudflare Account (Failover / Mirror) ───────────────────────────
 [env.backup]
 name = "zvpn-backend"
@@ -43,3 +46,6 @@ id = "23f27d68f6d64f8083a1c4434ff0eff0"
 
 [env.backup.vars]
 ENVIRONMENT = "production"
+
+[env.backup.triggers]
+crons = []
