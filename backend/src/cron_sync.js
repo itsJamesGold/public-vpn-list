@@ -90,6 +90,8 @@ async function harvestPvlApiProtocols(env, protocols, state) {
           const host = String(it.hostname || it.ip || it.exit_ip || '').trim();
           const port = parseInt(it.port, 10) || 0;
           if (!host || port <= 0) continue;
+          if (proto === 'openvpn' && !it.config_download_url && !it.config_data) continue;
+          if (proto !== 'openvpn' && !it.v2rayng_url && !it.connection_info_url && !it.config_download_url) continue;
           const k = `${proto}:${it.id || host}:${port}`;
           if (seen.has(k)) continue;
           seen.add(k);

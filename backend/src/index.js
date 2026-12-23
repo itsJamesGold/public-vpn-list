@@ -887,8 +887,10 @@ self.addEventListener('fetch', (e) => {
         }, 200, corsHeaders);
       }
 
-      // 1b. Metadata Endpoint (/api/v1/meta) — used by sync script and apps
+      // 1b. Metadata Endpoint (/api/v1/meta) — serves precomputed meta.json with 0 CPU, fallback to memory
       if (pathname === '/api/v1/meta' || pathname === '/meta') {
+        const metaDs = await serveDataset(request, env, ctx, 'meta.json', corsHeaders);
+        if (metaDs.status !== 404) return metaDs;
         if (!MEMORY_SERVERS_CACHE) {
           await getProcessedServers(env);
         }
