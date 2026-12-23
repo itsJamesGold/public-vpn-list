@@ -1633,6 +1633,37 @@ self.addEventListener('fetch', (e) => {
         const processed = await getProcessedServers(env);
         const server = processed?.data?.servers?.find(s => s.id === serverId);
 
+        if (server && !server.config_data && !server.raw_uri && (server.config_download_url || server.connection_info_url) && env.PUBLICVPNLIST_ACCESS_KEY) {
+          const kvCacheKey = `pvl_cfg_${server.id}`;
+          const cachedCfg = env.CORRECTIONS_KV ? await env.CORRECTIONS_KV.get(kvCacheKey) : null;
+          if (cachedCfg) {
+            if (cachedCfg.includes('://')) server.raw_uri = cachedCfg;
+            else server.config_data = cachedCfg;
+          } else {
+            try {
+              const targetUrl = server.connection_info_url || server.config_download_url;
+              const pvlRes = await fetch(targetUrl, {
+                headers: { 'Authorization': `Bearer ${env.PUBLICVPNLIST_ACCESS_KEY}`, 'Accept': 'application/json, text/plain, */*' }
+              });
+              if (pvlRes.ok) {
+                const ct = pvlRes.headers.get('content-type') || '';
+                let resolvedText = '';
+                if (ct.includes('json')) {
+                  const j = await pvlRes.json();
+                  resolvedText = String(j.config_uri || j.v2rayng_url || j.config || '').trim();
+                } else {
+                  resolvedText = (await pvlRes.text()).trim();
+                }
+                if (resolvedText) {
+                  if (resolvedText.includes('://')) server.raw_uri = resolvedText;
+                  else server.config_data = resolvedText;
+                  if (env.CORRECTIONS_KV) ctx.waitUntil(env.CORRECTIONS_KV.put(kvCacheKey, resolvedText, { expirationTtl: 21600 }));
+                }
+              }
+            } catch (_) {}
+          }
+        }
+
         if (!server || (!server.config_data && !server.raw_uri)) {
           return jsonResponse({ error: 'Server configuration not found or unavailable.' }, 404, corsHeaders);
         }

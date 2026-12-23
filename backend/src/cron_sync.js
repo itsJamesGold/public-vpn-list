@@ -61,6 +61,70 @@ function buildEntry({ id, source, sourceId, proto, host, port, cc, country, rawU
   return obj;
 }
 
+async function harvestPvlApiProtocols(env, protocols, state) {
+  const apiKey = String(env.PUBLICVPNLIST_ACCESS_KEY || '').trim();
+  if (!apiKey) return null;
+  const hdrs = {
+    'Authorization': `Bearer ${apiKey}`,
+    'Accept': 'application/json',
+    'User-Agent': pickUA(),
+  };
+  const items = [];
+  const seen = new Set();
+  for (const proto of protocols) {
+    let page = 1;
+    let totalPages = 1;
+    while (page <= totalPages && page <= 30) {
+      try {
+        const r = await fetch(`https://publicvpnlist.com/api/v1/servers?protocol=${proto}&per_page=100&page=${page}`, { headers: hdrs });
+        if (r.status === 401 || r.status === 403) {
+          state.errors.push(`pvl api ${proto} HTTP ${r.status}`);
+          return null;
+        }
+        if (!r.ok) { state.errors.push(`pvl api ${proto} p${page} HTTP ${r.status}`); break; }
+        const payload = await r.json();
+        const arr = Array.isArray(payload?.data) ? payload.data : [];
+        const meta = payload?.meta || payload?.pagination || {};
+        totalPages = parseInt(meta.pages || meta.total_pages || meta.last_page || 1, 10) || 1;
+        for (const it of arr) {
+          const host = String(it.hostname || it.ip || it.exit_ip || '').trim();
+          const port = parseInt(it.port, 10) || 0;
+          if (!host || port <= 0) continue;
+          const k = `${proto}:${it.id || host}:${port}`;
+          if (seen.has(k)) continue;
+          seen.add(k);
+          const cc = String(it.country_code || 'XX').toUpperCase();
+          const cname = String(it.country_name || 'Unknown');
+          const entry = buildEntry({
+            id: `pvl_${proto}_${it.id || `${host}_${port}`}`,
+            source: 'publicvpnlist',
+            sourceId: String(it.id || `${host}_${port}`),
+            proto,
+            host,
+            port,
+            cc,
+            country: cname,
+            rawUri: it.v2rayng_url || null,
+            speedMbps: it.speed_mbps || it.checker_measured_throughput_mbps || 45,
+            latencyMs: it.latency_ms || it.checker_measured_tunnel_rtt_ms || 95,
+          });
+          if (it.config_download_url) entry.config_download_url = it.config_download_url;
+          if (it.connection_info_url) entry.connection_info_url = it.connection_info_url;
+          items.push(entry);
+          state.protocols[proto] = (state.protocols[proto] || 0) + 1;
+          if (cc !== 'XX') state.countries[cc] = 1;
+        }
+        if (arr.length < 100) break;
+        page++;
+      } catch (e) {
+        state.errors.push(`pvl api ${proto} p${page}: ${e.message}`);
+        break;
+      }
+    }
+  }
+  return items;
+}
+
 async function putFragment(env, key, items) {
   if (!items || items.length === 0) {
     await env.SERVERS_BUCKET.put(key, '', { httpMetadata: { contentType: 'text/plain' } });
@@ -152,83 +216,86 @@ async function runStage1(env) {
   }
   state.counts.android_vg = await putFragment(env, 'chunks/android_vg.frag', vgItems);
 
-  // PublicVPNList HTML (vless/trojan/vmess/shadowsocks/hysteria2)
-  const pvlItems = [];
-  const pvlSeen = new Set();
-  const pvlPages = [
-    ['vless', 'https://publicvpnlist.com/vless/'],
-    ['trojan', 'https://publicvpnlist.com/trojan/'],
-    ['vmess', 'https://publicvpnlist.com/vmess/'],
-    ['shadowsocks', 'https://publicvpnlist.com/shadowsocks/'],
-    ['hysteria2', 'https://publicvpnlist.com/hysteria2/'],
-  ];
-  const dlQueue = [];
-  for (const [proto, pageUrl] of pvlPages) {
-    try {
-      const r = await fetch(pageUrl, { headers: { 'User-Agent': pickUA() } });
-      if (!r.ok) { state.errors.push(`pvl ${proto} HTTP ${r.status}`); continue; }
-      const html = await r.text();
-      const matches = [...html.matchAll(/href=["']([^"']*download\.php\?[^"']+)["']/gi)];
-      for (const m of matches.slice(0, 6)) {
-        let u = m[1].replace(/&amp;/g, '&');
-        if (u.startsWith('/')) u = 'https://publicvpnlist.com' + u;
-        else if (!u.startsWith('http')) u = 'https://publicvpnlist.com/protocols/' + u.replace(/^protocols\//, '');
-        dlQueue.push([proto, u]);
-      }
-    } catch (e) {
-      state.errors.push(`pvl ${proto}: ${e.message}`);
-    }
-  }
-
-  const fetchedUris = await Promise.all(dlQueue.slice(0, 30).map(async ([proto, u]) => {
-    try {
-      const r = await fetch(u, { headers: { 'User-Agent': pickUA() } });
-      if (!r.ok) return null;
-      const uri = (await r.text()).trim().split(/\r?\n/)[0].trim();
-      if (!uri.includes('://')) return null;
-      return [proto, uri];
-    } catch (_) { return null; }
-  }));
-
-  for (const pair of fetchedUris) {
-    if (!pair) continue;
-    const [proto, uri] = pair;
-    let host = '', port = 0;
-    try {
-      if (proto === 'vmess') {
-        const raw = uri.slice(8).split('#')[0].trim();
-        const pad = raw + '='.repeat((4 - (raw.length % 4)) % 4);
-        const obj = JSON.parse(atob(pad.replace(/-/g, '+').replace(/_/g, '/')));
-        host = String(obj.add || '').trim();
-        port = parseInt(obj.port, 10) || 0;
-      } else {
-        const body = uri.split('://')[1].split('#')[0].split('?')[0].split('/')[0];
-        const hp = body.includes('@') ? body.split('@').pop() : body;
-        const idx = hp.lastIndexOf(':');
-        if (idx > 0) {
-          host = hp.slice(0, idx).replace(/^\[|\]$/g, '');
-          port = parseInt(hp.slice(idx + 1), 10) || 0;
+  // PublicVPNList V2Ray/SS/Trojan/Hysteria2 via Official API v1 (with HTML fallback)
+  let pvlItems = await harvestPvlApiProtocols(env, ['vless', 'trojan', 'vmess', 'shadowsocks', 'hysteria2'], state);
+  if (!pvlItems) {
+    pvlItems = [];
+    const pvlSeen = new Set();
+    const pvlPages = [
+      ['vless', 'https://publicvpnlist.com/vless/'],
+      ['trojan', 'https://publicvpnlist.com/trojan/'],
+      ['vmess', 'https://publicvpnlist.com/vmess/'],
+      ['shadowsocks', 'https://publicvpnlist.com/shadowsocks/'],
+      ['hysteria2', 'https://publicvpnlist.com/hysteria2/'],
+    ];
+    const dlQueue = [];
+    for (const [proto, pageUrl] of pvlPages) {
+      try {
+        const r = await fetch(pageUrl, { headers: { 'User-Agent': pickUA() } });
+        if (!r.ok) { state.errors.push(`pvl ${proto} HTTP ${r.status}`); continue; }
+        const html = await r.text();
+        const matches = [...html.matchAll(/href=["']([^"']*download\.php\?[^"']+)["']/gi)];
+        for (const m of matches.slice(0, 6)) {
+          let u = m[1].replace(/&amp;/g, '&');
+          if (u.startsWith('/')) u = 'https://publicvpnlist.com' + u;
+          else if (!u.startsWith('http')) u = 'https://publicvpnlist.com/protocols/' + u.replace(/^protocols\//, '');
+          dlQueue.push([proto, u]);
         }
+      } catch (e) {
+        state.errors.push(`pvl ${proto}: ${e.message}`);
       }
-    } catch (_) {}
-    if (!host || port <= 0) continue;
-    const k = `${proto}:${host}:${port}`;
-    if (pvlSeen.has(k)) continue;
-    pvlSeen.add(k);
-    pvlItems.push(buildEntry({
-      id: `pvl_${proto}_${host}_${port}`,
-      source: 'publicvpnlist',
-      sourceId: `${host}_${port}`,
-      proto,
-      host,
-      port,
-      cc: 'XX',
-      country: 'Unknown',
-      rawUri: uri,
-      speedMbps: 45,
-      latencyMs: 95,
+    }
+
+    const fetchedUris = await Promise.all(dlQueue.slice(0, 30).map(async ([proto, u]) => {
+      try {
+        const r = await fetch(u, { headers: { 'User-Agent': pickUA() } });
+        if (!r.ok) return null;
+        const uri = (await r.text()).trim().split(/\r?\n/)[0].trim();
+        if (!uri.includes('://')) return null;
+        return [proto, uri];
+      } catch (_) { return null; }
     }));
-    state.protocols[proto] = (state.protocols[proto] || 0) + 1;
+
+    for (const pair of fetchedUris) {
+      if (!pair) continue;
+      const [proto, uri] = pair;
+      let host = '', port = 0;
+      try {
+        if (proto === 'vmess') {
+          const raw = uri.slice(8).split('#')[0].trim();
+          const pad = raw + '='.repeat((4 - (raw.length % 4)) % 4);
+          const obj = JSON.parse(atob(pad.replace(/-/g, '+').replace(/_/g, '/')));
+          host = String(obj.add || '').trim();
+          port = parseInt(obj.port, 10) || 0;
+        } else {
+          const body = uri.split('://')[1].split('#')[0].split('?')[0].split('/')[0];
+          const hp = body.includes('@') ? body.split('@').pop() : body;
+          const idx = hp.lastIndexOf(':');
+          if (idx > 0) {
+            host = hp.slice(0, idx).replace(/^\[|\]$/g, '');
+            port = parseInt(hp.slice(idx + 1), 10) || 0;
+          }
+        }
+      } catch (_) {}
+      if (!host || port <= 0) continue;
+      const k = `${proto}:${host}:${port}`;
+      if (pvlSeen.has(k)) continue;
+      pvlSeen.add(k);
+      pvlItems.push(buildEntry({
+        id: `pvl_${proto}_${host}_${port}`,
+        source: 'publicvpnlist',
+        sourceId: `${host}_${port}`,
+        proto,
+        host,
+        port,
+        cc: 'XX',
+        country: 'Unknown',
+        rawUri: uri,
+        speedMbps: 45,
+        latencyMs: 95,
+      }));
+      state.protocols[proto] = (state.protocols[proto] || 0) + 1;
+    }
   }
   state.sources.publicvpnlist = pvlItems.length;
   state.counts.desktop_pvl = await putFragment(env, 'chunks/desktop_pvl.frag', pvlItems);
@@ -291,8 +358,13 @@ async function harvestProxyBatch(env, batchNum, startPage, endPage) {
   if (batchNum === 2 && state.proxy_complete) {
     state.counts.b_pfo_2 = await putFragment(env, 'chunks/b_pfo_2.frag', []);
     state.counts.bda_pfo_2 = await putFragment(env, 'chunks/bda_pfo_2.frag', []);
+    // Since ProxyFreeOnly proxies finished in Stage 3, use Stage 4 budget for PublicVPNList OpenVPN (17 pages)!
+    const pvlOvpn = await harvestPvlApiProtocols(env, ['openvpn'], state);
+    const ovpnCount = pvlOvpn ? await putFragment(env, 'chunks/android_pvl_ovpn.frag', pvlOvpn) : 0;
+    state.counts.android_pvl_ovpn = ovpnCount;
+    state.sources.publicvpnlist = (state.sources.publicvpnlist || 0) + ovpnCount;
     await saveState(env, state);
-    return { stage: 4, skipped_already_complete: true, bOnly: 0, bda: 0, errors: state.errors };
+    return { stage: 4, skipped_proxy_already_complete: true, pvl_openvpn: ovpnCount, errors: state.errors };
   }
   const bOnly = [];
   const bda = [];
@@ -401,7 +473,7 @@ async function concatFragmentsToR2(env, outKey, version, totalCount, fragKeys) {
 async function runStage5(env, force = false) {
   const state = await loadState(env);
   const c = state.counts || {};
-  const totalAll = (c.android_vg || 0) + (c.desktop_pvl || 0) + (c.android_pfo_vpn || 0) +
+  const totalAll = (c.android_vg || 0) + (c.android_pvl_ovpn || 0) + (c.desktop_pvl || 0) + (c.android_pfo_vpn || 0) +
     (c.b_pfo_1 || 0) + (c.bda_pfo_1 || 0) + (c.b_pfo_2 || 0) + (c.bda_pfo_2 || 0);
 
   let prevMeta = null;
@@ -421,7 +493,7 @@ async function runStage5(env, force = false) {
   const version = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const totalBrowser = (c.b_pfo_1 || 0) + (c.bda_pfo_1 || 0) + (c.b_pfo_2 || 0) + (c.bda_pfo_2 || 0);
   const totalDesktop = (c.desktop_pvl || 0) + (c.bda_pfo_1 || 0) + (c.bda_pfo_2 || 0);
-  const totalAndroid = (c.android_vg || 0) + (c.android_pfo_vpn || 0) + totalDesktop;
+  const totalAndroid = (c.android_vg || 0) + (c.android_pvl_ovpn || 0) + (c.android_pfo_vpn || 0) + totalDesktop;
 
   await concatFragmentsToR2(env, 'servers_browser.json', version, totalBrowser, [
     'chunks/b_pfo_1.frag', 'chunks/bda_pfo_1.frag', 'chunks/b_pfo_2.frag', 'chunks/bda_pfo_2.frag',
@@ -430,7 +502,7 @@ async function runStage5(env, force = false) {
     'chunks/desktop_pvl.frag', 'chunks/bda_pfo_1.frag', 'chunks/bda_pfo_2.frag',
   ]);
   await concatFragmentsToR2(env, 'servers_android.json', version, totalAndroid, [
-    'chunks/android_vg.frag', 'chunks/android_pfo_vpn.frag', 'chunks/desktop_pvl.frag',
+    'chunks/android_vg.frag', 'chunks/android_pvl_ovpn.frag', 'chunks/android_pfo_vpn.frag', 'chunks/desktop_pvl.frag',
     'chunks/bda_pfo_1.frag', 'chunks/bda_pfo_2.frag',
   ]);
 
@@ -447,7 +519,7 @@ async function runStage5(env, force = false) {
     httpMetadata: { contentType: 'application/json', cacheControl: 'public, max-age=120, s-maxage=300' },
   });
   await concatFragmentsToR2(env, 'servers.json', version, totalAll, [
-    'chunks/android_vg.frag', 'chunks/android_pfo_vpn.frag', 'chunks/desktop_pvl.frag',
+    'chunks/android_vg.frag', 'chunks/android_pvl_ovpn.frag', 'chunks/android_pfo_vpn.frag', 'chunks/desktop_pvl.frag',
     'chunks/b_pfo_1.frag', 'chunks/bda_pfo_1.frag', 'chunks/b_pfo_2.frag', 'chunks/bda_pfo_2.frag',
   ]);
   await env.CORRECTIONS_KV.put('srv_meta', JSON.stringify(metaObj));
