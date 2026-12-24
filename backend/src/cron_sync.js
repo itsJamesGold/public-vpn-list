@@ -532,8 +532,8 @@ async function runStage5(env, force = false) {
 export async function runCronStage(stage, env, force = false) {
   if (stage === 1) return runStage1(env);
   if (stage === 2) return runStage2(env);
-  if (stage === 3) return harvestProxyBatch(env, 1, 1, 6);
-  if (stage === 4) return harvestProxyBatch(env, 2, 7, 16);
+  if (stage === 3) return harvestProxyBatch(env, 1, 1, 18);
+  if (stage === 4) return harvestProxyBatch(env, 2, 19, 45);
   if (stage === 5) return runStage5(env, force);
   return { error: `Unknown stage ${stage}` };
 }
