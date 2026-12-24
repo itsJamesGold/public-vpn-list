@@ -37,7 +37,7 @@ import (
 
 var (
 	// geoRuleSetRoot keeps compiled rule-sets across connects.
-	geoRuleSetRoot = func() string { return filepath.Join(os.TempDir(), "noctis", "rule-sets") }
+	geoRuleSetRoot = func() string { return zvpnUserTempDir("rule-sets") }
 	// geoAssetDir is where the installers put geosite.dat / geoip.dat: beside
 	// the helper.
 	geoAssetDir = func() string {

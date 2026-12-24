@@ -33,7 +33,7 @@ var maxGeoBytes int64 = 64 << 20
 
 var (
 	// geoCacheRoot keeps downloads across connects, keyed by URL.
-	geoCacheRoot = func() string { return filepath.Join(os.TempDir(), "noctis", "geo-cache") }
+	geoCacheRoot = func() string { return zvpnUserTempDir("geo-cache") }
 	// A copy younger than this is used as is; an older one is still used, and
 	// replaced in the background for the next connect.
 	geoFreshFor = 24 * time.Hour
@@ -168,7 +168,7 @@ func (s *supervisor) customGeoDir(coreID, defDir string, urls geoURLs) string {
 	if len(picked) == 0 {
 		return ""
 	}
-	dir := filepath.Join(os.TempDir(), "noctis", coreID+"-geo")
+	dir := zvpnUserTempDir(coreID + "-geo")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		s.helperLog("%s: profile geo databases not used: %v", coreID, err)
 		return ""

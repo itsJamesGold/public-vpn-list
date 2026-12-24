@@ -45,7 +45,7 @@
   ],
 
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://z-vpn.site https://zvpn-backend.xocqoc.workers.dev; style-src 'self' 'unsafe-inline'; font-src 'self';"
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://z-vpn.site https://zvpn-backend.itsbaask.workers.dev https://zvpn-backend.xocqoc.workers.dev https://cp.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self';"
   },
 
   "commands": {

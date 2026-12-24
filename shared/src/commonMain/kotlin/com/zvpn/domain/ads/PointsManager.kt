@@ -256,13 +256,28 @@ object PointsManager {
         addPointsInternal(points)
     }
 
+    private const val KEY_PENDING_PURCHASED_PTS = "zvpn_pending_purchased_pts"
+
+    var onPointsConsumed: ((Int) -> Unit)? = null
+
+    fun recordPurchasedPoints(pts: Int) {
+        if (pts <= 0) return
+        val pending = (store?.getInt(KEY_PENDING_PURCHASED_PTS, 0) ?: 0) + pts
+        store?.putInt(KEY_PENDING_PURCHASED_PTS, pending)
+        val next = _totalPoints.value + pts
+        _totalPoints.value = next
+        store?.putInt(KEY_TOTAL_POINTS, next)
+    }
+
     /**
      * Synchronize verified cloud points & referral code from Cloudflare Edge on Google Sign-In.
-     * Restores points permanently across device installs and logins.
+     * Preserves any unsynced locally purchased points instead of overwriting them.
      */
     fun syncCloudPoints(cloudPoints: Int, cloudReferralCode: String = "") {
-        _totalPoints.value = cloudPoints
-        store?.putInt(KEY_TOTAL_POINTS, cloudPoints)
+        val pendingPurchased = store?.getInt(KEY_PENDING_PURCHASED_PTS, 0) ?: 0
+        val merged = max(cloudPoints + pendingPurchased, cloudPoints)
+        _totalPoints.value = merged
+        store?.putInt(KEY_TOTAL_POINTS, merged)
         if (cloudReferralCode.isNotBlank()) {
             _referralCode.value = cloudReferralCode
             store?.putString(KEY_REFERRAL_CODE, cloudReferralCode)
@@ -440,7 +455,9 @@ object PointsManager {
     fun consumePerMinute(serverTier: String, protocol: String, userTier: UserTier): Boolean {
         val cost = UserTier.effectiveCostPerMin(userTier, serverTier, protocol)
         if (cost == 0) return true  // paid subscriber — no deduction
-        return consumePoints(cost)
+        val ok = consumePoints(cost)
+        if (ok) onPointsConsumed?.invoke(cost)
+        return ok
     }
 
     /**
@@ -540,7 +557,7 @@ object PointsManager {
                 "X-User-Email" to session.email,
                 "X-Device-MAC" to getHardwareMac(),
                 "X-Network-ID" to getNetworkId()
-            )
+            ) + if (session.token.startsWith("s_")) mapOf("Authorization" to "Bearer ${session.token}") else emptyMap()
 
             val res = com.zvpn.platform.httpJson("POST", "https://z-vpn.site/api/v1/user/referral", headers, jsonBody)
             if (res.code in 200..299) {

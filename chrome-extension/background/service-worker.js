@@ -215,6 +215,10 @@ async function apiPost(path, body = {}) {
       });
       clearTimeout(timer);
       if (r.ok) return await r.json();
+      if (r.status < 500) {
+        const errBody = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
+        return { success: false, ...errBody, _status: r.status };
+      }
     } catch (e) {
       console.warn(`[ZVPN SW] apiPost error on ${base}:`, e.message || e);
     }
@@ -654,13 +658,17 @@ async function handleMessage(msg) {
     }
 
     case 'AD_REWARD': {
-      const pts = await addLocalPoints(20);
       const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
-      await apiPost(`/api/v1/user/ad-reward?reward_points=20&nonce=${nonce}&timestamp=${Date.now()}`, {
+      const res = await apiPost(`/api/v1/user/ad-reward?reward_points=20&nonce=${nonce}&timestamp=${Date.now()}`, {
         reward_points: 20,
         source: 'chrome_ext'
       });
-      return { points: pts };
+      if (!res || res.error || res.success === false) {
+        return { ok: false, error: res?.error || 'Ad reward rejected by server', points: await getLocalPoints() };
+      }
+      const pts = Number.isFinite(res.total_points) ? res.total_points : await addLocalPoints(Number(res.granted_points || 20));
+      await setState('points_balance', pts);
+      return { ok: true, points: pts };
     }
 
     case 'ACTIVATE_LICENSE': {

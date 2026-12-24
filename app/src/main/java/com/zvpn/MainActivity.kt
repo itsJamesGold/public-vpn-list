@@ -161,16 +161,7 @@ class MainActivity : ComponentActivity() {
                 lifecycleScope.launch {
                     val authResult = firebaseAuthManager.handleSignInResult(result.data)
                     authResult.onSuccess { user: com.google.firebase.auth.FirebaseUser ->
-                        val token = runCatching { user.getIdToken(false).await()?.token }.getOrNull() ?: ""
-                        com.zvpn.domain.auth.UserAuthManager.updateSession(
-                            com.zvpn.domain.auth.UserSession(
-                                userId = user.uid,
-                                email = user.email.orEmpty(),
-                                displayName = user.displayName.orEmpty(),
-                                isAnonymous = false,
-                                token = token,
-                            )
-                        )
+                        // handleSignInResult already stored the session, including the server token.
                         Toast.makeText(this@MainActivity, "Signed in as ${user.displayName ?: user.email}", Toast.LENGTH_SHORT).show()
                     }.onFailure { err ->
                         Toast.makeText(this@MainActivity, "Sign-in error: ${err.message}", Toast.LENGTH_LONG).show()

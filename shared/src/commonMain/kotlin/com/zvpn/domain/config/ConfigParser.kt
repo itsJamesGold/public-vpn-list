@@ -428,6 +428,7 @@ object ConfigParser {
             remark = p.fragment,
             address = p.host,
             port = p.port ?: 51820,
+            userId = p.userInfo,
             secretKey = p.userInfo,
             peerPublicKey = p.query["publickey"] ?: p.query["pbk"] ?: "",
             preSharedKey = (p.query["presharedkey"] ?: p.query["psk"])?.takeIf { it.isNotBlank() },

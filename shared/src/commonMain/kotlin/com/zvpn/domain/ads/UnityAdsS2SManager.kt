@@ -17,10 +17,14 @@ import javax.crypto.spec.SecretKeySpec
  */
 object UnityAdsS2SManager {
 
-    // Shared secret — must match UNITY_S2S_SECRET in Cloudflare Worker
-    // In production, load from BuildConfig or encrypted storage
-    private const val S2S_SECRET = "zvpn-unity-s2s-secret-2024"
+    // Runtime-injected secret only — never hardcode S2S signing secrets in client binaries.
+    @Volatile
+    private var s2sSecret: String = ""
     private const val MAX_AGE_MS = 5 * 60 * 1000L   // 5 minutes
+
+    fun configureSecret(secret: String) {
+        s2sSecret = secret
+    }
 
     // Nonce cache to prevent replay attacks (in-memory, cleared on restart)
     private val usedNonces = LinkedHashMap<String, Long>(100, 0.75f, true)
@@ -65,7 +69,8 @@ object UnityAdsS2SManager {
             usedNonces[nonce] = timestampMs
         }
 
-        // 4. HMAC-SHA256 signature check
+        // 4. HMAC-SHA256 signature check (requires runtime-configured secret)
+        if (s2sSecret.isBlank()) return false
         return try {
             val expected = computeHmac(userId, timestampMs, nonce)
             constantTimeEquals(expected, token)
@@ -75,17 +80,17 @@ object UnityAdsS2SManager {
     }
 
     /**
-     * Generates the HMAC-SHA256 token for an ad impression.
-     * Call this when an ad STARTS showing, pass the result to [isRewardTokenValid].
+     * Generates the HMAC-SHA256 token for an ad impression when a runtime secret is configured.
      */
     fun generateToken(userId: String, timestampMs: Long, nonce: String = ""): String {
+        if (s2sSecret.isBlank()) return ""
         return computeHmac(userId, timestampMs, nonce)
     }
 
     private fun computeHmac(userId: String, timestampMs: Long, nonce: String): String {
         val message = "$userId:$timestampMs:$nonce"
         val mac = Mac.getInstance("HmacSHA256")
-        mac.init(SecretKeySpec(S2S_SECRET.toByteArray(), "HmacSHA256"))
+        mac.init(SecretKeySpec(s2sSecret.toByteArray(), "HmacSHA256"))
         return mac.doFinal(message.toByteArray()).joinToString("") { "%02x".format(it) }
     }
 

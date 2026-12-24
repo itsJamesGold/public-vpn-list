@@ -266,10 +266,20 @@ func locateBinary(envVar string, names []string) (string, error) {
 	return "", fmt.Errorf("%s binary not found (set %s or place beside helper)", names[0], envVar)
 }
 
+func zvpnUserTempDir(parts ...string) string {
+	uid := os.Getuid()
+	base := "noctis"
+	if uid >= 0 {
+		base = fmt.Sprintf("noctis-%d", uid)
+	}
+	elems := append([]string{os.TempDir(), base}, parts...)
+	return filepath.Join(elems...)
+}
+
 // coreDataDir is a per-core working directory (geo assets, caches). Cores that
 // don't need one simply ignore the path passed to RunArgs.
 func coreDataDir(id string) (string, error) {
-	dir := filepath.Join(os.TempDir(), "noctis", id)
+	dir := zvpnUserTempDir(id)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return "", err
 	}
@@ -633,7 +643,7 @@ func defaultPhysicalInterface() string {
 }
 
 func writeTempConfig(payload []byte, ext string) (string, error) {
-	dir := filepath.Join(os.TempDir(), "noctis")
+	dir := zvpnUserTempDir()
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return "", err
 	}
@@ -651,7 +661,7 @@ func writeTempConfig(payload []byte, ext string) (string, error) {
 // alone — a second browser profile runs its own helper with its own core, and
 // its config is none of our business.
 func reapStaleConfigs() {
-	dir := filepath.Join(os.TempDir(), "noctis")
+	dir := zvpnUserTempDir()
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return

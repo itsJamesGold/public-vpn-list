@@ -132,9 +132,13 @@ fun main(args: Array<String>) {
                     // Sync cloud points after sign-in
                     val url = "https://z-vpn.site/api/v1/user/profile?uid=${session.userId}"
                     val resp = java.net.URL(url).openConnection().also {
-                        (it as java.net.HttpURLConnection).setRequestProperty("User-Agent", "ZVPN-Desktop/1.0")
-                        it.connectTimeout = 5000
-                        it.readTimeout = 5000
+                        val conn = it as java.net.HttpURLConnection
+                        conn.setRequestProperty("User-Agent", "ZVPN-Desktop/1.0")
+                        if (session.token.startsWith("s_")) {
+                            conn.setRequestProperty("Authorization", "Bearer ${session.token}")
+                        }
+                        conn.connectTimeout = 5000
+                        conn.readTimeout = 5000
                     }.getInputStream().bufferedReader().readText()
                     val pts = Regex("\"points\":\\s*(\\d+)").find(resp)?.groupValues?.get(1)?.toIntOrNull()
                     if (pts != null && pts > 0) {
@@ -156,9 +160,13 @@ fun main(args: Array<String>) {
             if (session.isSignedIn && session.userId.isNotBlank()) {
                 val url = "https://z-vpn.site/api/v1/user/profile?uid=${session.userId}"
                 val resp = java.net.URL(url).openConnection().also {
-                    (it as java.net.HttpURLConnection).setRequestProperty("User-Agent", "ZVPN-Desktop/1.0")
-                    it.connectTimeout = 8000
-                    it.readTimeout = 8000
+                    val conn = it as java.net.HttpURLConnection
+                    conn.setRequestProperty("User-Agent", "ZVPN-Desktop/1.0")
+                    if (session.token.startsWith("s_")) {
+                        conn.setRequestProperty("Authorization", "Bearer ${session.token}")
+                    }
+                    conn.connectTimeout = 8000
+                    conn.readTimeout = 8000
                 }.getInputStream().bufferedReader().readText()
                 val pts = Regex("\"points\":\\s*(\\d+)").find(resp)?.groupValues?.get(1)?.toIntOrNull()
                 if (pts != null && pts > 0) {

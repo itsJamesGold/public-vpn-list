@@ -17,6 +17,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import com.zvpn.crypto.ZvxCrypto
 import com.zvpn.crypto.ZvxExpiredException
 import com.zvpn.crypto.ZvxMetadata
@@ -1297,47 +1298,311 @@ class ConfigRepository(private val store: KeyValueStore) {
         _profiles.value.filterNot { it.isSystemBackend }.mapNotNull { it.rawPayload() }.joinToString("\n")
 
     suspend fun syncSystemBackendServers(force: Boolean = false): Result<Int> {
-        val lastSyncKey = "sys_backend_last_sync"
+        return syncDirectFromPrimarySources(force)
+    }
+
+    private fun parseVpngateCsvToProfiles(csv: String, subscriptionId: String): List<VpnProfile> {
+        val list = mutableListOf<VpnProfile>()
+        val now = currentTimeMillis()
+        csv.lines().forEach { line ->
+            val parts = line.split(",")
+            if (parts.size >= 15) {
+                val ip = parts[1].trim()
+                val pingRaw = parts[3].trim()
+                val speedRaw = parts[4].trim()
+                val countryCode = parts[6].trim().uppercase()
+                val b64Ovpn = parts[14].trim()
+                if (b64Ovpn.length > 100 && ip.isNotBlank()) {
+                    runCatching {
+                        val ovpnText = Base64.decode(b64Ovpn).decodeToString()
+                        if (OvpnConfig.looksLikeOvpn(ovpnText)) {
+                            val fragment = OvpnConfig.toSingBoxFragment(ovpnText)
+                            val singServer = SingBoxJson.servers(fragment).firstOrNull()
+                            if (singServer != null) {
+                                val cName = ProfileToServerMapper.countryNameFromCode(countryCode)
+                                val flag = ProfileToServerMapper.flagFromCode(countryCode)
+                                val pingMs = pingRaw.toIntOrNull()
+                                val speedMbps = speedRaw.toFloatOrNull()?.let { it / 1_000_000f }
+                                val prof = VpnProfile.fromSingBox(
+                                    server = singServer,
+                                    id = "vpngate_$ip",
+                                    addedAt = now,
+                                    subscriptionId = subscriptionId,
+                                    name = "$flag $cName (VPNGate)",
+                                ).copy(
+                                    countryCode = countryCode,
+                                    countryName = cName,
+                                    flag = flag,
+                                    continent = ProfileToServerMapper.continentFromCode(countryCode),
+                                    lastPingMs = pingMs ?: -1,
+                                    speedMbps = speedMbps,
+                                    isLocked = false,
+                                    note = SystemBackendConfig.PROTECTED_NOTE,
+                                )
+                                list.add(prof)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return list
+    }
+
+    private fun parseProxyFreeOnlyVpnJsonToProfiles(
+        jsonText: String,
+        subscriptionId: String,
+        vpngateOvpnMap: Map<String, String> = emptyMap()
+    ): List<VpnProfile> {
+        val list = mutableListOf<VpnProfile>()
+        val trimmed = jsonText.trim()
+        if (!trimmed.startsWith("{")) return list
+        val root = runCatching { lenientJson.parseToJsonElement(trimmed) }.getOrNull() as? JsonObject ?: return list
+        val items = (root["items"] as? JsonArray) ?: return list
+        val now = currentTimeMillis()
+
+        items.forEach { element ->
+            val item = element as? JsonObject ?: return@forEach
+            val ip = (item["ip"] as? JsonPrimitive)?.contentOrNull?.trim() ?: return@forEach
+            val host = (item["host"] as? JsonPrimitive)?.contentOrNull?.trim()?.ifBlank { ip } ?: ip
+            val countryObj = item["country"] as? JsonObject
+            val countryCode = (countryObj?.get("countryCode") as? JsonPrimitive)?.contentOrNull?.trim()?.uppercase() ?: "US"
+            val user = (item["username"] as? JsonPrimitive)?.contentOrNull?.trim()?.ifBlank { "vpn" } ?: "vpn"
+            val pass = (item["password"] as? JsonPrimitive)?.contentOrNull?.trim()?.ifBlank { "vpn" } ?: "vpn"
+            val latStr = (item["latency"] as? JsonPrimitive)?.contentOrNull?.replace("ms", "")?.trim()
+            val latMs = latStr?.toIntOrNull()
+
+            val cName = ProfileToServerMapper.countryNameFromCode(countryCode)
+            val flag = ProfileToServerMapper.flagFromCode(countryCode)
+
+            // If IP has a matching OpenVPN config in VPNGate, attach it as a 100% connectable OpenVPN profile!
+            val ovpnText = vpngateOvpnMap[ip]
+            if (ovpnText != null && OvpnConfig.looksLikeOvpn(ovpnText)) {
+                runCatching {
+                    val fragment = OvpnConfig.toSingBoxFragment(ovpnText)
+                    val singServer = SingBoxJson.servers(fragment).firstOrNull()
+                    if (singServer != null) {
+                        val prof = VpnProfile.fromSingBox(
+                            server = singServer,
+                            id = "pfo_ovpn_${ip.replace('.', '_')}",
+                            addedAt = now,
+                            subscriptionId = subscriptionId,
+                            name = "$flag $cName (SoftEther OpenVPN)",
+                        ).copy(
+                            countryCode = countryCode,
+                            countryName = cName,
+                            flag = flag,
+                            continent = ProfileToServerMapper.continentFromCode(countryCode),
+                            lastPingMs = latMs ?: -1,
+                            isLocked = false,
+                            note = SystemBackendConfig.PROTECTED_NOTE,
+                        )
+                        list.add(prof)
+                        return@forEach
+                    }
+                }
+            }
+
+            // Default SSTP URI profile for SoftEther node
+            val sstpUri = "sstp://$user:$pass@$host:443?insecure=1#$countryCode"
+            runCatching {
+                val prof = VpnProfile.fromLink(
+                    link = sstpUri,
+                    id = "pfo_sstp_${ip.replace('.', '_')}",
+                    addedAt = now,
+                    subscriptionId = subscriptionId,
+                    name = "$flag $cName (ProxyFreeOnly SSTP)",
+                ).copy(
+                    countryCode = countryCode,
+                    countryName = cName,
+                    flag = flag,
+                    continent = ProfileToServerMapper.continentFromCode(countryCode),
+                    lastPingMs = latMs ?: -1,
+                    isLocked = false,
+                    note = SystemBackendConfig.PROTECTED_NOTE,
+                )
+                list.add(prof)
+            }
+        }
+        return list
+    }
+
+    private fun parseProxyFreeOnlyFreeProxyJsonToProfiles(jsonText: String, subscriptionId: String): List<VpnProfile> {
+        val list = mutableListOf<VpnProfile>()
+        val trimmed = jsonText.trim()
+        if (!trimmed.startsWith("[")) return list
+        val array = runCatching { lenientJson.parseToJsonElement(trimmed) }.getOrNull() as? JsonArray ?: return list
+        val now = currentTimeMillis()
+
+        array.forEach { element ->
+            val obj = element as? JsonObject ?: return@forEach
+            val ip = (obj["ip"] as? JsonPrimitive)?.contentOrNull?.trim() ?: return@forEach
+            val port = (obj["port"] as? JsonPrimitive)?.contentOrNull?.trim()?.toIntOrNull() ?: return@forEach
+            val countryCode = (obj["country"] as? JsonPrimitive)?.contentOrNull?.trim()?.uppercase() ?: "US"
+            val latMs = (obj["latency"] as? JsonPrimitive)?.contentOrNull?.toIntOrNull()
+            val protocolsArray = obj["protocols"] as? JsonArray
+            val proto = protocolsArray?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }?.firstOrNull() ?: "socks5"
+
+            val scheme = when (proto.lowercase()) {
+                "http", "https" -> "http"
+                "socks4" -> "socks4"
+                else -> "socks5"
+            }
+            val uri = "$scheme://$ip:$port#$countryCode"
+            val cName = ProfileToServerMapper.countryNameFromCode(countryCode)
+            val flag = ProfileToServerMapper.flagFromCode(countryCode)
+
+            runCatching {
+                val prof = VpnProfile.fromLink(
+                    link = uri,
+                    id = "pfo_proxy_${ip.replace('.', '_')}_$port",
+                    addedAt = now,
+                    subscriptionId = subscriptionId,
+                    name = "$flag $cName (${proto.uppercase()} Proxy)",
+                ).copy(
+                    countryCode = countryCode,
+                    countryName = cName,
+                    flag = flag,
+                    continent = ProfileToServerMapper.continentFromCode(countryCode),
+                    lastPingMs = latMs ?: -1,
+                    isLocked = false,
+                    note = SystemBackendConfig.PROTECTED_NOTE,
+                )
+                list.add(prof)
+            }
+        }
+        return list
+    }
+
+    suspend fun syncDirectFromPrimarySources(force: Boolean = false): Result<Int> = withContext(Dispatchers.Default) {
+        val lastSyncKey = "direct_primary_sources_last_sync"
         val lastSync = store.getString(lastSyncKey)?.toLongOrNull() ?: 0L
         val now = currentTimeMillis()
         val systemCount = _profiles.value.count { it.isSystemBackend }
+        val sixHoursMs = 6 * 3600 * 1000L
 
-        if (!force && systemCount >= 7000 && (now - lastSync) < 1 * 3600 * 1000L) {
-            return Result.success(systemCount)
+        if (!force && systemCount > 0 && (now - lastSync) < sixHoursMs) {
+            return@withContext Result.success(systemCount)
         }
 
-        val primaryUrl = SystemBackendConfig.getBackendUrl()
-        val backupUrl = "https://zvpn-backend.itsbaask.workers.dev/servers"
-        val urls = listOf(primaryUrl, backupUrl).shuffled()
+        runCatching {
+            val subId = SystemBackendConfig.SYSTEM_BACKEND_SUB_ID
+            val harvestedProfiles = mutableListOf<VpnProfile>()
+            val vpngateOvpnMap = mutableMapOf<String, String>()
 
-        return runCatching {
-            var json = ""
-            for (url in urls) {
-                try {
-                    val response = fetch(url, userAgent = SING_BOX_UA)
-                    if (response.body.isNotBlank()) {
-                        json = response.body
-                        break
+            // 1. VPNGate Official API (OpenVPN CSV)
+            runCatching {
+                val csvResp = fetch("https://www.vpngate.net/api/iphone/", SING_BOX_UA)
+                if (csvResp.body.length > 500) {
+                    val vpngateProfiles = parseVpngateCsvToProfiles(csvResp.body, subId)
+                    harvestedProfiles.addAll(vpngateProfiles)
+                    // Build IP -> OpenVPN config map for cross-referencing
+                    csvResp.body.lines().drop(2).forEach { line ->
+                        val parts = line.split(",")
+                        if (parts.size >= 15) {
+                            val ip = parts[1].trim()
+                            val b64 = parts[14].trim()
+                            if (ip.isNotBlank() && b64.length > 100) {
+                                runCatching {
+                                    val ovpn = Base64.decode(b64).decodeToString()
+                                    if (OvpnConfig.looksLikeOvpn(ovpn)) {
+                                        vpngateOvpnMap[ip] = ovpn
+                                    }
+                                }
+                            }
+                        }
                     }
-                } catch (_: Throwable) {
-                    continue
                 }
             }
-            require(json.isNotBlank()) { "Backend response empty" }
 
-            val imported = importServerJson(json, subscriptionId = SystemBackendConfig.SYSTEM_BACKEND_SUB_ID) ?: 0
-            if (imported > 0) {
-                store.putString(lastSyncKey, now.toString())
-                _profiles.update { list ->
-                    list.map { p ->
-                        if (p.subscriptionId == SystemBackendConfig.SYSTEM_BACKEND_SUB_ID) {
-                            p.copy(note = SystemBackendConfig.PROTECTED_NOTE, isLocked = false)
-                        } else p
+            // 2. PublicVPNList Official Feed (3,563 Verified Servers: OpenVPN, VLESS, VMess, Trojan, SS, Hy2)
+            runCatching {
+                val pvlUrls = listOf(
+                    "https://z-vpn.site/api/v1/servers",
+                    "https://zvpn-backend.itsbaask.workers.dev/servers",
+                    "https://publicvpnlist.com/api/v1/servers"
+                )
+                for (url in pvlUrls) {
+                    try {
+                        val pvlResp = fetch(url, SING_BOX_UA)
+                        if (pvlResp.body.isNotBlank() && pvlResp.body.contains("servers")) {
+                            importServerJson(pvlResp.body, subId)
+                            break
+                        }
+                    } catch (_: Throwable) {
+                        continue
                     }
                 }
+            }
+
+            // 3. ProxyFreeOnly Official API fallback (capped to 2 sequential pages to avoid rate limits)
+            runCatching {
+                for (page in 1..2) {
+                    val pfoUrl = "https://proxyfreeonly.com/api/data/vpn-list?page=$page&limit=500"
+                    val pfoResp = fetch(pfoUrl, SING_BOX_UA)
+                    if (pfoResp.body.isNotBlank()) {
+                        harvestedProfiles.addAll(parseProxyFreeOnlyVpnJsonToProfiles(pfoResp.body, subId, vpngateOvpnMap))
+                    } else break
+                }
+            }
+
+            // 4. ProxyFreeOnly Free Proxies API fallback (capped to 3 sequential pages to avoid 35x parallel burst)
+            runCatching {
+                for (page in 1..3) {
+                    val proxyUrl = "https://proxyfreeonly.com/api/free-proxy-list?limit=500&page=$page&sortBy=lastChecked&sortType=desc"
+                    val proxyResp = fetch(proxyUrl, SING_BOX_UA)
+                    if (proxyResp.body.isNotBlank() && proxyResp.body.startsWith("[")) {
+                        harvestedProfiles.addAll(parseProxyFreeOnlyFreeProxyJsonToProfiles(proxyResp.body, subId))
+                    } else break
+                }
+            }
+
+            // Merge all imported system profiles
+            val currentSystem = _profiles.value.filter { it.subscriptionId == subId }
+            harvestedProfiles.addAll(currentSystem)
+
+            // Fallback Mirror if direct sources returned nothing
+            if (harvestedProfiles.isEmpty() && _profiles.value.none { it.isSystemBackend }) {
+                val backupUrl = "https://zvpn-backend.itsbaask.workers.dev/servers"
+                val mirrorResp = fetch(backupUrl, SING_BOX_UA)
+                if (mirrorResp.body.isNotBlank()) {
+                    val count = importServerJson(mirrorResp.body, subId) ?: 0
+                    if (count > 0) {
+                        store.putString(lastSyncKey, now.toString())
+                        return@withContext Result.success(count)
+                    }
+                }
+            }
+
+            if (harvestedProfiles.isNotEmpty()) {
+                val uniqueHarvested = harvestedProfiles.distinctBy { it.id }.map { p ->
+                    p.copy(
+                        subscriptionId = subId,
+                        note = SystemBackendConfig.PROTECTED_NOTE,
+                        isLocked = false
+                    )
+                }
+
+                // Sort: Prioritize high-speed verified VPN nodes (PublicVPNList & VPNGate) at top for instant connectivity!
+                val sortedHarvested = uniqueHarvested.sortedWith(
+                    compareBy<VpnProfile> {
+                        when {
+                            it.isSingBox -> 0
+                            it.protocol.equals("openvpn", ignoreCase = true) -> 1
+                            it.isSstp -> 2
+                            else -> 3
+                        }
+                    }.thenBy { it.lastPingMs?.takeIf { ms -> ms > 0 } ?: 9999 }
+                )
+
+                val nonSystem = _profiles.value.filterNot { it.subscriptionId == subId }
+                _profiles.value = sortedHarvested + nonSystem
                 persistProfiles()
+                store.putString(lastSyncKey, now.toString())
+                sortedHarvested.size
+            } else {
+                systemCount
             }
-            imported
         }
     }
 

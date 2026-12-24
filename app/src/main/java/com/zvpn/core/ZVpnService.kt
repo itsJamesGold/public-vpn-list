@@ -1413,8 +1413,8 @@ class ZVpnService : VpnService() {
         ssh?.stop(); ssh = null
         sniSpoof?.stop(); sniSpoof = null
         openConnect?.stop(); openConnect = null
-        l2tp?.let { kotlinx.coroutines.runBlocking { it.stop() } }; l2tp = null
-        sstp?.let { kotlinx.coroutines.runBlocking { it.stop() } }; sstp = null
+        l2tp?.let { engine -> kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch { runCatching { engine.stop() } } }; l2tp = null
+        sstp?.let { engine -> kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch { runCatching { engine.stop() } } }; sstp = null
         singBox?.stop(); singBox = null
         socksShim?.stop(); socksShim = null
         outerPsiphon?.stop(); outerPsiphon = null

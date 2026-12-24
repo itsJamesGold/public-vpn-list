@@ -104,6 +104,11 @@ class FirebaseAuthManager(private val context: Context) {
             if (responseCode in 200..299) {
                 val respText = conn.inputStream.bufferedReader().use { it.readText() }
                 val jsonObj = JSONObject(respText)
+                // Keep the server session token: it is what proves the account on later calls.
+                val sessionToken = jsonObj.optString("session_token", "")
+                if (sessionToken.isNotBlank()) {
+                    UserAuthManager.updateSession(UserAuthManager.session.value.copy(token = sessionToken))
+                }
                 val cloudPoints = jsonObj.optInt("total_points", 0)
                 val referralCode = jsonObj.optString("referral_code", "")
                 val transferred = jsonObj.optBoolean("transferred", false)
@@ -150,6 +155,10 @@ class FirebaseAuthManager(private val context: Context) {
             conn.requestMethod = "GET"
             conn.connectTimeout = 8000
             conn.readTimeout = 8000
+            val sessionToken = UserAuthManager.session.value.token
+            if (sessionToken.startsWith("s_")) {
+                conn.setRequestProperty("Authorization", "Bearer $sessionToken")
+            }
             val targetUid = if (user.uid.startsWith("user_")) user.uid else "user_${user.uid}"
             conn.setRequestProperty("X-Device-ID", targetUid)
             conn.setRequestProperty("X-User-Email", user.email ?: "")

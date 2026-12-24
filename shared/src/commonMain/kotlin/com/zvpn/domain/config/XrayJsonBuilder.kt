@@ -1522,7 +1522,6 @@ private fun statsPolicy() = buildJsonObject {
                 if (serverName != null) put("serverName", serverName)
                 if (fingerprint != null) put("fingerprint", fingerprint)
                 if (sec == "tls") {
-                    if (s.tls.allowInsecure) put("allowInsecure", true)
                     if (pinned != null) put("pinnedPeerCertSha256", pinned)
 
                     val vcn = s.tls.verifyPeerCertByName?.takeIf { it.isNotBlank() }

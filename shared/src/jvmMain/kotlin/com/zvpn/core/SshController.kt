@@ -42,6 +42,10 @@ class SshController(
             JSch.setConfig("CheckKexes", "")
             JSch.setConfig("kex", KEX_ORDER)
             val jsch = JSch()
+            val knownHostsFile = java.io.File(System.getProperty("user.home", "."), ".zvpn/known_hosts")
+            knownHostsFile.parentFile?.mkdirs()
+            if (!knownHostsFile.exists()) knownHostsFile.createNewFile()
+            jsch.setKnownHosts(knownHostsFile.absolutePath)
             if (profile.authType == SshProfile.AUTH_KEY && profile.privateKey.isNotBlank()) {
                 jsch.addIdentity(
                     "zed", profile.privateKey.toByteArray(), null,
@@ -49,6 +53,15 @@ class SshController(
                 )
             }
             val s = jsch.getSession(profile.username, profile.host, profile.port)
+            s.userInfo = object : com.jcraft.jsch.UserInfo {
+                override fun getPassphrase(): String? = null
+                override fun getPassword(): String? = null
+                override fun promptPassword(message: String?): Boolean = false
+                override fun promptPassphrase(message: String?): Boolean = false
+                override fun promptYesNo(message: String?): Boolean =
+                    message?.contains("authenticity of host", ignoreCase = true) == true
+                override fun showMessage(message: String?) {}
+            }
             if (proxySocksHost != null && proxySocksPort > 0) {
                 val proxy = com.jcraft.jsch.ProxySOCKS5(proxySocksHost, proxySocksPort)
                 if (proxySocksUser.isNotBlank()) proxy.setUserPasswd(proxySocksUser, proxySocksPass)
@@ -197,7 +210,8 @@ class SshController(
     }
 
     private fun sessionProps(): Properties = Properties().apply {
-        put("StrictHostKeyChecking", "no")
+        // TOFU via known_hosts: accepts first-seen host key and rejects any subsequent key mismatch (prevents MITM).
+        put("StrictHostKeyChecking", "ask")
         if (cipher != "auto" && cipher.isNotBlank()) {
             put("cipher.s2c", cipher); put("cipher.c2s", cipher)
         } else {

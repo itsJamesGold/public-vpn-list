@@ -27,6 +27,7 @@ class UserAuthAndAdsTest {
 
     @Test
     fun `ad reward token validation checks timestamp and user`() {
+        UnityAdsS2SManager.configureSecret("test-s2s-secret")
         val now = System.currentTimeMillis()
         val validToken = UnityAdsS2SManager.generateToken("user_1", now)
         assertTrue(UnityAdsS2SManager.isRewardTokenValid("user_1", now, validToken))
