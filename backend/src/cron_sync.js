@@ -27,9 +27,10 @@ function buildEntry({ id, source, sourceId, proto, host, port, cc, country, rawU
   const cName = String(country || '').trim() || (cCode === 'XX' ? 'Unknown' : cCode);
   const spd = Number.isFinite(Number(speedMbps)) ? Math.round(Number(speedMbps) * 100) / 100 : 25.0;
   const lat = Number.isFinite(Number(latencyMs)) ? Math.round(Number(latencyMs)) : 120;
-  const isPremiumPlus = p === 'hysteria2' || p === 'tuic' || (spd > 100 && lat < 80);
-  const isPremium = !isPremiumPlus && (p === 'vless' || p === 'trojan' || p === 'wireguard' || spd > 30);
-  const tier = isPremiumPlus ? 'premium_plus' : (isPremium ? 'premium' : 'free');
+  const isVg = String(source || '').toLowerCase().trim() === 'vpngate';
+  const isPremiumPlus = !isVg && (p === 'hysteria2' || p === 'tuic' || (spd > 100 && lat < 80));
+  const isPremium = !isVg && !isPremiumPlus && (p === 'vless' || p === 'trojan' || p === 'wireguard' || spd > 30);
+  const tier = isVg ? 'free' : (isPremiumPlus ? 'premium_plus' : (isPremium ? 'premium' : 'free'));
   const flag = flagFromCC(cCode);
   const prefix = tier === 'premium_plus' ? '⚡ ' : (tier === 'premium' ? '🔷 ' : '');
   const displayName = `${prefix}${flag} ${cName}`;

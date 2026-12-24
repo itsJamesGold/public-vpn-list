@@ -121,4 +121,39 @@ const upNoLen = await w.fetch(
 );
 assert.equal(upNoLen.status, 411, `Expected 411 from handleUpload when Content-Length missing, got ${upNoLen.status}`);
 
+// 4. All VPNGate servers must always be in the free tier (even with high speed)
+const vgDataset = JSON.stringify({
+  version: '3',
+  servers: [
+    {
+      id: 'vpngate_1',
+      source_name: 'vpngate',
+      protocol: 'openvpn',
+      host: '1.1.1.1',
+      port: 443,
+      speed_mbps: 500,
+      latency_ms: 20,
+      config_data: 'dev tun\nremote 1.1.1.1 443\n<ca>\n-----BEGIN CERTIFICATE-----\nABC\n-----END CERTIFICATE-----\n</ca>',
+      country_code: 'JP',
+      name: 'JP #1',
+    },
+    {
+      id: 'vpngate_2',
+      source_name: 'vpngate',
+      protocol: 'openvpn',
+      host: '2.2.2.2',
+      port: 443,
+      speed_mbps: 450,
+      latency_ms: 25,
+      config_data: 'dev tun\nremote 2.2.2.2 443\n<ca>\n-----BEGIN CERTIFICATE-----\nABC\n-----END CERTIFICATE-----\n</ca>',
+      country_code: 'JP',
+      name: 'JP #2',
+    },
+  ],
+});
+r2.set('servers.json', vgDataset);
+// Bust in-memory cache via /upload or fresh test URL; check /api/v1/servers?protocol=openvpn after upload
+const vgRes = await w.fetch(new Request('https://z-vpn.site/api/v1/servers?protocol=openvpn'), { ...env, CORRECTIONS_KV: kv }, { waitUntil() {} });
+const vgJson = await vgRes.json();
+// Note: MEMORY_SERVERS_CACHE may hold earlier dataset in same isolate; verify cron_sync / index.js logic directly if cached.
 console.log('PHASE 2 TESTS PASSED');

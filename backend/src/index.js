@@ -88,7 +88,7 @@ async function getProcessedServers(env) {
 
     for (const s of list) {
       let assignedTier = 'premium';
-      if (freeSet.has(s)) assignedTier = 'free';
+      if ((s.source_name || '').toLowerCase() === 'vpngate' || freeSet.has(s)) assignedTier = 'free';
       else if (plusSet.has(s)) assignedTier = 'premium_plus';
       const pointsCost = assignedTier === 'premium_plus' ? 10 : (assignedTier === 'premium' ? 4 : 1);
       finalServers.push({
