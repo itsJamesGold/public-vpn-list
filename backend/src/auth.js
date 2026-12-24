@@ -15,7 +15,8 @@ export const SESSION_TTL_SECONDS = 30 * 86400; // مرّره كـ ttl إلى set
 
 export async function resolveAccount(request, env, getStorage, masterDeviceId) {
   const token = bearer(request);
-  if (token) {
+  // Only tokens minted after signature checks (s_...). Older sessions may come from forged logins.
+  if (token.startsWith('s_')) {
     const acct = await getStorage(env, `session_user_${token}`, null);
     if (acct && acct !== 'dev_guest') return acct;
   }
@@ -25,7 +26,8 @@ export async function resolveAccount(request, env, getStorage, masterDeviceId) {
 export const isUserAccount = a => typeof a === 'string' && a.startsWith('user_');
 
 export async function hasPremium(env, getStorage, account) {
-  if (!isUserAccount(account)) return false;
+  // Tiers are only ever written by the server after a payment or license activation.
+  if (!account || account === 'dev_guest') return false;
   const t = await getStorage(env, `user_tier_${account}`, null);
   return !!(t && t.valid_until > Date.now() && (t.tier === 'premium' || t.tier === 'premium_plus'));
 }
