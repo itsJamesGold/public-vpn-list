@@ -1473,6 +1473,23 @@ export function getServersPageHtml(config = {}) {
   </div>
 
     <!-- Client-Side Logic -->
+<script>
+(function () {
+  var nativeFetch = window.fetch;
+  window.fetch = function (input, init) {
+    try {
+      var token = localStorage.getItem('zvpn_web_token');
+      if (token && typeof input === 'string' && input.indexOf('/api/') === 0) {
+        var headers = new Headers((init && init.headers) || {});
+        var auth = headers.get('Authorization') || '';
+        if (!auth || auth.indexOf('Bearer user_') === 0) headers.set('Authorization', 'Bearer ' + token);
+        init = Object.assign({}, init, { headers: headers });
+      }
+    } catch (e) {}
+    return nativeFetch.call(window, input, init);
+  };
+})();
+</script>
   <script>
     function renderCyberFlag(code, size) {
       if (!code || code === 'all' || code === 'XX' || code === 'GLOBAL' || code === '🌐') {

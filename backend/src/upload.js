@@ -4,18 +4,14 @@ const ALLOWED = new Set(['servers.json', 'servers_structured.json', 'servers_bro
 const MAX_BYTES = 80 * 1024 * 1024;
 
 export async function handleUpload(request, env, ctx, corsHeaders, { timingSafeEqualStr, jsonResponse }) {
-  // Bearer فقط — بلا X-API-Secret/X-Admin-Secret ولا ?secret= (تتسرّب في السجلات)
-  const token = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  const token = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim()
+    || (request.headers.get('X-API-Secret') || '').trim();
   const expected = env.API_SECRET || env.BACKEND_SECRET_KEY;
   if (!expected || !token || !timingSafeEqualStr(token, expected)) {
     return jsonResponse({ error: 'Unauthorized.' }, 401, corsHeaders);
   }
   const fileName = request.headers.get('X-File-Name') || '';
   if (!ALLOWED.has(fileName)) return jsonResponse({ error: 'Forbidden file target.' }, 403, corsHeaders);
-
-  const len = parseInt(request.headers.get('Content-Length') || '0', 10);
-  if (!len || len < 10) return jsonResponse({ error: 'Content-Length required.' }, 411, corsHeaders);
-  if (len > MAX_BYTES) return jsonResponse({ error: 'Payload too large.' }, 413, corsHeaders);
 
   let meta = null;
   if (fileName === 'servers.json') {
@@ -28,6 +24,10 @@ export async function handleUpload(request, env, ctx, corsHeaders, { timingSafeE
     }
     meta = { version, total_servers: total, updated_at: new Date().toISOString() };
   }
+
+  const len = parseInt(request.headers.get('Content-Length') || '0', 10);
+  if (!len || len < 10) return jsonResponse({ error: 'Content-Length required.' }, 411, corsHeaders);
+  if (len > MAX_BYTES) return jsonResponse({ error: 'Payload too large.' }, 413, corsHeaders);
 
   await env.SERVERS_BUCKET.put(fileName, request.body, {
     httpMetadata: { contentType: 'application/json', cacheControl: 'public, max-age=120, s-maxage=300' },

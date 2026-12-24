@@ -1,3 +1,4 @@
+import { THEME, THEME_SCRIPT } from './theme.js';
 /**
  * ZVPN World-Class Web Landing Page & Payment Portal
  * Ultra High-End Dark UI, 3D Canvas Globe, Live AES-256 WebCrypto Demo,
@@ -1200,6 +1201,7 @@ footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; background: 
   }
 .btn-hub-clean:hover { background: rgba(198, 255, 0, 0.1) !important; border-color: #c6ff00 !important; transform: translateY(-1px); }
 </style>
+${THEME}
 </head>
 <body>
 <div id="zvpn-cursor-trail"></div>
@@ -1265,6 +1267,23 @@ ${getSeoSpotlightBannerHtml(progSeo, { totalServers, totalCountries })}
   <section class="hero">
     <div class="hero-glow"></div>
     <canvas id="gl-canvas"></canvas>
+<script>
+(function () {
+  var nativeFetch = window.fetch;
+  window.fetch = function (input, init) {
+    try {
+      var token = localStorage.getItem('zvpn_web_token');
+      if (token && typeof input === 'string' && input.indexOf('/api/') === 0) {
+        var headers = new Headers((init && init.headers) || {});
+        var auth = headers.get('Authorization') || '';
+        if (!auth || auth.indexOf('Bearer user_') === 0) headers.set('Authorization', 'Bearer ' + token);
+        init = Object.assign({}, init, { headers: headers });
+      }
+    } catch (e) {}
+    return nativeFetch.call(window, input, init);
+  };
+})();
+</script>
     <script>
     function renderCyberFlag(code, size) {
       if (!code || code === 'all' || code === 'XX' || code === 'GLOBAL' || code === '🌐') {
@@ -5535,6 +5554,13 @@ function initGoogleAuth() {
   }
 }
 
+// Escape untrusted text before it goes into innerHTML
+function escHtml(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
 // Restore saved web session
 (function checkSavedSession() {
   try {
@@ -5604,6 +5630,7 @@ async function loginWithAltId() {
 
     if (data.success) {
       currentUser = data;
+      if (data.session_token) localStorage.setItem('zvpn_web_token', data.session_token);
       localStorage.setItem('zvpn_web_user', JSON.stringify(data));
       updateUserNavUI(data);
       closeLoginModal();
@@ -5734,10 +5761,10 @@ function renderAccountModalUI(user) {
       const exp = l.valid_until ? new Date(l.valid_until).toLocaleDateString() : 'Lifetime';
       return '<div class="acc-key-row">' +
         '<div>' +
-          '<b style="color: var(--accent); letter-spacing: 0.05em;">' + l.license_key + '</b>' +
-          '<div style="font-size: 0.72rem; color: var(--text-muted);">' + (l.tier || 'VIP').toUpperCase() + ' • ' + exp + '</div>' +
+          '<b style="color: var(--accent); letter-spacing: 0.05em;">' + escHtml(l.license_key) + '</b>' +
+          '<div style="font-size: 0.72rem; color: var(--text-muted);">' + escHtml((l.tier || 'VIP').toUpperCase()) + ' • ' + exp + '</div>' +
         '</div>' +
-        '<button class="btn-sm outline" data-key="' + l.license_key + '" onclick="copyLicenseFromAccount(this.dataset.key)">Copy</button>' +
+        '<button class="btn-sm outline" data-key="' + escHtml(l.license_key) + '" onclick="copyLicenseFromAccount(this.dataset.key)">Copy</button>' +
       '</div>';
     }).join('');
   }
@@ -6296,7 +6323,7 @@ async function verifyLicenseKey() {
     } else {
       resultDiv.style.background = 'rgba(255, 71, 87, 0.1)';
       resultDiv.style.border = '1px solid var(--danger)';
-      resultDiv.innerHTML = '<span style="color: var(--danger); font-weight: 700;">✗ ' + (data.error || 'Invalid or expired license key.') + '</span>';
+      resultDiv.innerHTML = '<span style="color: var(--danger); font-weight: 700;">✗ ' + escHtml(data.error || 'Invalid or expired license key.') + '</span>';
     }
   } catch (e) {
     resultDiv.innerHTML = '<span style="color: var(--danger);">Network error: ' + e.message + '</span>';
@@ -6638,11 +6665,11 @@ function renderConfigCards(servers) {
           '<div class="config-country-box">' +
             '<span class="config-flag">' + renderCyberFlag(s.country_code) + '</span>' +
             '<div>' +
-              '<div class="config-country-title">' + s.country + '</div>' +
-              '<div class="config-country-sub">' + s.name + '</div>' +
+              '<div class="config-country-title">' + escHtml(s.country) + '</div>' +
+              '<div class="config-country-sub">' + escHtml(s.name) + '</div>' +
             '</div>' +
           '</div>' +
-          '<span class="config-proto-badge">' + protoLabel + '</span>' +
+          '<span class="config-proto-badge">' + escHtml(protoLabel) + '</span>' +
         '</div>' +
         '<div class="config-stats-row">' +
           '<div class="config-stat-item">' +
@@ -6656,7 +6683,7 @@ function renderConfigCards(servers) {
         '</div>' +
       '</div>' +
       '<div class="config-actions">' +
-        '<button class="config-dl-btn" data-id="' + s.id + '" onclick="openConfigUnlockModal(this.dataset.id)">' +
+        '<button class="config-dl-btn" data-id="' + escHtml(s.id) + '" onclick="openConfigUnlockModal(this.dataset.id)">' +
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ' + btnText +
         '</button>' +
       '</div>' +
@@ -6911,6 +6938,7 @@ loadFeaturedConfigs();
   })();
 })();
 </script>
+${THEME_SCRIPT}
 </body>
 </html>`;
 }

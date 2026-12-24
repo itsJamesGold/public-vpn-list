@@ -1,8 +1,8 @@
 name: VPN Sources Sync (24h, no Git storage)
 
 on:
-  schedule:
-    - cron: '17 3 * * *'        # مرة كل 24 ساعة، خارج ساعات الذروة
+  # Scheduled sync now runs natively inside Cloudflare Cron Triggers (cron_sync.js).
+  # Keep workflow_dispatch for manual emergency fallback only.
   workflow_dispatch:
     inputs:
       force:

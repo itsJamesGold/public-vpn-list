@@ -178,14 +178,14 @@ async function runTests() {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ event: 'transaction.completed', data: { order_id: 'ord_1', status: 'paid' } })
-  }), env, mockCtx);
+  }), { ...env, SHA7NAWY_SECRET_KEY: 'test_dummy_secret' }, mockCtx);
   assert.equal(shaMissingRes.status, 401);
 
   const shaBadRes = await worker.fetch(new Request('https://z-vpn.site/api/v1/checkout/webhook/sha7nawy', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-sha7nawy-signature-256': 'deadbeef' },
     body: JSON.stringify({ event: 'transaction.completed', data: { order_id: 'ord_1', status: 'paid' } })
-  }), env, mockCtx);
+  }), { ...env, SHA7NAWY_SECRET_KEY: 'test_dummy_secret' }, mockCtx);
   assert.equal(shaBadRes.status, 401);
 
   // 11. /api/v1/servers returns ETag and supports 304 Not Modified
